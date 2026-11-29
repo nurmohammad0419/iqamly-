@@ -4,7 +4,7 @@
   "icon": "📱",
   "title": "New in Saudi? How to buy your first SIM card",
   "summary": "Where to buy, which documents you need, and how to get the number on your iqama — you need it before you can open Absher.",
-  "where": "Airport counters, or official STC, Mobily, Zain, Virgin, Lebara or Salam stores",
+  "where": "Airport counters or official company stores (STC, Mobily, Zain, Virgin, Lebara, Salam) — not local mobile shops",
   "time": 20,
   "fee": "Depends on the package you choose",
   "needs": [
@@ -15,6 +15,7 @@
   ],
   "steps": [
     "Just landed? Buy a SIM at the airport. After baggage claim, the arrivals hall has STC, Mobily and Zain counters.",
+    "Did not buy at the airport? Buy only from an official company store (branch) — not from a local mobile shop. Find the nearest one with the \"store locator\" on the company's website or app, or ask for the STC / Mobily / Zain branch in a mall.",
     "Show your passport with the Saudi visa. The SIM is registered with your passport / border number.",
     "Put your finger on the scanner when asked. The fingerprint links the SIM to you — it is required by law.",
     "Choose a prepaid package (you recharge it) — easiest for a new worker. Test calls and internet before you leave the counter.",
@@ -23,6 +24,10 @@
     "Now your number is on your iqama. You can open Absher (see: How to open an Absher account)."
   ],
   "problems": [
+    {
+      "q": "Why not a local mobile shop?",
+      "a": "Some local shops sell SIMs registered in another person's name, or charge extra. An official store registers the SIM to you, with your fingerprint, at the real price."
+    },
     {
       "q": "Can I open Absher with the passport SIM?",
       "a": "Absher asks for a mobile number registered to your iqama (or border number). For long-term use, put the number on your iqama as soon as you get it."
