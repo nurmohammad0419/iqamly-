@@ -1,29 +1,58 @@
 {
   "slug": "check-exit-reentry-visa",
-  "order": 13,
+  "order": 8,
   "icon": "✈️",
-  "title": "How to check your exit re-entry visa",
-  "summary": "See if your company has issued your exit re-entry visa, and until when it is valid.",
-  "where": "Absher Individuals app",
-  "time": 3,
+  "title": "How to check your exit re-entry or final exit visa",
+  "summary": "See in the Absher app if your company has issued your exit re-entry visa (vacation) or final exit visa, and until when it is valid.",
+  "where": "Absher app",
+  "time": 2,
   "fee": "Free to check (the visa fee is usually paid by the company)",
+  "channels": [
+    "app"
+  ],
   "needs": [
-    "Your iqama number",
-    "Your Absher login"
+    "An Absher account and a way to log in (see: How to log in to Absher)",
+    "For workers, the visa is issued by your company — ask them first"
   ],
   "steps": [
-    "Ask your company to issue the exit re-entry visa. For workers, the employer issues it through official systems.",
-    "Log in to the Absher Individuals app with your iqama number, password and SMS code.",
-    "Open the visas section to see your issued visas.",
-    "Check the visa type (single or multiple), the date you must leave by, and how long you can stay outside.",
-    "Take a screenshot before you travel. Return before the visa ends — coming back late can cause serious problems."
+    "Log in to the Absher app — see [How to log in to Absher](/en/guides/login-absher/).",
+    {
+      "text": "On the home screen, tap the card at the top with your photo, name and iqama number.",
+      "img": "check-iqama-expiry/home.webp"
+    },
+    {
+      "text": "On My Profile, tap \"My Visa\".",
+      "img": "check-exit-reentry-visa/profile.webp"
+    },
+    {
+      "text": "If no visa is issued, you see \"No Visa\". Your company has not issued one yet (or it was cancelled).",
+      "img": "check-exit-reentry-visa/no-visa.webp"
+    },
+    {
+      "text": "Exit re-entry (vacation) visa: you see the visa type (single or multiple), issue date, the date you must leave by, and how long you can stay outside. Example:",
+      "img": "check-exit-reentry-visa/reentry-example.webp"
+    },
+    {
+      "text": "Final exit visa (leaving Saudi for good): you see \"Final Exit\", the issue date and the date you must leave by. Example:",
+      "img": "check-exit-reentry-visa/final-exit-example.webp"
+    },
+    "Take a screenshot before you travel. Leave before the \"leave before\" date, and with a re-entry visa, come back before it ends."
   ],
   "problems": [
     {
-      "q": "I don't see any visa",
-      "a": "Your company may not have issued it yet, or it was cancelled. Ask your company before you book a ticket."
+      "q": "I see \"No Visa\" but my company says it is done",
+      "a": "Wait a little and check again, then ask your company for the visa number. Do not book or travel until you see it in Absher."
+    },
+    {
+      "q": "Final exit is issued but I did not ask for it",
+      "a": "Contact your company right away. If there is a problem, contact the Ministry of Human Resources (HRSD)."
+    },
+    {
+      "q": "I may come back late on my re-entry visa",
+      "a": "Ask your company before the visa ends — they may be able to extend it. Coming back late can cause serious problems."
     }
   ],
   "source": "https://www.absher.sa",
-  "verified": false
+  "verified": true,
+  "last_checked": "2026-11-29"
 }
