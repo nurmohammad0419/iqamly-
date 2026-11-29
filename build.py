@@ -85,6 +85,14 @@ def layout(t, lang, title, body, path, active="", desc=""):
 """
 
 
+import re
+
+
+def rich(text):
+    """Escape text, then turn [label](/path/) into a link."""
+    return re.sub(r"\[([^\]]+)\]\((/[^)\s]*)\)", r'<a href="\2">\1</a>', e(text))
+
+
 def card(g, lang):
     return (f'<a class="card" href="/{lang}/guides/{g["slug"]}/"><span class="ic">{g["icon"]}</span>'
             f'<h3>{e(g["title"])}</h3><p>{e(g["summary"])}</p></a>')
@@ -149,11 +157,11 @@ def build_lang(lang):
         def step(s, i):
             # a step is either text, or {"text": ..., "img": "check-iqama-expiry/1.webp"} (image in static/guides/)
             if isinstance(s, str):
-                return f"<li>{e(s)}</li>"
+                return f"<li>{rich(s)}</li>"
             src = s.get("img") or (f"{g['slug']}/{i}.svg" if s.get("art") else "")
             img = (f'<img class="shot" src="/guides/{e(src)}" alt="{e(s["text"])}" loading="lazy">'
                    if src else "")
-            return f"<li>{e(s['text'])}{img}</li>"
+            return f"<li>{rich(s['text'])}{img}</li>"
         steps = "".join(step(s, i) for i, s in enumerate(g["steps"], 1))
         problems = "".join(f"<details><summary>{e(p['q'])}</summary><p>{e(p['a'])}</p></details>" for p in g.get("problems", []))
         draft = "" if g.get("verified") else f'<p class="draft">{e(t["draft_note"])}</p>'

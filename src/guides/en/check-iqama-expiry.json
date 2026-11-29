@@ -11,7 +11,7 @@
     "An Absher account and a way to log in (see: How to log in to Absher)"
   ],
   "steps": [
-    "Log in to the Absher app (see the guide \"How to log in to Absher\").",
+    "Log in to the Absher app — see [How to log in to Absher](/en/guides/login-absher/).",
     {
       "text": "On the home screen, tap the card at the top with your photo, name and iqama number.",
       "img": "check-iqama-expiry/home.webp"
@@ -24,7 +24,7 @@
       "text": "Your iqama Expiry Date is shown at the bottom (day/month/year).",
       "img": "check-iqama-expiry/resident-id.webp"
     },
-    "If you ever see a Hijri date, convert it with Iqamly's free Hijri date converter (Tools)."
+    "If you ever see a Hijri date, convert it here: [Open the Hijri ↔ Gregorian date converter](/en/tools/hijri-date/)"
   ],
   "problems": [
     {
