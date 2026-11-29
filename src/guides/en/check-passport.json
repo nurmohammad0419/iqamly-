@@ -1,0 +1,45 @@
+{
+  "slug": "check-passport",
+  "order": 6,
+  "icon": "🛂",
+  "title": "How to check your passport details and expiry date",
+  "summary": "See the passport number, issue date and expiry date that are saved in the Saudi system, in the Absher app.",
+  "where": "Absher app",
+  "time": 2,
+  "fee": "Free",
+  "channels": [
+    "app"
+  ],
+  "needs": [
+    "An Absher account and a way to log in (see: How to log in to Absher)"
+  ],
+  "steps": [
+    "Log in to the Absher app — see [How to log in to Absher](/en/guides/login-absher/).",
+    {
+      "text": "On the home screen, tap the card at the top with your photo, name and iqama number.",
+      "img": "check-iqama-expiry/home.webp"
+    },
+    {
+      "text": "On My Profile, tap \"My Passport\".",
+      "img": "check-passport/profile.webp"
+    },
+    {
+      "text": "You see your passport number, type, issuing date, issuing city and Expiry Date (day/month/year).",
+      "img": "check-passport/passport.webp"
+    },
+    "Check that the details match your real passport. If the expiry date is close, start renewing your passport with your country's embassy early."
+  ],
+  "problems": [
+    {
+      "q": "I got a new passport but Absher shows the old one",
+      "a": "The new passport must be updated in the Saudi system. Ask your company — this is usually done by the employer through official systems."
+    },
+    {
+      "q": "My passport is expiring soon",
+      "a": "Renew it early at your embassy or consulate. An expired passport can cause problems with iqama renewal and travel."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": true,
+  "last_checked": "2026-11-29"
+}
