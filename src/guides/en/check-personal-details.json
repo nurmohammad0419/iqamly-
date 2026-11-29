@@ -1,0 +1,60 @@
+{
+  "slug": "check-personal-details",
+  "order": 7,
+  "icon": "👤",
+  "title": "How to see your personal details, sponsor, health insurance and Hajj status",
+  "summary": "Check what the Saudi system has on you: personal details, your sponsor (company), health insurance dates and Hajj eligibility.",
+  "where": "Absher app",
+  "time": 3,
+  "fee": "Free",
+  "channels": [
+    "app"
+  ],
+  "needs": [
+    "An Absher account and a way to log in (see: How to log in to Absher)"
+  ],
+  "steps": [
+    "Log in to the Absher app — see [How to log in to Absher](/en/guides/login-absher/).",
+    {
+      "text": "On the home screen, tap the card at the top with your photo, name and iqama number.",
+      "img": "check-iqama-expiry/home.webp"
+    },
+    {
+      "text": "On My Profile, tap \"My Personal Details\".",
+      "img": "check-personal-details/profile.webp"
+    },
+    {
+      "text": "Tap \"Personal Details\" to open it. You see your name, birth country, date of birth, marital status, number of sponsorship transfers, religion and work permit. Check that everything is correct.",
+      "img": "check-personal-details/personal.webp"
+    },
+    {
+      "text": "Tap \"Sponsor Details\". You see your sponsor's name (your company) and the sponsor ID number. Make sure this is the company you really work for.",
+      "img": "check-personal-details/sponsor.webp"
+    },
+    {
+      "text": "Tap \"Health Insurance\". You see the insurance issuing date, expiry date and your blood type. Your insurance should not be expired — the company must provide it.",
+      "img": "check-personal-details/insurance.webp"
+    },
+    {
+      "text": "Tap \"Hajj Details\". You see your Hajj status (for example \"Eligible for Hajj\") and your last Hajj year.",
+      "img": "check-personal-details/hajj.webp"
+    }
+  ],
+  "problems": [
+    {
+      "q": "The sponsor shown is not my company",
+      "a": "Talk to your company and check your contract on Qiwa. If you were transferred without your knowledge, contact the Ministry of Human Resources (HRSD)."
+    },
+    {
+      "q": "My health insurance has expired",
+      "a": "Ask your company to renew it. Without valid insurance, hospital visits and iqama renewal can have problems."
+    },
+    {
+      "q": "A personal detail is wrong",
+      "a": "Ask your company or visit Jawazat to correct it. Keep a copy of your passport ready."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": true,
+  "last_checked": "2026-11-29"
+}
