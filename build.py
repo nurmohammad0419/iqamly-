@@ -339,8 +339,8 @@ def main():
 <title>{e(t['site_name'])} — {e(t['tagline'])}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="{DOMAIN}/en/">
-<meta http-equiv="refresh" content="0; url=/en/">
-<script>var l=(navigator.language||'en').slice(0,2),ok={json.dumps(LANGS)};location.replace('/'+(ok.indexOf(l)>-1?l:'en')+'/');</script>
+<meta http-equiv="refresh" content="0; url=en/">
+<script>var l=(navigator.language||'en').slice(0,2),ok={json.dumps(LANGS)};location.replace((ok.indexOf(l)>-1?l:'en')+'/');</script>
 </head><body><a href="/en/">{e(t['site_name'])}</a></body></html>""")
     write(OUT / "404.html", layout(t, "en", t["notfound_title"],
           f'<div class="wrap"><div class="page"><h1>{e(t["notfound_title"])}</h1><p>{e(t["notfound_text"])}</p><a class="btn btn-main" href="/en/">{e(t["site_name"])}</a></div></div>', "404"))

@@ -1,13 +1,16 @@
 // Iqamly — small helpers: guide search and "did this help" buttons.
 (function () {
   var lang = document.documentElement.lang || "en";
+  // site root, worked out from where this script lives (works on any host or sub-folder)
+  var me = document.currentScript && document.currentScript.src;
+  var root = me ? me.replace(/assets\/app\.js.*$/, "") : "/";
 
   // Search on the home page
   var box = document.getElementById("search");
   var list = document.getElementById("results");
   if (box && list) {
     var guides = [];
-    fetch("/" + lang + "/guides.json").then(function (r) { return r.json(); }).then(function (d) { guides = d; });
+    fetch(root + lang + "/guides.json").then(function (r) { return r.json(); }).then(function (d) { guides = d; });
     box.addEventListener("input", function () {
       var q = box.value.trim().toLowerCase();
       list.innerHTML = "";
@@ -26,7 +29,7 @@
       hits.forEach(function (g) {
         var li = document.createElement("li");
         var a = document.createElement("a");
-        a.href = g.url;
+        a.href = root + g.url.replace(/^\//, "") + (root === "/" ? "" : "index.html");
         a.textContent = g.icon + "  " + g.title;
         li.appendChild(a);
         list.appendChild(li);
