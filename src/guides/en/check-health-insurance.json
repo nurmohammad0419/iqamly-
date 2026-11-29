@@ -1,0 +1,37 @@
+{
+  "slug": "check-health-insurance",
+  "order": 14,
+  "icon": "🏥",
+  "title": "How to check your health insurance",
+  "summary": "Check if your medical insurance is active, which company covers you and when it ends — free, with only your iqama number.",
+  "where": "Council of Health Insurance website or Absher",
+  "time": 2,
+  "fee": "Free",
+  "channels": [
+    "web",
+    "app"
+  ],
+  "needs": [
+    "Your iqama number"
+  ],
+  "steps": [
+    "In Absher: open your profile → My Personal Details → Health Insurance — see [My Personal Details](/en/guides/check-personal-details/).",
+    "Or on the web: open the Council of Health Insurance website [chi.gov.sa](https://www.chi.gov.sa) and choose the insurance inquiry service.",
+    "Enter your iqama number and the picture code (captcha), then submit.",
+    "You see the insurance company, policy status and expiry date.",
+    "Download your insurance company's app to see your digital card and which hospitals are in your network."
+  ],
+  "problems": [
+    {
+      "q": "It shows no insurance",
+      "a": "Your employer must buy health insurance for you — your iqama cannot be renewed without it. Ask your employer or the insurance company to update it under your iqama number. Updates can take up to 24 hours."
+    },
+    {
+      "q": "The hospital says my insurance does not work",
+      "a": "Check the expiry date and your class/network in the insurer's app, then contact the insurance company."
+    }
+  ],
+  "source": "https://www.chi.gov.sa",
+  "verified": false,
+  "last_checked": "2026-11-29"
+}

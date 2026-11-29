@@ -1,0 +1,39 @@
+{
+  "slug": "report-lost-iqama",
+  "order": 15,
+  "icon": "🆘",
+  "title": "Lost your iqama? What to do",
+  "summary": "If your iqama card is lost or stolen, tell your employer quickly. The loss is reported online, a fine may apply, and you get a new card from Jawazat.",
+  "where": "Employer (Muqeem) / Absher / Jawazat",
+  "time": 60,
+  "fee": "Lost: SAR 1,000 fine (more for repeat loss); replacement fee may apply",
+  "channels": [
+    "web",
+    "store"
+  ],
+  "needs": [
+    "Your iqama number (keep a photo of your card somewhere safe)",
+    "Your passport",
+    "Recent photos if asked"
+  ],
+  "steps": [
+    "Search everywhere first. If it was stolen, report it to the police as soon as possible.",
+    "Tell your employer at once. For workers, the employer reports the loss online in the Muqeem portal (Jawazat services → report loss of resident ID). For family members, the head of the family reports it in Absher.",
+    "Pay the lost-iqama fine through SADAD when it appears (reported: SAR 1,000 for the first loss, more for a second or third). If the card has one year or less left, a renewal fee may also be needed.",
+    "Book a Jawazat appointment if your employer tells you to — see [Absher appointments](/en/guides/absher-appointment/) — and collect the new card.",
+    "Until you get the new card, you can show your digital iqama in Absher — see [digital documents](/en/guides/digital-documents/)."
+  ],
+  "problems": [
+    {
+      "q": "Can I use my phone instead of the card?",
+      "a": "The digital iqama in Absher is accepted in many places, but you still need to report the loss and get a new card."
+    },
+    {
+      "q": "Someone offers to make a new card fast for money",
+      "a": "Do not pay anyone outside the official process. Only Jawazat issues iqama cards."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false,
+  "last_checked": "2026-11-29"
+}

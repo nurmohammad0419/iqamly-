@@ -1,0 +1,38 @@
+{
+  "slug": "absher-appointment",
+  "order": 12,
+  "icon": "📅",
+  "title": "How to book an appointment in Absher (Jawazat, Muroor)",
+  "summary": "When a service cannot be finished online, book an appointment in Absher before visiting Jawazat (passports) or Muroor (traffic).",
+  "where": "Absher",
+  "time": 5,
+  "fee": "Free",
+  "channels": [
+    "web",
+    "app"
+  ],
+  "needs": [
+    "Absher login (see: How to log in to Absher)"
+  ],
+  "steps": [
+    "Log in to Absher — see [How to log in to Absher](/en/guides/login-absher/). In a browser use [absher.sa](https://www.absher.sa/wps/portal/individuals/).",
+    "Open \"Appointments\".",
+    "Choose the office: Passports (Jawazat), Traffic (Muroor), Civil Affairs or Expatriate Affairs.",
+    "Choose \"Book an appointment\", then the service (for example resident services, fingerprint, driving license), your region and the branch.",
+    "Pick an open date and time and confirm. Save or print the appointment.",
+    "From the same Appointments page you can view, change or cancel your booking."
+  ],
+  "problems": [
+    {
+      "q": "No times are available",
+      "a": "Try another branch in your region, or check again early in the morning when new slots open."
+    },
+    {
+      "q": "Do I still need to go?",
+      "a": "Many services now work fully online. Jawazat asks people to visit only when a service cannot be done online."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false,
+  "last_checked": "2026-11-29"
+}

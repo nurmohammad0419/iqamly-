@@ -1,0 +1,42 @@
+{
+  "slug": "renew-istimara",
+  "order": 20,
+  "icon": "📄",
+  "title": "How to renew your car registration (istimara) in Absher",
+  "summary": "Renew the vehicle registration (istimara) of a car in your name in Absher after Fahas, insurance and fines are in order.",
+  "where": "Absher app",
+  "time": 10,
+  "fee": "Depends on the vehicle — often SAR 100 per year for a private car (Absher shows the exact fee)",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "needs": [
+    "A car registered in your name",
+    "Valid Fahas (see: How to book a Fahas appointment)",
+    "Valid car insurance",
+    "No unpaid traffic fines",
+    "Absher login"
+  ],
+  "steps": [
+    "Make sure Fahas is valid — see [book a Fahas appointment](/en/guides/book-fahas/) — and that the car has valid insurance.",
+    "Pay any unpaid fines — see [traffic violations](/en/guides/check-traffic-violations/).",
+    "Pay the istimara renewal fee through your bank app: SADAD → Government payments → Traffic → vehicle registration renewal.",
+    "Log in to Absher — see [How to log in to Absher](/en/guides/login-absher/). Open My Vehicles and choose the car.",
+    "Tap \"Renew Vehicle Registration\" and confirm. Absher checks Fahas, insurance and fines automatically.",
+    "The new expiry date shows under the car in My Vehicles."
+  ],
+  "problems": [
+    {
+      "q": "Renewal is blocked",
+      "a": "Usually Fahas expired, insurance expired, or there is an unpaid fine. Fix that and try again."
+    },
+    {
+      "q": "Is there a fine for an expired istimara?",
+      "a": "Yes, driving with an expired istimara can be fined. Renew before it ends."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false,
+  "last_checked": "2026-11-29"
+}

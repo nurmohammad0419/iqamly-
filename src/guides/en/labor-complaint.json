@@ -1,0 +1,49 @@
+{
+  "slug": "labor-complaint",
+  "order": 24,
+  "icon": "⚖️",
+  "title": "How to file a labor complaint (unpaid salary, end of service)",
+  "summary": "If your employer does not pay your salary or rights, you can file a free complaint online with the Ministry of Human Resources (HRSD). It starts with a friendly settlement; if that fails, the case goes to the Labor Court.",
+  "where": "HRSD / Qiwa / my.gov.sa",
+  "time": 30,
+  "fee": "Free",
+  "channels": [
+    "web"
+  ],
+  "needs": [
+    "Your iqama number and Nafath (see: How to set up Nafath)",
+    "Employer's name or commercial registration (CR) number",
+    "Evidence: contract, salary slips or bank transfers, messages",
+    "The amount you claim"
+  ],
+  "steps": [
+    "First talk to your employer in writing if it is safe. Keep copies of everything.",
+    "Collect evidence: your contract (check it in [Qiwa](/en/guides/qiwa-contract/)), bank statements showing salaries, letters and messages.",
+    "File the complaint online through the HRSD labor services (also available through Qiwa or [my.gov.sa](https://my.gov.sa)) — log in with Nafath and choose the complaint / friendly settlement service.",
+    "Enter your details, the employer, what is owed (salary, end-of-service, overtime…) and the amount. Use our [end-of-service](/en/tools/end-of-service/) and [overtime](/en/tools/overtime/) calculators to estimate.",
+    "Attend the friendly settlement session (online or in person) on the date you are given.",
+    "If there is no agreement, the case is sent to the Labor Court. Hearings are held online through the Najiz platform.",
+    "For help call the HRSD number 19911."
+  ],
+  "problems": [
+    {
+      "q": "Does it cost money?",
+      "a": "No. Filing a labor complaint is free."
+    },
+    {
+      "q": "Is there a time limit?",
+      "a": "Yes — file as soon as possible. Claims are generally not heard after 12 months from the end of the job."
+    },
+    {
+      "q": "I am a domestic worker (house driver, maid)",
+      "a": "Domestic workers use the Musaned platform or call 19911."
+    },
+    {
+      "q": "Someone offers to handle my case for a fee",
+      "a": "You can file yourself for free. If you need a lawyer, use a licensed one and never share your Nafath code."
+    }
+  ],
+  "source": "https://www.hrsd.gov.sa",
+  "verified": false,
+  "last_checked": "2026-11-29"
+}

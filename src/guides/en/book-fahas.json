@@ -1,0 +1,42 @@
+{
+  "slug": "book-fahas",
+  "order": 19,
+  "icon": "🔧",
+  "title": "How to book a Fahas (car inspection) appointment",
+  "summary": "Every car needs a valid periodic inspection (Fahas / MVPI). Booking online is required before you go to the station.",
+  "where": "SASO inspection website or the Vehicles Safety app",
+  "time": 10,
+  "fee": "Booking is free; inspection about SAR 115 for a private car, paid at the station",
+  "channels": [
+    "web"
+  ],
+  "needs": [
+    "Your car's plate number and istimara details",
+    "A mobile number for the SMS code"
+  ],
+  "steps": [
+    "Open the official booking site [vi.vsafety.sa](https://vi.vsafety.sa/en) (it may move you to the new SASO platform) or the \"Vehicles Safety\" app.",
+    "Tap \"Book Appointment\". Enter your name and mobile number and type the SMS code.",
+    "Enter your car details exactly as on the istimara: plate number, registration type (private) and inspection type (periodic inspection).",
+    "Choose your region, the inspection station, a date and a time, then confirm.",
+    "Save a screenshot of the booking. Go on time with your car and istimara; you pay at the station.",
+    "If the car fails, fix the problems and go back for re-inspection within the time the station gives you (a lower re-inspection fee applies)."
+  ],
+  "problems": [
+    {
+      "q": "Can I go without booking?",
+      "a": "No — an online appointment is required for all vehicles."
+    },
+    {
+      "q": "Why do I need Fahas?",
+      "a": "Without a valid Fahas you cannot renew the istimara or sell the car through Absher, and you can be fined."
+    },
+    {
+      "q": "Can someone else take my car?",
+      "a": "Yes. While booking you can add another person to bring the car."
+    }
+  ],
+  "source": "https://vi.vsafety.sa/en",
+  "verified": false,
+  "last_checked": "2026-11-29"
+}

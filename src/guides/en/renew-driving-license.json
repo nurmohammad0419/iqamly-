@@ -1,0 +1,46 @@
+{
+  "slug": "renew-driving-license",
+  "order": 18,
+  "icon": "🪪",
+  "title": "How to renew your driving license in Absher",
+  "summary": "Renew your Saudi driving license online when less than 180 days are left: do the medical check, pay the fee, then renew in Absher.",
+  "where": "Absher + approved medical center",
+  "time": 20,
+  "fee": "About SAR 40 per year for a private license (Absher shows the exact amount) + medical check fee",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "needs": [
+    "An Absher account (see: How to log in to Absher)",
+    "Valid iqama",
+    "Less than 180 days left on your license (or already expired)",
+    "No unpaid traffic fines",
+    "A medical check at an approved center"
+  ],
+  "steps": [
+    "Check when your license ends — see [How to check your driving license](/en/guides/check-driving-license/). Online renewal opens when less than 180 days are left.",
+    "Pay any unpaid traffic fines first — see [traffic violations](/en/guides/check-traffic-violations/). Renewal is blocked while fines are unpaid.",
+    "Do the driving-license medical check (eye test and general check) at an approved medical center. The center sends the result to the system — wait 1–2 days before renewing.",
+    "Pay the license renewal fee through your bank app: SADAD → Government payments → Traffic → driving license renewal. Choose how many years.",
+    "Log in to Absher — see [How to log in to Absher](/en/guides/login-absher/). Go to Services → Traffic → \"Renew Driving License\" and follow the steps.",
+    "When done, the new expiry date shows in Absher and the digital license updates — see [digital documents](/en/guides/digital-documents/)."
+  ],
+  "problems": [
+    {
+      "q": "Absher says the medical report is not available",
+      "a": "The medical center has not sent it yet. Wait 24–48 hours and try again, or ask the center to upload it."
+    },
+    {
+      "q": "My license expired long ago",
+      "a": "You can still renew it after paying the fee, any fines and doing the medical check. A late-renewal fine may apply."
+    },
+    {
+      "q": "The renewal button does not appear",
+      "a": "Check: iqama valid, fines paid, medical report sent, fee paid, and less than 180 days left. If all is fine, book a Muroor appointment — see [Absher appointments](/en/guides/absher-appointment/)."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false,
+  "last_checked": "2026-11-29"
+}

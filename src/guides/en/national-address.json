@@ -1,0 +1,48 @@
+{
+  "slug": "national-address",
+  "order": 13,
+  "icon": "🏠",
+  "title": "How to register your National Address (free)",
+  "summary": "Register the building you live in as your official National Address with Saudi Post (SPL). It is free for individuals and many services need it.",
+  "where": "SPL app or splonline.com.sa",
+  "time": 10,
+  "fee": "Free",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "needs": [
+    "Your iqama number",
+    "Your mobile number registered in your name",
+    "Be at (or know the exact location of) your building"
+  ],
+  "steps": [
+    "Download the official \"SPL\" (Saudi Post) app from the App Store / Play Store, or open [splonline.com.sa](https://splonline.com.sa/en/national-address-1/).",
+    "Create an account with your iqama number and mobile number, or log in with Nafath, and enter the SMS code.",
+    "Open \"National Address\" and choose \"Register\".",
+    "Pick your building on the map (stand at the building for best accuracy), then fill in the building details: building number, unit or flat number.",
+    "Review and confirm. A message shows that your National Address is registered.",
+    "You can download proof of your National Address from the app any time — banks, telecom companies and offices often ask for it."
+  ],
+  "problems": [
+    {
+      "q": "Why do I need it?",
+      "a": "Banks, SIM cards, deliveries and government documents (such as iqama or istimara delivery by post) use your National Address."
+    },
+    {
+      "q": "How many addresses can I have?",
+      "a": "Residents can register up to two National Addresses."
+    },
+    {
+      "q": "I moved to a new place",
+      "a": "Register the new building and delete the old one in the app. You must always keep at least one address."
+    },
+    {
+      "q": "Help number",
+      "a": "Saudi Post customer service: 19992."
+    }
+  ],
+  "source": "https://splonline.com.sa/en/national-address-1/",
+  "verified": false,
+  "last_checked": "2026-11-29"
+}

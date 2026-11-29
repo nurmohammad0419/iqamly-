@@ -1,0 +1,45 @@
+{
+  "slug": "family-visit-visa",
+  "order": 25,
+  "icon": "👨‍👩‍👧",
+  "title": "How to apply for a family visit visa",
+  "summary": "Invite your wife, children or parents to visit you in Saudi Arabia. You apply online on the MOFA visa platform and log in with Nafath.",
+  "where": "visa.mofa.gov.sa",
+  "time": 30,
+  "fee": "Visa fee + platform/insurance fees (shown during the application)",
+  "channels": [
+    "web"
+  ],
+  "needs": [
+    "Valid iqama and Nafath app (see: How to set up Nafath)",
+    "Your relative's passport details",
+    "Proof of relationship (marriage or birth certificate, attested as required)",
+    "Your relative's photo"
+  ],
+  "steps": [
+    "Open the official MOFA visa platform [visa.mofa.gov.sa](https://visa.mofa.gov.sa).",
+    "Choose Citizens and Residents → Resident → Family Visit Visa application.",
+    "Log in with your iqama number and approve the request in the Nafath app — see [How to set up Nafath](/en/guides/setup-nafath/).",
+    "Enter your relative's details exactly as in the passport, choose single or multiple entry and the visit length, and attach the documents asked for.",
+    "Submit and note the application number. Follow the status on the same platform.",
+    "When approved, send the application to your relative. They complete the visa (fee, insurance, fingerprints) through the Saudi embassy or the official visa center in their country.",
+    "Your relative must enter Saudi Arabia before the visa's \"valid until\" date."
+  ],
+  "problems": [
+    {
+      "q": "Who can I invite?",
+      "a": "Close family — wife, children and parents. Other relatives are decided case by case."
+    },
+    {
+      "q": "How long does approval take?",
+      "a": "MOFA says about 3 working days, sometimes longer."
+    },
+    {
+      "q": "An agent says he can get the visa for a big fee",
+      "a": "You can apply yourself for free on the official platform. Never give your Nafath code or password to anyone."
+    }
+  ],
+  "source": "https://visa.mofa.gov.sa",
+  "verified": false,
+  "last_checked": "2026-11-29"
+}
