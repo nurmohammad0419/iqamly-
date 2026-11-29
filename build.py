@@ -139,7 +139,7 @@ def build_lang(lang):
 </div></div>
 <div class="wrap">
 <div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
-<section><h2>{e(t['popular_title'])}</h2><div class="grid">{''.join(card(g, lang) for g in guides[:6])}</div>
+<section><h2>{e(t['popular_title'])}</h2><div class="grid">{''.join(card(g, lang) for g in guides)}</div>
 <a class="more" href="/{lang}/guides/">{e(t['all_guides'])} →</a></section>
 <section><h2>{e(t['tools_title'])}</h2><div class="grid">{tool_cards(t, lang)}</div></section>
 <section><h2>{e(t['news_title'])}</h2><p class="note">{e(t['news_soon'])}</p></section>
