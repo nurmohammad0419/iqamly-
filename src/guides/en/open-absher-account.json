@@ -1,0 +1,38 @@
+{
+  "slug": "open-absher-account",
+  "order": 2,
+  "icon": "🆕",
+  "title": "How to open an Absher account",
+  "summary": "Create your own Absher account with your iqama and mobile number, then activate it.",
+  "where": "Absher app or absher.sa",
+  "time": 15,
+  "fee": "Free",
+  "needs": [
+    "Your iqama number and date of birth",
+    "A mobile number registered to your iqama (see: How to get a SIM card)",
+    "An email address"
+  ],
+  "steps": [
+    {
+      "text": "Download the official Absher app (أبشر) from the App Store or Google Play.",
+      "img": "get-absher-app/store-absher.webp"
+    },
+    "Open the app and choose to register a new account (on absher.sa: Individuals → create a new one).",
+    "Enter your iqama number, date of birth, your mobile number and email, then choose a username and password.",
+    "Enter the code that comes by SMS to finish registration.",
+    "Activate the account. Ways: an Absher self-service machine, your bank's app (many Saudi banks have \"Absher activation\"), or a Jawazat office.",
+    "After activation, log in for the first time (see: How to log in to Absher)."
+  ],
+  "problems": [
+    {
+      "q": "It says the mobile number is used by another account",
+      "a": "If your number was on someone else's Absher, registering moves it to your account. Never register a number that a friend or colleague uses for their Absher."
+    },
+    {
+      "q": "I have no Saudi bank account",
+      "a": "Use an Absher self-service machine or a Jawazat office to activate."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false
+}

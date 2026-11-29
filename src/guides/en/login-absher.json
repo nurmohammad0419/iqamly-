@@ -1,0 +1,66 @@
+{
+  "slug": "login-absher",
+  "order": 4,
+  "icon": "🔑",
+  "title": "How to log in to Absher (2 ways)",
+  "summary": "Log in with Nafath (face, no password) or with your iqama number, password and SMS code.",
+  "where": "Absher app",
+  "time": 3,
+  "fee": "Free",
+  "needs": [
+    "An active Absher account",
+    "For way 1: the Nafath app set up",
+    "For way 2: your Absher password and your registered phone"
+  ],
+  "steps": [
+    {
+      "text": "Way 1 — Nafath (fastest): on the Absher start screen, tap \"Log In with Nafath\".",
+      "img": "login-absher/home-nafath.webp"
+    },
+    {
+      "text": "Type your iqama number and tap Login.",
+      "img": "login-absher/nafath-id.webp"
+    },
+    {
+      "text": "A number appears on the screen (for example 60). Remember it. You have about 2 minutes.",
+      "img": "login-absher/nafath-number.webp"
+    },
+    {
+      "text": "Open the Nafath app. You will see a login request from the Absher platform — tap Accept.",
+      "img": "login-absher/nafath-accept.webp"
+    },
+    {
+      "text": "Choose the same number you saw in Absher. Go back to Absher — you are logged in.",
+      "img": "login-absher/nafath-choose.webp"
+    },
+    {
+      "text": "Way 2 — password: on the Absher start screen, tap \"Log In\".",
+      "img": "login-absher/home-login.webp"
+    },
+    {
+      "text": "Enter your username or iqama number and your password, then tap Log In.",
+      "img": "login-absher/password.webp"
+    },
+    {
+      "text": "Type the 4-digit code that comes by SMS to your registered mobile number.",
+      "img": "login-absher/sms-code.webp"
+    }
+  ],
+  "problems": [
+    {
+      "q": "I forgot my password",
+      "a": "Tap \"Forgot Password\" on the login screen, or use Way 1 with Nafath."
+    },
+    {
+      "q": "The number runs out of time",
+      "a": "The Nafath request lasts about 2 minutes. Cancel and start again."
+    },
+    {
+      "q": "Nafath shows a request I did not start",
+      "a": "Tap Reject. Someone may be trying to use your iqama number."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": true,
+  "last_checked": "2026-11-29"
+}

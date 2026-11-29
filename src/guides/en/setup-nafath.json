@@ -1,0 +1,34 @@
+{
+  "slug": "setup-nafath",
+  "order": 3,
+  "icon": "🪪",
+  "title": "How to set up the Nafath app",
+  "summary": "Nafath lets you log in to Absher, Qiwa and banks with your face — no password needed.",
+  "where": "Nafath app",
+  "time": 10,
+  "fee": "Free",
+  "needs": [
+    "An active Absher account",
+    "Your iqama number and Absher password",
+    "Your phone with the registered SIM"
+  ],
+  "steps": [
+    {
+      "text": "Download the official Nafath app (نفاذ) from the App Store or Google Play.",
+      "img": "setup-nafath/store-nafath.webp"
+    },
+    "Open the app and log in with your iqama number and your Absher password.",
+    "Enter the code that comes by SMS to your registered number.",
+    "Create a 6-digit PIN. Do not share it with anyone.",
+    "Do the face scan: hold the phone in front of your face in good light, without glasses or a cap.",
+    "Done. From now on, when a site asks for Nafath, open this app and accept the request."
+  ],
+  "problems": [
+    {
+      "q": "The face scan does not work",
+      "a": "Try in bright light, remove glasses, keep the phone at eye level. If it still fails, Absher self-service machines and Jawazat offices can help."
+    }
+  ],
+  "source": "https://apps.apple.com/app/id1598909871",
+  "verified": false
+}

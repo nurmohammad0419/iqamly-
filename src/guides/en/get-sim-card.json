@@ -1,0 +1,35 @@
+{
+  "slug": "get-sim-card",
+  "order": 1,
+  "icon": "📱",
+  "title": "How to get a SIM card registered to your iqama",
+  "summary": "Absher and most apps send codes to the number registered to your iqama. Get your own SIM first.",
+  "where": "Official STC, Mobily, Zain, Virgin, Lebara or Salam store (or the company app)",
+  "time": 20,
+  "fee": "Depends on the package you choose",
+  "needs": [
+    "Your original iqama",
+    "Your fingers (the store scans your fingerprint)",
+    "Money for the first package"
+  ],
+  "steps": [
+    "Go to an official store of a telecom company — STC, Mobily, Zain, Virgin Mobile, Lebara or Salam. Avoid street sellers.",
+    "Give your iqama and tell them you want a SIM registered to your own iqama.",
+    "Put your finger on the scanner. The fingerprint check links the number to you.",
+    "Choose prepaid (recharge) or postpaid (monthly bill), pay, and put the SIM in your phone.",
+    "Some companies also let you buy a SIM in their app and verify yourself with Nafath — only if you already have Nafath.",
+    "Keep this number active. If you change it later, update it in Absher too."
+  ],
+  "problems": [
+    {
+      "q": "Someone asks to use my iqama to register a SIM",
+      "a": "Never allow it. Any number on your iqama is your legal responsibility."
+    },
+    {
+      "q": "How do I see all numbers on my iqama?",
+      "a": "The telecom regulator CST has a \"My Number\" service where you can check numbers registered to your ID."
+    }
+  ],
+  "source": "https://www.cst.gov.sa",
+  "verified": false
+}

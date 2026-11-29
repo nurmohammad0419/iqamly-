@@ -1,75 +1,38 @@
 {
   "slug": "check-iqama-expiry",
-  "order": 1,
+  "order": 5,
   "icon": "🪪",
   "title": "How to check your iqama expiry date",
-  "summary": "See your iqama number and expiry date on your phone with the official Absher app.",
-  "where": "Absher Individuals app",
-  "time": 3,
+  "summary": "See your iqama expiry date in the Absher app in less than a minute.",
+  "where": "Absher app",
+  "time": 2,
   "fee": "Free",
   "needs": [
-    "Your iqama number",
-    "Your Absher password",
-    "The mobile number registered to your iqama"
+    "An Absher account and a way to log in (see: How to log in to Absher)"
   ],
   "steps": [
+    "Log in to the Absher app (see the guide \"How to log in to Absher\").",
     {
-      "text": "Download the official app \"Absher Individuals\" (أبشر أفراد) from Google Play or the App Store. It is made by the Ministry of Interior.",
-      "art": {
-        "kind": "store",
-        "app": "App Store / Google Play",
-        "by": "Ministry of Interior",
-        "name": "Absher Individuals"
-      }
+      "text": "On the home screen, tap the card at the top with your photo, name and iqama number.",
+      "img": "check-iqama-expiry/home.webp"
     },
     {
-      "text": "Open the app and log in with your iqama number and password.",
-      "art": {
-        "kind": "login",
-        "app": "Absher Individuals"
-      }
+      "text": "On My Profile, tap \"My Resident ID\".",
+      "img": "check-iqama-expiry/profile.webp"
     },
     {
-      "text": "Enter the verification code (OTP) that comes by SMS to your registered mobile number.",
-      "art": {
-        "kind": "otp",
-        "app": "Absher Individuals"
-      }
+      "text": "Your iqama Expiry Date is shown at the bottom (day/month/year).",
+      "img": "check-iqama-expiry/resident-id.webp"
     },
-    {
-      "text": "On the main screen, open your digital ID card. Your iqama number and expiry date are shown there.",
-      "art": {
-        "kind": "card",
-        "app": "Absher Individuals",
-        "title": "Digital ID",
-        "rows": [
-          "Name",
-          "Iqama number",
-          "Expiry date"
-        ],
-        "pick": 2
-      }
-    },
-    {
-      "text": "If the date is in the Hijri calendar, convert it with Iqamly's free Hijri date converter (Tools menu).",
-      "art": {
-        "kind": "convert",
-        "app": "Iqamly date converter",
-        "hijri": "15 / 09 / 1448",
-        "greg": "Use our free converter"
-      }
-    }
+    "If you ever see a Hijri date, convert it with Iqamly's free Hijri date converter (Tools)."
   ],
   "problems": [
     {
-      "q": "I forgot my password",
-      "a": "Use \"Forgot password\" on the login screen. The reset code goes to your registered mobile number."
-    },
-    {
-      "q": "The SMS code does not come",
-      "a": "Your mobile number may not be registered to your iqama. Your company or an Absher self-service machine can help update it."
+      "q": "My iqama expires soon",
+      "a": "In most jobs the company renews the iqama. Tell your company early, at least one month before."
     }
   ],
   "source": "https://www.absher.sa",
-  "verified": false
+  "verified": true,
+  "last_checked": "2026-11-29"
 }
