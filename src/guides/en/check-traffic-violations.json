@@ -2,29 +2,52 @@
   "slug": "check-traffic-violations",
   "order": 14,
   "icon": "🚗",
-  "title": "How to check and pay traffic violations",
-  "summary": "See traffic fines on your iqama and pay them online.",
-  "where": "Absher Individuals app + bank app",
-  "time": 5,
-  "fee": "The fine amount",
+  "title": "How to see your vehicles and traffic violations in Absher",
+  "summary": "Open \"My Vehicles\" in the Absher app to see cars registered in your name or that you are allowed to drive, and your paid and unpaid traffic violations.",
+  "where": "Absher app",
+  "time": 2,
+  "fee": "Free to check (paying a fine costs the fine amount)",
   "needs": [
-    "Your iqama number",
-    "Absher login",
-    "A bank app for payment"
+    "An Absher account and a way to log in (see: How to log in to Absher)"
   ],
   "steps": [
-    "Log in to the Absher Individuals app.",
-    "Open the traffic services and choose traffic violations. All fines on your iqama are listed.",
-    "Note the amount of each violation.",
-    "To pay, open your bank app, go to SADAD / Government payments, choose traffic violations and enter your iqama number.",
-    "Confirm the payment. After some time the fine disappears from Absher."
+    "Log in to the Absher app — see [How to log in to Absher](/en/guides/login-absher/).",
+    {
+      "text": "On the home screen, under Quick Access, tap \"My Vehicles\".",
+      "img": "check-traffic-violations/home.webp"
+    },
+    {
+      "text": "The top part, \"Vehicles\", lists every vehicle registered in your name and vehicles you are authorized to drive. If you have none, it says \"No Vehicles\". Below it are the Vehicle Services. Tap \"Traffic Violations\".",
+      "img": "check-traffic-violations/my-vehicles.webp"
+    },
+    {
+      "text": "The \"Unpaid\" tab shows fines you still have to pay, with the amount of each one. Violations are linked to your driving license and your vehicles. If you have none, it says \"No Traffic Violations\".",
+      "img": "check-traffic-violations/unpaid.webp"
+    },
+    {
+      "text": "Tap \"Paid\" to see fines you have already paid. If you objected to a fine, tap \"View Resolved Disputes\" at the bottom to see the result.",
+      "img": "check-traffic-violations/paid.webp"
+    },
+    "To pay an unpaid fine, open your bank app and go to SADAD / Government payments → Traffic violations, then enter your iqama number. After payment it moves to the \"Paid\" tab (this can take some time)."
   ],
   "problems": [
     {
       "q": "I think a fine is wrong",
-      "a": "Absher has an option to object to some violations. Follow the official steps shown in the app."
+      "a": "Some violations can be objected to in Absher — open the violation and follow the official objection option if it is shown. The result appears under \"View Resolved Disputes\"."
+    },
+    {
+      "q": "My car is not shown under Vehicles",
+      "a": "Only vehicles registered in your name or that you are officially authorized to drive are shown. Ask the owner to add an authorization for you in Absher."
+    },
+    {
+      "q": "Someone says they can clear my fines for less money",
+      "a": "This is a scam. Fines are paid only through your own bank app (SADAD) or Absher. Never share your Absher password, OTP or Nafath code."
     }
   ],
   "source": "https://www.absher.sa",
-  "verified": false
+  "verified": true,
+  "channels": [
+    "app"
+  ],
+  "last_checked": "2026-11-29"
 }
