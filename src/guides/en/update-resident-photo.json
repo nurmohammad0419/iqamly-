@@ -1,0 +1,84 @@
+{
+  "slug": "update-resident-photo",
+  "order": 11,
+  "icon": "📸",
+  "title": "How to change your iqama photo in Absher",
+  "summary": "Upload a new photo for your Resident ID (iqama) in the Absher app. The app checks your photo for free — you pay SAR 149.50 only after it passes.",
+  "where": "Absher app",
+  "time": 10,
+  "fee": "SAR 149.50 (SAR 130 + 15% VAT) — paid only after your photo passes the check",
+  "channels": [
+    "app"
+  ],
+  "needs": [
+    "An Absher account and a way to log in (see: How to log in to Absher)",
+    "The Nafath app on your phone — the request is finished in Nafath (see: How to set up Nafath)",
+    "A new photo saved on your phone (JPEG/JPG): color, taken in the last 6 months, plain white background, no glasses, no cap or head covering",
+    "SAR 149.50 to pay by card or Apple Pay / bank"
+  ],
+  "steps": [
+    "Log in to the Absher app — see [How to log in to Absher](/en/guides/login-absher/).",
+    {
+      "text": "On the home screen, scroll to Quick Access and tap \"Update Resident Photo\".",
+      "img": "update-resident-photo/home.webp"
+    },
+    {
+      "text": "The Requests page opens. If you never asked before, it says \"No Requests\". Tap \"Update Resident Photo\" at the bottom.",
+      "img": "update-resident-photo/requests.webp"
+    },
+    {
+      "text": "Read the service rules (tap \"Read more information about the service here\" to see them). You must be inside Saudi Arabia, not reported absent from work (huroob), have no lost-iqama report and no valid final exit visa. You can change the photo only once per calendar year. Men may not wear a shemagh or cover their head.",
+      "img": "update-resident-photo/terms.webp"
+    },
+    {
+      "text": "Step 1 of 2: tap \"Attach Resident Photo\".",
+      "img": "update-resident-photo/attach.webp"
+    },
+    {
+      "text": "Read the Photo Requirements and tap \"Continue\". Color photo, at most 6 months old, white background, eyes clearly visible without glasses, no head covering, head and neck fill the frame, JPEG/JPG file.",
+      "img": "update-resident-photo/requirements.webp"
+    },
+    {
+      "text": "The app shows good and bad examples: good light (no direct sun), white background, eyes open, no sunglasses, mask or shemagh, no beauty filters. Tap \"Attach Photo\" and pick your photo from your phone.",
+      "img": "update-resident-photo/how-look.webp"
+    },
+    {
+      "text": "Absher checks your photo automatically — this check is free. If it finds problems (for example glasses, or too much behind you), it lists them. Tap \"Replace Photo\" and choose a better photo. You do not pay anything for a rejected photo.",
+      "img": "update-resident-photo/rejected.webp"
+    },
+    {
+      "text": "When your photo passes, it shows without any issues. Check it full screen, then tap \"Continue\".",
+      "img": "update-resident-photo/accepted.webp"
+    },
+    {
+      "text": "Step 2 of 2: Review Details shows the invoice — Absher fee SAR 130 + VAT 15% SAR 19.50 = total SAR 149.50.",
+      "img": "update-resident-photo/invoice.webp"
+    },
+    {
+      "text": "Tick \"I accept the photo\" and agree to the Terms & Conditions, then tap \"Continue to Payment\" and pay.",
+      "img": "update-resident-photo/pay.webp"
+    },
+    "After paying, open the Nafath app and finish the request there — Nafath takes a live face photo that is used to complete the request. The request is then reviewed. Follow its status on the Requests page (step 3). Your new photo shows on your digital iqama after approval — see [How to open your digital iqama](/en/guides/digital-documents/)."
+  ],
+  "problems": [
+    {
+      "q": "My photo keeps getting rejected. What should I do?",
+      "a": "Take a new photo against a plain white wall in daylight (not direct sun). Remove glasses, cap, helmet and shemagh. Look straight at the camera and let your head and shoulders fill the picture. Do not use filters or beauty mode. A photo studio can also make one for you."
+    },
+    {
+      "q": "Do I pay if my photo is rejected?",
+      "a": "No. The check is free. You see the invoice and pay only after your photo passes the check."
+    },
+    {
+      "q": "I changed my photo this year. Can I change it again?",
+      "a": "No. Absher allows the iqama photo to be changed only once per Gregorian calendar year."
+    },
+    {
+      "q": "The service says I am not eligible.",
+      "a": "It does not work if you are outside Saudi Arabia, reported absent from work (huroob), have a lost-iqama report or a valid final exit visa. Ask your employer or visit Jawazat in those cases."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": true,
+  "last_checked": "2026-11-29"
+}
