@@ -90,7 +90,11 @@ import re
 
 def rich(text):
     """Escape text, then turn [label](/path/) into a link."""
-    return re.sub(r"\[([^\]]+)\]\((/[^)\s]*)\)", r'<a href="\2">\1</a>', e(text))
+    def link(m):
+        label, url = m.group(1), m.group(2)
+        ext = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
+        return f'<a href="{url}"{ext}>{label}</a>'
+    return re.sub(r"\[([^\]]+)\]\(((?:/|https://)[^)\s]*)\)", link, e(text))
 
 
 def card(g, lang):

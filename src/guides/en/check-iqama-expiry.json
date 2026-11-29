@@ -4,14 +4,14 @@
   "icon": "🪪",
   "title": "How to check your iqama expiry date",
   "summary": "See your iqama expiry date in the Absher app in less than a minute.",
-  "where": "Absher app",
+  "where": "Absher app or absher.sa",
   "time": 2,
   "fee": "Free",
   "needs": [
     "An Absher account and a way to log in (see: How to log in to Absher)"
   ],
   "steps": [
-    "Log in to the Absher app — see [How to log in to Absher](/en/guides/login-absher/).",
+    "Log in to the Absher app — see [How to log in to Absher](/en/guides/login-absher/). No app? Use a browser: [Open the Absher login page](https://www.absher.sa/wps/portal/individuals/) — the menus on the website can look a little different from the app.",
     {
       "text": "On the home screen, tap the card at the top with your photo, name and iqama number.",
       "img": "check-iqama-expiry/home.webp"
