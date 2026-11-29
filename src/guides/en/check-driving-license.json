@@ -1,0 +1,46 @@
+{
+  "slug": "check-driving-license",
+  "order": 9,
+  "icon": "🚘",
+  "title": "How to check your driving license expiry date",
+  "summary": "See your Saudi driving license type, issue date, expiry date and status in the Absher app.",
+  "where": "Absher app",
+  "time": 2,
+  "fee": "Free",
+  "channels": [
+    "app"
+  ],
+  "needs": [
+    "An Absher account and a way to log in (see: How to log in to Absher)",
+    "A Saudi driving license"
+  ],
+  "steps": [
+    "Log in to the Absher app — see [How to log in to Absher](/en/guides/login-absher/).",
+    {
+      "text": "On the home screen, tap the card at the top with your photo, name and iqama number.",
+      "img": "check-iqama-expiry/home.webp"
+    },
+    {
+      "text": "On My Profile, tap \"My Driving License\".",
+      "img": "check-driving-license/profile.webp"
+    },
+    {
+      "text": "You see the license type (for example Private), issuing date, Expiry Date (day/month/year) and Status (Valid or Expired).",
+      "img": "check-driving-license/license.webp"
+    },
+    "If the expiry date is close, renew your license in Absher before it expires. Driving with an expired license can bring a fine."
+  ],
+  "problems": [
+    {
+      "q": "It says I have no driving license",
+      "a": "Your license from your home country is not shown here — only a Saudi license. Ask a driving school about converting or getting a Saudi license."
+    },
+    {
+      "q": "I cannot renew my license",
+      "a": "Unpaid traffic fines can block renewal. Check and pay them first — see the traffic violations guide."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": true,
+  "last_checked": "2026-11-29"
+}
