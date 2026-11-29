@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230" font-family="Inter,Segoe UI,Roboto,sans-serif">
+<rect width="300" height="230" rx="18" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="150.0" y="26" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">Fingerprint is required</text>
+<g transform="translate(150.0,40) scale(1) translate(-150.0,-40)"><rect x="90.0" y="110" width="120" height="40" rx="8" fill="#0f172a"/><rect x="118.0" y="116" width="64" height="10" rx="4" fill="#f59e0b"/><path d="M138.0 110 a12 20 0 0 1 24 0" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/><path d="M126.0 110 a24 32 0 0 1 48 0" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/><path d="M114.0 110 a36 44 0 0 1 72 0" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/><path d="M102.0 110 a48 56 0 0 1 96 0" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/></g><text x="150.0" y="182" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">Fingerprint</text>
+<text x="150.0" y="218" font-size="10" fill="#64748b" text-anchor="middle">Illustration</text>
+</svg>

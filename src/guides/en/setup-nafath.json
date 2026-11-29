@@ -17,11 +17,39 @@
       "text": "Download the official Nafath app (نفاذ) from the App Store or Google Play.",
       "img": "setup-nafath/store-nafath.webp"
     },
-    "Open the app and log in with your iqama number and your Absher password.",
-    "Enter the code that comes by SMS to your registered number.",
-    "Create a 6-digit PIN. Do not share it with anyone.",
-    "Do the face scan: hold the phone in front of your face in good light, without glasses or a cap.",
-    "Done. From now on, when a site asks for Nafath, open this app and accept the request."
+    {
+      "text": "Open the app and log in with your iqama number and your Absher password.",
+      "art": {
+        "kind": "login",
+        "app": "Nafath",
+        "user": "Iqama number"
+      }
+    },
+    {
+      "text": "Enter the code that comes by SMS to your registered number.",
+      "art": {
+        "kind": "otp",
+        "app": "Nafath"
+      }
+    },
+    {
+      "text": "Create a 6-digit PIN. Do not share it with anyone.",
+      "art": {
+        "kind": "pin",
+        "app": "Nafath"
+      }
+    },
+    {
+      "text": "Do the face scan: hold the phone in front of your face in good light, without glasses or a cap.",
+      "art": {
+        "kind": "face",
+        "app": "Nafath"
+      }
+    },
+    {
+      "text": "Done. From now on, when a site asks for Nafath, open this app and accept the request.",
+      "img": "login-absher/nafath-accept.webp"
+    }
   ],
   "problems": [
     {

@@ -17,11 +17,66 @@
       "text": "Download the official Absher app (أبشر) from the App Store or Google Play.",
       "img": "get-absher-app/store-absher.webp"
     },
-    "Open the app and choose to register a new account (on absher.sa: Individuals → create a new one).",
-    "Enter your iqama number, date of birth, your mobile number and email, then choose a username and password.",
-    "Enter the code that comes by SMS to finish registration.",
-    "Activate the account. Ways: an Absher self-service machine, your bank's app (many Saudi banks have \"Absher activation\"), or a Jawazat office.",
-    "After activation, log in for the first time (see: How to log in to Absher)."
+    {
+      "text": "Open the app and choose to register a new account (on absher.sa: Individuals → create a new one).",
+      "art": {
+        "kind": "menu",
+        "app": "Absher",
+        "title": "Welcome",
+        "items": [
+          "Log In with Nafath",
+          "Log In",
+          "Create a new account"
+        ],
+        "pick": 2
+      }
+    },
+    {
+      "text": "Enter your iqama number, date of birth, your mobile number and email, then choose a username and password.",
+      "art": {
+        "kind": "register",
+        "app": "Absher",
+        "fields": [
+          "Iqama number",
+          "Date of birth",
+          "Mobile number",
+          "Email"
+        ],
+        "button": "Next"
+      }
+    },
+    {
+      "text": "Enter the code that comes by SMS to finish registration.",
+      "art": {
+        "kind": "otp",
+        "app": "Absher"
+      }
+    },
+    {
+      "text": "Activate the account. Ways: an Absher self-service machine, your bank's app (many Saudi banks have \"Absher activation\"), or a Jawazat office.",
+      "art": {
+        "kind": "scene",
+        "title": "3 ways to activate",
+        "items": [
+          {
+            "icon": "kiosk",
+            "label": "Absher machine"
+          },
+          {
+            "icon": "bank",
+            "label": "Bank app"
+          },
+          {
+            "icon": "office",
+            "label": "Jawazat"
+          }
+        ]
+      }
+    },
+    {
+      "text": "After activation, log in for the first time (see: How to log in to Absher).",
+      "img": "login-absher/home-login.webp"
+    }
   ],
   "problems": [
     {

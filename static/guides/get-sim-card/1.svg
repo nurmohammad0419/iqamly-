@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230" font-family="Inter,Segoe UI,Roboto,sans-serif">
+<rect width="300" height="230" rx="18" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="150.0" y="26" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">At the airport arrivals hall</text>
+<g transform="translate(150.0,40) scale(1) translate(-150.0,-40)"><rect x="90.0" y="90" width="120" height="60" rx="8" fill="#0f766e"/><rect x="100.0" y="40" width="100" height="34" rx="6" fill="#fff" stroke="#0f766e" stroke-width="3"/><text x="150.0" y="63" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">SIM</text><circle cx="150.0" cy="80" r="8" fill="#f59e0b"/></g><text x="150.0" y="182" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">STC · Mobily · Zain</text>
+<text x="150.0" y="218" font-size="10" fill="#64748b" text-anchor="middle">Illustration</text>
+</svg>

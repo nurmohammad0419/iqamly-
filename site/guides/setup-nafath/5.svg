@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 420" font-family="Inter,Segoe UI,Roboto,sans-serif">
+<rect x="4" y="4" width="272" height="412" rx="34" fill="#0f172a"/>
+<rect x="14" y="14" width="252" height="392" rx="26" fill="#f8fafc"/>
+<rect x="110" y="22" width="60" height="8" rx="4" fill="#0f172a"/>
+<rect x="14" y="40" width="252" height="34" fill="#fff"/>
+<text x="140" y="62" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Nafath</text>
+<line x1="14" y1="74" x2="266" y2="74" stroke="#e2e8f0"/>
+<text x="30" y="100" font-size="17" font-weight="700" fill="#0f172a">Face verification</text><text x="30" y="122" font-size="12" fill="#64748b">Good light · no glasses · no cap</text><ellipse cx="140" cy="230" rx="68" ry="88" fill="none" stroke="#0f766e" stroke-width="4" stroke-dasharray="10 7"/><circle cx="140" cy="215" r="34" fill="#e2e8f0"/><path d="M92 300c8-34 28-48 48-48s40 14 48 48" fill="#e2e8f0"/><rect x="63" y="133" width="154" height="194" rx="12" fill="none" stroke="#f59e0b" stroke-width="3.5"/><circle cx="202" cy="328" r="11" fill="#f59e0b" opacity=".9"/><circle cx="202" cy="328" r="4" fill="#fff"/>
+<text x="140" y="392" font-size="10" fill="#64748b" text-anchor="middle">Illustration — the real screen may look different</text>
+</svg>

@@ -14,14 +14,142 @@
     "Money for the first package (prepaid packages are cheapest to start)"
   ],
   "steps": [
-    "Just landed? Buy a SIM at the airport. After baggage claim, the arrivals hall has STC, Mobily and Zain counters.",
-    "Did not buy at the airport? Buy only from an official company store (branch) — not from a local mobile shop. Find the nearest one with the \"store locator\" on the company's website or app, or ask for the STC / Mobily / Zain branch in a mall.",
-    "Show your passport with the Saudi visa. The SIM is registered with your passport / border number.",
-    "Put your finger on the scanner when asked. The fingerprint links the SIM to you — it is required by law.",
-    "Choose a prepaid package (you recharge it) — easiest for a new worker. Test calls and internet before you leave the counter.",
-    "When your iqama is issued (usually within a few weeks), go to an official store of the same company with your iqama.",
-    "Ask: \"Please move this number to my iqama.\" Or buy a new SIM on your iqama. Your fingerprint is scanned again.",
-    "Now your number is on your iqama. You can open Absher (see: How to open an Absher account)."
+    {
+      "text": "Just landed? Buy a SIM at the airport. After baggage claim, the arrivals hall has STC, Mobily and Zain counters.",
+      "art": {
+        "kind": "scene",
+        "title": "At the airport arrivals hall",
+        "items": [
+          {
+            "icon": "counter",
+            "label": "STC · Mobily · Zain"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Did not buy at the airport? Buy only from an official company store (branch) — not from a local mobile shop. Find the nearest one with the \"store locator\" on the company's website or app, or ask for the STC / Mobily / Zain branch in a mall.",
+      "art": {
+        "kind": "scene",
+        "title": "Buy only here",
+        "items": [
+          {
+            "icon": "store_ok",
+            "label": "Official store"
+          },
+          {
+            "icon": "shop_no",
+            "label": "Local shop"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Show your passport with the Saudi visa. The SIM is registered with your passport / border number.",
+      "art": {
+        "kind": "scene",
+        "title": "Show your passport + visa",
+        "items": [
+          {
+            "icon": "passport",
+            "label": "Passport"
+          },
+          {
+            "icon": "arrow",
+            "label": ""
+          },
+          {
+            "icon": "counter",
+            "label": "Counter"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Put your finger on the scanner when asked. The fingerprint links the SIM to you — it is required by law.",
+      "art": {
+        "kind": "scene",
+        "title": "Fingerprint is required",
+        "items": [
+          {
+            "icon": "finger",
+            "label": "Fingerprint"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Choose a prepaid package (you recharge it) — easiest for a new worker. Test calls and internet before you leave the counter.",
+      "art": {
+        "kind": "scene",
+        "title": "Choose a package",
+        "items": [
+          {
+            "icon": "sim",
+            "label": "Prepaid SIM"
+          },
+          {
+            "icon": "phone_ok",
+            "label": "Test it"
+          }
+        ]
+      }
+    },
+    {
+      "text": "When your iqama is issued (usually within a few weeks), go to an official store of the same company with your iqama.",
+      "art": {
+        "kind": "scene",
+        "title": "When your iqama is ready",
+        "items": [
+          {
+            "icon": "iqama",
+            "label": "Iqama"
+          },
+          {
+            "icon": "arrow",
+            "label": ""
+          },
+          {
+            "icon": "store_ok",
+            "label": "Official store"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Ask: \"Please move this number to my iqama.\" Or buy a new SIM on your iqama. Your fingerprint is scanned again.",
+      "art": {
+        "kind": "scene",
+        "title": "Move the number to your iqama",
+        "items": [
+          {
+            "icon": "sim",
+            "label": "Your number"
+          },
+          {
+            "icon": "arrow",
+            "label": ""
+          },
+          {
+            "icon": "iqama",
+            "label": "Your iqama"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Now your number is on your iqama. You can open Absher (see: How to open an Absher account).",
+      "art": {
+        "kind": "scene",
+        "title": "Ready for Absher",
+        "items": [
+          {
+            "icon": "phone_ok",
+            "label": "Number on iqama"
+          }
+        ]
+      }
+    }
   ],
   "problems": [
     {
