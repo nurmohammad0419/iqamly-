@@ -1,0 +1,45 @@
+{
+  "slug": "digital-documents",
+  "order": 10,
+  "icon": "💳",
+  "title": "How to open your digital iqama and driving license",
+  "summary": "Show your iqama or driving license on your phone with \"My Digital Documents\" in the Absher app.",
+  "where": "Absher app",
+  "time": 1,
+  "fee": "Free",
+  "channels": [
+    "app"
+  ],
+  "needs": [
+    "An Absher account and a way to log in (see: How to log in to Absher)"
+  ],
+  "steps": [
+    "Log in to the Absher app — see [How to log in to Absher](/en/guides/login-absher/).",
+    {
+      "text": "On the home screen, find \"My Digital Documents\". You see your Resident ID (iqama) and Driving License cards. Tap \"See All\" for your other documents and your family members'.",
+      "img": "digital-documents/home.webp"
+    },
+    {
+      "text": "Tap \"Resident ID\". Your digital iqama opens with your photo, details and a QR code. Turn your phone sideways to read it.",
+      "img": "digital-documents/iqama-card.webp"
+    },
+    {
+      "text": "Tap \"Driving License\" to open your digital driving license the same way.",
+      "img": "digital-documents/license-card.webp"
+    },
+    "When an officer or office asks for your ID, open the card and let them scan the QR code — the card itself says the QR code must be checked before the ID is relied on. Tap ✕ at the top to close it."
+  ],
+  "problems": [
+    {
+      "q": "Can I send a screenshot of my digital iqama?",
+      "a": "Only to people you trust and only when needed. Your card shows your photo, iqama number, date of birth and employer — scammers can misuse it."
+    },
+    {
+      "q": "Do I still need the plastic card?",
+      "a": "Keep your original iqama safe and carry it when an office asks for the original. The digital card is very useful when you do not have it with you."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": true,
+  "last_checked": "2026-11-29"
+}
