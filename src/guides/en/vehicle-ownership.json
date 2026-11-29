@@ -1,0 +1,63 @@
+{
+  "slug": "vehicle-ownership",
+  "order": 13,
+  "icon": "🔑",
+  "title": "How to buy or sell a car through Absher (ownership transfer)",
+  "summary": "In Saudi Arabia a used car changes owner through Absher \"Manage Vehicle Ownership\". The seller sends a request with the car and price, the buyer pays through Absher, and the car moves to the buyer's name.",
+  "where": "Absher app",
+  "time": 30,
+  "fee": "Car price + government transfer fee (about SAR 150 for a private car) — Absher shows the exact amount",
+  "channels": [
+    "app"
+  ],
+  "needs": [
+    "Seller and buyer both have active Absher accounts (see: How to open an Absher account)",
+    "Valid vehicle registration (istimara)",
+    "Valid periodic inspection (Fahas / MVPI)",
+    "Insurance for the car in the buyer's name",
+    "No unpaid traffic fines on the car or on the buyer; the car is not mortgaged, seized, stolen or blocked",
+    "Seller's and buyer's bank IBAN (for the payment and any refund)"
+  ],
+  "steps": [
+    "Do it only through Absher. Since sales moved to Absher, the money goes into an Absher holding (escrow) account first and the car moves to the new owner's name in the same process. Do not pay cash and drive away with a car still in someone else's name.",
+    "Log in to the Absher app — see [How to log in to Absher](/en/guides/login-absher/).",
+    {
+      "text": "Home → Quick Access → \"My Vehicles\". Under Vehicle Services tap \"Manage Vehicle Ownership\".",
+      "img": "vehicle-ownership/my-vehicles.webp"
+    },
+    {
+      "text": "BUYING: the \"Buying\" tab shows sale requests sent to you. When a seller sends one, you get a notification. Open it and check everything: the car make, model, year, plate, color and the agreed price. You must accept or reject quickly (reported as about 1 hour) or the request is cancelled.",
+      "img": "vehicle-ownership/buying.webp"
+    },
+    "BUYING: if everything is correct, accept, enter your IBAN (used for a refund if the sale fails) and confirm you have insurance in your name. Pay the car price through your bank to the Absher payment account (not to the seller directly), and pay the transfer fee through SADAD.",
+    "BUYING: check the car and receive the car and keys. Only then give the seller the verification code you got by SMS. When the seller enters it, the car moves to your name and appears under \"Vehicles\" in My Vehicles.",
+    {
+      "text": "SELLING: open the \"Selling\" tab. Your cars are shown — choose the car you are selling.",
+      "img": "vehicle-ownership/selling.webp"
+    },
+    "SELLING: enter the buyer's iqama or ID number and date of birth, the agreed price, the region and your IBAN, then send the request. The buyer must accept and pay.",
+    "SELLING: when Absher tells you the full price is paid, hand over the car and keys, then enter the buyer's verification code. Ownership moves to the buyer and the money is released to your bank account.",
+    "All past requests (accepted, rejected, cancelled) are under \"Ownership Requests History\" at the bottom."
+  ],
+  "problems": [
+    {
+      "q": "The request did not go through",
+      "a": "Check: is the istimara valid, is Fahas valid, does the buyer have insurance, are there unpaid fines on the car or the buyer, is the car mortgaged (bank loan) or blocked? Fix the problem and send a new request."
+    },
+    {
+      "q": "As a resident (expat), can I buy any car?",
+      "a": "Residents can buy private-type vehicles. Reports say there is a limit on how many cars a resident can own. Absher tells you if you are not eligible."
+    },
+    {
+      "q": "The seller asks for cash and says he will transfer later",
+      "a": "Do not agree. Until the transfer is done, the car stays in his name and you have no legal ownership. Pay only through the Absher process."
+    },
+    {
+      "q": "When should I give the SMS code?",
+      "a": "Only after you have the car and the keys in your hand. The code completes the sale and releases your money to the seller."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": true,
+  "last_checked": "2026-11-29"
+}
