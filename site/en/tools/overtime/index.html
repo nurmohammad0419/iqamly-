@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overtime pay calculator | Iqamly</title>
+<meta name="description" content="See how much you should get for your overtime hours under Saudi Labor Law.">
+<link rel="canonical" href="https://iqamly.com/en/tools/overtime/">
+<link rel="alternate" hreflang="en" href="https://iqamly.com/en/tools/overtime/">
+<meta property="og:title" content="Overtime pay calculator | Iqamly">
+<meta property="og:description" content="See how much you should get for your overtime hours under Saudi Labor Law.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/en/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<nav class="nav"><a href="/en/guides/" class="">Guides</a><a href="/en/tools/" class="on">Tools</a><a href="/en/news/" class="">News</a><a href="/en/about/" class="">About</a></nav>
+</div></header>
+<main>
+<div class="wrap"><div class="page">
+<h1>⏱️ Overtime pay calculator</h1><p class="lead">Saudi Labor Law (Article 107): each overtime hour is paid at your normal hourly wage plus 50% of your basic hourly wage. Calculated on your phone only.</p>
+<form class="form" id="ot">
+<label>Basic monthly salary (SAR)<input id="basic" type="number" min="0" inputmode="decimal" required></label>
+<label>Total monthly wage with allowances (SAR)<input id="total" type="number" min="0" inputmode="decimal" required><small>Basic + housing + transport and other fixed allowances. If you only know basic, enter the same number.</small></label>
+<label>Normal working hours per day<input id="hday" type="number" min="1" max="12" value="8" inputmode="decimal" required></label>
+<label>Overtime hours this month<input id="hours" type="number" min="0" inputmode="decimal" required></label>
+<button class="btn btn-main" type="submit">Calculate</button>
+</form>
+<div class="result" id="out"></div>
+<p class="meta">Estimate based on 30 days a month. In Ramadan, normal hours for Muslims are shorter. Your contract may give you more, never less.</p>
+</div></div>
+<script>
+(function(){
+var T={"ot_intro": "Saudi Labor Law (Article 107): each overtime hour is paid at your normal hourly wage plus 50% of your basic hourly wage. Calculated on your phone only.", "ot_basic": "Basic monthly salary (SAR)", "ot_total": "Total monthly wage with allowances (SAR)", "ot_total_help": "Basic + housing + transport and other fixed allowances. If you only know basic, enter the same number.", "ot_hours_day": "Normal working hours per day", "ot_hours": "Overtime hours this month", "ot_calc": "Calculate", "ot_result": "Overtime pay this month", "ot_per_hour": "Pay for one overtime hour", "ot_note": "Estimate based on 30 days a month. In Ramadan, normal hours for Muslims are shorter. Your contract may give you more, never less.", "ot_invalid": "Please fill all fields with numbers above zero."};
+var out=document.getElementById('out');
+document.getElementById('ot').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var b=parseFloat(document.getElementById('basic').value),w=parseFloat(document.getElementById('total').value),
+      hd=parseFloat(document.getElementById('hday').value),h=parseFloat(document.getElementById('hours').value);
+  out.style.display='block';
+  if(!(b>0)||!(w>0)||!(hd>0)||!(h>0)){out.textContent=T.ot_invalid;return;}
+  var monthHours=30*hd, perHour=w/monthHours+0.5*(b/monthHours);
+  var fmt=function(n){return n.toLocaleString('en-US',{maximumFractionDigits:2})+' SAR';};
+  out.innerHTML='<div>'+T.ot_result+'</div><div class="big">'+fmt(perHour*h)+'</div><div>'+T.ot_per_hour+': '+fmt(perHour)+'</div>';
+});
+})();
+</script>
+</main>
+<footer><div class="wrap">
+<strong>Iqamly</strong> — Iqama help &amp; Saudi guides in your language
+<p>Iqamly is an independent guide. It is not part of any government agency. Information is for help only — the official website or app is always the final word.</p>
+<div class="row"><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a></div>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

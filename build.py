@@ -90,6 +90,16 @@ def card(g, lang):
             f'<h3>{e(g["title"])}</h3><p>{e(g["summary"])}</p></a>')
 
 
+TOOLS = [("end-of-service", "🧮", "tool_eos_title", "tool_eos_desc"),
+         ("overtime", "⏱️", "tool_ot_title", "tool_ot_desc"),
+         ("hijri-date", "📅", "tool_hijri_title", "tool_hijri_desc")]
+
+
+def tool_cards(t, lang):
+    return "".join(f'<a class="card" href="/{lang}/tools/{slug}/"><span class="ic">{ic}</span>'
+                   f'<h3>{e(t[tk])}</h3><p>{e(t[dk])}</p></a>' for slug, ic, tk, dk in TOOLS)
+
+
 def lang_chips(lang):
     soon = ["bn", "hi", "ur", "ne", "tl"]
     chips = [f'<span class="{"on" if l == lang else ""}">{LANG_LABELS[l]}</span>' for l in LANGS]
@@ -119,8 +129,7 @@ def build_lang(lang):
 <div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
 <section><h2>{e(t['popular_title'])}</h2><div class="grid">{''.join(card(g, lang) for g in guides[:6])}</div>
 <a class="more" href="/{lang}/guides/">{e(t['all_guides'])} →</a></section>
-<section><h2>{e(t['tools_title'])}</h2><div class="grid">
-<a class="card" href="/{lang}/tools/end-of-service/"><span class="ic">🧮</span><h3>{e(t['tool_eos_title'])}</h3><p>{e(t['tool_eos_desc'])}</p></a></div></section>
+<section><h2>{e(t['tools_title'])}</h2><div class="grid">{tool_cards(t, lang)}</div></section>
 <section><h2>{e(t['news_title'])}</h2><p class="note">{e(t['news_soon'])}</p></section>
 <section><h2>{e(t['languages_title'])}</h2><p>{e(t['languages_text'])}</p>{lang_chips(lang)}</section>
 </div>"""
@@ -163,7 +172,7 @@ def build_lang(lang):
 
     # tools
     body = f"""<div class="wrap"><div class="page"><h1>{e(t['tools_page_title'])}</h1>
-<div class="grid"><a class="card" href="/{lang}/tools/end-of-service/"><span class="ic">🧮</span><h3>{e(t['tool_eos_title'])}</h3><p>{e(t['tool_eos_desc'])}</p></a></div></div></div>"""
+<div class="grid">{tool_cards(t, lang)}</div></div></div>"""
     write(base / "tools" / "index.html", layout(t, lang, t["tools_page_title"], body, "tools/", "tools"))
     pages.append("tools/")
 
@@ -212,6 +221,83 @@ f.addEventListener('submit',function(ev){{
     write(base / "tools" / "end-of-service" / "index.html",
           layout(t, lang, t["tool_eos_title"], body, "tools/end-of-service/", "tools", t["tool_eos_desc"]))
     pages.append("tools/end-of-service/")
+
+    # overtime calculator (Article 107)
+    ot = {k: t[k] for k in t if k.startswith("ot_")}
+    body = f"""<div class="wrap"><div class="page">
+<h1>⏱️ {e(t['tool_ot_title'])}</h1><p class="lead">{e(t['ot_intro'])}</p>
+<form class="form" id="ot">
+<label>{e(t['ot_basic'])}<input id="basic" type="number" min="0" inputmode="decimal" required></label>
+<label>{e(t['ot_total'])}<input id="total" type="number" min="0" inputmode="decimal" required><small>{e(t['ot_total_help'])}</small></label>
+<label>{e(t['ot_hours_day'])}<input id="hday" type="number" min="1" max="12" value="8" inputmode="decimal" required></label>
+<label>{e(t['ot_hours'])}<input id="hours" type="number" min="0" inputmode="decimal" required></label>
+<button class="btn btn-main" type="submit">{e(t['ot_calc'])}</button>
+</form>
+<div class="result" id="out"></div>
+<p class="meta">{e(t['ot_note'])}</p>
+</div></div>
+<script>
+(function(){{
+var T={json.dumps(ot, ensure_ascii=False)};
+var out=document.getElementById('out');
+document.getElementById('ot').addEventListener('submit',function(ev){{
+  ev.preventDefault();
+  var b=parseFloat(document.getElementById('basic').value),w=parseFloat(document.getElementById('total').value),
+      hd=parseFloat(document.getElementById('hday').value),h=parseFloat(document.getElementById('hours').value);
+  out.style.display='block';
+  if(!(b>0)||!(w>0)||!(hd>0)||!(h>0)){{out.textContent=T.ot_invalid;return;}}
+  var monthHours=30*hd, perHour=w/monthHours+0.5*(b/monthHours);
+  var fmt=function(n){{return n.toLocaleString('en-US',{{maximumFractionDigits:2}})+' SAR';}};
+  out.innerHTML='<div>'+T.ot_result+'</div><div class="big">'+fmt(perHour*h)+'</div><div>'+T.ot_per_hour+': '+fmt(perHour)+'</div>';
+}});
+}})();
+</script>"""
+    write(base / "tools" / "overtime" / "index.html",
+          layout(t, lang, t["tool_ot_title"], body, "tools/overtime/", "tools", t["tool_ot_desc"]))
+    pages.append("tools/overtime/")
+
+    # Hijri <-> Gregorian converter (Umm al-Qura, built into the browser)
+    hj = {k: t[k] for k in t if k.startswith("hijri_")}
+    body = f"""<div class="wrap"><div class="page">
+<h1>📅 {e(t['tool_hijri_title'])}</h1><p class="lead">{e(t['hijri_intro'])}</p>
+<form class="form" id="g2h">
+<label>{e(t['hijri_g'])}<input id="gdate" type="date" required></label>
+<button class="btn btn-main" type="submit">{e(t['hijri_to_h'])}</button>
+</form>
+<div class="result" id="out1"></div>
+<hr style="margin:28px 0;border:0;border-top:1px solid var(--line)">
+<form class="form" id="h2g">
+<label>{e(t['hijri_h'])}<span style="display:flex;gap:8px"><input id="hd" type="number" min="1" max="30" placeholder="15" required><input id="hm" type="number" min="1" max="12" placeholder="9" required><input id="hy" type="number" min="1300" max="1600" placeholder="1448" required></span></label>
+<button class="btn btn-main" type="submit">{e(t['hijri_to_g'])}</button>
+</form>
+<div class="result" id="out2"></div>
+</div></div>
+<script>
+(function(){{
+var T={json.dumps(hj, ensure_ascii=False)};
+var fmtH=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}});
+var numH=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'}});
+var fmtG=new Intl.DateTimeFormat('en-GB',{{day:'numeric',month:'long',year:'numeric',weekday:'long',timeZone:'UTC'}});
+function parts(d){{var o={{}};numH.formatToParts(d).forEach(function(p){{o[p.type]=parseInt(p.value,10);}});return o;}}
+function show(el,txt){{el.style.display='block';el.innerHTML=txt;}}
+document.getElementById('g2h').addEventListener('submit',function(ev){{
+  ev.preventDefault();var v=document.getElementById('gdate').value,o=document.getElementById('out1');
+  if(!v){{show(o,T.hijri_invalid);return;}}
+  var d=new Date(v+'T00:00:00Z');show(o,'<div class="big">'+fmtH.format(d)+'</div>');
+}});
+document.getElementById('h2g').addEventListener('submit',function(ev){{
+  ev.preventDefault();var o=document.getElementById('out2');
+  var dd=parseInt(document.getElementById('hd').value,10),mm=parseInt(document.getElementById('hm').value,10),yy=parseInt(document.getElementById('hy').value,10);
+  var guess=Date.UTC(622,6,16)+((yy-1)*354.367+(mm-1)*29.53+dd-1)*86400000;
+  for(var i=-45;i<=45;i++){{var d=new Date(guess+i*86400000),p=parts(d);
+    if(p.year===yy&&p.month===mm&&p.day===dd){{show(o,'<div class="big">'+fmtG.format(d)+'</div>');return;}}}}
+  show(o,T.hijri_invalid);
+}});
+}})();
+</script>"""
+    write(base / "tools" / "hijri-date" / "index.html",
+          layout(t, lang, t["tool_hijri_title"], body, "tools/hijri-date/", "tools", t["tool_hijri_desc"]))
+    pages.append("tools/hijri-date/")
 
     # news
     body = f"""<div class="wrap"><div class="page"><h1>{e(t['news_title'])}</h1><p class="note">{e(t['news_soon'])}</p>

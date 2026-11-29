@@ -1,0 +1,29 @@
+{
+  "slug": "check-exit-reentry-visa",
+  "order": 7,
+  "icon": "✈️",
+  "title": "How to check your exit re-entry visa",
+  "summary": "See if your company has issued your exit re-entry visa, and until when it is valid.",
+  "where": "Absher Individuals app",
+  "time": 3,
+  "fee": "Free to check (the visa fee is usually paid by the company)",
+  "needs": [
+    "Your iqama number",
+    "Your Absher login"
+  ],
+  "steps": [
+    "Ask your company to issue the exit re-entry visa. For workers, the employer issues it through official systems.",
+    "Log in to the Absher Individuals app with your iqama number, password and SMS code.",
+    "Open the visas section to see your issued visas.",
+    "Check the visa type (single or multiple), the date you must leave by, and how long you can stay outside.",
+    "Take a screenshot before you travel. Return before the visa ends — coming back late can cause serious problems."
+  ],
+  "problems": [
+    {
+      "q": "I don't see any visa",
+      "a": "Your company may not have issued it yet, or it was cancelled. Ask your company before you book a ticket."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "pay-mobile-internet-bill",
+  "order": 8,
+  "icon": "📶",
+  "title": "How to pay your mobile or home internet bill",
+  "summary": "Pay STC, Mobily, Zain or other bills from your phone, without going to a shop.",
+  "where": "Your provider's app or your bank app (SADAD)",
+  "time": 3,
+  "fee": "Your bill amount",
+  "needs": [
+    "Your mobile number or internet account number",
+    "A bank app or card"
+  ],
+  "steps": [
+    "Open the official app of your provider (for example STC, Mobily or Zain) and log in with your number.",
+    "Open bills or payments to see what you owe.",
+    "Pay inside the app with your card, or open your bank app, go to SADAD bill payments and add your provider as a biller with your number.",
+    "Confirm the amount and keep the receipt.",
+    "For prepaid lines, use recharge in the same app instead of paying a bill."
+  ],
+  "problems": [
+    {
+      "q": "My line was stopped",
+      "a": "After paying, it can take a short time to work again. If not, contact the provider in its official app."
+    }
+  ],
+  "source": "https://www.my.gov.sa",
+  "verified": false
+}
