@@ -1,0 +1,29 @@
+{
+  "slug": "check-huroob",
+  "order": 3,
+  "icon": "⚠️",
+  "title": "How to check if you have huroob (absent from work)",
+  "summary": "Find out if your employer has reported you as absent from work, and what to do.",
+  "where": "Absher Individuals app and Qiwa",
+  "time": 5,
+  "fee": "Free",
+  "needs": [
+    "Your iqama number",
+    "Your Absher password"
+  ],
+  "steps": [
+    "Log in to the Absher Individuals app with your iqama number, password and SMS code.",
+    "Open your residency (iqama) details and look at your status.",
+    "A status like \"absent from work\" (متغيب عن العمل) means a huroob report was made.",
+    "You can also log in to qiwa.sa as an individual and check your work status there.",
+    "If you see a huroob report, act quickly: contact the Ministry of Human Resources (HRSD) through its official channels or visit a labor office. Keep copies of your contract and salary records."
+  ],
+  "problems": [
+    {
+      "q": "Someone offers to remove huroob for money",
+      "a": "Be careful — this is a common scam. Use only official channels."
+    }
+  ],
+  "source": "https://www.hrsd.gov.sa",
+  "verified": false
+}

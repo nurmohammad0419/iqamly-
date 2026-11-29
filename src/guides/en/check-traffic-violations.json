@@ -1,0 +1,30 @@
+{
+  "slug": "check-traffic-violations",
+  "order": 4,
+  "icon": "🚗",
+  "title": "How to check and pay traffic violations",
+  "summary": "See traffic fines on your iqama and pay them online.",
+  "where": "Absher Individuals app + bank app",
+  "time": 5,
+  "fee": "The fine amount",
+  "needs": [
+    "Your iqama number",
+    "Absher login",
+    "A bank app for payment"
+  ],
+  "steps": [
+    "Log in to the Absher Individuals app.",
+    "Open the traffic services and choose traffic violations. All fines on your iqama are listed.",
+    "Note the amount of each violation.",
+    "To pay, open your bank app, go to SADAD / Government payments, choose traffic violations and enter your iqama number.",
+    "Confirm the payment. After some time the fine disappears from Absher."
+  ],
+  "problems": [
+    {
+      "q": "I think a fine is wrong",
+      "a": "Absher has an option to object to some violations. Follow the official steps shown in the app."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false
+}

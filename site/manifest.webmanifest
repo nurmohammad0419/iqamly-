@@ -1,0 +1,16 @@
+{
+  "name": "Iqamly",
+  "short_name": "Iqamly",
+  "description": "Iqama help & Saudi guides in your language",
+  "start_url": "/en/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

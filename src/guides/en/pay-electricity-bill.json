@@ -1,0 +1,29 @@
+{
+  "slug": "pay-electricity-bill",
+  "order": 5,
+  "icon": "💡",
+  "title": "How to check and pay your electricity bill",
+  "summary": "See your Saudi Electricity bill and pay it from your phone.",
+  "where": "Saudi Electricity (SE) app + bank app",
+  "time": 5,
+  "fee": "Your bill amount",
+  "needs": [
+    "Your electricity account number (on the paper bill or meter card)",
+    "A bank app for payment"
+  ],
+  "steps": [
+    "Download the official Saudi Electricity Company app (SE) from Google Play or the App Store.",
+    "Register or log in, then add your electricity account number.",
+    "The app shows your current bill and past bills.",
+    "To pay, open your bank app, go to SADAD bill payments and add Saudi Electricity Company as a biller with your account number.",
+    "Pay the amount and keep the receipt."
+  ],
+  "problems": [
+    {
+      "q": "I don't know my account number",
+      "a": "It is printed on your electricity bill. Your landlord or building owner can also tell you."
+    }
+  ],
+  "source": "https://www.se.com.sa",
+  "verified": false
+}

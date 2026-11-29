@@ -1,0 +1,29 @@
+{
+  "slug": "qiwa-contract",
+  "order": 6,
+  "icon": "📄",
+  "title": "How to see and approve your job contract on Qiwa",
+  "summary": "Read your employment contract online and approve or reject it.",
+  "where": "qiwa.sa (Individuals)",
+  "time": 7,
+  "fee": "Free",
+  "needs": [
+    "Your iqama number",
+    "Your Absher login (Qiwa uses it to log in)"
+  ],
+  "steps": [
+    "Go to qiwa.sa and choose the Individuals login.",
+    "Log in with your Absher details and the SMS code.",
+    "Open the employment contracts section.",
+    "Read every line: job title, basic salary, allowances, start date and contract length.",
+    "If everything is correct, approve it. If something is wrong, do not approve — talk to your company first."
+  ],
+  "problems": [
+    {
+      "q": "The salary on Qiwa is different from what I was promised",
+      "a": "Do not approve. Ask your company to correct it. The Qiwa contract is the official record."
+    }
+  ],
+  "source": "https://www.qiwa.sa",
+  "verified": false
+}

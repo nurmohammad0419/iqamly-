@@ -1,0 +1,34 @@
+{
+  "slug": "check-iqama-expiry",
+  "order": 1,
+  "icon": "🪪",
+  "title": "How to check your iqama expiry date",
+  "summary": "See your iqama number and expiry date on your phone with the official Absher app.",
+  "where": "Absher Individuals app",
+  "time": 3,
+  "fee": "Free",
+  "needs": [
+    "Your iqama number",
+    "Your Absher password",
+    "The mobile number registered to your iqama"
+  ],
+  "steps": [
+    "Download the official app \"Absher Individuals\" (أبشر أفراد) from Google Play or the App Store. It is made by the Ministry of Interior.",
+    "Open the app and log in with your iqama number and password.",
+    "Enter the verification code (OTP) that comes by SMS to your registered mobile number.",
+    "On the main screen, open your digital ID card. Your iqama number and expiry date are shown there.",
+    "If the date is in the Hijri calendar, use any Hijri-to-Gregorian converter to see the normal date."
+  ],
+  "problems": [
+    {
+      "q": "I forgot my password",
+      "a": "Use \"Forgot password\" on the login screen. The reset code goes to your registered mobile number."
+    },
+    {
+      "q": "The SMS code does not come",
+      "a": "Your mobile number may not be registered to your iqama. Your company or an Absher self-service machine can help update it."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false
+}

@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""Build the Iqamly website into site/.
+
+Content lives in src/:
+  src/i18n/<lang>.json        words of the interface for one language
+  src/guides/<lang>/*.json    one file per guide
+Static files (css, js, logo) live in static/ and are copied as they are.
+
+Run:  python3 build.py
+Then push. Cloudflare publishes site/ (see wrangler.jsonc).
+
+To add a language (for example Bangla):
+  1. copy src/i18n/en.json to src/i18n/bn.json and translate the values
+  2. copy src/guides/en/ to src/guides/bn/ and translate the guides
+  3. add "bn" to LANGS below and run the build again
+"""
+import html
+import json
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+SRC = ROOT / "src"
+OUT = ROOT / "site"
+DOMAIN = "https://iqamly.com"
+LANGS = ["en"]  # add "bn", "ur", "hi", "ne", "tl" ... when translated
+LANG_LABELS = {"en": "English", "bn": "বাংলা", "hi": "हिन्दी", "ur": "اردو",
+               "ne": "नेपाली", "tl": "Tagalog", "ml": "മലയാളം", "id": "Indonesia", "ar": "العربية"}
+
+e = html.escape
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def layout(t, lang, title, body, path, active="", desc=""):
+    desc = desc or t["tagline"]
+    nav = "".join(
+        f'<a href="/{lang}/{slug}/" class="{"on" if active == slug else ""}">{e(t[key])}</a>'
+        for slug, key in [("guides", "nav_guides"), ("tools", "nav_tools"), ("news", "nav_news"), ("about", "nav_about")]
+    )
+    alternates = "".join(
+        f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{l}/{path}">' for l in LANGS
+    )
+    full_title = title if title == t["site_name"] else f"{title} | {t['site_name']}"
+    return f"""<!doctype html>
+<html lang="{lang}" dir="{t['dir']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(full_title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{DOMAIN}/{lang}/{path}">
+{alternates}
+<meta property="og:title" content="{e(full_title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/{lang}/"><img src="/assets/logo.svg" alt="">{e(t['site_name'])}</a>
+<nav class="nav">{nav}</nav>
+</div></header>
+<main>
+{body}
+</main>
+<footer><div class="wrap">
+<strong>{e(t['site_name'])}</strong> — {e(t['tagline'])}
+<p>{e(t['footer_disclaimer'])}</p>
+<div class="row"><a href="/{lang}/about/">{e(t['footer_about'])}</a><a href="/{lang}/privacy/">{e(t['footer_privacy'])}</a></div>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
+"""
+
+
+def card(g, lang):
+    return (f'<a class="card" href="/{lang}/guides/{g["slug"]}/"><span class="ic">{g["icon"]}</span>'
+            f'<h3>{e(g["title"])}</h3><p>{e(g["summary"])}</p></a>')
+
+
+def lang_chips(lang):
+    soon = ["bn", "hi", "ur", "ne", "tl"]
+    chips = [f'<span class="{"on" if l == lang else ""}">{LANG_LABELS[l]}</span>' for l in LANGS]
+    chips += [f"<span>{LANG_LABELS[l]}</span>" for l in soon if l not in LANGS]
+    return '<div class="langs">' + "".join(chips) + "</div>"
+
+
+def build_lang(lang):
+    t = load(SRC / "i18n" / f"{lang}.json")
+    guides = sorted((load(p) for p in (SRC / "guides" / lang).glob("*.json")), key=lambda g: g["order"])
+    base = OUT / lang
+    pages = []
+
+    # search index
+    write(base / "guides.json", json.dumps(
+        [{"title": g["title"], "summary": g["summary"], "where": g["where"], "icon": g["icon"],
+          "url": f"/{lang}/guides/{g['slug']}/"} for g in guides], ensure_ascii=False))
+
+    # home
+    body = f"""
+<div class="hero"><div class="wrap">
+<h1>{e(t['hero_title'])}</h1>
+<p>{e(t['hero_text'])}</p>
+<div class="search"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" aria-label="{e(t['search_placeholder'])}"><ul id="results" class="results"></ul></div>
+</div></div>
+<div class="wrap">
+<div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
+<section><h2>{e(t['popular_title'])}</h2><div class="grid">{''.join(card(g, lang) for g in guides[:6])}</div>
+<a class="more" href="/{lang}/guides/">{e(t['all_guides'])} →</a></section>
+<section><h2>{e(t['tools_title'])}</h2><div class="grid">
+<a class="card" href="/{lang}/tools/end-of-service/"><span class="ic">🧮</span><h3>{e(t['tool_eos_title'])}</h3><p>{e(t['tool_eos_desc'])}</p></a></div></section>
+<section><h2>{e(t['news_title'])}</h2><p class="note">{e(t['news_soon'])}</p></section>
+<section><h2>{e(t['languages_title'])}</h2><p>{e(t['languages_text'])}</p>{lang_chips(lang)}</section>
+</div>"""
+    write(base / "index.html", layout(t, lang, t["site_name"], body, ""))
+    pages.append("")
+
+    # guides list
+    body = f"""<div class="wrap"><div class="page"><h1>{e(t['guides_title'])}</h1><p class="lead">{e(t['guides_intro'])}</p>
+<div class="grid">{''.join(card(g, lang) for g in guides)}</div></div></div>"""
+    write(base / "guides" / "index.html", layout(t, lang, t["guides_title"], body, "guides/", "guides"))
+    pages.append("guides/")
+
+    # each guide
+    for g in guides:
+        url = f"{DOMAIN}/{lang}/guides/{g['slug']}/"
+        needs = "".join(f"<li>{e(n)}</li>" for n in g["needs"])
+        steps = "".join(f"<li>{e(s)}</li>" for s in g["steps"])
+        problems = "".join(f"<details><summary>{e(p['q'])}</summary><p>{e(p['a'])}</p></details>" for p in g.get("problems", []))
+        draft = "" if g.get("verified") else f'<p class="draft">{e(t["draft_note"])}</p>'
+        checked = f' · {e(t["last_checked"])}: {e(g["last_checked"])}' if g.get("last_checked") else ""
+        wa = "https://wa.me/?text=" + html.escape(g["title"] + " — " + url).replace(" ", "%20")
+        body = f"""<div class="wrap"><article class="page">
+<h1>{g['icon']} {e(g['title'])}</h1>
+<p class="lead">{e(g['summary'])}</p>
+<ul class="facts"><li><b>{e(t['where'])}</b>{e(g['where'])}</li><li><b>{e(t['time'])}</b>{g['time']} {e(t['minutes'])}</li><li><b>{e(t['fee'])}</b>{e(g['fee'])}</li></ul>
+{draft}
+<h2>{e(t['you_need'])}</h2><ul>{needs}</ul>
+<h2>{e(t['steps'])}</h2><ol class="steps">{steps}</ol>
+<p class="safety">🔒 {e(t['safety'])}</p>
+{f"<h2>{e(t['problems'])}</h2>{problems}" if problems else ""}
+<p class="meta">{e(t['source'])}: <a href="{e(g['source'])}" rel="noopener" target="_blank">{e(g['source'])}</a>{checked}</p>
+<div class="feedback" data-thanks="{e(t['thanks'])}"><strong>{e(t['helpful_q'])}</strong>
+<button class="btn btn-soft" data-helpful="yes">👍 {e(t['yes'])}</button><button class="btn btn-soft" data-helpful="no">👎 {e(t['no'])}</button>
+<a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{e(t['share'])}</a></div>
+<p><a href="/{lang}/guides/">← {e(t['back'])}</a></p>
+</article></div>"""
+        path = f"guides/{g['slug']}/"
+        write(base / path / "index.html", layout(t, lang, g["title"], body, path, "guides", g["summary"]))
+        pages.append(path)
+
+    # tools
+    body = f"""<div class="wrap"><div class="page"><h1>{e(t['tools_page_title'])}</h1>
+<div class="grid"><a class="card" href="/{lang}/tools/end-of-service/"><span class="ic">🧮</span><h3>{e(t['tool_eos_title'])}</h3><p>{e(t['tool_eos_desc'])}</p></a></div></div></div>"""
+    write(base / "tools" / "index.html", layout(t, lang, t["tools_page_title"], body, "tools/", "tools"))
+    pages.append("tools/")
+
+    strings = {k: t[k] for k in t if k.startswith("eos_")}
+    body = f"""<div class="wrap"><div class="page">
+<h1>🧮 {e(t['tool_eos_title'])}</h1><p class="lead">{e(t['eos_intro'])}</p>
+<form class="form" id="eos">
+<label>{e(t['eos_wage'])}<input id="wage" type="number" min="0" step="1" inputmode="decimal" required><small>{e(t['eos_wage_help'])}</small></label>
+<label>{e(t['eos_start'])}<input id="start" type="date" required></label>
+<label>{e(t['eos_end'])}<input id="end" type="date" required></label>
+<label>{e(t['eos_reason'])}<select id="reason"><option value="end">{e(t['eos_r_end'])}</option><option value="resign">{e(t['eos_r_resign'])}</option></select></label>
+<button class="btn btn-main" type="submit">{e(t['eos_calc'])}</button>
+</form>
+<div class="result" id="out"></div>
+<p class="meta">{e(t['eos_rule'])}</p>
+<p class="draft">{e(t['eos_warn'])} <a href="https://www.hrsd.gov.sa" target="_blank" rel="noopener">hrsd.gov.sa</a></p>
+</div></div>
+<script>
+(function(){{
+var T={json.dumps(strings, ensure_ascii=False)};
+var f=document.getElementById('eos'),out=document.getElementById('out');
+f.addEventListener('submit',function(ev){{
+  ev.preventDefault();
+  var w=parseFloat(document.getElementById('wage').value),
+      s=new Date(document.getElementById('start').value),
+      d=new Date(document.getElementById('end').value),
+      r=document.getElementById('reason').value;
+  out.style.display='block';
+  if(!(w>0)||isNaN(s)||isNaN(d)||d<=s){{out.textContent=T.eos_invalid;return;}}
+  var years=(d-s)/86400000/365;
+  var full=w*(0.5*Math.min(years,5)+Math.max(years-5,0));
+  var pay=full,why='';
+  if(r==='resign'){{
+    if(years<2){{pay=0;why=T.eos_zero_resign;}}
+    else if(years<5){{pay=full/3;why=T.eos_third;}}
+    else if(years<10){{pay=full*2/3;why=T.eos_two_third;}}
+    else {{why=T.eos_full_resign;}}
+  }}
+  var fmt=function(n){{return Math.round(n).toLocaleString('en-US')+' SAR';}};
+  out.innerHTML='<div>'+T.eos_result+'</div><div class="big">'+fmt(pay)+'</div>'+
+    '<div>'+T.eos_service+': '+years.toFixed(2)+' '+T.eos_years+'</div>'+
+    (r==='resign'?'<div>'+T.eos_full+': '+fmt(full)+'</div><div>'+why+'</div>':'');
+}});
+}})();
+</script>"""
+    write(base / "tools" / "end-of-service" / "index.html",
+          layout(t, lang, t["tool_eos_title"], body, "tools/end-of-service/", "tools", t["tool_eos_desc"]))
+    pages.append("tools/end-of-service/")
+
+    # news
+    body = f"""<div class="wrap"><div class="page"><h1>{e(t['news_title'])}</h1><p class="note">{e(t['news_soon'])}</p>
+<ul><li><a href="https://www.hrsd.gov.sa" target="_blank" rel="noopener">Ministry of Human Resources (HRSD)</a></li>
+<li><a href="https://www.absher.sa" target="_blank" rel="noopener">Absher</a></li>
+<li><a href="https://www.qiwa.sa" target="_blank" rel="noopener">Qiwa</a></li>
+<li><a href="https://www.my.gov.sa" target="_blank" rel="noopener">Saudi national portal (my.gov.sa)</a></li></ul></div></div>"""
+    write(base / "news" / "index.html", layout(t, lang, t["news_title"], body, "news/", "news"))
+    pages.append("news/")
+
+    # about + privacy (English text; translate with the language files later)
+    about = f"""<div class="wrap"><div class="page"><h1>{e(t['about_title'])}</h1>
+<p>Iqamly was started by an expat who has worked in Saudi Arabia since 2017. Many workers pay offices 50–100 SAR for simple online tasks in Absher or Qiwa, only because the apps are hard to understand. Iqamly shows every step, in simple words and in your own language, so you can do it yourself — for free.</p>
+<p><strong>Our promise:</strong> we never ask for your password, OTP or Nafath code, and we never do government tasks for you. We only show you the way.</p>
+<p>Iqamly is independent and is not connected to any government agency.</p>
+{lang_chips(lang)}</div></div>"""
+    write(base / "about" / "index.html", layout(t, lang, t["about_title"], about, "about/", "about"))
+    privacy = f"""<div class="wrap"><div class="page"><h1>{e(t['privacy_title'])}</h1>
+<p>Iqamly does not ask for, collect or store your iqama number, passport, passwords or any personal documents.</p>
+<p>The calculators work only inside your browser. The numbers you type are not sent to us.</p>
+<p>We may use privacy-friendly visit statistics (how many people read each guide) to improve the site.</p></div></div>"""
+    write(base / "privacy" / "index.html", layout(t, lang, t["privacy_title"], privacy, "privacy/"))
+    pages += ["about/", "privacy/"]
+    return t, pages
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    shutil.copytree(ROOT / "static", OUT)
+    urls = []
+    for lang in LANGS:
+        t, pages = build_lang(lang)
+        urls += [f"{DOMAIN}/{lang}/{p}" for p in pages]
+
+    t = load(SRC / "i18n" / "en.json")
+    # root: send visitors to their language (English for now)
+    write(OUT / "index.html", f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>{e(t['site_name'])} — {e(t['tagline'])}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="{DOMAIN}/en/">
+<meta http-equiv="refresh" content="0; url=/en/">
+<script>var l=(navigator.language||'en').slice(0,2),ok={json.dumps(LANGS)};location.replace('/'+(ok.indexOf(l)>-1?l:'en')+'/');</script>
+</head><body><a href="/en/">{e(t['site_name'])}</a></body></html>""")
+    write(OUT / "404.html", layout(t, "en", t["notfound_title"],
+          f'<div class="wrap"><div class="page"><h1>{e(t["notfound_title"])}</h1><p>{e(t["notfound_text"])}</p><a class="btn btn-main" href="/en/">{e(t["site_name"])}</a></div></div>', "404"))
+    write(OUT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    write(OUT / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+    write(OUT / "manifest.webmanifest", json.dumps({
+        "name": "Iqamly", "short_name": "Iqamly", "description": t["tagline"], "start_url": "/en/",
+        "display": "standalone", "background_color": "#f8fafc", "theme_color": "#0f766e",
+        "icons": [{"src": "/assets/logo.svg", "sizes": "any", "type": "image/svg+xml"}]}, indent=2))
+    print(f"Built {len(urls)} pages into {OUT}")
+
+
+if __name__ == "__main__":
+    main()

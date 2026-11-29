@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>End of service calculator | Iqamly</title>
+<meta name="description" content="Estimate the end-of-service award (gratuity) you may get when your job ends.">
+<link rel="canonical" href="https://iqamly.com/en/tools/end-of-service/">
+<link rel="alternate" hreflang="en" href="https://iqamly.com/en/tools/end-of-service/">
+<meta property="og:title" content="End of service calculator | Iqamly">
+<meta property="og:description" content="Estimate the end-of-service award (gratuity) you may get when your job ends.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/en/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<nav class="nav"><a href="/en/guides/" class="">Guides</a><a href="/en/tools/" class="on">Tools</a><a href="/en/news/" class="">News</a><a href="/en/about/" class="">About</a></nav>
+</div></header>
+<main>
+<div class="wrap"><div class="page">
+<h1>🧮 End of service calculator</h1><p class="lead">Enter your last monthly wage and your work dates. The calculator follows Articles 84 and 85 of the Saudi Labor Law. Everything is calculated on your phone — nothing is sent anywhere.</p>
+<form class="form" id="eos">
+<label>Last monthly wage (SAR)<input id="wage" type="number" min="0" step="1" inputmode="decimal" required><small>Use your last full wage as in your contract. If unsure, add basic salary + housing allowance.</small></label>
+<label>First day of work<input id="start" type="date" required></label>
+<label>Last day of work<input id="end" type="date" required></label>
+<label>How did the job end?<select id="reason"><option value="end">Contract ended or the company ended it</option><option value="resign">I resigned</option></select></label>
+<button class="btn btn-main" type="submit">Calculate</button>
+</form>
+<div class="result" id="out"></div>
+<p class="meta">Rule: half a month&#x27;s wage for each of the first 5 years, and a full month&#x27;s wage for each year after that. Part of a year counts proportionally.</p>
+<p class="draft">This is an estimate. Contract type, special cases and dismissal under Article 80 can change the amount. Check with the official HRSD calculator or the labor office before you sign anything. <a href="https://www.hrsd.gov.sa" target="_blank" rel="noopener">hrsd.gov.sa</a></p>
+</div></div>
+<script>
+(function(){
+var T={"eos_intro": "Enter your last monthly wage and your work dates. The calculator follows Articles 84 and 85 of the Saudi Labor Law. Everything is calculated on your phone — nothing is sent anywhere.", "eos_wage": "Last monthly wage (SAR)", "eos_wage_help": "Use your last full wage as in your contract. If unsure, add basic salary + housing allowance.", "eos_start": "First day of work", "eos_end": "Last day of work", "eos_reason": "How did the job end?", "eos_r_end": "Contract ended or the company ended it", "eos_r_resign": "I resigned", "eos_calc": "Calculate", "eos_result": "Estimated end-of-service award", "eos_service": "Service", "eos_years": "years", "eos_full": "Full award before any resignation reduction", "eos_zero_resign": "Under 2 years of service, a worker who resigns gets no end-of-service award.", "eos_third": "Resigned after 2–5 years: one third of the full award.", "eos_two_third": "Resigned after 5–10 years: two thirds of the full award.", "eos_full_resign": "Resigned after 10 years or more: the full award.", "eos_rule": "Rule: half a month's wage for each of the first 5 years, and a full month's wage for each year after that. Part of a year counts proportionally.", "eos_warn": "This is an estimate. Contract type, special cases and dismissal under Article 80 can change the amount. Check with the official HRSD calculator or the labor office before you sign anything.", "eos_invalid": "Please enter a wage and correct dates (the last day must be after the first day)."};
+var f=document.getElementById('eos'),out=document.getElementById('out');
+f.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var w=parseFloat(document.getElementById('wage').value),
+      s=new Date(document.getElementById('start').value),
+      d=new Date(document.getElementById('end').value),
+      r=document.getElementById('reason').value;
+  out.style.display='block';
+  if(!(w>0)||isNaN(s)||isNaN(d)||d<=s){out.textContent=T.eos_invalid;return;}
+  var years=(d-s)/86400000/365;
+  var full=w*(0.5*Math.min(years,5)+Math.max(years-5,0));
+  var pay=full,why='';
+  if(r==='resign'){
+    if(years<2){pay=0;why=T.eos_zero_resign;}
+    else if(years<5){pay=full/3;why=T.eos_third;}
+    else if(years<10){pay=full*2/3;why=T.eos_two_third;}
+    else {why=T.eos_full_resign;}
+  }
+  var fmt=function(n){return Math.round(n).toLocaleString('en-US')+' SAR';};
+  out.innerHTML='<div>'+T.eos_result+'</div><div class="big">'+fmt(pay)+'</div>'+
+    '<div>'+T.eos_service+': '+years.toFixed(2)+' '+T.eos_years+'</div>'+
+    (r==='resign'?'<div>'+T.eos_full+': '+fmt(full)+'</div><div>'+why+'</div>':'');
+});
+})();
+</script>
+</main>
+<footer><div class="wrap">
+<strong>Iqamly</strong> — Iqama help &amp; Saudi guides in your language
+<p>Iqamly is an independent guide. It is not part of any government agency. Information is for help only — the official website or app is always the final word.</p>
+<div class="row"><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a></div>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
