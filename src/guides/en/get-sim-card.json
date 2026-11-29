@@ -2,32 +2,42 @@
   "slug": "get-sim-card",
   "order": 1,
   "icon": "📱",
-  "title": "How to get a SIM card registered to your iqama",
-  "summary": "Absher and most apps send codes to the number registered to your iqama. Get your own SIM first.",
-  "where": "Official STC, Mobily, Zain, Virgin, Lebara or Salam store (or the company app)",
+  "title": "New in Saudi? How to buy your first SIM card",
+  "summary": "Where to buy, which documents you need, and how to get the number on your iqama — you need it before you can open Absher.",
+  "where": "Airport counters, or official STC, Mobily, Zain, Virgin, Lebara or Salam stores",
   "time": 20,
   "fee": "Depends on the package you choose",
   "needs": [
-    "Your original iqama",
-    "Your fingers (the store scans your fingerprint)",
-    "Money for the first package"
+    "Just arrived (no iqama yet): your original passport with your Saudi visa (border number)",
+    "After your iqama is issued: your original iqama",
+    "Your fingerprint (the store scans it — no SIM without it)",
+    "Money for the first package (prepaid packages are cheapest to start)"
   ],
   "steps": [
-    "Go to an official store of a telecom company — STC, Mobily, Zain, Virgin Mobile, Lebara or Salam. Avoid street sellers.",
-    "Give your iqama and tell them you want a SIM registered to your own iqama.",
-    "Put your finger on the scanner. The fingerprint check links the number to you.",
-    "Choose prepaid (recharge) or postpaid (monthly bill), pay, and put the SIM in your phone.",
-    "Some companies also let you buy a SIM in their app and verify yourself with Nafath — only if you already have Nafath.",
-    "Keep this number active. If you change it later, update it in Absher too."
+    "Just landed? Buy a SIM at the airport. After baggage claim, the arrivals hall has STC, Mobily and Zain counters.",
+    "Show your passport with the Saudi visa. The SIM is registered with your passport / border number.",
+    "Put your finger on the scanner when asked. The fingerprint links the SIM to you — it is required by law.",
+    "Choose a prepaid package (you recharge it) — easiest for a new worker. Test calls and internet before you leave the counter.",
+    "When your iqama is issued (usually within a few weeks), go to an official store of the same company with your iqama.",
+    "Ask: \"Please move this number to my iqama.\" Or buy a new SIM on your iqama. Your fingerprint is scanned again.",
+    "Now your number is on your iqama. You can open Absher (see: How to open an Absher account)."
   ],
   "problems": [
     {
+      "q": "Can I open Absher with the passport SIM?",
+      "a": "Absher asks for a mobile number registered to your iqama (or border number). For long-term use, put the number on your iqama as soon as you get it."
+    },
+    {
+      "q": "A shop sells a SIM without my fingerprint",
+      "a": "Do not buy it. It is registered in someone else's name — it can be blocked, and Absher codes will not come to you."
+    },
+    {
       "q": "Someone asks to use my iqama to register a SIM",
-      "a": "Never allow it. Any number on your iqama is your legal responsibility."
+      "a": "Never allow it. Every number on your iqama is your legal responsibility."
     },
     {
       "q": "How do I see all numbers on my iqama?",
-      "a": "The telecom regulator CST has a \"My Number\" service where you can check numbers registered to your ID."
+      "a": "The telecom regulator CST has a \"My Number\" service to check numbers registered to your ID."
     }
   ],
   "source": "https://www.cst.gov.sa",
