@@ -62,5 +62,9 @@
   ],
   "source": "https://www.absher.sa",
   "verified": true,
-  "last_checked": "2026-11-29"
+  "last_checked": "2026-11-29",
+  "channels": [
+    "app",
+    "web"
+  ]
 }

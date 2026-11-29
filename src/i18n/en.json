@@ -91,5 +91,9 @@
   "hijri_h": "Hijri date (day / month / year)",
   "hijri_to_h": "Show Hijri date",
   "hijri_to_g": "Show Gregorian date",
-  "hijri_invalid": "Please enter a correct date."
+  "hijri_invalid": "Please enter a correct date.",
+  "ch_app": "Works in the app",
+  "ch_web": "Works in a browser",
+  "ch_store": "Done at a store",
+  "in_browser": "In a browser (absher.sa)"
 }

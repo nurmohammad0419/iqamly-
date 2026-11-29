@@ -168,6 +168,12 @@ def build_lang(lang):
             return f"<li>{rich(s['text'])}{img}</li>"
         steps = "".join(step(s, i) for i, s in enumerate(g["steps"], 1))
         problems = "".join(f"<details><summary>{e(p['q'])}</summary><p>{e(p['a'])}</p></details>" for p in g.get("problems", []))
+        badge_txt = {"app": "📱 " + t["ch_app"], "web": "🌐 " + t["ch_web"], "store": "🏬 " + t["ch_store"]}
+        badges = "".join(f'<span class="badge">{e(badge_txt[c])}</span>' for c in g.get("channels", []))
+        badges = f'<p class="badges">{badges}</p>' if badges else ""
+        web = g.get("web_steps")
+        web_html = (f'<h2>🌐 {e(t["in_browser"])}</h2><ol class="steps">'
+                    + "".join(step(s, f"web{i}") for i, s in enumerate(web, 1)) + "</ol>") if web else ""
         draft = "" if g.get("verified") else f'<p class="draft">{e(t["draft_note"])}</p>'
         checked = f' · {e(t["last_checked"])}: {e(g["last_checked"])}' if g.get("last_checked") else ""
         wa = "https://wa.me/?text=" + html.escape(g["title"] + " — " + url).replace(" ", "%20")
@@ -175,9 +181,9 @@ def build_lang(lang):
 <h1>{g['icon']} {e(g['title'])}</h1>
 <p class="lead">{e(g['summary'])}</p>
 <ul class="facts"><li><b>{e(t['where'])}</b>{e(g['where'])}</li><li><b>{e(t['time'])}</b>{g['time']} {e(t['minutes'])}</li><li><b>{e(t['fee'])}</b>{e(g['fee'])}</li></ul>
-{draft}
+{badges}{draft}
 <h2>{e(t['you_need'])}</h2><ul>{needs}</ul>
-<h2>{e(t['steps'])}</h2><ol class="steps">{steps}</ol>
+<h2>{e(t['steps'])}</h2><ol class="steps">{steps}</ol>{web_html}
 <p class="safety">🔒 {e(t['safety'])}</p>
 {f"<h2>{e(t['problems'])}</h2>{problems}" if problems else ""}
 <p class="meta">{e(t['source'])}: <a href="{e(g['source'])}" rel="noopener" target="_blank">{e(g['source'])}</a>{checked}</p>

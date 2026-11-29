@@ -174,5 +174,9 @@
     }
   ],
   "source": "https://www.cst.gov.sa",
-  "verified": false
+  "verified": false,
+  "channels": [
+    "store",
+    "app"
+  ]
 }

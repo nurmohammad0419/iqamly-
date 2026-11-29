@@ -89,5 +89,9 @@
     }
   ],
   "source": "https://www.absher.sa",
-  "verified": false
+  "verified": false,
+  "channels": [
+    "app",
+    "web"
+  ]
 }
