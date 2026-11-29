@@ -13,11 +13,52 @@
     "The mobile number registered to your iqama"
   ],
   "steps": [
-    "Download the official app \"Absher Individuals\" (أبشر أفراد) from Google Play or the App Store. It is made by the Ministry of Interior.",
-    "Open the app and log in with your iqama number and password.",
-    "Enter the verification code (OTP) that comes by SMS to your registered mobile number.",
-    "On the main screen, open your digital ID card. Your iqama number and expiry date are shown there.",
-    "If the date is in the Hijri calendar, use any Hijri-to-Gregorian converter to see the normal date."
+    {
+      "text": "Download the official app \"Absher Individuals\" (أبشر أفراد) from Google Play or the App Store. It is made by the Ministry of Interior.",
+      "art": {
+        "kind": "store",
+        "app": "App Store / Google Play",
+        "by": "Ministry of Interior",
+        "name": "Absher Individuals"
+      }
+    },
+    {
+      "text": "Open the app and log in with your iqama number and password.",
+      "art": {
+        "kind": "login",
+        "app": "Absher Individuals"
+      }
+    },
+    {
+      "text": "Enter the verification code (OTP) that comes by SMS to your registered mobile number.",
+      "art": {
+        "kind": "otp",
+        "app": "Absher Individuals"
+      }
+    },
+    {
+      "text": "On the main screen, open your digital ID card. Your iqama number and expiry date are shown there.",
+      "art": {
+        "kind": "card",
+        "app": "Absher Individuals",
+        "title": "Digital ID",
+        "rows": [
+          "Name",
+          "Iqama number",
+          "Expiry date"
+        ],
+        "pick": 2
+      }
+    },
+    {
+      "text": "If the date is in the Hijri calendar, convert it with Iqamly's free Hijri date converter (Tools menu).",
+      "art": {
+        "kind": "convert",
+        "app": "Iqamly date converter",
+        "hijri": "15 / 09 / 1448",
+        "greg": "Use our free converter"
+      }
+    }
   ],
   "problems": [
     {

@@ -146,14 +146,15 @@ def build_lang(lang):
     for g in guides:
         url = f"{DOMAIN}/{lang}/guides/{g['slug']}/"
         needs = "".join(f"<li>{e(n)}</li>" for n in g["needs"])
-        def step(s):
+        def step(s, i):
             # a step is either text, or {"text": ..., "img": "check-iqama-expiry/1.webp"} (image in static/guides/)
             if isinstance(s, str):
                 return f"<li>{e(s)}</li>"
-            img = (f'<img class="shot" src="/guides/{e(s["img"])}" alt="{e(s["text"])}" loading="lazy">'
-                   if s.get("img") else "")
+            src = s.get("img") or (f"{g['slug']}/{i}.svg" if s.get("art") else "")
+            img = (f'<img class="shot" src="/guides/{e(src)}" alt="{e(s["text"])}" loading="lazy">'
+                   if src else "")
             return f"<li>{e(s['text'])}{img}</li>"
-        steps = "".join(step(s) for s in g["steps"])
+        steps = "".join(step(s, i) for i, s in enumerate(g["steps"], 1))
         problems = "".join(f"<details><summary>{e(p['q'])}</summary><p>{e(p['a'])}</p></details>" for p in g.get("problems", []))
         draft = "" if g.get("verified") else f'<p class="draft">{e(t["draft_note"])}</p>'
         checked = f' · {e(t["last_checked"])}: {e(g["last_checked"])}' if g.get("last_checked") else ""
@@ -332,6 +333,8 @@ document.getElementById('h2g').addEventListener('submit',function(ev){{
 
 
 def main():
+    import gen_art
+    gen_art.main()
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "static", OUT)
