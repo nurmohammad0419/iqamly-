@@ -1,0 +1,98 @@
+{
+  "slug": "bangladesh-epassport-apply",
+  "order": 7,
+  "icon": "🛂",
+  "channels": [
+    "web"
+  ],
+  "verified": true,
+  "last_checked": "2026-11-30",
+  "title": "How to apply online for a Bangladesh e-passport from Saudi Arabia",
+  "summary": "Renew or get a Bangladesh e-passport while living in Saudi Arabia: apply on the official epassport.gov.bd, choose the Riyadh (or Jeddah) mission, then give fingerprints at the embassy.",
+  "where": "epassport.gov.bd (official)",
+  "time": 45,
+  "fee": "Shown in the application (pages, validity and delivery change the price)",
+  "needs": [
+    "Your Bangladesh NID number (or 17-digit online birth certificate)",
+    "Your previous passport (MRP or e-passport), if you have one",
+    "An email address and your Saudi mobile number",
+    "Parents' and spouse's names as on NID"
+  ],
+  "steps": [
+    {
+      "text": "Use only the official site [epassport.gov.bd](https://www.epassport.gov.bd). The site itself warns: never pay any person or agency to correct or fix your application, pay fees only by the official methods, e-passport never sends links by SMS, and official SMS come only from the name EPASSPORTBD.",
+      "img": "bangladesh-epassport-apply/warning.webp"
+    },
+    {
+      "text": "On the home page tap \"Apply Online for e-Passport / Re-Issue\".",
+      "img": "bangladesh-epassport-apply/home.webp"
+    },
+    {
+      "text": "Step 1: \"Are you applying from Bangladesh?\" → choose \"No\". Select country \"SAUDI ARABIA\" and the Bangladesh Mission \"RIYADH\" (or Jeddah if you live in the western region), then \"Continue\".",
+      "img": "bangladesh-epassport-apply/step1.webp"
+    },
+    {
+      "text": "Step 2: type your email address (one you can open) and tap \"Continue\".",
+      "img": "bangladesh-epassport-apply/step2.webp"
+    },
+    {
+      "text": "Step 3: create a password (at least 6 characters with a small letter, a capital letter and a number). Enter your name exactly as on your NID or birth certificate, choose country code \"SAUDI ARABIA +966\" and your Saudi mobile number, tick \"I am human\" and tap \"Create Account\". One account can be used for up to 6 applications.",
+      "img": "bangladesh-epassport-apply/step3.webp"
+    },
+    {
+      "text": "Step 4: an activation email is sent to you. Open your email (check the spam folder too) and tap the activation link — it is valid for only 24 hours.",
+      "img": "bangladesh-epassport-apply/step4.webp"
+    },
+    {
+      "text": "Your account is activated. Tap \"Sign in\" and log in with your email and password.",
+      "img": "bangladesh-epassport-apply/activated.webp"
+    },
+    {
+      "text": "On \"My applications\" tap \"Apply for a new e-Passport\".",
+      "img": "bangladesh-epassport-apply/apply.webp"
+    },
+    {
+      "text": "Passport Type: choose \"Ordinary Passport\" and tap \"Save and continue\".",
+      "img": "bangladesh-epassport-apply/type.webp"
+    },
+    {
+      "text": "Personal Information: tick \"I apply for myself\", choose gender, write your name as on your previous passport or NID, choose profession and religion, your mobile with \"SAUDI ARABIA +966\", and your birth details (country, district, date of birth). Tap \"Save and continue\".",
+      "img": "bangladesh-epassport-apply/personal.webp"
+    },
+    {
+      "text": "Address: fill in your permanent address in Bangladesh. Present address decides where you enrol — if you live in Saudi Arabia, do not tick \"same as permanent\"; enter your Saudi address so that \"Bangladesh Mission\" can be selected under \"Available Regional Passport Office and Bangladesh Mission\". If a Regional Passport Office (RPO) in Bangladesh is chosen, you cannot enrol from Saudi Arabia — the page says the application cannot be enrolled or cancelled at another office.",
+      "img": "bangladesh-epassport-apply/address.webp"
+    },
+    "ID Documents: enter your National ID number — it should show \"Data found in NID System\". Say whether you have a previous passport (MRP or e-passport), the reason (for example EXPIRED) and the old passport number — it should show \"Previous passport found\". Never hide a previous passport: the system rejects the application and the fee is lost.",
+    "Parental, Spouse and Emergency Contact: enter your father's and mother's names as on NID, your marital status and spouse (bring the marriage certificate if you add or change a spouse), and an emergency contact — it is printed on an extra page of the passport.",
+    {
+      "text": "Passport options: choose 48 or 64 pages and 5 or 10 years validity. The price is shown with VAT. Example on this screen: 48 pages, 10 years = 5,750 BDT at a passport office in Bangladesh — the fee for a Bangladesh Mission can be different, so check the amount shown for your choice.",
+      "img": "bangladesh-epassport-apply/options.webp"
+    },
+    {
+      "text": "Delivery Options & Appointment: choose the delivery type. The page says that for a Bangladesh Mission you must coordinate with the Embassy for your appointment — see [Bangladesh Embassy appointment](/en/guides/bangladesh-embassy-appointment/).",
+      "img": "bangladesh-epassport-apply/delivery.webp"
+    },
+    "Overview: check every detail very carefully. After you submit, you cannot correct the application online any more — only at enrolment with a written letter. Tick the declaration and tap \"Confirm and proceed to payment\".",
+    "After submitting, save or print the application summary with the barcode (OID number). Then book your fingerprint appointment at the embassy or a branch near you — see [Bangladesh Embassy appointment](/en/guides/bangladesh-embassy-appointment/)."
+  ],
+  "problems": [
+    {
+      "q": "I did not get the activation email",
+      "a": "Check the spam folder. On the activation page tap \"Resend\". The link works for 24 hours only."
+    },
+    {
+      "q": "I made a mistake after submitting",
+      "a": "You cannot fix it online. Bring a written letter with the correct data to the enrolment and check the delivery slip."
+    },
+    {
+      "q": "Someone says he can fix my passport data for money",
+      "a": "Do not pay. The official site says no money is needed to correct application data."
+    },
+    {
+      "q": "The application shows a passport office in Bangladesh",
+      "a": "Check your present address — it must be in Saudi Arabia so that the Bangladesh Mission can be chosen."
+    }
+  ],
+  "source": "https://www.epassport.gov.bd"
+}

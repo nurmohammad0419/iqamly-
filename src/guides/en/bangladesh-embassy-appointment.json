@@ -1,6 +1,6 @@
 {
   "slug": "bangladesh-embassy-appointment",
-  "order": 7,
+  "order": 8,
   "icon": "🇧🇩",
   "channels": [
     "web"
@@ -19,7 +19,7 @@
     "Your NID or 17-digit online birth certificate (English), as asked in the application"
   ],
   "steps": [
-    "For a new or renewed e-passport, first fill in the online application at [epassport.gov.bd](https://www.epassport.gov.bd) and choose the Bangladesh Embassy in Riyadh as the place to apply. When you submit, you get a summary page with a barcode (OID number). Print it, or at least take a clear photo of the barcode on your phone.",
+    "For a new or renewed e-passport, first fill in the online application (see [How to apply online for a Bangladesh e-passport](/en/guides/bangladesh-epassport-apply/)) at [epassport.gov.bd](https://www.epassport.gov.bd) and choose the Bangladesh Embassy in Riyadh as the place to apply. When you submit, you get a summary page with a barcode (OID number). Print it, or at least take a clear photo of the barcode on your phone.",
     {
       "text": "Open the Embassy of Bangladesh, Riyadh official website, tap the menu (☰) and choose \"Book an Appointment\". It opens the embassy's appointment system — you can also open [passportriyadh.com/appointment](https://passportriyadh.com/appointment) directly.",
       "img": "bangladesh-embassy-appointment/embassy-menu.webp"
