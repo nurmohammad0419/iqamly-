@@ -3,77 +3,78 @@
   "order": 9,
   "icon": "✈️",
   "channels": [
-    "store"
+    "web"
   ],
-  "verified": false,
+  "verified": true,
   "last_checked": "2026-11-30",
   "title": "Special exit: going home with huroob or an expired iqama (Bangladeshis)",
-  "summary": "If your iqama has expired or you have a huroob (absent from work) report, but no police or court case, the Bangladesh Embassy can help you get an exit permit from the Saudi authorities and go home legally.",
-  "where": "Bangladesh Embassy, Riyadh (Labour Welfare wing) / Consulate in Jeddah",
+  "summary": "If your iqama has expired or you have a huroob (absent from work) report, but no police or court case, you can apply online to the Bangladesh Embassy's Special Exit Program (SEP) for a final exit visa and go home legally.",
+  "where": "Online at bangladeshembassy.org.sa, then the Bangladesh Embassy in Riyadh",
   "time": 30,
-  "fee": "Ask the embassy — Saudi fines or a re-entry ban may apply in some cases",
+  "fee": "The official SEP page mentions no embassy fee. Saudi fines or a re-entry ban may apply in some cases",
   "needs": [
-    "Your passport (or a copy). If it is lost or expired, the embassy can issue a travel permit (out-pass)",
-    "Your iqama number or border number, and a copy of the iqama if you have it",
-    "A Bangladesh mobile/Saudi mobile number that works",
-    "No police or court case against you (theft, debt, fight…) — those must be solved first"
+    "Your original iqama (even if expired) and a copy of your passport",
+    "Your iqama number or border number",
+    "A working mobile number — the embassy sends updates by SMS",
+    "No police or court case, and not listed as wanted — those must be solved first",
+    "Your sponsor must be under a labour office (maktab) in Riyadh, Al Qassim, Hail, Al Jouf, Northern Borders or the Eastern Province. In the western region, contact the Consulate in Jeddah"
   ],
   "steps": [
     "Check your status first: is your iqama expired, or do you have huroob? See [How to check if you have huroob](/en/guides/check-huroob/) and [How to check your iqama expiry date](/en/guides/check-iqama-expiry/).",
-    "If you have huroob and it is still recent, ask your employer first: under rules reported in 2024, a final exit can be issued during huroob within 60 days of the report through Qiwa — this is easier and you leave without going through deportation.",
-    "If your employer will not help, contact the Bangladesh Embassy in Riyadh (Labour Welfare wing) — or the Consulate General in Jeddah if you live in the western region. Use only official numbers and the embassy's verified Facebook page.",
+    "If you have huroob and it is still recent, ask your employer first: under rules reported in 2024, a final exit can be issued during huroob within 60 days of the report through Qiwa. This is easier and you leave without deportation.",
+    "Read the embassy's official SEP page: [bangladeshembassy.org.sa/sepsrv.html](https://www.bangladeshembassy.org.sa/sepsrv.html). It says who can apply: expired iqama, iqama never issued, huroob, and house drivers/home workers with an expired iqama. People with a police or court case, wanted people, people who missed the deadline of an earlier exit visa, and female domestic workers cannot apply.",
     {
-      "text": "Book in the embassy's official system [passportriyadh.com/appointment](https://passportriyadh.com/appointment) — see [Bangladesh Embassy appointment](/en/guides/bangladesh-embassy-appointment/). Under \"What Service Do You Need?\" choose \"Consular & Welfare Service\", then open \"Select Exact Service\".",
+      "text": "Tap \"Special Exit programme (SEP) Application Form\" (or open [bangladeshembassy.org.sa/sepNew/](https://www.bangladeshembassy.org.sa/sepNew/)) and fill in your details carefully — wrong information is your own responsibility. When it is sent you see \"Thank You!\" with your Request Reference No. Take a screenshot of it.",
+      "img": "bangladesh-special-exit/submitted.webp"
+    },
+    {
+      "text": "You get an SMS from the embassy with the same reference number saying your application is being processed. You do not need to go to the embassy or call anyone at this stage.",
+      "img": "bangladesh-special-exit/sms.webp"
+    },
+    {
+      "text": "Check your progress any time at [bangladeshembassy.org.sa/seppub/](https://www.bangladeshembassy.org.sa/seppub/): choose \"Iqama Number\", type it and tap \"Search\". The answer column shows each step. Do not go to the embassy until you get a message asking you to come.",
+      "img": "bangladesh-special-exit/status.webp"
+    },
+    {
+      "text": "If the embassy asks for more information, or you send a request on its website, you get a new request number like this. Save every number — you need it when the embassy contacts you or you contact it.",
+      "img": "bangladesh-special-exit/request-no.webp"
+    },
+    {
+      "text": "When you are called, book an appointment at [passportriyadh.com/appointment](https://passportriyadh.com/appointment): choose \"Consular & Welfare Service\", then open \"Select Exact Service\".",
       "img": "bangladesh-special-exit/welfare.webp"
     },
     {
-      "text": "Choose the Special Exit Program (SEP) that fits you: \"(SEP) Hurub\" if you have a huroob (absent from work) report, or \"(SEP) Iqama Expire\" if your iqama has expired. Then enter your full name, phone number and passport number, tap \"Continue\", and pick a branch, date and time.",
+      "text": "Choose \"(SEP) Hurub\" if you have huroob, or \"(SEP) Iqama Expire\" if your iqama has expired. Enter your name, phone and passport number, tap \"Continue\", and pick a date and time.",
       "img": "bangladesh-special-exit/sep-list.webp"
     },
-    "Go to the embassy on time with your passport (or copy) and iqama details. Tell them you want a special exit. If your passport is lost or expired, they can issue a travel permit (out-pass).",
     {
-      "text": "The embassy sends your request to the Saudi authorities. They check that there is no police or court case against you. If everything is clear, an exit permit is issued. This can take time — keep your phone on and check with the embassy.",
-      "art": {
-        "kind": "result",
-        "app": "Embassy — Labour Welfare",
-        "title": "Special exit request",
-        "rows": [
-          [
-            "Iqama status",
-            "Expired / Huroob"
-          ],
-          [
-            "Police case",
-            "None"
-          ],
-          [
-            "Exit permit",
-            "In process"
-          ]
-        ],
-        "pick": 2
-      }
+      "text": "You get an \"Appointment Received\" confirmation showing your service. Print it or keep it on your phone, and arrive 30 minutes before your time to take a serial number. In this real example the online request was sent on 16 October and the embassy appointment was on 1 November — about two weeks.",
+      "img": "bangladesh-special-exit/appointment.webp"
     },
-    "When you get the exit permit, buy your ticket and leave Saudi Arabia within the time you are given (in past programs this was only about 15 days). If you do not leave in time, you can face new legal problems.",
-    "In past programs the embassy also announced short special windows from the Saudi government (for example for expired visit or Umrah visas). Follow the embassy's verified Facebook page for such news."
+    "Bring your original iqama, passport copy and the printed appointment slip. What happens next depends on your case: for a Riyadh labour office, the embassy sends your papers to Jawazat, which issues the exit visa. For other labour offices, the embassy gives you a recommendation letter to take to the labour office, and you then collect the exit visa at the Jawazat office it names.",
+    "When you get the exit visa, buy your ticket and leave Saudi Arabia within the time you are given (in past programs this was only about 15 days). If you do not leave in time, you can face new legal problems and cannot use SEP again."
   ],
   "problems": [
     {
       "q": "Will I be banned from coming back to Saudi Arabia?",
-      "a": "It depends on your case. Going home through deportation (Tarheel) after huroob can bring a re-entry ban. A final exit issued through Qiwa within the allowed time usually avoids this. Ask the embassy about your case before you start."
+      "a": "It depends on your case. Leaving through deportation (Tarheel) after huroob can bring a re-entry ban. A final exit through Qiwa within the allowed time usually avoids this. Ask the embassy about your case."
     },
     {
       "q": "I have a police or court case",
-      "a": "A special exit is only for people without a case. The case must be solved first — ask the embassy's legal assistant for help."
+      "a": "SEP is only for people without a case. You must go to the authority that called you and solve the case first — ask the embassy's legal assistant for help."
+    },
+    {
+      "q": "My passport is lost or expired",
+      "a": "Tell the embassy. It can issue a travel permit (out-pass) or a new passport — see [Bangladesh e-passport application](/en/guides/bangladesh-epassport-apply/)."
     },
     {
       "q": "An agent says he can get my exit fast for money",
-      "a": "Be very careful — many such offers are scams. Go to the embassy yourself. Never give your passport to an unknown person."
+      "a": "Be very careful — many such offers are scams. You can apply online yourself for free. Never give your passport or iqama to an unknown person."
     },
     {
       "q": "My employer did not pay my salary",
       "a": "You can file a labor complaint before you leave — see [How to file a labor complaint](/en/guides/labor-complaint/)."
     }
   ],
-  "source": "https://passportriyadh.com/appointment"
+  "source": "https://www.bangladeshembassy.org.sa/sepsrv.html"
 }

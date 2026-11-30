@@ -237,3 +237,6 @@ footer{position:relative;background:#08201e;color:#b7c6c4;padding:40px 0 0;margi
 .fdis{font-size:13.5px;line-height:1.55;margin:0}
 .fgrid .langsw{display:inline-block;margin-top:8px;border:1px solid #2f6f69;border-radius:999px;padding:4px 14px}
 .fbottom{border-top:1px solid #17403c;margin-top:26px;padding:16px;font-size:13px;color:#8fa6a3}
+
+.steps a,.facts dd,.facts b,main p a,main li a{overflow-wrap:anywhere;word-break:break-word}
+.facts *{overflow-wrap:anywhere}
