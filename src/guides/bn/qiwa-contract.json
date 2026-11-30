@@ -12,10 +12,56 @@
     "আপনার Absher লগইন (Qiwa এটা দিয়েই লগইন করে)"
   ],
   "steps": [
-    "qiwa.sa-তে গিয়ে Individuals লগইন বেছে নিন।",
+    {
+      "text": "qiwa.sa-তে গিয়ে Individuals লগইন বেছে নিন।",
+      "art": {
+        "kind": "login",
+        "app": "Qiwa"
+      }
+    },
     "Absher-এর তথ্য আর SMS কোড দিয়ে লগইন করুন।",
-    "চাকরির কন্ট্রাক্টের অংশ খুলুন।",
-    "প্রতিটা লাইন পড়ুন: পদের নাম, বেসিক বেতন, ভাতা, শুরুর তারিখ আর কন্ট্রাক্টের মেয়াদ।",
+    {
+      "text": "চাকরির কন্ট্রাক্টের অংশ খুলুন।",
+      "art": {
+        "kind": "menu",
+        "app": "Qiwa",
+        "title": "My services",
+        "items": [
+          "Employment contracts",
+          "Work permit",
+          "Salary certificate"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "প্রতিটা লাইন পড়ুন: পদের নাম, বেসিক বেতন, ভাতা, শুরুর তারিখ আর কন্ট্রাক্টের মেয়াদ।",
+      "art": {
+        "kind": "result",
+        "app": "Qiwa",
+        "title": "Employment contract",
+        "rows": [
+          [
+            "Job title",
+            "Your job"
+          ],
+          [
+            "Basic salary",
+            "•••• SAR"
+          ],
+          [
+            "Allowances",
+            "•••• SAR"
+          ],
+          [
+            "Start date",
+            "dd/mm/yyyy"
+          ]
+        ],
+        "pick": 1,
+        "button": "Approve"
+      }
+    },
     "সব ঠিক থাকলে অনুমোদন করুন। কিছু ভুল থাকলে অনুমোদন করবেন না — আগে কোম্পানির সাথে কথা বলুন।"
   ],
   "problems": [

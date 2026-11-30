@@ -111,6 +111,21 @@ def screen(kind, a):
                 f'<text x="{x0+16}" y="146" font-size="12" fill="{MUTED}">{e(a.get("label","Amount due"))}</text>'
                 f'<text x="{x0+16}" y="182" font-size="24" font-weight="800" fill="{INK}">••• SAR</text>'
                 + button(x0, 226, w, a.get("button", "Pay")))
+    if kind == "result":
+        rows, pick = a.get("rows", []), a.get("pick", -1)
+        out = (f'<text x="{x0}" y="100" font-size="16" font-weight="700" fill="{INK}">{e(a.get("title","Result"))}</text>'
+               f'<rect x="{x0}" y="114" width="{w}" height="{20 + 44*len(rows)}" rx="12" fill="#fff" stroke="{LINE}" stroke-width="1.5"/>')
+        for i, (lab, val) in enumerate(rows):
+            y = 124 + 44 * i
+            out += (f'<text x="{x0+14}" y="{y+15}" font-size="11" fill="{MUTED}">{e(lab)}</text>'
+                    f'<text x="{x0+14}" y="{y+33}" font-size="13" font-weight="600" fill="{INK}">{e(val)}</text>')
+            if i < len(rows) - 1:
+                out += f'<line x1="{x0+10}" y1="{y+42}" x2="{x0+w-10}" y2="{y+42}" stroke="{LINE}"/>'
+            if i == pick:
+                out += mark(x0 + 6, y + 1, w - 12, 38)
+        if a.get("button"):
+            out += button(x0, 134 + 44 * len(rows), w, a["button"])
+        return out
     raise ValueError(kind)
 
 

@@ -18,11 +18,57 @@
     "Your iqama number"
   ],
   "steps": [
-    "Install the official GOSI app (التأمينات الاجتماعية) from the App Store or Google Play. The app also works in Bengali, Urdu, Hindi, Nepali and other languages.",
+    {
+      "text": "Install the official GOSI app (التأمينات الاجتماعية) from the App Store or Google Play. The app also works in Bengali, Urdu, Hindi, Nepali and other languages.",
+      "art": {
+        "kind": "store",
+        "app": "App Store",
+        "name": "GOSI (التأمينات)"
+      }
+    },
     "Log in with your iqama number and approve the request in the Nafath app — see [How to set up Nafath](/en/guides/setup-nafath/).",
-    "Open your employment / contributor details. You see the company that registered you, your start date and the wage it reported.",
+    {
+      "text": "Open your employment / contributor details. You see the company that registered you, your start date and the wage it reported.",
+      "art": {
+        "kind": "result",
+        "app": "GOSI",
+        "title": "My employment",
+        "rows": [
+          [
+            "Employer",
+            "Company name"
+          ],
+          [
+            "Start date",
+            "dd/mm/yyyy"
+          ],
+          [
+            "Registered wage",
+            "•••• SAR"
+          ],
+          [
+            "Status",
+            "Active"
+          ]
+        ],
+        "pick": 2
+      }
+    },
     "Compare the wage and start date with your contract in Qiwa — see [Qiwa contract](/en/guides/qiwa-contract/).",
-    "To get proof, open certificates and download the salary or employment certificate (PDF). Banks, landlords and new employers often ask for it."
+    {
+      "text": "To get proof, open certificates and download the salary or employment certificate (PDF). Banks, landlords and new employers often ask for it.",
+      "art": {
+        "kind": "menu",
+        "app": "GOSI",
+        "title": "Certificates",
+        "items": [
+          "Salary certificate",
+          "Employment history",
+          "Contribution summary"
+        ],
+        "pick": 0
+      }
+    }
   ],
   "problems": [
     {

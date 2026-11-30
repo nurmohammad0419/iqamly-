@@ -22,8 +22,43 @@
     "ফাহাস বৈধ কিনা দেখুন — দেখুন [ফাহাস অ্যাপয়েন্টমেন্টের গাইড](/bn/guides/book-fahas/) — আর গাড়ির ইন্স্যুরেন্স বৈধ কিনা।",
     "বাকি জরিমানা দিন — দেখুন [ট্রাফিক জরিমানার গাইড](/bn/guides/check-traffic-violations/)।",
     "ব্যাংক অ্যাপ দিয়ে ইস্তিমারা নবায়নের ফি দিন: SADAD → Government payments → Traffic → vehicle registration renewal।",
-    "Absher-এ লগইন করুন — দেখুন [Absher-এ লগইন করার গাইড](/bn/guides/login-absher/)। My Vehicles খুলে গাড়িটা বেছে নিন।",
-    "\"Renew Vehicle Registration\" চেপে কনফার্ম করুন। Absher নিজেই ফাহাস, ইন্স্যুরেন্স আর জরিমানা চেক করে।",
+    {
+      "text": "Absher-এ লগইন করুন — দেখুন [Absher-এ লগইন করার গাইড](/bn/guides/login-absher/)। My Vehicles খুলে গাড়িটা বেছে নিন।",
+      "art": {
+        "kind": "menu",
+        "app": "Absher",
+        "title": "My Vehicles",
+        "items": [
+          "My car 1",
+          "My car 2"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "\"Renew Vehicle Registration\" চেপে কনফার্ম করুন। Absher নিজেই ফাহাস, ইন্স্যুরেন্স আর জরিমানা চেক করে।",
+      "art": {
+        "kind": "result",
+        "app": "Absher",
+        "title": "Vehicle",
+        "rows": [
+          [
+            "Fahas",
+            "Valid"
+          ],
+          [
+            "Insurance",
+            "Valid"
+          ],
+          [
+            "Traffic fines",
+            "None"
+          ]
+        ],
+        "pick": -1,
+        "button": "Renew Vehicle Registration"
+      }
+    },
     "নতুন মেয়াদ My Vehicles-এ গাড়ির নিচে দেখাবে।"
   ],
   "problems": [

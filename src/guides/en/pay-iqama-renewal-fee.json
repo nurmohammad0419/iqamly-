@@ -14,9 +14,44 @@
   ],
   "steps": [
     "Ask your company first. In most cases the employer pays the iqama fee, not the worker.",
-    "Open your bank app and go to Payments, then SADAD or Government payments.",
-    "Choose Passports (Jawazat / الجوازات) and then iqama renewal.",
-    "Enter your iqama number. The app shows the amount due.",
+    {
+      "text": "Open your bank app and go to Payments, then SADAD or Government payments.",
+      "art": {
+        "kind": "menu",
+        "app": "Bank app",
+        "title": "Payments",
+        "items": [
+          "SADAD bills",
+          "Government payments",
+          "Transfers"
+        ],
+        "pick": 1
+      }
+    },
+    {
+      "text": "Choose Passports (Jawazat / الجوازات) and then iqama renewal.",
+      "art": {
+        "kind": "menu",
+        "app": "Bank app",
+        "title": "Government payments",
+        "items": [
+          "Passports (Jawazat)",
+          "Traffic",
+          "Civil Affairs"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "Enter your iqama number. The app shows the amount due.",
+      "art": {
+        "kind": "pay",
+        "app": "Bank app",
+        "title": "Iqama renewal",
+        "label": "Amount due",
+        "button": "Pay"
+      }
+    },
     "Check the name and amount, then confirm the payment and save the receipt.",
     "After payment, the renewal itself is completed by your employer through official systems. Check the new expiry date in Absher a few days later."
   ],

@@ -13,7 +13,26 @@
   ],
   "steps": [
     "Open the official app of your provider (for example STC, Mobily or Zain) and log in with your number.",
-    "Open bills or payments to see what you owe.",
+    {
+      "text": "Open bills or payments to see what you owe.",
+      "art": {
+        "kind": "result",
+        "app": "STC / Mobily / Zain app",
+        "title": "My bill",
+        "rows": [
+          [
+            "Number",
+            "05• ••• ••••"
+          ],
+          [
+            "Amount due",
+            "••• SAR"
+          ]
+        ],
+        "pick": -1,
+        "button": "Pay now"
+      }
+    },
     "Pay inside the app with your card, or open your bank app, go to SADAD bill payments and add your provider as a biller with your number.",
     "Confirm the amount and keep the receipt.",
     "For prepaid lines, use recharge in the same app instead of paying a bill."

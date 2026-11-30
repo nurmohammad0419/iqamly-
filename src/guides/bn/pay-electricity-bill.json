@@ -12,11 +12,49 @@
     "পেমেন্টের জন্য ব্যাংক অ্যাপ"
   ],
   "steps": [
-    "Google Play বা App Store থেকে অফিসিয়াল Saudi Electricity Company (SE) অ্যাপ নামান।",
+    {
+      "text": "Google Play বা App Store থেকে অফিসিয়াল Saudi Electricity Company (SE) অ্যাপ নামান।",
+      "art": {
+        "kind": "store",
+        "app": "App Store",
+        "name": "SE — Saudi Electricity"
+      }
+    },
     "রেজিস্টার বা লগইন করে আপনার বিদ্যুতের অ্যাকাউন্ট নম্বর যোগ করুন।",
-    "অ্যাপ এখনকার বিল আর আগের বিলগুলো দেখায়।",
+    {
+      "text": "অ্যাপ এখনকার বিল আর আগের বিলগুলো দেখায়।",
+      "art": {
+        "kind": "result",
+        "app": "SE app",
+        "title": "My bill",
+        "rows": [
+          [
+            "Account number",
+            "••••••••"
+          ],
+          [
+            "Bill amount",
+            "••• SAR"
+          ],
+          [
+            "Due date",
+            "dd/mm/yyyy"
+          ]
+        ],
+        "pick": 1
+      }
+    },
     "টাকা দিতে ব্যাংক অ্যাপ খুলে SADAD bill payments-এ যান, আর অ্যাকাউন্ট নম্বর দিয়ে Saudi Electricity Company-কে biller হিসেবে যোগ করুন।",
-    "টাকা দিয়ে রসিদ রাখুন।"
+    {
+      "text": "টাকা দিয়ে রসিদ রাখুন।",
+      "art": {
+        "kind": "pay",
+        "app": "Bank app",
+        "title": "Saudi Electricity",
+        "label": "Bill amount",
+        "button": "Pay"
+      }
+    }
   ],
   "problems": [
     {

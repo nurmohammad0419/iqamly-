@@ -16,10 +16,60 @@
   ],
   "steps": [
     "Absher-এ লগইন করুন — দেখুন [Absher-এ লগইন করার গাইড](/bn/guides/login-absher/)। ব্রাউজারে [absher.sa](https://www.absher.sa/wps/portal/individuals/) ব্যবহার করুন।",
-    "\"Appointments\" খুলুন।",
-    "অফিস বেছে নিন: Passports (জাওয়াজাত), Traffic (মুরুর), Civil Affairs বা Expatriate Affairs।",
+    {
+      "text": "\"Appointments\" খুলুন।",
+      "art": {
+        "kind": "menu",
+        "app": "Absher",
+        "title": "My services",
+        "items": [
+          "Appointments",
+          "Traffic",
+          "Passports"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "অফিস বেছে নিন: Passports (জাওয়াজাত), Traffic (মুরুর), Civil Affairs বা Expatriate Affairs।",
+      "art": {
+        "kind": "menu",
+        "app": "Absher",
+        "title": "Appointments",
+        "items": [
+          "Passports (Jawazat)",
+          "Traffic (Muroor)",
+          "Civil Affairs",
+          "Expatriate Affairs"
+        ],
+        "pick": 0
+      }
+    },
     "\"Book an appointment\" চাপুন, তারপর সার্ভিস (যেমন resident services, ফিঙ্গারপ্রিন্ট, ড্রাইভিং লাইসেন্স), আপনার অঞ্চল আর ব্রাঞ্চ বেছে নিন।",
-    "খালি থাকা তারিখ আর সময় বেছে নিয়ে কনফার্ম করুন। অ্যাপয়েন্টমেন্ট সেভ বা প্রিন্ট করে রাখুন।",
+    {
+      "text": "খালি থাকা তারিখ আর সময় বেছে নিয়ে কনফার্ম করুন। অ্যাপয়েন্টমেন্ট সেভ বা প্রিন্ট করে রাখুন।",
+      "art": {
+        "kind": "result",
+        "app": "Absher",
+        "title": "Choose a time",
+        "rows": [
+          [
+            "Branch",
+            "Your city branch"
+          ],
+          [
+            "Date",
+            "dd/mm/yyyy"
+          ],
+          [
+            "Time",
+            "09:30"
+          ]
+        ],
+        "pick": -1,
+        "button": "Confirm"
+      }
+    },
     "একই Appointments পেজ থেকে বুকিং দেখা, বদলানো বা বাতিল করা যায়।"
   ],
   "problems": [

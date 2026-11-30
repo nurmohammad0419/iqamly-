@@ -19,8 +19,35 @@
   "steps": [
     "নিরাপদ হলে প্রথমে লিখিতভাবে নিয়োগকর্তার সাথে কথা বলুন। সবকিছুর কপি রাখুন।",
     "প্রমাণ জোগাড় করুন: আপনার কন্ট্রাক্ট ([Qiwa-তে](/bn/guides/qiwa-contract/) দেখুন), বেতন দেখানো ব্যাংক স্টেটমেন্ট, চিঠি আর মেসেজ।",
-    "HRSD-র লেবার সার্ভিসে অনলাইনে কমপ্লেইন করুন (Qiwa বা [my.gov.sa](https://my.gov.sa) দিয়েও করা যায়) — Nafath দিয়ে লগইন করে কমপ্লেইন / friendly settlement সার্ভিস বেছে নিন।",
-    "আপনার তথ্য, নিয়োগকর্তা, কী পাওনা (বেতন, end-of-service, ওভারটাইম…) আর কত টাকা লিখুন। আনুমানিক হিসাবের জন্য আমাদের [end-of-service](/bn/tools/end-of-service/) আর [ওভারটাইম](/bn/tools/overtime/) ক্যালকুলেটর ব্যবহার করুন।",
+    {
+      "text": "HRSD-র লেবার সার্ভিসে অনলাইনে কমপ্লেইন করুন (Qiwa বা [my.gov.sa](https://my.gov.sa) দিয়েও করা যায়) — Nafath দিয়ে লগইন করে কমপ্লেইন / friendly settlement সার্ভিস বেছে নিন।",
+      "art": {
+        "kind": "menu",
+        "app": "HRSD / Qiwa",
+        "title": "Labor services",
+        "items": [
+          "Friendly settlement (complaint)",
+          "My contracts",
+          "Work permit"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "আপনার তথ্য, নিয়োগকর্তা, কী পাওনা (বেতন, end-of-service, ওভারটাইম…) আর কত টাকা লিখুন। আনুমানিক হিসাবের জন্য আমাদের [end-of-service](/bn/tools/end-of-service/) আর [ওভারটাইম](/bn/tools/overtime/) ক্যালকুলেটর ব্যবহার করুন।",
+      "art": {
+        "kind": "register",
+        "app": "HRSD / Qiwa",
+        "title": "Complaint",
+        "fields": [
+          "Employer (CR number)",
+          "What is owed",
+          "Amount (SAR)",
+          "Details"
+        ],
+        "button": "Submit"
+      }
+    },
     "যে তারিখ দেওয়া হবে সেদিন আপস-মীমাংসার সেশনে (অনলাইনে বা সরাসরি) যোগ দিন।",
     "মীমাংসা না হলে মামলা লেবার কোর্টে পাঠানো হয়। শুনানি Najiz প্ল্যাটফর্মে অনলাইনে হয়।",
     "সাহায্যের জন্য HRSD-র নম্বর 19911-এ ফোন করুন।"

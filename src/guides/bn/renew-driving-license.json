@@ -22,8 +22,34 @@
     "লাইসেন্স কবে শেষ হবে দেখুন — দেখুন [ড্রাইভিং লাইসেন্স দেখার গাইড](/bn/guides/check-driving-license/)। মেয়াদ ১৮০ দিনের কম থাকলে অনলাইনে নবায়ন খোলে।",
     "আগে বাকি ট্রাফিক জরিমানা দিন — দেখুন [ট্রাফিক জরিমানার গাইড](/bn/guides/check-traffic-violations/)। বাকি জরিমানা থাকলে নবায়ন আটকে যায়।",
     "অনুমোদিত মেডিকেল সেন্টারে ড্রাইভিং লাইসেন্সের মেডিকেল চেক (চোখ পরীক্ষা আর সাধারণ চেক) করান। সেন্টার ফলাফল সিস্টেমে পাঠায় — নবায়নের আগে ১–২ দিন অপেক্ষা করুন।",
-    "ব্যাংক অ্যাপ দিয়ে লাইসেন্স নবায়নের ফি দিন: SADAD → Government payments → Traffic → driving license renewal। কত বছরের জন্য তা বেছে নিন।",
-    "Absher-এ লগইন করুন — দেখুন [Absher-এ লগইন করার গাইড](/bn/guides/login-absher/)। Services → Traffic → \"Renew Driving License\"-এ গিয়ে ধাপগুলো অনুসরণ করুন।",
+    {
+      "text": "ব্যাংক অ্যাপ দিয়ে লাইসেন্স নবায়নের ফি দিন: SADAD → Government payments → Traffic → driving license renewal। কত বছরের জন্য তা বেছে নিন।",
+      "art": {
+        "kind": "menu",
+        "app": "Bank app",
+        "title": "Government payments",
+        "items": [
+          "Traffic",
+          "Passports (Jawazat)",
+          "Civil Affairs"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "Absher-এ লগইন করুন — দেখুন [Absher-এ লগইন করার গাইড](/bn/guides/login-absher/)। Services → Traffic → \"Renew Driving License\"-এ গিয়ে ধাপগুলো অনুসরণ করুন।",
+      "art": {
+        "kind": "menu",
+        "app": "Absher",
+        "title": "Traffic services",
+        "items": [
+          "Renew Driving License",
+          "Traffic Violations",
+          "My Vehicles"
+        ],
+        "pick": 0
+      }
+    },
     "হয়ে গেলে Absher-এ নতুন মেয়াদ দেখাবে আর ডিজিটাল লাইসেন্স আপডেট হবে — দেখুন [ডিজিটাল ডকুমেন্টের গাইড](/bn/guides/digital-documents/)।"
   ],
   "problems": [

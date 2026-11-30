@@ -22,8 +22,43 @@
     "Make sure Fahas is valid — see [book a Fahas appointment](/en/guides/book-fahas/) — and that the car has valid insurance.",
     "Pay any unpaid fines — see [traffic violations](/en/guides/check-traffic-violations/).",
     "Pay the istimara renewal fee through your bank app: SADAD → Government payments → Traffic → vehicle registration renewal.",
-    "Log in to Absher — see [How to log in to Absher](/en/guides/login-absher/). Open My Vehicles and choose the car.",
-    "Tap \"Renew Vehicle Registration\" and confirm. Absher checks Fahas, insurance and fines automatically.",
+    {
+      "text": "Log in to Absher — see [How to log in to Absher](/en/guides/login-absher/). Open My Vehicles and choose the car.",
+      "art": {
+        "kind": "menu",
+        "app": "Absher",
+        "title": "My Vehicles",
+        "items": [
+          "My car 1",
+          "My car 2"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "Tap \"Renew Vehicle Registration\" and confirm. Absher checks Fahas, insurance and fines automatically.",
+      "art": {
+        "kind": "result",
+        "app": "Absher",
+        "title": "Vehicle",
+        "rows": [
+          [
+            "Fahas",
+            "Valid"
+          ],
+          [
+            "Insurance",
+            "Valid"
+          ],
+          [
+            "Traffic fines",
+            "None"
+          ]
+        ],
+        "pick": -1,
+        "button": "Renew Vehicle Registration"
+      }
+    },
     "The new expiry date shows under the car in My Vehicles."
   ],
   "problems": [

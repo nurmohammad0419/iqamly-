@@ -14,9 +14,44 @@
   ],
   "steps": [
     "আগে কোম্পানিকে জিজ্ঞেস করুন। বেশিরভাগ ক্ষেত্রে ইকামার ফি নিয়োগকর্তা দেয়, শ্রমিক নয়।",
-    "ব্যাংক অ্যাপ খুলে Payments, তারপর SADAD বা Government payments-এ যান।",
-    "Passports (Jawazat / الجوازات), তারপর iqama renewal বেছে নিন।",
-    "ইকামা নম্বর দিন। অ্যাপ কত টাকা দিতে হবে দেখাবে।",
+    {
+      "text": "ব্যাংক অ্যাপ খুলে Payments, তারপর SADAD বা Government payments-এ যান।",
+      "art": {
+        "kind": "menu",
+        "app": "Bank app",
+        "title": "Payments",
+        "items": [
+          "SADAD bills",
+          "Government payments",
+          "Transfers"
+        ],
+        "pick": 1
+      }
+    },
+    {
+      "text": "Passports (Jawazat / الجوازات), তারপর iqama renewal বেছে নিন।",
+      "art": {
+        "kind": "menu",
+        "app": "Bank app",
+        "title": "Government payments",
+        "items": [
+          "Passports (Jawazat)",
+          "Traffic",
+          "Civil Affairs"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "ইকামা নম্বর দিন। অ্যাপ কত টাকা দিতে হবে দেখাবে।",
+      "art": {
+        "kind": "pay",
+        "app": "Bank app",
+        "title": "Iqama renewal",
+        "label": "Amount due",
+        "button": "Pay"
+      }
+    },
     "নাম আর টাকার অঙ্ক মিলিয়ে পেমেন্ট কনফার্ম করুন, রসিদ সেভ করুন।",
     "টাকা দেওয়ার পর নবায়নের কাজটা নিয়োগকর্তা সরকারি সিস্টেমে শেষ করে। কয়েক দিন পর Absher-এ নতুন মেয়াদ দেখে নিন।"
   ],

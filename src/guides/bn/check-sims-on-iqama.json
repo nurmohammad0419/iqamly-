@@ -19,10 +19,58 @@
   ],
   "steps": [
     "CST-র অফিসিয়াল Mutasil সাইট [mutasil.cst.gov.sa](https://mutasil.cst.gov.sa/individuals) খুলে English বেছে নিন, অথবা অফিসিয়াল CST অ্যাপ নামিয়ে Nafath দিয়ে লগইন করুন।",
-    "\"Inquire about my numbers\" (أرقامي / Arqami) খুলুন।",
-    "ইকামা নম্বর আর জন্মতারিখ দিন।",
+    {
+      "text": "\"Inquire about my numbers\" (أرقامي / Arqami) খুলুন।",
+      "art": {
+        "kind": "menu",
+        "app": "CST — Mutasil",
+        "title": "Individual services",
+        "items": [
+          "Inquire about my numbers",
+          "Number portability",
+          "Complaints"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "ইকামা নম্বর আর জন্মতারিখ দিন।",
+      "art": {
+        "kind": "register",
+        "app": "CST — Mutasil",
+        "title": "Inquire about my numbers",
+        "fields": [
+          "Iqama number",
+          "Date of birth",
+          "Mobile number (optional)"
+        ],
+        "button": "Inquire"
+      }
+    },
     "\"Do you have a mobile number?\" জিজ্ঞেস করলে: পুরো নম্বরের তালিকা দেখতে Yes বেছে আপনার একটা নম্বর লিখুন (সেই নম্বরে SMS কোড আসবে)। No বাছলে শুধু দেখাবে কোন কোম্পানির কয়টা সিম আপনার ইকামায় আছে।",
-    "\"Inquire\" চেপে SMS কোড দিন। প্রতিটা নম্বর, কোম্পানি (STC, Mobily, Zain…) আর ধরন (ভয়েস বা ডেটা) দেখবেন।",
+    {
+      "text": "\"Inquire\" চেপে SMS কোড দিন। প্রতিটা নম্বর, কোম্পানি (STC, Mobily, Zain…) আর ধরন (ভয়েস বা ডেটা) দেখবেন।",
+      "art": {
+        "kind": "result",
+        "app": "CST — Mutasil",
+        "title": "My numbers",
+        "rows": [
+          [
+            "STC · Voice",
+            "05• ••• ••••"
+          ],
+          [
+            "Mobily · Data",
+            "05• ••• ••••"
+          ],
+          [
+            "Zain · Voice",
+            "05• ••• ••••"
+          ]
+        ],
+        "pick": 1
+      }
+    },
     "কোনো নম্বর আপনার না হলে ইকামা নিয়ে ওই কোম্পানির অফিসিয়াল স্টোর বা অ্যাপে গিয়ে বাতিল করতে বলুন।"
   ],
   "problems": [

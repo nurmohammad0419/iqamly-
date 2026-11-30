@@ -22,8 +22,34 @@
     "Check when your license ends — see [How to check your driving license](/en/guides/check-driving-license/). Online renewal opens when less than 180 days are left.",
     "Pay any unpaid traffic fines first — see [traffic violations](/en/guides/check-traffic-violations/). Renewal is blocked while fines are unpaid.",
     "Do the driving-license medical check (eye test and general check) at an approved medical center. The center sends the result to the system — wait 1–2 days before renewing.",
-    "Pay the license renewal fee through your bank app: SADAD → Government payments → Traffic → driving license renewal. Choose how many years.",
-    "Log in to Absher — see [How to log in to Absher](/en/guides/login-absher/). Go to Services → Traffic → \"Renew Driving License\" and follow the steps.",
+    {
+      "text": "Pay the license renewal fee through your bank app: SADAD → Government payments → Traffic → driving license renewal. Choose how many years.",
+      "art": {
+        "kind": "menu",
+        "app": "Bank app",
+        "title": "Government payments",
+        "items": [
+          "Traffic",
+          "Passports (Jawazat)",
+          "Civil Affairs"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "Log in to Absher — see [How to log in to Absher](/en/guides/login-absher/). Go to Services → Traffic → \"Renew Driving License\" and follow the steps.",
+      "art": {
+        "kind": "menu",
+        "app": "Absher",
+        "title": "Traffic services",
+        "items": [
+          "Renew Driving License",
+          "Traffic Violations",
+          "My Vehicles"
+        ],
+        "pick": 0
+      }
+    },
     "When done, the new expiry date shows in Absher and the digital license updates — see [digital documents](/en/guides/digital-documents/)."
   ],
   "problems": [

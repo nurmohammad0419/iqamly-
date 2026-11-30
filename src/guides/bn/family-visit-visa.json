@@ -18,10 +18,55 @@
   ],
   "steps": [
     "অফিসিয়াল MOFA ভিসা প্ল্যাটফর্ম [visa.mofa.gov.sa](https://visa.mofa.gov.sa) খুলুন।",
-    "Citizens and Residents → Resident → Family Visit Visa application বেছে নিন।",
+    {
+      "text": "Citizens and Residents → Resident → Family Visit Visa application বেছে নিন।",
+      "art": {
+        "kind": "menu",
+        "app": "MOFA visa platform",
+        "title": "Citizens and Residents",
+        "items": [
+          "Family Visit Visa application",
+          "Visa inquiry",
+          "Print application"
+        ],
+        "pick": 0
+      }
+    },
     "ইকামা নম্বর দিয়ে লগইন করে Nafath অ্যাপে রিকোয়েস্ট অনুমোদন করুন — দেখুন [Nafath চালু করার গাইড](/bn/guides/setup-nafath/)।",
-    "আত্মীয়ের তথ্য পাসপোর্টে যেমন আছে ঠিক সেভাবে দিন, single বা multiple entry আর কতদিনের ভিজিট বেছে নিন, আর চাওয়া কাগজগুলো যুক্ত করুন।",
-    "জমা দিয়ে আবেদন নম্বর লিখে রাখুন। একই প্ল্যাটফর্মে অবস্থা দেখুন।",
+    {
+      "text": "আত্মীয়ের তথ্য পাসপোর্টে যেমন আছে ঠিক সেভাবে দিন, single বা multiple entry আর কতদিনের ভিজিট বেছে নিন, আর চাওয়া কাগজগুলো যুক্ত করুন।",
+      "art": {
+        "kind": "register",
+        "app": "MOFA visa platform",
+        "title": "Visitor details",
+        "fields": [
+          "Relation",
+          "Full name (as passport)",
+          "Passport number",
+          "Nationality"
+        ],
+        "button": "Next"
+      }
+    },
+    {
+      "text": "জমা দিয়ে আবেদন নম্বর লিখে রাখুন। একই প্ল্যাটফর্মে অবস্থা দেখুন।",
+      "art": {
+        "kind": "result",
+        "app": "MOFA visa platform",
+        "title": "Application",
+        "rows": [
+          [
+            "Application number",
+            "••••••••"
+          ],
+          [
+            "Status",
+            "Under review"
+          ]
+        ],
+        "pick": 1
+      }
+    },
     "অনুমোদন হলে আবেদনটা আত্মীয়কে পাঠান। তারা নিজের দেশে সৌদি দূতাবাস বা অফিসিয়াল ভিসা সেন্টারে ভিসা শেষ করবেন (ফি, ইন্স্যুরেন্স, আঙুলের ছাপ)।",
     "ভিসার \"valid until\" তারিখের আগেই আত্মীয়কে সৌদিতে ঢুকতে হবে।"
   ],

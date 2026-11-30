@@ -19,8 +19,35 @@
   "steps": [
     "First talk to your employer in writing if it is safe. Keep copies of everything.",
     "Collect evidence: your contract (check it in [Qiwa](/en/guides/qiwa-contract/)), bank statements showing salaries, letters and messages.",
-    "File the complaint online through the HRSD labor services (also available through Qiwa or [my.gov.sa](https://my.gov.sa)) — log in with Nafath and choose the complaint / friendly settlement service.",
-    "Enter your details, the employer, what is owed (salary, end-of-service, overtime…) and the amount. Use our [end-of-service](/en/tools/end-of-service/) and [overtime](/en/tools/overtime/) calculators to estimate.",
+    {
+      "text": "File the complaint online through the HRSD labor services (also available through Qiwa or [my.gov.sa](https://my.gov.sa)) — log in with Nafath and choose the complaint / friendly settlement service.",
+      "art": {
+        "kind": "menu",
+        "app": "HRSD / Qiwa",
+        "title": "Labor services",
+        "items": [
+          "Friendly settlement (complaint)",
+          "My contracts",
+          "Work permit"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "Enter your details, the employer, what is owed (salary, end-of-service, overtime…) and the amount. Use our [end-of-service](/en/tools/end-of-service/) and [overtime](/en/tools/overtime/) calculators to estimate.",
+      "art": {
+        "kind": "register",
+        "app": "HRSD / Qiwa",
+        "title": "Complaint",
+        "fields": [
+          "Employer (CR number)",
+          "What is owed",
+          "Amount (SAR)",
+          "Details"
+        ],
+        "button": "Submit"
+      }
+    },
     "Attend the friendly settlement session (online or in person) on the date you are given.",
     "If there is no agreement, the case is sent to the Labor Court. Hearings are held online through the Najiz platform.",
     "For help call the HRSD number 19911."

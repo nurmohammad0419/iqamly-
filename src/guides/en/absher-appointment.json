@@ -16,10 +16,60 @@
   ],
   "steps": [
     "Log in to Absher — see [How to log in to Absher](/en/guides/login-absher/). In a browser use [absher.sa](https://www.absher.sa/wps/portal/individuals/).",
-    "Open \"Appointments\".",
-    "Choose the office: Passports (Jawazat), Traffic (Muroor), Civil Affairs or Expatriate Affairs.",
+    {
+      "text": "Open \"Appointments\".",
+      "art": {
+        "kind": "menu",
+        "app": "Absher",
+        "title": "My services",
+        "items": [
+          "Appointments",
+          "Traffic",
+          "Passports"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "Choose the office: Passports (Jawazat), Traffic (Muroor), Civil Affairs or Expatriate Affairs.",
+      "art": {
+        "kind": "menu",
+        "app": "Absher",
+        "title": "Appointments",
+        "items": [
+          "Passports (Jawazat)",
+          "Traffic (Muroor)",
+          "Civil Affairs",
+          "Expatriate Affairs"
+        ],
+        "pick": 0
+      }
+    },
     "Choose \"Book an appointment\", then the service (for example resident services, fingerprint, driving license), your region and the branch.",
-    "Pick an open date and time and confirm. Save or print the appointment.",
+    {
+      "text": "Pick an open date and time and confirm. Save or print the appointment.",
+      "art": {
+        "kind": "result",
+        "app": "Absher",
+        "title": "Choose a time",
+        "rows": [
+          [
+            "Branch",
+            "Your city branch"
+          ],
+          [
+            "Date",
+            "dd/mm/yyyy"
+          ],
+          [
+            "Time",
+            "09:30"
+          ]
+        ],
+        "pick": -1,
+        "button": "Confirm"
+      }
+    },
     "From the same Appointments page you can view, change or cancel your booking."
   ],
   "problems": [

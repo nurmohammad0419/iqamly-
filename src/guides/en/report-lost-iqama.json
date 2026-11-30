@@ -19,7 +19,16 @@
   "steps": [
     "Search everywhere first. If it was stolen, report it to the police as soon as possible.",
     "Tell your employer at once. For workers, the employer reports the loss online in the Muqeem portal (Jawazat services → report loss of resident ID). For family members, the head of the family reports it in Absher.",
-    "Pay the lost-iqama fine through SADAD when it appears (reported: SAR 1,000 for the first loss, more for a second or third). If the card has one year or less left, a renewal fee may also be needed.",
+    {
+      "text": "Pay the lost-iqama fine through SADAD when it appears (reported: SAR 1,000 for the first loss, more for a second or third). If the card has one year or less left, a renewal fee may also be needed.",
+      "art": {
+        "kind": "pay",
+        "app": "Bank app",
+        "title": "Lost iqama fine",
+        "label": "Amount due",
+        "button": "Pay"
+      }
+    },
     "Book a Jawazat appointment if your employer tells you to — see [Absher appointments](/en/guides/absher-appointment/) — and collect the new card.",
     "Until you get the new card, you can show your digital iqama in Absher — see [digital documents](/en/guides/digital-documents/)."
   ],

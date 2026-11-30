@@ -19,10 +19,58 @@
   ],
   "steps": [
     "Open the official CST Mutasil site [mutasil.cst.gov.sa](https://mutasil.cst.gov.sa/individuals) and choose English, or install the official CST app and log in with Nafath.",
-    "Open \"Inquire about my numbers\" (أرقامي / Arqami).",
-    "Enter your iqama number and your date of birth.",
+    {
+      "text": "Open \"Inquire about my numbers\" (أرقامي / Arqami).",
+      "art": {
+        "kind": "menu",
+        "app": "CST — Mutasil",
+        "title": "Individual services",
+        "items": [
+          "Inquire about my numbers",
+          "Number portability",
+          "Complaints"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "Enter your iqama number and your date of birth.",
+      "art": {
+        "kind": "register",
+        "app": "CST — Mutasil",
+        "title": "Inquire about my numbers",
+        "fields": [
+          "Iqama number",
+          "Date of birth",
+          "Mobile number (optional)"
+        ],
+        "button": "Inquire"
+      }
+    },
     "If asked \"Do you have a mobile number?\": choose Yes and type one of your numbers to see the full list of numbers (an SMS code comes to that number). Choose No to see only how many SIMs each company has on your iqama.",
-    "Tap \"Inquire\" and enter the SMS code. You see each number, its company (STC, Mobily, Zain…) and type (voice or data).",
+    {
+      "text": "Tap \"Inquire\" and enter the SMS code. You see each number, its company (STC, Mobily, Zain…) and type (voice or data).",
+      "art": {
+        "kind": "result",
+        "app": "CST — Mutasil",
+        "title": "My numbers",
+        "rows": [
+          [
+            "STC · Voice",
+            "05• ••• ••••"
+          ],
+          [
+            "Mobily · Data",
+            "05• ••• ••••"
+          ],
+          [
+            "Zain · Voice",
+            "05• ••• ••••"
+          ]
+        ],
+        "pick": 1
+      }
+    },
     "If a number is not yours, go to that company's official store or app with your iqama and ask them to cancel it."
   ],
   "problems": [
