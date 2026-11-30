@@ -1,0 +1,43 @@
+{
+  "slug": "check-sims-on-iqama",
+  "order": 15,
+  "icon": "📶",
+  "channels": [
+    "web",
+    "app"
+  ],
+  "verified": false,
+  "last_checked": "2026-11-30",
+  "title": "How to check which SIM numbers are on your iqama",
+  "summary": "See every mobile number and data SIM registered to your iqama with the official CST \"My Numbers\" service — free. If you see a number you don't know, cancel it fast.",
+  "where": "CST Mutasil website or CST app",
+  "time": 3,
+  "fee": "Free",
+  "needs": [
+    "Your iqama number and date of birth",
+    "One of your mobile numbers (to see the full numbers) — or Nafath for the CST app"
+  ],
+  "steps": [
+    "Open the official CST Mutasil site [mutasil.cst.gov.sa](https://mutasil.cst.gov.sa/individuals) and choose English, or install the official CST app and log in with Nafath.",
+    "Open \"Inquire about my numbers\" (أرقامي / Arqami).",
+    "Enter your iqama number and your date of birth.",
+    "If asked \"Do you have a mobile number?\": choose Yes and type one of your numbers to see the full list of numbers (an SMS code comes to that number). Choose No to see only how many SIMs each company has on your iqama.",
+    "Tap \"Inquire\" and enter the SMS code. You see each number, its company (STC, Mobily, Zain…) and type (voice or data).",
+    "If a number is not yours, go to that company's official store or app with your iqama and ask them to cancel it."
+  ],
+  "problems": [
+    {
+      "q": "Why is this important?",
+      "a": "Every number on your iqama is your legal responsibility. Scammers sometimes register SIMs on other people's iqamas and use them for fraud."
+    },
+    {
+      "q": "My company's numbers are not shown",
+      "a": "Numbers registered to a company (CR) do not show in your personal list — ask your employer."
+    },
+    {
+      "q": "Is there a fee?",
+      "a": "No. CST lists the service as free and the result comes immediately."
+    }
+  ],
+  "source": "https://www.cst.gov.sa/en/services/nquire-about-my-numbers"
+}

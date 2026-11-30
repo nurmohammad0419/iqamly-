@@ -1,0 +1,42 @@
+{
+  "slug": "check-gosi",
+  "order": 25,
+  "icon": "🏢",
+  "channels": [
+    "web",
+    "app"
+  ],
+  "verified": false,
+  "last_checked": "2026-11-30",
+  "title": "How to check your GOSI record (employer and registered salary)",
+  "summary": "See in the official GOSI app which company registered you, since when, and what salary it reported — useful for transfers, disputes and end-of-service.",
+  "where": "GOSI app (Taminaty) or gosi.gov.sa",
+  "time": 5,
+  "fee": "Free",
+  "needs": [
+    "Nafath app set up (see: How to set up Nafath)",
+    "Your iqama number"
+  ],
+  "steps": [
+    "Install the official GOSI app (التأمينات الاجتماعية) from the App Store or Google Play. The app also works in Bengali, Urdu, Hindi, Nepali and other languages.",
+    "Log in with your iqama number and approve the request in the Nafath app — see [How to set up Nafath](/en/guides/setup-nafath/).",
+    "Open your employment / contributor details. You see the company that registered you, your start date and the wage it reported.",
+    "Compare the wage and start date with your contract in Qiwa — see [Qiwa contract](/en/guides/qiwa-contract/).",
+    "To get proof, open certificates and download the salary or employment certificate (PDF). Banks, landlords and new employers often ask for it."
+  ],
+  "problems": [
+    {
+      "q": "Do I pay GOSI from my salary?",
+      "a": "For expat workers the employer pays the occupational hazards contribution (about 2%). Nothing should be cut from your salary for GOSI."
+    },
+    {
+      "q": "The salary or start date is wrong",
+      "a": "Ask your company to correct it in GOSI. It can matter in labor disputes and end-of-service. If they refuse, see [How to file a labor complaint](/en/guides/labor-complaint/)."
+    },
+    {
+      "q": "I am not registered at all",
+      "a": "Your employer must register you. Ask them, and keep proof of your work (contract, salary transfers)."
+    }
+  ],
+  "source": "https://www.gosi.gov.sa"
+}
