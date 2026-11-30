@@ -37,6 +37,20 @@
     });
   }
 
+  // Enter in search opens the first result
+  if (box && list) {
+    box.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { var a = list.querySelector("a"); if (a) { ev.preventDefault(); location.href = a.href; } }
+    });
+  }
+
+  // Back-to-top button
+  var up = document.querySelector(".totop");
+  if (up) {
+    window.addEventListener("scroll", function () { up.classList.toggle("show", window.scrollY > 600); }, { passive: true });
+    up.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  }
+
   // "Did this guide help you?" — thanks the reader (no data is sent anywhere yet)
   document.querySelectorAll("[data-helpful]").forEach(function (b) {
     b.addEventListener("click", function () {

@@ -102,5 +102,15 @@
   "about_p3": "Iqamly is independent and is not connected to any government agency.",
   "privacy_p1": "Iqamly does not ask for, collect or store your iqama number, passport, passwords or any personal documents.",
   "privacy_p2": "The calculators work only inside your browser. The numbers you type are not sent to us.",
-  "privacy_p3": "We may use privacy-friendly visit statistics (how many people read each guide) to improve the site."
+  "privacy_p3": "We may use privacy-friendly visit statistics (how many people read each guide) to improve the site.",
+  "nav_home": "Home",
+  "with_photos": "Real screenshots",
+  "being_checked": "Being checked",
+  "popular_now": "Most needed",
+  "cat_start": "New in Saudi? Start here",
+  "cat_absher": "Iqama, passport & documents",
+  "cat_work": "Work, salary & your rights",
+  "cat_vehicle": "Car, driving & traffic",
+  "cat_bd": "Bangladesh passport & embassy",
+  "cat_life": "Family, bills & payments"
 }

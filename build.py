@@ -77,6 +77,13 @@ def layout(t, lang, title, body, path, active="", desc=""):
 <main>
 {body}
 </main>
+<nav class="tabbar" aria-label="menu">
+<a href="/{lang}/" class="{"on" if active == "" and path == "" else ""}"><span>🏠</span>{e(t['nav_home'])}</a>
+<a href="/{lang}/guides/" class="{"on" if active == "guides" else ""}"><span>📘</span>{e(t['nav_guides'])}</a>
+<a href="/{lang}/tools/" class="{"on" if active == "tools" else ""}"><span>🧮</span>{e(t['nav_tools'])}</a>
+<a href="/{lang}/news/" class="{"on" if active == "news" else ""}"><span>📰</span>{e(t['nav_news'])}</a>
+</nav>
+<button class="totop" type="button" aria-label="top">↑</button>
 <footer><div class="wrap">
 <strong>{e(t['site_name'])}</strong> — {e(t['tagline'])}
 <p>{e(t['footer_disclaimer'])}</p>
@@ -100,9 +107,43 @@ def rich(text):
     return re.sub(r"\[([^\]]+)\]\(((?:/|https://)[^)\s]*)\)", link, e(text))
 
 
-def card(g, lang):
+CATS = [
+    ("start", "🚀", ["get-sim-card", "open-absher-account", "setup-nafath", "login-absher", "national-address", "check-sims-on-iqama"]),
+    ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "check-exit-reentry-visa", "digital-documents",
+                     "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "pay-iqama-renewal-fee"]),
+    ("work", "💼", ["check-huroob", "qiwa-contract", "check-gosi", "labor-complaint"]),
+    ("vehicle", "🚗", ["check-driving-license", "renew-driving-license", "check-traffic-violations", "vehicle-ownership", "book-fahas", "renew-istimara"]),
+    ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment"]),
+    ("life", "🏠", ["family-visit-visa", "pay-electricity-bill", "pay-mobile-internet-bill"]),
+]
+POPULAR = ["check-huroob", "check-iqama-expiry", "check-traffic-violations", "bangladesh-epassport-apply", "check-exit-reentry-visa", "check-sims-on-iqama"]
+
+
+def card(g, lang, t=None):
+    meta = ""
+    if t:
+        ok = (f'<span class="ok">✓ {e(t["with_photos"])}</span>' if g.get("verified")
+              else f'<span class="wip">{e(t["being_checked"])}</span>')
+        meta = f'<span class="meta2">⏱ {g["time"]} {e(t["minutes"])} · {ok}</span>'
     return (f'<a class="card" href="/{lang}/guides/{g["slug"]}/"><span class="ic">{g["icon"]}</span>'
-            f'<h3>{e(g["title"])}</h3><p>{e(g["summary"])}</p></a>')
+            f'<span class="cbody"><h3>{e(g["title"])}</h3><p>{e(g["summary"])}</p>{meta}</span></a>')
+
+
+def cat_sections(guides, t, lang):
+    by = {g["slug"]: g for g in guides}
+    used, chips, secs = set(), [], []
+    for key, ic, slugs in CATS:
+        gs = [by[x] for x in slugs if x in by]
+        used.update(x["slug"] for x in gs)
+        if not gs:
+            continue
+        chips.append(f'<a href="#c-{key}">{ic} {e(t["cat_" + key])}</a>')
+        secs.append(f'<section id="c-{key}" class="cat"><h2><span class="cic">{ic}</span>{e(t["cat_" + key])}'
+                    f'<small>{len(gs)}</small></h2><div class="grid">{"".join(card(x, lang, t) for x in gs)}</div></section>')
+    rest = [g for g in guides if g["slug"] not in used]
+    if rest:
+        secs.append(f'<section class="cat"><h2>{e(t["guides_title"])}</h2><div class="grid">{"".join(card(x, lang, t) for x in rest)}</div></section>')
+    return f'<div class="chips">{"".join(chips)}</div>' + "".join(secs)
 
 
 TOOLS = [("end-of-service", "🧮", "tool_eos_title", "tool_eos_desc"),
@@ -134,26 +175,28 @@ def build_lang(lang):
           "url": f"/{lang}/guides/{g['slug']}/"} for g in guides], ensure_ascii=False))
 
     # home
+    by = {g["slug"]: g for g in guides}
+    pop = "".join(f'<a href="/{lang}/guides/{x}/">{by[x]["icon"]} {e(by[x]["title"])}</a>' for x in POPULAR if x in by)
     body = f"""
 <div class="hero"><div class="wrap">
+<p class="kicker">🇸🇦 {e(t['tagline'])}</p>
 <h1>{e(t['hero_title'])}</h1>
 <p>{e(t['hero_text'])}</p>
 <div class="search"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" aria-label="{e(t['search_placeholder'])}"><ul id="results" class="results"></ul></div>
+<p class="poptitle">{e(t['popular_now'])}</p><div class="pop">{pop}</div>
 </div></div>
 <div class="wrap">
 <div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
-<section><h2>{e(t['popular_title'])}</h2><div class="grid">{''.join(card(g, lang) for g in guides)}</div>
-<a class="more" href="/{lang}/guides/">{e(t['all_guides'])} →</a></section>
-<section><h2>{e(t['tools_title'])}</h2><div class="grid">{tool_cards(t, lang)}</div></section>
-<section><h2>{e(t['news_title'])}</h2><p class="note">{e(t['news_soon'])}</p></section>
-<section><h2>{e(t['languages_title'])}</h2><p>{e(t['languages_text'])}</p>{lang_chips(lang)}</section>
+{cat_sections(guides, t, lang)}
+<section><h2><span class="cic">🧮</span>{e(t['tools_title'])}</h2><div class="grid">{tool_cards(t, lang)}</div></section>
+<section><h2><span class="cic">🌐</span>{e(t['languages_title'])}</h2><p>{e(t['languages_text'])}</p>{lang_chips(lang)}</section>
 </div>"""
     write(base / "index.html", layout(t, lang, t["site_name"], body, ""))
     pages.append("")
 
     # guides list
     body = f"""<div class="wrap"><div class="page"><h1>{e(t['guides_title'])}</h1><p class="lead">{e(t['guides_intro'])}</p>
-<div class="grid">{''.join(card(g, lang) for g in guides)}</div></div></div>"""
+{cat_sections(guides, t, lang)}</div></div>"""
     write(base / "guides" / "index.html", layout(t, lang, t["guides_title"], body, "guides/", "guides"))
     pages.append("guides/")
 
@@ -180,10 +223,11 @@ def build_lang(lang):
         draft = "" if g.get("verified") else f'<p class="draft">{e(t["draft_note"])}</p>'
         checked = f' · {e(t["last_checked"])}: {e(g["last_checked"])}' if g.get("last_checked") else ""
         wa = "https://wa.me/?text=" + html.escape(g["title"] + " — " + url).replace(" ", "%20")
-        body = f"""<div class="wrap"><article class="page">
+        nsteps = len(g["steps"]) + len(g.get("web_steps") or [])
+        body = f"""<div class="wrap"><nav class="crumb"><a href="/{lang}/">{e(t['nav_home'])}</a> › <a href="/{lang}/guides/">{e(t['nav_guides'])}</a></nav><article class="page guide">
 <h1>{g['icon']} {e(g['title'])}</h1>
 <p class="lead">{e(g['summary'])}</p>
-<ul class="facts"><li><b>{e(t['where'])}</b>{e(g['where'])}</li><li><b>{e(t['time'])}</b>{g['time']} {e(t['minutes'])}</li><li><b>{e(t['fee'])}</b>{e(g['fee'])}</li></ul>
+<ul class="facts"><li><b>{e(t['where'])}</b>{e(g['where'])}</li><li><b>{e(t['time'])}</b>{g['time']} {e(t['minutes'])}</li><li><b>{e(t['fee'])}</b>{e(g['fee'])}</li><li><b>{e(t['steps'])}</b>{nsteps}</li></ul>
 {badges}{draft}
 <h2>{e(t['you_need'])}</h2><ul>{needs}</ul>
 <h2>{e(t['steps'])}</h2><ol class="steps">{steps}</ol>{web_html}
