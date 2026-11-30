@@ -6,20 +6,22 @@
   "summary": "Every car needs a valid periodic inspection (Fahas / MVPI). Booking online is required before you go to the station.",
   "where": "SASO inspection website or the Vehicles Safety app",
   "time": 10,
-  "fee": "Booking is free; inspection about SAR 115 for a private car, paid at the station",
+  "fee": "About SAR 115 for a private car (the booking shows the exact amount)",
   "channels": [
     "web"
   ],
   "needs": [
-    "Your car's plate number and istimara details",
+    "The car owner's iqama/ID number (or the company's number if a company or bank owns the car)",
+    "The vehicle's Sequence Number (الرقم التسلسلي)",
     "A mobile number for the SMS code"
   ],
   "steps": [
-    "Open the official booking site [vi.vsafety.sa](https://vi.vsafety.sa/en) (it may move you to the new SASO platform) or the \"Vehicles Safety\" app.",
-    "Tap \"Book Appointment\". Enter your name and mobile number and type the SMS code.",
-    "Enter your car details exactly as on the istimara: plate number, registration type (private) and inspection type (periodic inspection).",
-    "Choose your region, the inspection station, a date and a time, then confirm.",
-    "Save a screenshot of the booking. Go on time with your car and istimara; you pay at the station.",
+    "Open the official booking site [vi.vsafety.sa](https://vi.vsafety.sa/en) (it may move you to the new SASO platform) or the \"Vehicles Safety\" app, and tap \"Book Appointment\".",
+    "Enter your name and mobile number and type the SMS code.",
+    "Choose the owner type: Individuals, or Companies if a company or bank owns the car. Enter the OWNER's ID number — not yours if the car is in someone else's name.",
+    "Enter the vehicle's Sequence Number (الرقم التسلسلي). You find it printed on the istimara card, in Absher → My Vehicles → open the car, or in Tawakkalna under digital documents. Tap \"Vehicle Query\".",
+    "Choose the inspection station, date and time, then pay and confirm.",
+    "Save a screenshot of the booking. Go on time with your car and istimara.",
     "If the car fails, fix the problems and go back for re-inspection within the time the station gives you (a lower re-inspection fee applies)."
   ],
   "problems": [
@@ -32,8 +34,12 @@
       "a": "Without a valid Fahas you cannot renew the istimara or sell the car through Absher, and you can be fined."
     },
     {
+      "q": "Vehicle Query finds nothing",
+      "a": "Check that you entered the owner's ID (not the driver's) and the correct sequence number, and that you chose Companies if the car belongs to a company."
+    },
+    {
       "q": "Can someone else take my car?",
-      "a": "Yes. While booking you can add another person to bring the car."
+      "a": "Yes. Anyone can take the car to the appointment with the istimara."
     }
   ],
   "source": "https://vi.vsafety.sa/en",
