@@ -1,0 +1,82 @@
+{
+  "slug": "book-fahas",
+  "order": 19,
+  "icon": "🔧",
+  "title": "ফাহাস (গাড়ি পরীক্ষা)-এর অ্যাপয়েন্টমেন্ট কীভাবে নেবেন",
+  "summary": "প্রতিটা গাড়ির বৈধ পিরিয়ডিক ইন্সপেকশন (ফাহাস / MVPI) লাগে। স্টেশনে যাওয়ার আগে অনলাইনে বুকিং করা বাধ্যতামূলক।",
+  "where": "pti.saso.gov.sa (Vehicles Safety Center)",
+  "time": 10,
+  "fee": "প্রাইভেট গাড়িতে প্রায় SAR 115 — \"Review and pay\"-এ অনলাইনে বা স্টেশনে দেওয়া যায়",
+  "channels": [
+    "web"
+  ],
+  "needs": [
+    "আপনার ইকামা নম্বর আর আপনার নামে রেজিস্টার করা মোবাইল নম্বর (বা Nafath)",
+    "গাড়ির মালিকের ইকামা/আইডি নম্বর (কোম্পানি বা ব্যাংকের মালিকানায় থাকলে কোম্পানির নম্বর)",
+    "গাড়ির Sequence Number (الرقم التسلسلي)"
+  ],
+  "steps": [
+    {
+      "text": "অফিসিয়াল প্ল্যাটফর্ম [pti.saso.gov.sa](https://pti.saso.gov.sa) খুলুন (পুরোনো vi.vsafety.sa-ও এটাই খোলে) আর \"Book Appointment\" চাপুন।",
+      "img": "book-fahas/home.webp"
+    },
+    {
+      "text": "শুধু প্রথমবার: অ্যাকাউন্ট খুলুন (নাম, ইকামা নম্বর, মোবাইল, পাসওয়ার্ড) আর \"Create A New Account\" চাপুন। Nafath থাকলে এটা না করে Nafath দিয়ে লগইন করতে পারেন — দেখুন [Nafath চালু করার গাইড](/bn/guides/setup-nafath/)।",
+      "img": "book-fahas/register.webp"
+    },
+    {
+      "text": "লগইন করতে \"Login — For individuals and vehicle owners\" বেছে নিন।",
+      "img": "book-fahas/login.webp"
+    },
+    {
+      "text": "মোবাইলে SMS-এ আসা ৪ সংখ্যার কোড দিন (৩ মিনিট বৈধ) আর \"Verify Code\" চাপুন।",
+      "img": "book-fahas/verify.webp"
+    },
+    {
+      "text": "Appointments Management পেজে আসবেন। \"Book A New Appointment\" চাপুন।",
+      "img": "book-fahas/appointments.webp"
+    },
+    {
+      "text": "ধাপ ১ \"Choose vehicle\": আপনার গাড়ি \"My Added Vehicles\"-এ না থাকলে \"Reservation For Another Vehicle\" চাপুন।",
+      "img": "book-fahas/choose.webp"
+    },
+    {
+      "text": "\"Inquiry method\"-এ \"Vehicle Registration Inquiry\" বেছে নিন (সৌদি ইস্তিমারাওয়ালা গাড়ির জন্য)।",
+      "img": "book-fahas/inquiry.webp"
+    },
+    {
+      "text": "ইস্তিমারায় যেমন আছে ঠিক সেভাবে মালিকের ধরন বেছে নিন — Individuals, অথবা গাড়ি কোম্পানি বা ব্যাংকের নামে হলে Companies। মালিকের আইডি নম্বর দিন (গাড়ি অন্যের নামে হলে নিজেরটা নয়) আর গাড়ির Sequence Number দিয়ে \"Vehicle Query\" চাপুন। Sequence Number ইস্তিমারা কার্ডে ছাপা থাকে, আর Absher → My Vehicles → গাড়ি খুললেও দেখা যায়।",
+      "img": "book-fahas/query.webp"
+    },
+    {
+      "text": "ধাপ ২ \"Booking data\": অঞ্চল, ইন্সপেকশন স্টেশন, তারিখ আর সময় বেছে নিন। ধাপ ৩ \"Review and pay\": সব মিলিয়ে টাকা দিন। ধাপ ৪ \"Complete booking\": রেফারেন্স নম্বর, QR কোড, স্টেশন, তারিখ, সময় আর প্লেটসহ একটা কনফার্মেশন পাবেন (PDF হিসেবেও)। সেভ করে রাখুন আর স্টেশনে দেখান।",
+      "img": "book-fahas/confirmation.webp"
+    },
+    {
+      "text": "সময়মতো গাড়ি নিয়ে যান। পরীক্ষার পর ফলাফল (Pass বা Fail) \"Previous Appointments\"-এ দেখাবে। অনলাইনে টাকা না দিলে \"Unpaid\" দেখায়, তখন স্টেশনে টাকা দেবেন।",
+      "img": "book-fahas/previous.webp"
+    },
+    "গাড়ি ফেল করলে সমস্যাগুলো ঠিক করে স্টেশনের দেওয়া সময়ের মধ্যে আবার পরীক্ষার বুকিং করুন (আবার পরীক্ষার ফি কম)।"
+  ],
+  "problems": [
+    {
+      "q": "বুকিং ছাড়া কি যাওয়া যায়?",
+      "a": "না — সব গাড়ির জন্য অনলাইন অ্যাপয়েন্টমেন্ট বাধ্যতামূলক।"
+    },
+    {
+      "q": "ফাহাস কেন লাগে?",
+      "a": "বৈধ ফাহাস ছাড়া ইস্তিমারা নবায়ন বা Absher দিয়ে গাড়ি বিক্রি করা যায় না, আর জরিমানাও হতে পারে।"
+    },
+    {
+      "q": "Vehicle Query কিছু খুঁজে পাচ্ছে না",
+      "a": "দেখুন মালিকের আইডি দিয়েছেন কিনা (চালকের নয়), Sequence Number ঠিক আছে কিনা, আর গাড়ি কোম্পানির হলে Companies বেছেছেন কিনা।"
+    },
+    {
+      "q": "অন্য কেউ কি আমার গাড়ি নিয়ে যেতে পারে?",
+      "a": "হ্যাঁ। ইস্তিমারাসহ যে কেউ গাড়ি নিয়ে অ্যাপয়েন্টমেন্টে যেতে পারে।"
+    }
+  ],
+  "source": "https://vi.vsafety.sa/en",
+  "verified": true,
+  "last_checked": "2026-11-30"
+}

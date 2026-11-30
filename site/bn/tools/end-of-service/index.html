@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>চাকরি শেষের পাওনা (End of service) ক্যালকুলেটর | Iqamly</title>
+<meta name="description" content="চাকরি শেষ হলে কত টাকা end-of-service (গ্র্যাচুইটি) পেতে পারেন তার হিসাব।">
+<link rel="canonical" href="https://iqamly.com/bn/tools/end-of-service/">
+<link rel="alternate" hreflang="en" href="https://iqamly.com/en/tools/end-of-service/"><link rel="alternate" hreflang="bn" href="https://iqamly.com/bn/tools/end-of-service/">
+<meta property="og:title" content="চাকরি শেষের পাওনা (End of service) ক্যালকুলেটর | Iqamly">
+<meta property="og:description" content="চাকরি শেষ হলে কত টাকা end-of-service (গ্র্যাচুইটি) পেতে পারেন তার হিসাব।">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/bn/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<nav class="nav"><a href="/bn/guides/" class="">গাইড</a><a href="/bn/tools/" class="on">টুল</a><a href="/bn/news/" class="">খবর</a><a href="/bn/about/" class="">আমাদের কথা</a><a class="langsw" href="/en/tools/end-of-service/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main>
+<div class="wrap"><div class="page">
+<h1>🧮 চাকরি শেষের পাওনা (End of service) ক্যালকুলেটর</h1><p class="lead">আপনার শেষ মাসিক বেতন আর কাজের তারিখ দিন। হিসাবটা সৌদি শ্রম আইনের ৮৪ ও ৮৫ ধারা অনুযায়ী। সব হিসাব আপনার ফোনেই হয় — কিছুই কোথাও পাঠানো হয় না।</p>
+<form class="form" id="eos">
+<label>শেষ মাসিক বেতন (SAR)<input id="wage" type="number" min="0" step="1" inputmode="decimal" required><small>কন্ট্রাক্ট অনুযায়ী আপনার শেষ পুরো বেতন দিন। নিশ্চিত না হলে বেসিক + হাউজিং ভাতা যোগ করুন।</small></label>
+<label>কাজের প্রথম দিন<input id="start" type="date" required></label>
+<label>কাজের শেষ দিন<input id="end" type="date" required></label>
+<label>চাকরি কীভাবে শেষ হলো?<select id="reason"><option value="end">কন্ট্রাক্ট শেষ হয়েছে বা কোম্পানি শেষ করেছে</option><option value="resign">আমি রিজাইন করেছি</option></select></label>
+<button class="btn btn-main" type="submit">হিসাব করুন</button>
+</form>
+<div class="result" id="out"></div>
+<p class="meta">নিয়ম: প্রথম ৫ বছরের প্রতি বছরে অর্ধেক মাসের বেতন, তারপর প্রতি বছরে পুরো এক মাসের বেতন। বছরের অংশও হিসাবে ধরা হয়।</p>
+<p class="draft">এটা একটা আনুমানিক হিসাব। কন্ট্রাক্টের ধরন, বিশেষ পরিস্থিতি বা ৮০ ধারায় বরখাস্ত হলে অঙ্ক বদলাতে পারে। কিছুতে সই করার আগে HRSD-র সরকারি ক্যালকুলেটর বা লেবার অফিসে মিলিয়ে নিন। <a href="https://www.hrsd.gov.sa" target="_blank" rel="noopener">hrsd.gov.sa</a></p>
+</div></div>
+<script>
+(function(){
+var T={"eos_intro": "আপনার শেষ মাসিক বেতন আর কাজের তারিখ দিন। হিসাবটা সৌদি শ্রম আইনের ৮৪ ও ৮৫ ধারা অনুযায়ী। সব হিসাব আপনার ফোনেই হয় — কিছুই কোথাও পাঠানো হয় না।", "eos_wage": "শেষ মাসিক বেতন (SAR)", "eos_wage_help": "কন্ট্রাক্ট অনুযায়ী আপনার শেষ পুরো বেতন দিন। নিশ্চিত না হলে বেসিক + হাউজিং ভাতা যোগ করুন।", "eos_start": "কাজের প্রথম দিন", "eos_end": "কাজের শেষ দিন", "eos_reason": "চাকরি কীভাবে শেষ হলো?", "eos_r_end": "কন্ট্রাক্ট শেষ হয়েছে বা কোম্পানি শেষ করেছে", "eos_r_resign": "আমি রিজাইন করেছি", "eos_calc": "হিসাব করুন", "eos_result": "আনুমানিক end-of-service পাওনা", "eos_service": "চাকরির সময়", "eos_years": "বছর", "eos_full": "রিজাইনের কারণে কমানোর আগে পুরো পাওনা", "eos_zero_resign": "২ বছরের কম চাকরি করে রিজাইন করলে end-of-service পাওনা নেই।", "eos_third": "২–৫ বছর পরে রিজাইন: পুরো পাওনার এক-তৃতীয়াংশ।", "eos_two_third": "৫–১০ বছর পরে রিজাইন: পুরো পাওনার দুই-তৃতীয়াংশ।", "eos_full_resign": "১০ বছর বা তার বেশি পরে রিজাইন: পুরো পাওনা।", "eos_rule": "নিয়ম: প্রথম ৫ বছরের প্রতি বছরে অর্ধেক মাসের বেতন, তারপর প্রতি বছরে পুরো এক মাসের বেতন। বছরের অংশও হিসাবে ধরা হয়।", "eos_warn": "এটা একটা আনুমানিক হিসাব। কন্ট্রাক্টের ধরন, বিশেষ পরিস্থিতি বা ৮০ ধারায় বরখাস্ত হলে অঙ্ক বদলাতে পারে। কিছুতে সই করার আগে HRSD-র সরকারি ক্যালকুলেটর বা লেবার অফিসে মিলিয়ে নিন।", "eos_invalid": "বেতন আর সঠিক তারিখ দিন (শেষ দিন প্রথম দিনের পরে হতে হবে)।"};
+var f=document.getElementById('eos'),out=document.getElementById('out');
+f.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var w=parseFloat(document.getElementById('wage').value),
+      s=new Date(document.getElementById('start').value),
+      d=new Date(document.getElementById('end').value),
+      r=document.getElementById('reason').value;
+  out.style.display='block';
+  if(!(w>0)||isNaN(s)||isNaN(d)||d<=s){out.textContent=T.eos_invalid;return;}
+  var years=(d-s)/86400000/365;
+  var full=w*(0.5*Math.min(years,5)+Math.max(years-5,0));
+  var pay=full,why='';
+  if(r==='resign'){
+    if(years<2){pay=0;why=T.eos_zero_resign;}
+    else if(years<5){pay=full/3;why=T.eos_third;}
+    else if(years<10){pay=full*2/3;why=T.eos_two_third;}
+    else {why=T.eos_full_resign;}
+  }
+  var fmt=function(n){return Math.round(n).toLocaleString('en-US')+' SAR';};
+  out.innerHTML='<div>'+T.eos_result+'</div><div class="big">'+fmt(pay)+'</div>'+
+    '<div>'+T.eos_service+': '+years.toFixed(2)+' '+T.eos_years+'</div>'+
+    (r==='resign'?'<div>'+T.eos_full+': '+fmt(full)+'</div><div>'+why+'</div>':'');
+});
+})();
+</script>
+</main>
+<footer><div class="wrap">
+<strong>Iqamly</strong> — ইকামা সাহায্য আর সৌদি গাইড, আপনার ভাষায়
+<p>Iqamly একটা স্বাধীন গাইড। এটা কোনো সরকারি সংস্থার অংশ নয়। তথ্যগুলো শুধু সাহায্যের জন্য — শেষ কথা সবসময় সরকারি ওয়েবসাইট বা অ্যাপের।</p>
+<div class="row"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/privacy/">গোপনীয়তা</a></div>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

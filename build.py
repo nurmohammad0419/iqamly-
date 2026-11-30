@@ -23,7 +23,7 @@ ROOT = Path(__file__).parent
 SRC = ROOT / "src"
 OUT = ROOT / "site"
 DOMAIN = "https://iqamly.com"
-LANGS = ["en"]  # add "bn", "ur", "hi", "ne", "tl" ... when translated
+LANGS = ["en", "bn"]  # add "bn", "ur", "hi", "ne", "tl" ... when translated
 LANG_LABELS = {"en": "English", "bn": "বাংলা", "hi": "हिन्दी", "ur": "اردو",
                "ne": "नेपाली", "tl": "Tagalog", "ml": "മലയാളം", "id": "Indonesia", "ar": "العربية"}
 
@@ -48,6 +48,9 @@ def layout(t, lang, title, body, path, active="", desc=""):
     alternates = "".join(
         f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{l}/{path}">' for l in LANGS
     )
+    sw_path = "" if path == "404" else path
+    switch = "".join(f'<a class="langsw" href="/{l}/{sw_path}" hreflang="{l}" lang="{l}">{LANG_LABELS[l]}</a>'
+                     for l in LANGS if l != lang)
     full_title = title if title == t["site_name"] else f"{title} | {t['site_name']}"
     return f"""<!doctype html>
 <html lang="{lang}" dir="{t['dir']}">
@@ -69,7 +72,7 @@ def layout(t, lang, title, body, path, active="", desc=""):
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/{lang}/"><img src="/assets/logo.svg" alt="">{e(t['site_name'])}</a>
-<nav class="nav">{nav}</nav>
+<nav class="nav">{nav}{switch}</nav>
 </div></header>
 <main>
 {body}
@@ -114,7 +117,7 @@ def tool_cards(t, lang):
 
 def lang_chips(lang):
     soon = ["bn", "hi", "ur", "ne", "tl"]
-    chips = [f'<span class="{"on" if l == lang else ""}">{LANG_LABELS[l]}</span>' for l in LANGS]
+    chips = [f'<a href="/{l}/" class="{"on" if l == lang else ""}" lang="{l}">{LANG_LABELS[l]}</a>' for l in LANGS]
     chips += [f"<span>{LANG_LABELS[l]}</span>" for l in soon if l not in LANGS]
     return '<div class="langs">' + "".join(chips) + "</div>"
 
@@ -336,15 +339,15 @@ document.getElementById('h2g').addEventListener('submit',function(ev){{
 
     # about + privacy (English text; translate with the language files later)
     about = f"""<div class="wrap"><div class="page"><h1>{e(t['about_title'])}</h1>
-<p>Iqamly was started by an expat who has worked in Saudi Arabia since 2017. Many workers pay offices 50–100 SAR for simple online tasks in Absher or Qiwa, only because the apps are hard to understand. Iqamly shows every step, in simple words and in your own language, so you can do it yourself — for free.</p>
-<p><strong>Our promise:</strong> we never ask for your password, OTP or Nafath code, and we never do government tasks for you. We only show you the way.</p>
-<p>Iqamly is independent and is not connected to any government agency.</p>
+<p>{e(t['about_p1'])}</p>
+<p><strong>{e(t['about_promise'])}</strong> {e(t['about_p2'])}</p>
+<p>{e(t['about_p3'])}</p>
 {lang_chips(lang)}</div></div>"""
     write(base / "about" / "index.html", layout(t, lang, t["about_title"], about, "about/", "about"))
     privacy = f"""<div class="wrap"><div class="page"><h1>{e(t['privacy_title'])}</h1>
-<p>Iqamly does not ask for, collect or store your iqama number, passport, passwords or any personal documents.</p>
-<p>The calculators work only inside your browser. The numbers you type are not sent to us.</p>
-<p>We may use privacy-friendly visit statistics (how many people read each guide) to improve the site.</p></div></div>"""
+<p>{e(t['privacy_p1'])}</p>
+<p>{e(t['privacy_p2'])}</p>
+<p>{e(t['privacy_p3'])}</p></div></div>"""
     write(base / "privacy" / "index.html", layout(t, lang, t["privacy_title"], privacy, "privacy/"))
     pages += ["about/", "privacy/"]
     return t, pages

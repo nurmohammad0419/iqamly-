@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ওভারটাইম ক্যালকুলেটর | Iqamly</title>
+<meta name="description" content="সৌদি শ্রম আইনে আপনার ওভারটাইম ঘণ্টার জন্য কত টাকা পাওয়া উচিত দেখুন।">
+<link rel="canonical" href="https://iqamly.com/bn/tools/overtime/">
+<link rel="alternate" hreflang="en" href="https://iqamly.com/en/tools/overtime/"><link rel="alternate" hreflang="bn" href="https://iqamly.com/bn/tools/overtime/">
+<meta property="og:title" content="ওভারটাইম ক্যালকুলেটর | Iqamly">
+<meta property="og:description" content="সৌদি শ্রম আইনে আপনার ওভারটাইম ঘণ্টার জন্য কত টাকা পাওয়া উচিত দেখুন।">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/bn/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<nav class="nav"><a href="/bn/guides/" class="">গাইড</a><a href="/bn/tools/" class="on">টুল</a><a href="/bn/news/" class="">খবর</a><a href="/bn/about/" class="">আমাদের কথা</a><a class="langsw" href="/en/tools/overtime/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main>
+<div class="wrap"><div class="page">
+<h1>⏱️ ওভারটাইম ক্যালকুলেটর</h1><p class="lead">সৌদি শ্রম আইন (১০৭ ধারা): প্রতি ওভারটাইম ঘণ্টায় আপনার সাধারণ ঘণ্টার বেতন + বেসিক ঘণ্টার বেতনের ৫০% দিতে হয়। হিসাব শুধু আপনার ফোনেই হয়।</p>
+<form class="form" id="ot">
+<label>বেসিক মাসিক বেতন (SAR)<input id="basic" type="number" min="0" inputmode="decimal" required></label>
+<label>ভাতাসহ মোট মাসিক বেতন (SAR)<input id="total" type="number" min="0" inputmode="decimal" required><small>বেসিক + হাউজিং + ট্রান্সপোর্ট আর অন্য নির্দিষ্ট ভাতা। শুধু বেসিক জানলে একই সংখ্যা দিন।</small></label>
+<label>দিনে সাধারণ কাজের ঘণ্টা<input id="hday" type="number" min="1" max="12" value="8" inputmode="decimal" required></label>
+<label>এই মাসের ওভারটাইম ঘণ্টা<input id="hours" type="number" min="0" inputmode="decimal" required></label>
+<button class="btn btn-main" type="submit">হিসাব করুন</button>
+</form>
+<div class="result" id="out"></div>
+<p class="meta">মাসে ৩০ দিন ধরে আনুমানিক হিসাব। রমজানে মুসলিমদের সাধারণ কাজের সময় কম। আপনার কন্ট্রাক্টে বেশি থাকতে পারে, কম নয়।</p>
+</div></div>
+<script>
+(function(){
+var T={"ot_intro": "সৌদি শ্রম আইন (১০৭ ধারা): প্রতি ওভারটাইম ঘণ্টায় আপনার সাধারণ ঘণ্টার বেতন + বেসিক ঘণ্টার বেতনের ৫০% দিতে হয়। হিসাব শুধু আপনার ফোনেই হয়।", "ot_basic": "বেসিক মাসিক বেতন (SAR)", "ot_total": "ভাতাসহ মোট মাসিক বেতন (SAR)", "ot_total_help": "বেসিক + হাউজিং + ট্রান্সপোর্ট আর অন্য নির্দিষ্ট ভাতা। শুধু বেসিক জানলে একই সংখ্যা দিন।", "ot_hours_day": "দিনে সাধারণ কাজের ঘণ্টা", "ot_hours": "এই মাসের ওভারটাইম ঘণ্টা", "ot_calc": "হিসাব করুন", "ot_result": "এই মাসের ওভারটাইম পাওনা", "ot_per_hour": "এক ঘণ্টা ওভারটাইমের পাওনা", "ot_note": "মাসে ৩০ দিন ধরে আনুমানিক হিসাব। রমজানে মুসলিমদের সাধারণ কাজের সময় কম। আপনার কন্ট্রাক্টে বেশি থাকতে পারে, কম নয়।", "ot_invalid": "সব ঘরে শূন্যের বেশি সংখ্যা দিন।"};
+var out=document.getElementById('out');
+document.getElementById('ot').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var b=parseFloat(document.getElementById('basic').value),w=parseFloat(document.getElementById('total').value),
+      hd=parseFloat(document.getElementById('hday').value),h=parseFloat(document.getElementById('hours').value);
+  out.style.display='block';
+  if(!(b>0)||!(w>0)||!(hd>0)||!(h>0)){out.textContent=T.ot_invalid;return;}
+  var monthHours=30*hd, perHour=w/monthHours+0.5*(b/monthHours);
+  var fmt=function(n){return n.toLocaleString('en-US',{maximumFractionDigits:2})+' SAR';};
+  out.innerHTML='<div>'+T.ot_result+'</div><div class="big">'+fmt(perHour*h)+'</div><div>'+T.ot_per_hour+': '+fmt(perHour)+'</div>';
+});
+})();
+</script>
+</main>
+<footer><div class="wrap">
+<strong>Iqamly</strong> — ইকামা সাহায্য আর সৌদি গাইড, আপনার ভাষায়
+<p>Iqamly একটা স্বাধীন গাইড। এটা কোনো সরকারি সংস্থার অংশ নয়। তথ্যগুলো শুধু সাহায্যের জন্য — শেষ কথা সবসময় সরকারি ওয়েবসাইট বা অ্যাপের।</p>
+<div class="row"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/privacy/">গোপনীয়তা</a></div>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

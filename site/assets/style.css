@@ -50,7 +50,7 @@ h2{font-size:24px;margin:0 0 14px}
 .more{display:inline-block;margin-top:14px;font-weight:700}
 .note{background:var(--brand-soft);border-radius:var(--radius);padding:16px 18px;color:var(--brand-dark)}
 .langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.langs span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
+.langs span,.langs a{text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
 .langs .on{background:var(--brand);color:#fff;border-color:var(--brand)}
 
 /* guide page */
@@ -90,3 +90,6 @@ footer a{color:#fff}
 footer .row{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
 .shot{display:block;width:100%;max-width:320px;margin:12px auto 2px;border-radius:14px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,23,42,.08)}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.badge{background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+
+.nav a.langsw{border:1px solid var(--brand);color:var(--brand-dark)}
+html[lang=bn] body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;line-height:1.7}

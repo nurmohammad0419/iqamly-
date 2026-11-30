@@ -1,0 +1,65 @@
+{
+  "slug": "setup-nafath",
+  "order": 3,
+  "icon": "🪪",
+  "title": "Nafath অ্যাপ কীভাবে চালু করবেন",
+  "summary": "Nafath দিয়ে Absher, Qiwa আর ব্যাংকে মুখ দেখিয়ে লগইন করা যায় — পাসওয়ার্ড লাগে না।",
+  "where": "Nafath অ্যাপ",
+  "time": 10,
+  "fee": "ফ্রি",
+  "needs": [
+    "একটা চালু Absher অ্যাকাউন্ট",
+    "আপনার ইকামা নম্বর আর Absher পাসওয়ার্ড",
+    "রেজিস্টার করা সিমসহ আপনার ফোন"
+  ],
+  "steps": [
+    {
+      "text": "App Store বা Google Play থেকে অফিসিয়াল Nafath (نفاذ) অ্যাপ নামান। iPhone-এ \"Get\", Android-এ \"Install\" চাপুন।",
+      "img": "setup-nafath/store-nafath.webp"
+    },
+    {
+      "text": "অ্যাপ খুলে ইকামা নম্বর আর Absher পাসওয়ার্ড দিয়ে লগইন করুন।",
+      "art": {
+        "kind": "login",
+        "app": "Nafath",
+        "user": "Iqama number"
+      }
+    },
+    {
+      "text": "রেজিস্টার করা নম্বরে SMS-এ আসা কোড দিন।",
+      "art": {
+        "kind": "otp",
+        "app": "Nafath"
+      }
+    },
+    {
+      "text": "৬ সংখ্যার একটা PIN বানান। কাউকে বলবেন না।",
+      "art": {
+        "kind": "pin",
+        "app": "Nafath"
+      }
+    },
+    {
+      "text": "মুখ স্ক্যান করুন: ভালো আলোতে ফোনটা মুখের সামনে ধরুন, চশমা বা টুপি ছাড়া।",
+      "art": {
+        "kind": "face",
+        "app": "Nafath"
+      }
+    },
+    {
+      "text": "হয়ে গেল। এখন থেকে কোনো সাইট Nafath চাইলে এই অ্যাপ খুলে রিকোয়েস্ট Accept করবেন।",
+      "img": "login-absher/nafath-accept.webp"
+    }
+  ],
+  "problems": [
+    {
+      "q": "মুখ স্ক্যান কাজ করছে না",
+      "a": "উজ্জ্বল আলোতে চেষ্টা করুন, চশমা খুলুন, ফোন চোখের সমান উঁচুতে রাখুন। তবুও না হলে Absher সেলফ-সার্ভিস মেশিন বা জাওয়াজাত অফিস সাহায্য করতে পারে।"
+    }
+  ],
+  "source": "https://apps.apple.com/app/id1598909871",
+  "verified": false,
+  "channels": [
+    "app"
+  ]
+}

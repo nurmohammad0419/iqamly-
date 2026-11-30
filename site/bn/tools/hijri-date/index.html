@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>হিজরি ↔ ইংরেজি তারিখ রূপান্তর | Iqamly</title>
+<meta name="description" content="ইকামা আর সরকারি তারিখ অনেক সময় হিজরিতে থাকে। এক চাপে বদলে নিন।">
+<link rel="canonical" href="https://iqamly.com/bn/tools/hijri-date/">
+<link rel="alternate" hreflang="en" href="https://iqamly.com/en/tools/hijri-date/"><link rel="alternate" hreflang="bn" href="https://iqamly.com/bn/tools/hijri-date/">
+<meta property="og:title" content="হিজরি ↔ ইংরেজি তারিখ রূপান্তর | Iqamly">
+<meta property="og:description" content="ইকামা আর সরকারি তারিখ অনেক সময় হিজরিতে থাকে। এক চাপে বদলে নিন।">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/bn/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<nav class="nav"><a href="/bn/guides/" class="">গাইড</a><a href="/bn/tools/" class="on">টুল</a><a href="/bn/news/" class="">খবর</a><a href="/bn/about/" class="">আমাদের কথা</a><a class="langsw" href="/en/tools/hijri-date/" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main>
+<div class="wrap"><div class="page">
+<h1>📅 হিজরি ↔ ইংরেজি তারিখ রূপান্তর</h1><p class="lead">ইংরেজি (Gregorian) তারিখ বেছে নিলে হিজরি তারিখ দেখাবে, অথবা হিজরি তারিখ লিখলে ইংরেজি তারিখ দেখাবে। সৌদির উম্মুল কুরা ক্যালেন্ডার ব্যবহার করা হয়।</p>
+<form class="form" id="g2h">
+<label>ইংরেজি তারিখ<input id="gdate" type="date" required></label>
+<button class="btn btn-main" type="submit">হিজরি তারিখ দেখুন</button>
+</form>
+<div class="result" id="out1"></div>
+<hr style="margin:28px 0;border:0;border-top:1px solid var(--line)">
+<form class="form" id="h2g">
+<label>হিজরি তারিখ (দিন / মাস / বছর)<span style="display:flex;gap:8px"><input id="hd" type="number" min="1" max="30" placeholder="15" required><input id="hm" type="number" min="1" max="12" placeholder="9" required><input id="hy" type="number" min="1300" max="1600" placeholder="1448" required></span></label>
+<button class="btn btn-main" type="submit">ইংরেজি তারিখ দেখুন</button>
+</form>
+<div class="result" id="out2"></div>
+</div></div>
+<script>
+(function(){
+var T={"hijri_intro": "ইংরেজি (Gregorian) তারিখ বেছে নিলে হিজরি তারিখ দেখাবে, অথবা হিজরি তারিখ লিখলে ইংরেজি তারিখ দেখাবে। সৌদির উম্মুল কুরা ক্যালেন্ডার ব্যবহার করা হয়।", "hijri_g": "ইংরেজি তারিখ", "hijri_h": "হিজরি তারিখ (দিন / মাস / বছর)", "hijri_to_h": "হিজরি তারিখ দেখুন", "hijri_to_g": "ইংরেজি তারিখ দেখুন", "hijri_invalid": "সঠিক তারিখ দিন।"};
+var fmtH=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+var numH=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'});
+var fmtG=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',weekday:'long',timeZone:'UTC'});
+function parts(d){var o={};numH.formatToParts(d).forEach(function(p){o[p.type]=parseInt(p.value,10);});return o;}
+function show(el,txt){el.style.display='block';el.innerHTML=txt;}
+document.getElementById('g2h').addEventListener('submit',function(ev){
+  ev.preventDefault();var v=document.getElementById('gdate').value,o=document.getElementById('out1');
+  if(!v){show(o,T.hijri_invalid);return;}
+  var d=new Date(v+'T00:00:00Z');show(o,'<div class="big">'+fmtH.format(d)+'</div>');
+});
+document.getElementById('h2g').addEventListener('submit',function(ev){
+  ev.preventDefault();var o=document.getElementById('out2');
+  var dd=parseInt(document.getElementById('hd').value,10),mm=parseInt(document.getElementById('hm').value,10),yy=parseInt(document.getElementById('hy').value,10);
+  var guess=Date.UTC(622,6,16)+((yy-1)*354.367+(mm-1)*29.53+dd-1)*86400000;
+  for(var i=-45;i<=45;i++){var d=new Date(guess+i*86400000),p=parts(d);
+    if(p.year===yy&&p.month===mm&&p.day===dd){show(o,'<div class="big">'+fmtG.format(d)+'</div>');return;}}
+  show(o,T.hijri_invalid);
+});
+})();
+</script>
+</main>
+<footer><div class="wrap">
+<strong>Iqamly</strong> — ইকামা সাহায্য আর সৌদি গাইড, আপনার ভাষায়
+<p>Iqamly একটা স্বাধীন গাইড। এটা কোনো সরকারি সংস্থার অংশ নয়। তথ্যগুলো শুধু সাহায্যের জন্য — শেষ কথা সবসময় সরকারি ওয়েবসাইট বা অ্যাপের।</p>
+<div class="row"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/privacy/">গোপনীয়তা</a></div>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

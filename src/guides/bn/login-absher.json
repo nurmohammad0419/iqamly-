@@ -1,0 +1,70 @@
+{
+  "slug": "login-absher",
+  "order": 4,
+  "icon": "🔑",
+  "title": "Absher-এ কীভাবে লগইন করবেন (২টা উপায়)",
+  "summary": "Nafath দিয়ে (মুখ দেখিয়ে, পাসওয়ার্ড ছাড়া) অথবা ইকামা নম্বর, পাসওয়ার্ড আর SMS কোড দিয়ে লগইন করুন।",
+  "where": "Absher অ্যাপ",
+  "time": 3,
+  "fee": "ফ্রি",
+  "needs": [
+    "একটা চালু Absher অ্যাকাউন্ট",
+    "উপায় ১-এর জন্য: চালু করা Nafath অ্যাপ",
+    "উপায় ২-এর জন্য: Absher পাসওয়ার্ড আর রেজিস্টার করা ফোন"
+  ],
+  "steps": [
+    {
+      "text": "উপায় ১ — Nafath (সবচেয়ে দ্রুত): Absher-এর শুরুর স্ক্রিনে \"Log In with Nafath\" চাপুন।",
+      "img": "login-absher/home-nafath.webp"
+    },
+    {
+      "text": "ইকামা নম্বর লিখে Login চাপুন।",
+      "img": "login-absher/nafath-id.webp"
+    },
+    {
+      "text": "স্ক্রিনে একটা সংখ্যা দেখাবে (যেমন 60)। মনে রাখুন। প্রায় ২ মিনিট সময় পাবেন।",
+      "img": "login-absher/nafath-number.webp"
+    },
+    {
+      "text": "Nafath অ্যাপ খুলুন। Absher platform থেকে একটা লগইন রিকোয়েস্ট দেখবেন — Accept চাপুন।",
+      "img": "login-absher/nafath-accept.webp"
+    },
+    {
+      "text": "Absher-এ যে সংখ্যা দেখেছিলেন সেটাই বেছে নিন। Absher-এ ফিরে যান — লগইন হয়ে গেছে।",
+      "img": "login-absher/nafath-choose.webp"
+    },
+    {
+      "text": "উপায় ২ — পাসওয়ার্ড: Absher-এর শুরুর স্ক্রিনে \"Log In\" চাপুন।",
+      "img": "login-absher/home-login.webp"
+    },
+    {
+      "text": "ইউজার নেম বা ইকামা নম্বর আর পাসওয়ার্ড দিয়ে Log In চাপুন।",
+      "img": "login-absher/password.webp"
+    },
+    {
+      "text": "রেজিস্টার করা মোবাইলে SMS-এ আসা ৪ সংখ্যার কোড লিখুন।",
+      "img": "login-absher/sms-code.webp"
+    }
+  ],
+  "problems": [
+    {
+      "q": "পাসওয়ার্ড ভুলে গেছি",
+      "a": "লগইন স্ক্রিনে \"Forgot Password\" চাপুন, অথবা উপায় ১ (Nafath) ব্যবহার করুন।"
+    },
+    {
+      "q": "সংখ্যার সময় শেষ হয়ে যায়",
+      "a": "Nafath রিকোয়েস্ট প্রায় ২ মিনিট থাকে। বাতিল করে আবার শুরু করুন।"
+    },
+    {
+      "q": "Nafath-এ এমন রিকোয়েস্ট দেখাচ্ছে যা আমি শুরু করিনি",
+      "a": "Reject চাপুন। কেউ হয়তো আপনার ইকামা নম্বর ব্যবহার করার চেষ্টা করছে।"
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": true,
+  "last_checked": "2026-11-29",
+  "channels": [
+    "app",
+    "web"
+  ]
+}

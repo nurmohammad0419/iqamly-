@@ -1,0 +1,97 @@
+{
+  "slug": "open-absher-account",
+  "order": 2,
+  "icon": "🆕",
+  "title": "Absher অ্যাকাউন্ট কীভাবে খুলবেন",
+  "summary": "ইকামা আর মোবাইল নম্বর দিয়ে নিজের Absher অ্যাকাউন্ট খুলুন, তারপর অ্যাক্টিভেট করুন।",
+  "where": "Absher অ্যাপ বা absher.sa",
+  "time": 15,
+  "fee": "ফ্রি",
+  "needs": [
+    "আপনার ইকামা নম্বর আর জন্মতারিখ",
+    "আপনার ইকামায় রেজিস্টার করা মোবাইল নম্বর (দেখুন: সিম কার্ড কেনার গাইড)",
+    "একটা ইমেইল ঠিকানা"
+  ],
+  "steps": [
+    {
+      "text": "App Store বা Google Play থেকে অফিসিয়াল Absher (أبشر) অ্যাপ নামান। iPhone-এ \"Get\", Android-এ \"Install\" চাপুন।",
+      "img": "get-absher-app/store-absher.webp"
+    },
+    {
+      "text": "অ্যাপ খুলে নতুন অ্যাকাউন্ট রেজিস্টার করার অপশন বেছে নিন (absher.sa-তে: Individuals → নতুন অ্যাকাউন্ট)।",
+      "art": {
+        "kind": "menu",
+        "app": "Absher",
+        "title": "Welcome",
+        "items": [
+          "Log In with Nafath",
+          "Log In",
+          "Create a new account"
+        ],
+        "pick": 2
+      }
+    },
+    {
+      "text": "ইকামা নম্বর, জন্মতারিখ, মোবাইল নম্বর আর ইমেইল দিন, তারপর ইউজার নেম আর পাসওয়ার্ড বেছে নিন।",
+      "art": {
+        "kind": "register",
+        "app": "Absher",
+        "fields": [
+          "Iqama number",
+          "Date of birth",
+          "Mobile number",
+          "Email"
+        ],
+        "button": "Next"
+      }
+    },
+    {
+      "text": "SMS-এ আসা কোড দিয়ে রেজিস্ট্রেশন শেষ করুন।",
+      "art": {
+        "kind": "otp",
+        "app": "Absher"
+      }
+    },
+    {
+      "text": "অ্যাকাউন্ট অ্যাক্টিভেট করুন। উপায়: Absher সেলফ-সার্ভিস মেশিন, আপনার ব্যাংকের অ্যাপ (অনেক সৌদি ব্যাংকে \"Absher activation\" আছে), অথবা জাওয়াজাত অফিস।",
+      "art": {
+        "kind": "scene",
+        "title": "3 ways to activate",
+        "items": [
+          {
+            "icon": "kiosk",
+            "label": "Absher machine"
+          },
+          {
+            "icon": "bank",
+            "label": "Bank app"
+          },
+          {
+            "icon": "office",
+            "label": "Jawazat"
+          }
+        ]
+      }
+    },
+    {
+      "text": "অ্যাক্টিভেট হলে প্রথমবার লগইন করুন (দেখুন: Absher-এ লগইন করার গাইড)।",
+      "img": "login-absher/home-login.webp"
+    }
+  ],
+  "problems": [
+    {
+      "q": "বলছে মোবাইল নম্বরটা অন্য অ্যাকাউন্টে ব্যবহার হচ্ছে",
+      "a": "নম্বরটা অন্য কারও Absher-এ থাকলে, রেজিস্টার করলে সেটা আপনার অ্যাকাউন্টে চলে আসবে। বন্ধু বা সহকর্মী যে নম্বর তার Absher-এ ব্যবহার করে, সেটা কখনো রেজিস্টার করবেন না।"
+    },
+    {
+      "q": "আমার সৌদি ব্যাংক অ্যাকাউন্ট নেই",
+      "a": "Absher সেলফ-সার্ভিস মেশিন বা জাওয়াজাত অফিসে গিয়ে অ্যাক্টিভেট করুন।"
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false,
+  "channels": [
+    "app",
+    "web"
+  ]
+}
