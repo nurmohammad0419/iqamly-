@@ -3,27 +3,55 @@
   "order": 22,
   "icon": "⚠️",
   "title": "How to check if you have huroob (absent from work)",
-  "summary": "Find out if your employer has reported you as absent from work, and what to do.",
-  "where": "Absher Individuals app and Qiwa",
-  "time": 5,
+  "summary": "Check your work status for free on the Ministry of Human Resources (HRSD) website with only your iqama number — \"On the job\" means no huroob.",
+  "where": "HRSD website — Inquiry about an expatriate employee (no login)",
+  "time": 2,
   "fee": "Free",
   "needs": [
-    "Your iqama number",
-    "Your Absher password"
+    "Your iqama number"
   ],
   "steps": [
-    "Log in to the Absher Individuals app with your iqama number, password and SMS code.",
-    "Open your residency (iqama) details and look at your status.",
-    "A status like \"absent from work\" (متغيب عن العمل) means a huroob report was made.",
-    "You can also log in to qiwa.sa as an individual and check your work status there.",
-    "If you see a huroob report, act quickly: contact the Ministry of Human Resources (HRSD) through its official channels or visit a labor office. Keep copies of your contract and salary records."
+    {
+      "text": "Open the HRSD e-services page \"Inquiry about an expatriate employee\" (الاستعلام عن موظف وافد) — on the HRSD site it is under Electronic Inquiries. The page opens in Arabic.",
+      "img": "check-huroob/form-ar.webp"
+    },
+    {
+      "text": "To read it in English, open your browser menu and tap \"Translate\" (Chrome: ⋯ → Translate; Safari: aA → Translate).",
+      "img": "check-huroob/translate.webp"
+    },
+    {
+      "text": "Type your iqama number in \"Residence Number\" (رقم الإقامة). You can leave the other boxes empty. Type the numbers from the picture into \"Verification code\" (رمز التحقق) and tap the green search button (بحث — the translation may call it \"Discussion\" or \"research\").",
+      "img": "check-huroob/form-en.webp"
+    },
+    {
+      "text": "The result shows \"Worker condition\" (حالة العامل). \"On the job\" (على رأس العمل) means you are working normally — there is no huroob. It also shows if your company's permits are valid and its Nitaqat rating (for example Green).",
+      "img": "check-huroob/result-en.webp"
+    },
+    {
+      "text": "The same result in Arabic. If the worker condition says absent from work (متغيب عن العمل) or similar, a huroob report was made.",
+      "img": "check-huroob/result-ar.webp"
+    },
+    "You can also check your status in Qiwa (log in as an individual) or in Absher.",
+    "If you see a huroob report, act quickly: contact the Ministry of Human Resources (HRSD) through its official channels (call 19911) or visit a labor office. Keep copies of your contract and salary records — see [How to file a labor complaint](/en/guides/labor-complaint/)."
   ],
   "problems": [
     {
       "q": "Someone offers to remove huroob for money",
       "a": "Be careful — this is a common scam. Use only official channels."
+    },
+    {
+      "q": "The page says the code is wrong",
+      "a": "Tap the round arrow to get a new picture code and type it again. Make sure you typed the iqama number correctly."
+    },
+    {
+      "q": "My company's rating is red",
+      "a": "A red Nitaqat rating can limit what the company can do (for example renew work permits). Ask your company, and check your contract and transfer options in Qiwa."
     }
   ],
-  "source": "https://www.hrsd.gov.sa",
-  "verified": false
+  "source": "https://www.hrsd.gov.sa/en/ministry-services/services/816411",
+  "verified": true,
+  "last_checked": "2026-11-30",
+  "channels": [
+    "web"
+  ]
 }
