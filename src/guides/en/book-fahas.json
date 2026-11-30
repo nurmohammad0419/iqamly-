@@ -48,7 +48,10 @@
       "text": "Choose the owner type exactly as on the istimara — Individuals, or Companies if a company or bank owns the car. Enter the OWNER's ID number (not yours if the car is in someone else's name) and the vehicle's Sequence Number, then tap \"Vehicle Query\". The sequence number is printed on the istimara card, and also shown in Absher → My Vehicles → open the car.",
       "img": "book-fahas/query.webp"
     },
-    "Step 2 \"Booking data\": choose the region, inspection station, date and time. Step 3 \"Review and pay\": check everything and pay. Step 4 \"Complete booking\": save the booking.",
+    {
+      "text": "Step 2 \"Booking data\": choose the region, inspection station, date and time. Step 3 \"Review and pay\": check everything and pay. Step 4 \"Complete booking\": you get a confirmation (also as PDF) with the reference number, a QR code, the station, date, time and plate. Save it and show it at the station.",
+      "img": "book-fahas/confirmation.webp"
+    },
     {
       "text": "Go on time with your car. After the inspection, the result (Pass or Fail) shows under \"Previous Appointments\". If the payment was not made online it shows \"Unpaid\" and you pay at the station.",
       "img": "book-fahas/previous.webp"
