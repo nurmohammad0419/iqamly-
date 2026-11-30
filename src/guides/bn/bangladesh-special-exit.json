@@ -23,17 +23,12 @@
     "হুরুব থাকলে আর সেটা নতুন হলে আগে কোম্পানিকে বলুন: ২০২৪ সালে জানা নিয়ম অনুযায়ী, হুরুবের ৬০ দিনের মধ্যে Qiwa দিয়ে ফাইনাল এক্সিট দেওয়া যায় — এটা সহজ, আর ডিপোর্টেশন ছাড়াই যাওয়া যায়।",
     "কোম্পানি সাহায্য না করলে রিয়াদের বাংলাদেশ দূতাবাসের শ্রম কল্যাণ উইংয়ে যোগাযোগ করুন — পশ্চিমাঞ্চলে থাকলে জেদ্দার কনস্যুলেট জেনারেলে। শুধু অফিসিয়াল নম্বর আর দূতাবাসের ভেরিফায়েড ফেসবুক পেজ ব্যবহার করুন।",
     {
-      "text": "দূতাবাসের অফিসিয়াল সিস্টেম [passportriyadh.com/appointment](https://passportriyadh.com/appointment)-এ অ্যাপয়েন্টমেন্ট নিন আর \"Consular & Welfare Service\" বেছে নিন — দেখুন [বাংলাদেশ দূতাবাসের অ্যাপয়েন্টমেন্ট গাইড](/bn/guides/bangladesh-embassy-appointment/)।",
-      "art": {
-        "kind": "menu",
-        "app": "Embassy appointment",
-        "title": "What service do you need?",
-        "items": [
-          "E-Passport Service",
-          "Consular & Welfare Service"
-        ],
-        "pick": 1
-      }
+      "text": "দূতাবাসের অফিসিয়াল সিস্টেম [passportriyadh.com/appointment](https://passportriyadh.com/appointment)-এ বুক করুন — দেখুন [বাংলাদেশ দূতাবাসের অ্যাপয়েন্টমেন্ট গাইড](/bn/guides/bangladesh-embassy-appointment/)। \"What Service Do You Need?\"-এ \"Consular & Welfare Service\" বেছে নিয়ে \"Select Exact Service\" খুলুন।",
+      "img": "bangladesh-special-exit/welfare.webp"
+    },
+    {
+      "text": "আপনার অবস্থা অনুযায়ী স্পেশাল এক্সিট প্রোগ্রাম (SEP) বেছে নিন: হুরুব থাকলে \"(SEP) Hurub\", ইকামার মেয়াদ শেষ হলে \"(SEP) Iqama Expire\"। তারপর পুরো নাম, ফোন নম্বর আর পাসপোর্ট নম্বর দিয়ে \"Continue\" চাপুন, আর ব্রাঞ্চ, তারিখ ও সময় বেছে নিন।",
+      "img": "bangladesh-special-exit/sep-list.webp"
     },
     "সময়মতো পাসপোর্ট (বা কপি) আর ইকামার তথ্য নিয়ে দূতাবাসে যান। বলুন আপনি স্পেশাল এক্সিট চান। পাসপোর্ট হারানো বা মেয়াদোত্তীর্ণ হলে তারা ট্রাভেল পারমিট (আউট-পাস) দিতে পারে।",
     {

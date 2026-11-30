@@ -23,17 +23,12 @@
     "If you have huroob and it is still recent, ask your employer first: under rules reported in 2024, a final exit can be issued during huroob within 60 days of the report through Qiwa — this is easier and you leave without going through deportation.",
     "If your employer will not help, contact the Bangladesh Embassy in Riyadh (Labour Welfare wing) — or the Consulate General in Jeddah if you live in the western region. Use only official numbers and the embassy's verified Facebook page.",
     {
-      "text": "Book an appointment in the embassy's official system [passportriyadh.com/appointment](https://passportriyadh.com/appointment) and choose \"Consular & Welfare Service\" — see [Bangladesh Embassy appointment](/en/guides/bangladesh-embassy-appointment/).",
-      "art": {
-        "kind": "menu",
-        "app": "Embassy appointment",
-        "title": "What service do you need?",
-        "items": [
-          "E-Passport Service",
-          "Consular & Welfare Service"
-        ],
-        "pick": 1
-      }
+      "text": "Book in the embassy's official system [passportriyadh.com/appointment](https://passportriyadh.com/appointment) — see [Bangladesh Embassy appointment](/en/guides/bangladesh-embassy-appointment/). Under \"What Service Do You Need?\" choose \"Consular & Welfare Service\", then open \"Select Exact Service\".",
+      "img": "bangladesh-special-exit/welfare.webp"
+    },
+    {
+      "text": "Choose the Special Exit Program (SEP) that fits you: \"(SEP) Hurub\" if you have a huroob (absent from work) report, or \"(SEP) Iqama Expire\" if your iqama has expired. Then enter your full name, phone number and passport number, tap \"Continue\", and pick a branch, date and time.",
+      "img": "bangladesh-special-exit/sep-list.webp"
     },
     "Go to the embassy on time with your passport (or copy) and iqama details. Tell them you want a special exit. If your passport is lost or expired, they can issue a travel permit (out-pass).",
     {
