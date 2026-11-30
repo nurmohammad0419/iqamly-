@@ -1,0 +1,113 @@
+{
+  "slug": "bangladesh-embassy-appointment",
+  "order": 7,
+  "icon": "🇧🇩",
+  "channels": [
+    "web"
+  ],
+  "verified": false,
+  "last_checked": "2026-11-30",
+  "title": "How to book a Bangladesh Embassy appointment in Saudi Arabia (e-passport and other services)",
+  "summary": "The Bangladesh Embassy in Riyadh now takes e-passport fingerprints and photos only by appointment. Apply online, then book a time at the embassy or a branch near you.",
+  "where": "passportriyadh.com (embassy appointment system) + epassport.gov.bd",
+  "time": 20,
+  "fee": "Booking: no fee shown. Passport fee is paid at the counter",
+  "needs": [
+    "Your current passport number",
+    "Your phone number",
+    "For e-passport: the online application with its barcode (OID number) from epassport.gov.bd",
+    "Your NID or 17-digit online birth certificate (English), as asked in the application"
+  ],
+  "steps": [
+    "For a new or renewed e-passport, first fill in the online application at [epassport.gov.bd](https://www.epassport.gov.bd) and choose the Bangladesh Embassy in Riyadh as the place to apply. When you submit, you get a summary page with a barcode (OID number). Print it, or at least take a clear photo of the barcode on your phone.",
+    {
+      "text": "Open the embassy's appointment system [passportriyadh.com/appointment](https://passportriyadh.com/appointment) and choose the service: \"E-Passport Service\" or \"Consular & Welfare Service\".",
+      "art": {
+        "kind": "menu",
+        "app": "Embassy appointment",
+        "title": "Choose a service",
+        "items": [
+          "E-Passport Service",
+          "Consular & Welfare Service"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "Choose where to go: the Bangladesh Embassy in Riyadh or a branch near you (for example Al Hasa, Al Kharj, Arar, Buraidah, Dammam, Dawadmi, Hafar Al Baten, Hail, Jubail, Quraiyat, Sakaka, Tabarjal, Wadi Al Dawasir).",
+      "art": {
+        "kind": "menu",
+        "app": "Embassy appointment",
+        "title": "Choose a branch",
+        "items": [
+          "Riyadh — Bangladesh Embassy",
+          "Dammam",
+          "Al Hasa",
+          "Buraidah",
+          "Hail"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "Step 1 \"Your Info\": enter your full name, phone number, passport number and the OID (barcode) number from your e-passport application.",
+      "art": {
+        "kind": "register",
+        "app": "Embassy appointment",
+        "title": "Your info",
+        "fields": [
+          "Full name",
+          "Phone number",
+          "Passport number",
+          "OID number (e-passport)"
+        ],
+        "button": "Next"
+      }
+    },
+    {
+      "text": "Step 2 \"Choose Time\": pick an open date and time. Step 3 \"Confirm\": check everything and confirm. Take a screenshot of the confirmation.",
+      "art": {
+        "kind": "result",
+        "app": "Embassy appointment",
+        "title": "Choose time",
+        "rows": [
+          [
+            "Branch",
+            "Riyadh — Bangladesh Embassy"
+          ],
+          [
+            "Date",
+            "dd/mm/yyyy"
+          ],
+          [
+            "Time",
+            "09:30"
+          ]
+        ],
+        "pick": -1,
+        "button": "Confirm"
+      }
+    },
+    "On the day, arrive 30 minutes early. Bring the printed application with barcode, your old passport, your NID or birth certificate and a copy of your iqama. Fingerprints and photo are taken there, and the passport fee is paid at the counter.",
+    "Live in the western region (Jeddah, Makkah, Madinah…)? Your passport services are usually with the Bangladesh Consulate General in Jeddah — check its official website or official Facebook page for its booking method."
+  ],
+  "problems": [
+    {
+      "q": "Can I go without an appointment?",
+      "a": "For e-passport fingerprints at the Riyadh embassy, no — since 9 September 2026 people without a booking are not accepted."
+    },
+    {
+      "q": "There are no free times",
+      "a": "Try a different branch near you, or check again later — new slots are added."
+    },
+    {
+      "q": "An agent says he can get an appointment for money",
+      "a": "Do not pay. You can book yourself. Never give your passport or NID to an unknown person."
+    },
+    {
+      "q": "Where do I find the OID number?",
+      "a": "It is the barcode number on the summary page you get after submitting the e-passport application online."
+    }
+  ],
+  "source": "https://passportriyadh.com/appointment"
+}
