@@ -5,7 +5,7 @@
   "channels": [
     "web"
   ],
-  "verified": false,
+  "verified": true,
   "last_checked": "2026-11-30",
   "title": "How to book a Bangladesh Embassy appointment in Saudi Arabia (e-passport and other services)",
   "summary": "The Bangladesh Embassy in Riyadh now takes e-passport fingerprints and photos only by appointment. Apply online, then book a time at the embassy or a branch near you.",
@@ -21,49 +21,14 @@
   "steps": [
     "For a new or renewed e-passport, first fill in the online application at [epassport.gov.bd](https://www.epassport.gov.bd) and choose the Bangladesh Embassy in Riyadh as the place to apply. When you submit, you get a summary page with a barcode (OID number). Print it, or at least take a clear photo of the barcode on your phone.",
     {
-      "text": "Open the embassy's appointment system [passportriyadh.com/appointment](https://passportriyadh.com/appointment) and choose the service: \"E-Passport Service\" or \"Consular & Welfare Service\".",
-      "art": {
-        "kind": "menu",
-        "app": "Embassy appointment",
-        "title": "Choose a service",
-        "items": [
-          "E-Passport Service",
-          "Consular & Welfare Service"
-        ],
-        "pick": 0
-      }
+      "text": "Open the Embassy of Bangladesh, Riyadh official website, tap the menu (☰) and choose \"Book an Appointment\". It opens the embassy's appointment system — you can also open [passportriyadh.com/appointment](https://passportriyadh.com/appointment) directly.",
+      "img": "bangladesh-embassy-appointment/embassy-menu.webp"
     },
     {
-      "text": "Choose where to go: the Bangladesh Embassy in Riyadh or a branch near you (for example Al Hasa, Al Kharj, Arar, Buraidah, Dammam, Dawadmi, Hafar Al Baten, Hail, Jubail, Quraiyat, Sakaka, Tabarjal, Wadi Al Dawasir).",
-      "art": {
-        "kind": "menu",
-        "app": "Embassy appointment",
-        "title": "Choose a branch",
-        "items": [
-          "Riyadh — Bangladesh Embassy",
-          "Dammam",
-          "Al Hasa",
-          "Buraidah",
-          "Hail"
-        ],
-        "pick": 0
-      }
+      "text": "The booking page (in Bangla and English) explains the rules. Under \"What Service Do You Need?\" choose \"E-Passport Service\" or \"Consular & Welfare Service\", then select a branch: the embassy in Riyadh or a branch near you (for example Al Hasa, Al Kharj, Arar, Buraidah, Dammam, Dawadmi, Hafar Al Baten, Hail, Jubail, Quraiyat, Sakaka, Tabarjal, Wadi Al Dawasir).",
+      "img": "bangladesh-embassy-appointment/form.webp"
     },
-    {
-      "text": "Step 1 \"Your Info\": enter your full name, phone number, passport number and the OID (barcode) number from your e-passport application.",
-      "art": {
-        "kind": "register",
-        "app": "Embassy appointment",
-        "title": "Your info",
-        "fields": [
-          "Full name",
-          "Phone number",
-          "Passport number",
-          "OID number (e-passport)"
-        ],
-        "button": "Next"
-      }
-    },
+    "Step 1 \"Your Info\": enter your full name, phone number, passport number and the OID (barcode) number from your e-passport application, then tap \"Continue\".",
     {
       "text": "Step 2 \"Choose Time\": pick an open date and time. Step 3 \"Confirm\": check everything and confirm. Take a screenshot of the confirmation.",
       "art": {
