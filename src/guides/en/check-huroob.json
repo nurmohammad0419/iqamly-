@@ -12,7 +12,7 @@
   ],
   "steps": [
     {
-      "text": "Open the HRSD e-services page \"Inquiry about an expatriate employee\" (الاستعلام عن موظف وافد) — on the HRSD site it is under Electronic Inquiries. The page opens in Arabic.",
+      "text": "Open the official HRSD page [Inquiry about an expatriate employee](https://es.hrsd.gov.sa/Services/Inquiry/NonSaudiEmpInquiry.aspx) (الاستعلام عن موظف وافد). The page opens in Arabic.",
       "img": "check-huroob/form-ar.webp"
     },
     {
@@ -48,7 +48,7 @@
       "a": "A red Nitaqat rating can limit what the company can do (for example renew work permits). Ask your company, and check your contract and transfer options in Qiwa."
     }
   ],
-  "source": "https://www.hrsd.gov.sa/en/ministry-services/services/816411",
+  "source": "https://es.hrsd.gov.sa/Services/Inquiry/NonSaudiEmpInquiry.aspx",
   "verified": true,
   "last_checked": "2026-11-30",
   "channels": [

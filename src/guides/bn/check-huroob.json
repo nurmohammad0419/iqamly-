@@ -12,7 +12,7 @@
   ],
   "steps": [
     {
-      "text": "HRSD-র ই-সার্ভিস পেজ \"Inquiry about an expatriate employee\" (الاستعلام عن موظف وافد) খুলুন — HRSD সাইটে Electronic Inquiries-এর ভেতরে আছে। পেজটা আরবিতে খোলে।",
+      "text": "HRSD-র অফিসিয়াল পেজ [Inquiry about an expatriate employee](https://es.hrsd.gov.sa/Services/Inquiry/NonSaudiEmpInquiry.aspx) (الاستعلام عن موظف وافد) খুলুন। পেজটা আরবিতে খোলে।",
       "img": "check-huroob/form-ar.webp"
     },
     {
@@ -48,7 +48,7 @@
       "a": "লাল নিতাকাত রেটিং থাকলে কোম্পানির কিছু কাজ আটকে যেতে পারে (যেমন ওয়ার্ক পারমিট নবায়ন)। কোম্পানিকে জিজ্ঞেস করুন, আর Qiwa-তে কন্ট্রাক্ট আর ট্রান্সফারের সুযোগ দেখুন।"
     }
   ],
-  "source": "https://www.hrsd.gov.sa/en/ministry-services/services/816411",
+  "source": "https://es.hrsd.gov.sa/Services/Inquiry/NonSaudiEmpInquiry.aspx",
   "verified": true,
   "last_checked": "2026-11-30",
   "channels": [
