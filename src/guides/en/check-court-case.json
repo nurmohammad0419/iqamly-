@@ -1,0 +1,87 @@
+{
+  "slug": "check-court-case",
+  "order": 28,
+  "icon": "⚖️",
+  "channels": [
+    "web"
+  ],
+  "verified": false,
+  "last_checked": "2026-11-30",
+  "title": "How to check if you have a court case or travel ban (Najiz and Absher)",
+  "summary": "Before you travel, take a final exit, or apply for a special exit, check yourself whether any court case or enforcement file is registered on your iqama.",
+  "where": "najiz.sa (Ministry of Justice) and Absher",
+  "time": 10,
+  "fee": "Free",
+  "needs": [
+    "Nafath app set up (see: How to set up Nafath)",
+    "Your iqama number"
+  ],
+  "steps": [
+    {
+      "text": "Open the Ministry of Justice platform [najiz.sa](https://najiz.sa/applications/landing) in your browser and tap \"أفراد\" (Individuals).",
+      "art": {
+        "kind": "menu",
+        "app": "Najiz ناجز",
+        "title": "تسجيل الدخول",
+        "items": [
+          "أفراد (Individuals)",
+          "أعمال (Business)",
+          "محامين (Lawyers)"
+        ],
+        "pick": 0
+      }
+    },
+    "Enter your iqama number and approve the login in the Nafath app — see [How to set up Nafath](/en/guides/setup-nafath/).",
+    {
+      "text": "Open the menu, choose \"القضاء\" (Judiciary), then \"صحائف الدعوى\" (Case sheets).",
+      "art": {
+        "kind": "menu",
+        "app": "Najiz ناجز",
+        "title": "القضاء",
+        "items": [
+          "صحائف الدعوى",
+          "المواعيد",
+          "التنفيذ"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "If you see \"عفواً، لم يتم العثور على بيانات\" (Sorry, no data found), there is no court case on your iqama. If a case is listed, open it to see the court, date and status.",
+      "art": {
+        "kind": "result",
+        "app": "Najiz ناجز",
+        "title": "صحائف الدعوى",
+        "rows": [
+          [
+            "Result",
+            "No data found"
+          ],
+          [
+            "Meaning",
+            "No court case"
+          ]
+        ],
+        "pick": 0
+      }
+    },
+    "Also check \"التنفيذ\" (Enforcement) in Najiz. An enforcement file (for example an unpaid debt, loan or rent) is what usually causes a court travel ban.",
+    "Then check Absher too: log in (see [How to log in to Absher](/en/guides/login-absher/)), open My Services and look in the inquiries for any travel restriction. No single screen shows every type of ban, so check both.",
+    "If you find a case or ban, do not try to travel. Settle the amount or attend the case first. Bangladeshis can ask the embassy's legal assistant for help."
+  ],
+  "problems": [
+    {
+      "q": "Why does this matter for a special exit?",
+      "a": "The embassy's Special Exit Program does not accept people with a police or court case — see [Special exit](/en/guides/bangladesh-special-exit/)."
+    },
+    {
+      "q": "I paid the debt but the ban is still there",
+      "a": "Ask the creditor (bank, company) to close the enforcement file. It can take some days after payment to be lifted."
+    },
+    {
+      "q": "The page is only in Arabic",
+      "a": "Najiz is mostly in Arabic. Use the Arabic words in this guide, or your phone's translate feature in the browser."
+    }
+  ],
+  "source": "https://najiz.sa"
+}

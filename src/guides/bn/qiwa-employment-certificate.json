@@ -1,0 +1,84 @@
+{
+  "slug": "qiwa-employment-certificate",
+  "order": 32,
+  "icon": "📄",
+  "channels": [
+    "web",
+    "app"
+  ],
+  "verified": false,
+  "last_checked": "2026-11-30",
+  "title": "Qiwa থেকে বিনা খরচে বেতন বা অভিজ্ঞতার সার্টিফিকেট কীভাবে নেবেন",
+  "summary": "বর্তমান চাকরির অফিসিয়াল বেতন (এমপ্লয়মেন্ট) সার্টিফিকেট, বা আগের চাকরির সার্ভিস/অভিজ্ঞতা সার্টিফিকেট নিজেই Qiwa থেকে নামান — বিনা খরচে, কোম্পানিকে না বলেই।",
+  "where": "Qiwa অ্যাপ বা qiwa.sa (Individuals)",
+  "time": 5,
+  "fee": "বিনা খরচে",
+  "needs": [
+    "Nafath অ্যাপ সেট আপ করা (দেখুন: Nafath সেট আপ)",
+    "Qiwa-তে আপনার চাকরির চুক্তি থাকা (দেখুন: Qiwa চুক্তি)"
+  ],
+  "steps": [
+    {
+      "text": "Qiwa অ্যাপ বা [qiwa.sa](https://qiwa.sa) খুলে \"Individual account\" বেছে Nafath দিয়ে লগইন করুন।",
+      "art": {
+        "kind": "store",
+        "app": "App Store",
+        "name": "Qiwa قوى"
+      }
+    },
+    {
+      "text": "মেনু খুলে \"Services\"-এ যান, তারপর \"Employment Certificates\" বেছে নিন (Manage employment-এর ভেতরে)।",
+      "art": {
+        "kind": "menu",
+        "app": "Qiwa",
+        "title": "Services",
+        "items": [
+          "Employment Certificates",
+          "Employee Transfer",
+          "Contracts"
+        ],
+        "pick": 0
+      }
+    },
+    "\"Apply for Certificate\" চাপুন আর ধরন বেছে নিন: বর্তমান চাকরির জন্য বেতন/এমপ্লয়মেন্ট সার্টিফিকেট, বা শেষ হওয়া চাকরির জন্য সার্ভিস (অভিজ্ঞতা) সার্টিফিকেট।",
+    "চাকরিটা বেছে নিন, আর কে সার্টিফিকেট চেয়েছে (যেমন ব্যাংক বা দূতাবাস) সেটা দিন। অনুরোধ পাঠান।",
+    {
+      "text": "ইস্যু হলে PDF নামিয়ে সংরক্ষণ করুন। আগের অনুরোধগুলোও একই তালিকায় থাকে।",
+      "art": {
+        "kind": "result",
+        "app": "Qiwa",
+        "title": "Employment certificate",
+        "rows": [
+          [
+            "Type",
+            "Salary certificate"
+          ],
+          [
+            "Job",
+            "Your job"
+          ],
+          [
+            "Status",
+            "Issued — Download"
+          ]
+        ],
+        "pick": 2
+      }
+    }
+  ],
+  "problems": [
+    {
+      "q": "কোম্পানি ছাড়ার পরেও কি পাওয়া যায়?",
+      "a": "হ্যাঁ — সার্ভিস (অভিজ্ঞতা) সার্টিফিকেট শেষ হওয়া চাকরির জন্যই। এটা অফিসিয়াল কাগজ, অন্য কোম্পানি বা কর্তৃপক্ষকে দেখাতে পারবেন।"
+    },
+    {
+      "q": "সার্টিফিকেটে বেতন ভুল",
+      "a": "এটা আসে Qiwa-র চুক্তি থেকে। কোম্পানিকে চুক্তি ঠিক করতে বলুন; রাজি না হলে দেখুন [শ্রম অভিযোগের গাইড](/bn/guides/labor-complaint/)।"
+    },
+    {
+      "q": "Qiwa-তে আমার চুক্তি নেই",
+      "a": "সার্টিফিকেটের জন্য Qiwa-তে চুক্তি লাগে। কোম্পানিকে যোগ করতে বলুন — দেখুন [Qiwa চুক্তি দেখার গাইড](/bn/guides/qiwa-contract/)।"
+    }
+  ],
+  "source": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%B7%D9%84%D8%A8-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%88%D8%B8%D9%8A%D9%81%D9%8A%D8%A9"
+}

@@ -115,12 +115,12 @@ HERO_ART = """<svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg"><rec
 
 CATS = [
     ("start", "🚀", ["get-sim-card", "open-absher-account", "setup-nafath", "login-absher", "national-address", "check-sims-on-iqama"]),
-    ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "check-exit-reentry-visa", "digital-documents",
+    ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "update-passport-info", "check-exit-reentry-visa", "digital-documents",
                      "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "pay-iqama-renewal-fee"]),
-    ("work", "💼", ["check-huroob", "qiwa-contract", "check-gosi", "labor-complaint"]),
+    ("work", "💼", ["check-huroob", "check-court-case", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint"]),
     ("vehicle", "🚗", ["check-driving-license", "renew-driving-license", "check-traffic-violations", "vehicle-ownership", "book-fahas", "renew-istimara"]),
     ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit"]),
-    ("life", "🏠", ["family-visit-visa", "pay-electricity-bill", "pay-mobile-internet-bill"]),
+    ("life", "🏠", ["family-visit-visa", "nusuk-umrah-permit", "pay-electricity-bill", "pay-mobile-internet-bill"]),
 ]
 POPULAR = ["check-huroob", "check-iqama-expiry", "check-traffic-violations", "bangladesh-epassport-apply", "check-exit-reentry-visa", "check-sims-on-iqama"]
 

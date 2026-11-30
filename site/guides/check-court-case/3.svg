@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 420" font-family="Inter,Segoe UI,Roboto,sans-serif">
+<rect x="4" y="4" width="272" height="412" rx="34" fill="#0f172a"/>
+<rect x="14" y="14" width="252" height="392" rx="26" fill="#f8fafc"/>
+<rect x="110" y="22" width="60" height="8" rx="4" fill="#0f172a"/>
+<rect x="14" y="40" width="252" height="34" fill="#fff"/>
+<text x="140" y="62" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Najiz ناجز</text>
+<line x1="14" y1="74" x2="266" y2="74" stroke="#e2e8f0"/>
+<text x="30" y="100" font-size="17" font-weight="700" fill="#0f172a">القضاء</text><rect x="30" y="120" width="220" height="40" rx="10" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/><circle cx="52" cy="140" r="9" fill="#0f766e" opacity=".18"/><text x="72" y="145" font-size="13" fill="#0f172a">صحائف الدعوى</text><text x="234" y="145" font-size="14" fill="#64748b">›</text><rect x="25" y="115" width="230" height="50" rx="12" fill="none" stroke="#f59e0b" stroke-width="3.5"/><circle cx="240" cy="166" r="11" fill="#f59e0b" opacity=".9"/><circle cx="240" cy="166" r="4" fill="#fff"/><rect x="30" y="170" width="220" height="40" rx="10" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/><circle cx="52" cy="190" r="9" fill="#0f766e" opacity=".18"/><text x="72" y="195" font-size="13" fill="#0f172a">المواعيد</text><text x="234" y="195" font-size="14" fill="#64748b">›</text><rect x="30" y="220" width="220" height="40" rx="10" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/><circle cx="52" cy="240" r="9" fill="#0f766e" opacity=".18"/><text x="72" y="245" font-size="13" fill="#0f172a">التنفيذ</text><text x="234" y="245" font-size="14" fill="#64748b">›</text>
+<text x="140" y="392" font-size="10" fill="#64748b" text-anchor="middle">Illustration — the real screen may look different</text>
+</svg>

@@ -1,0 +1,84 @@
+{
+  "slug": "update-passport-info",
+  "order": 8,
+  "icon": "🛂",
+  "channels": [
+    "web",
+    "app"
+  ],
+  "verified": false,
+  "last_checked": "2026-11-30",
+  "title": "How to update your new passport on your iqama (Absher)",
+  "summary": "After you renew your passport, the new passport number must be added to your iqama record. This is now done online through your employer's Absher account for SAR 69.",
+  "where": "Employer's Absher account (Absher Business), not your personal account",
+  "time": 10,
+  "fee": "SAR 69 (including VAT)",
+  "needs": [
+    "Your new passport (clear photo of the data page)",
+    "You are 18 or older",
+    "Old passport not reported lost",
+    "No huroob (absent from work) report",
+    "No unpaid traffic violations"
+  ],
+  "steps": [
+    "Get your new passport first — see [Bangladesh e-passport application](/en/guides/bangladesh-epassport-apply/).",
+    "Check the conditions: old passport not lost, no huroob, and no unpaid traffic violations — see [How to check your traffic violations](/en/guides/check-traffic-violations/) and [How to check if you have huroob](/en/guides/check-huroob/).",
+    {
+      "text": "Give your company's PRO/HR a clear photo of the new passport's data page. They log in to the employer's Absher account and open My Services → Passports → Resident Identity Services → Update passport information.",
+      "art": {
+        "kind": "menu",
+        "app": "Absher",
+        "title": "Passports",
+        "items": [
+          "Update passport information",
+          "Issue exit/re-entry",
+          "Final exit"
+        ],
+        "pick": 0
+      }
+    },
+    "Absher reads the passport number and expiry date from the photo automatically. The employer confirms the pledge (old passport not lost, no huroob, no violations) and pays SAR 69.",
+    {
+      "text": "After a short time, check your own Absher: the new passport number and expiry should show in your details — see [How to check your passport details](/en/guides/check-passport/).",
+      "art": {
+        "kind": "result",
+        "app": "Absher",
+        "title": "My passport",
+        "rows": [
+          [
+            "Passport no.",
+            "New number"
+          ],
+          [
+            "Expiry",
+            "New date"
+          ],
+          [
+            "Status",
+            "Updated"
+          ]
+        ],
+        "pick": 0
+      }
+    }
+  ],
+  "problems": [
+    {
+      "q": "My old passport was lost",
+      "a": "Then this online service cannot be used. A lost passport must be reported in person at Jawazat, then contact your embassy."
+    },
+    {
+      "q": "Can I do it from my own Absher?",
+      "a": "No — the service is through the employer's Absher account. Ask your company's PRO."
+    },
+    {
+      "q": "Why must I update it?",
+      "a": "Exit/re-entry and final exit visas need a valid passport on your record (reported: at least 90 days for exit/re-entry, 60 days for final exit)."
+    },
+    {
+      "q": "My passport has family members on it or I have two passports",
+      "a": "These cases must be done in person at a Jawazat office."
+    }
+  ],
+  "source": "https://www.saudigazette.com.sa/article/650800"
+}

@@ -1,0 +1,91 @@
+{
+  "slug": "qiwa-accept-transfer",
+  "order": 30,
+  "icon": "🔁",
+  "channels": [
+    "web",
+    "app"
+  ],
+  "verified": false,
+  "last_checked": "2026-11-30",
+  "title": "How to accept a job transfer (naql kafala) in Qiwa",
+  "summary": "When a new employer wants to transfer you, they send a request in Qiwa. You must read the new contract and accept it yourself in your Qiwa individual account.",
+  "where": "Qiwa app or qiwa.sa (Individuals)",
+  "time": 10,
+  "fee": "Free for the worker",
+  "needs": [
+    "Nafath app set up (see: How to set up Nafath)",
+    "A new employer who has sent you a transfer request",
+    "Your iqama number"
+  ],
+  "steps": [
+    {
+      "text": "Install the official Qiwa app, or open [qiwa.sa](https://qiwa.sa) in your browser. Choose English and \"Individual account\".",
+      "art": {
+        "kind": "store",
+        "app": "App Store",
+        "name": "Qiwa قوى"
+      }
+    },
+    "Log in with your iqama number and approve the request in the Nafath app — see [How to set up Nafath](/en/guides/setup-nafath/).",
+    {
+      "text": "Open \"Employee Transfer\" and then \"Transfer Request\". You see the request from the new company.",
+      "art": {
+        "kind": "menu",
+        "app": "Qiwa",
+        "title": "Employee Transfer",
+        "items": [
+          "Transfer Request",
+          "My contracts",
+          "Employment certificates"
+        ],
+        "pick": 0
+      }
+    },
+    "Open the request and read the new contract carefully: company name, job title, salary, allowances and contract length. Do not accept if anything is different from what you agreed.",
+    "If everything is correct, tick \"I have read the Contract and Terms of service and agree…\", tap \"Accept the Request\", and confirm \"Accept the Request\" again in the popup.",
+    {
+      "text": "Check the status. After you accept, it usually changes to \"Pending Completing Transfer In Absher by New Employer\" — the new company must finish the transfer. If your current contract is still running, it may first wait for your current employer's approval or notice period.",
+      "art": {
+        "kind": "result",
+        "app": "Qiwa",
+        "title": "Transfer request",
+        "rows": [
+          [
+            "New employer",
+            "Company name"
+          ],
+          [
+            "Your approval",
+            "Accepted"
+          ],
+          [
+            "Status",
+            "Pending — new employer"
+          ]
+        ],
+        "pick": 2
+      }
+    },
+    "When the transfer is done, check your new employer in Absher and Qiwa — see [How to check your Qiwa contract](/en/guides/qiwa-contract/)."
+  ],
+  "problems": [
+    {
+      "q": "How long do I have to accept?",
+      "a": "Accept or reject within the time shown in Qiwa (reported as about 10 days). If it expires, the new employer must send a new request."
+    },
+    {
+      "q": "It says \"Pending for current employer approval\"",
+      "a": "Your current contract is still running, so the current employer may need to approve, or a notice period must finish. Talk to both companies. Do not leave work before the transfer is finished, or you risk a huroob report."
+    },
+    {
+      "q": "Someone asks for money to accept my transfer",
+      "a": "Accepting in Qiwa is free for you. By Saudi law, transfer and iqama fees are the employer's cost — never pay an agent for a job."
+    },
+    {
+      "q": "I don't see any request",
+      "a": "Ask the new employer to confirm they sent it to your correct iqama number. Log out and in again, and check the website if the app does not show it."
+    }
+  ],
+  "source": "https://www.hrsd.gov.sa/en/ministry-services/services/employee-transfer"
+}
