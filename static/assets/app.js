@@ -42,6 +42,11 @@
     box.addEventListener("keydown", function (ev) {
       if (ev.key === "Enter") { var a = list.querySelector("a"); if (a) { ev.preventDefault(); location.href = a.href; } }
     });
+    var btn = document.getElementById("searchbtn");
+    if (btn) btn.addEventListener("click", function () {
+      var a = list.querySelector("a");
+      if (a) location.href = a.href; else { box.focus(); box.dispatchEvent(new Event("input")); }
+    });
   }
 
   // Back-to-top button

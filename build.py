@@ -107,6 +107,9 @@ def rich(text):
     return re.sub(r"\[([^\]]+)\]\(((?:/|https://)[^)\s]*)\)", link, e(text))
 
 
+HERO_ART = """<svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg"><rect x="55" y="10" width="150" height="280" rx="26" fill="#0b1220"/><rect x="63" y="20" width="134" height="260" rx="20" fill="#f4f7f9"/><rect x="108" y="27" width="44" height="7" rx="3.5" fill="#0b1220"/><rect x="75" y="52" width="110" height="68" rx="12" fill="#0f766e"/><circle cx="98" cy="80" r="12" fill="#fff" opacity=".85"/><rect x="117" y="70" width="54" height="7" rx="3.5" fill="#fff" opacity=".8"/><rect x="117" y="84" width="38" height="7" rx="3.5" fill="#fff" opacity=".55"/><rect x="83" y="102" width="70" height="6" rx="3" fill="#f59e0b"/><rect x="75" y="134" width="110" height="34" rx="10" fill="#fff" stroke="#e3e8ef"/><circle cx="91" cy="151" r="7" fill="#e7f5f3"/><rect x="104" y="147" width="62" height="7" rx="3.5" fill="#cbd5e1"/><rect x="75" y="176" width="110" height="34" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="2.5"/><circle cx="91" cy="193" r="7" fill="#fff4dc"/><rect x="104" y="189" width="56" height="7" rx="3.5" fill="#94a3b8"/><rect x="75" y="218" width="110" height="34" rx="10" fill="#fff" stroke="#e3e8ef"/><circle cx="91" cy="235" r="7" fill="#e7f5f3"/><rect x="104" y="231" width="48" height="7" rx="3.5" fill="#cbd5e1"/><circle cx="206" cy="78" r="26" fill="#22c55e"/><path d="M194 78l8 8 16-17" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="200" r="22" fill="#f59e0b"/><path d="M38 200h16M46 192v16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>"""
+
+
 CATS = [
     ("start", "🚀", ["get-sim-card", "open-absher-account", "setup-nafath", "login-absher", "national-address", "check-sims-on-iqama"]),
     ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "check-exit-reentry-visa", "digital-documents",
@@ -178,13 +181,17 @@ def build_lang(lang):
     by = {g["slug"]: g for g in guides}
     pop = "".join(f'<a href="/{lang}/guides/{x}/">{by[x]["icon"]} {e(by[x]["title"])}</a>' for x in POPULAR if x in by)
     body = f"""
-<div class="hero"><div class="wrap">
-<p class="kicker">🇸🇦 {e(t['tagline'])}</p>
-<h1>{e(t['hero_title'])}</h1>
-<p>{e(t['hero_text'])}</p>
-<div class="search"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" aria-label="{e(t['search_placeholder'])}"><ul id="results" class="results"></ul></div>
+<div class="hero"><div class="wrap hero-in">
+<div class="hero-text">
+<p class="hello">{e(t['hero_hello'])}</p>
+<h1>{e(t['hero_a'])} <mark>{e(t['hero_b'])}</mark></h1>
+<p class="sub">{e(t['hero_text'])}</p>
+<form class="search" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" aria-label="{e(t['search_placeholder'])}"><button type="submit" id="searchbtn">{e(t['search_btn'])}</button><ul id="results" class="results"></ul></form>
+<ul class="stats"><li><b>{len(guides)}</b> {e(t['stat_guides'])}</li><li>🌐 {e(t['stat_langs'])}</li><li>✓ {e(t['stat_free'])}</li></ul>
 <p class="poptitle">{e(t['popular_now'])}</p><div class="pop">{pop}</div>
-</div></div>
+</div>
+<div class="hero-art" aria-hidden="true">{HERO_ART}</div>
+</div><div class="crenel"></div></div></div>
 <div class="wrap">
 <div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
 {cat_sections(guides, t, lang)}

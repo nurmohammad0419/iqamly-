@@ -9,7 +9,7 @@
   "nav_news": "News",
   "nav_about": "About",
   "hero_title": "Saudi life, made easy.",
-  "hero_text": "Free step-by-step guides for Absher, Qiwa, iqama, bills and more. Do it yourself in 5 minutes — no office, no fees.",
+  "hero_text": "Step-by-step guides with real screenshots for Absher, Qiwa, iqama, bills and more — free, in your language.",
   "search_placeholder": "What do you want to do? e.g. iqama, huroob, bill",
   "search_empty": "No guide found yet. Try another word.",
   "trust_free": "100% free guides",
@@ -112,5 +112,12 @@
   "cat_work": "Work, salary & your rights",
   "cat_vehicle": "Car, driving & traffic",
   "cat_bd": "Bangladesh passport & embassy",
-  "cat_life": "Family, bills & payments"
+  "cat_life": "Family, bills & payments",
+  "hero_hello": "Assalamu alaikum 👋",
+  "hero_a": "Saudi life,",
+  "hero_b": "made easy.",
+  "search_btn": "Search",
+  "stat_guides": "guides",
+  "stat_langs": "English & বাংলা",
+  "stat_free": "100% free"
 }
