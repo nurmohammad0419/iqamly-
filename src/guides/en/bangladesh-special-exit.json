@@ -1,0 +1,84 @@
+{
+  "slug": "bangladesh-special-exit",
+  "order": 9,
+  "icon": "✈️",
+  "channels": [
+    "store"
+  ],
+  "verified": false,
+  "last_checked": "2026-11-30",
+  "title": "Special exit: going home with huroob or an expired iqama (Bangladeshis)",
+  "summary": "If your iqama has expired or you have a huroob (absent from work) report, but no police or court case, the Bangladesh Embassy can help you get an exit permit from the Saudi authorities and go home legally.",
+  "where": "Bangladesh Embassy, Riyadh (Labour Welfare wing) / Consulate in Jeddah",
+  "time": 30,
+  "fee": "Ask the embassy — Saudi fines or a re-entry ban may apply in some cases",
+  "needs": [
+    "Your passport (or a copy). If it is lost or expired, the embassy can issue a travel permit (out-pass)",
+    "Your iqama number or border number, and a copy of the iqama if you have it",
+    "A Bangladesh mobile/Saudi mobile number that works",
+    "No police or court case against you (theft, debt, fight…) — those must be solved first"
+  ],
+  "steps": [
+    "Check your status first: is your iqama expired, or do you have huroob? See [How to check if you have huroob](/en/guides/check-huroob/) and [How to check your iqama expiry date](/en/guides/check-iqama-expiry/).",
+    "If you have huroob and it is still recent, ask your employer first: under rules reported in 2024, a final exit can be issued during huroob within 60 days of the report through Qiwa — this is easier and you leave without going through deportation.",
+    "If your employer will not help, contact the Bangladesh Embassy in Riyadh (Labour Welfare wing) — or the Consulate General in Jeddah if you live in the western region. Use only official numbers and the embassy's verified Facebook page.",
+    {
+      "text": "Book an appointment in the embassy's official system [passportriyadh.com/appointment](https://passportriyadh.com/appointment) and choose \"Consular & Welfare Service\" — see [Bangladesh Embassy appointment](/en/guides/bangladesh-embassy-appointment/).",
+      "art": {
+        "kind": "menu",
+        "app": "Embassy appointment",
+        "title": "What service do you need?",
+        "items": [
+          "E-Passport Service",
+          "Consular & Welfare Service"
+        ],
+        "pick": 1
+      }
+    },
+    "Go to the embassy on time with your passport (or copy) and iqama details. Tell them you want a special exit. If your passport is lost or expired, they can issue a travel permit (out-pass).",
+    {
+      "text": "The embassy sends your request to the Saudi authorities. They check that there is no police or court case against you. If everything is clear, an exit permit is issued. This can take time — keep your phone on and check with the embassy.",
+      "art": {
+        "kind": "result",
+        "app": "Embassy — Labour Welfare",
+        "title": "Special exit request",
+        "rows": [
+          [
+            "Iqama status",
+            "Expired / Huroob"
+          ],
+          [
+            "Police case",
+            "None"
+          ],
+          [
+            "Exit permit",
+            "In process"
+          ]
+        ],
+        "pick": 2
+      }
+    },
+    "When you get the exit permit, buy your ticket and leave Saudi Arabia within the time you are given (in past programs this was only about 15 days). If you do not leave in time, you can face new legal problems.",
+    "In past programs the embassy also announced short special windows from the Saudi government (for example for expired visit or Umrah visas). Follow the embassy's verified Facebook page for such news."
+  ],
+  "problems": [
+    {
+      "q": "Will I be banned from coming back to Saudi Arabia?",
+      "a": "It depends on your case. Going home through deportation (Tarheel) after huroob can bring a re-entry ban. A final exit issued through Qiwa within the allowed time usually avoids this. Ask the embassy about your case before you start."
+    },
+    {
+      "q": "I have a police or court case",
+      "a": "A special exit is only for people without a case. The case must be solved first — ask the embassy's legal assistant for help."
+    },
+    {
+      "q": "An agent says he can get my exit fast for money",
+      "a": "Be very careful — many such offers are scams. Go to the embassy yourself. Never give your passport to an unknown person."
+    },
+    {
+      "q": "My employer did not pay my salary",
+      "a": "You can file a labor complaint before you leave — see [How to file a labor complaint](/en/guides/labor-complaint/)."
+    }
+  ],
+  "source": "https://passportriyadh.com/appointment"
+}

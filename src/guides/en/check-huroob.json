@@ -1,6 +1,6 @@
 {
   "slug": "check-huroob",
-  "order": 25,
+  "order": 26,
   "icon": "⚠️",
   "title": "How to check if you have huroob (absent from work)",
   "summary": "Check your work status for free on the Ministry of Human Resources (HRSD) website with only your iqama number — \"On the job\" means no huroob.",
@@ -32,7 +32,7 @@
       "img": "check-huroob/result-ar.webp"
     },
     "You can also check your status in Qiwa (log in as an individual) or in Absher.",
-    "If you see a huroob report, act quickly: contact the Ministry of Human Resources (HRSD) through its official channels (call 19911) or visit a labor office. Keep copies of your contract and salary records — see [How to file a labor complaint](/en/guides/labor-complaint/)."
+    "If you see a huroob report, act quickly: contact the Ministry of Human Resources (HRSD) through its official channels (call 19911) or visit a labor office. Keep copies of your contract and salary records — see [How to file a labor complaint](/en/guides/labor-complaint/). If you want to go home, see [Special exit](/en/guides/bangladesh-special-exit/)."
   ],
   "problems": [
     {

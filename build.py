@@ -119,7 +119,7 @@ CATS = [
                      "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "pay-iqama-renewal-fee"]),
     ("work", "💼", ["check-huroob", "qiwa-contract", "check-gosi", "labor-complaint"]),
     ("vehicle", "🚗", ["check-driving-license", "renew-driving-license", "check-traffic-violations", "vehicle-ownership", "book-fahas", "renew-istimara"]),
-    ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment"]),
+    ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit"]),
     ("life", "🏠", ["family-visit-visa", "pay-electricity-bill", "pay-mobile-internet-bill"]),
 ]
 POPULAR = ["check-huroob", "check-iqama-expiry", "check-traffic-violations", "bangladesh-epassport-apply", "check-exit-reentry-visa", "check-sims-on-iqama"]
