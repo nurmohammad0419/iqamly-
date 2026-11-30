@@ -49,6 +49,16 @@
     });
   }
 
+  // Night / day mode
+  var tb = document.querySelector(".themebtn");
+  if (tb) tb.addEventListener("click", function () {
+    var d = document.documentElement;
+    var cur = d.dataset.theme || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    var next = cur === "dark" ? "light" : "dark";
+    d.dataset.theme = next;
+    try { localStorage.setItem("iq-theme", next); } catch (_) {}
+  });
+
   // Back-to-top button
   var up = document.querySelector(".totop");
   if (up) {

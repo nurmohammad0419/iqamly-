@@ -14,11 +14,13 @@
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/style.css">
+<meta name="color-scheme" content="light dark">
+<script>try{var th=localStorage.getItem("iq-theme");if(th)document.documentElement.dataset.theme=th;}catch(_){}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/en/"><img src="/assets/logo.svg" alt="">Iqamly</a>
-<nav class="nav"><a href="/en/guides/" class="">Guides</a><a href="/en/tools/" class="on">Tools</a><a href="/en/news/" class="">News</a><a href="/en/about/" class="">About</a><a class="langsw" href="/bn/tools/end-of-service/" hreflang="bn" lang="bn">বাংলা</a></nav>
+<nav class="nav"><a href="/en/guides/" class="">Guides</a><a href="/en/tools/" class="on">Tools</a><a href="/en/news/" class="">News</a><a href="/en/about/" class="">About</a><a class="langsw" href="/bn/tools/end-of-service/" hreflang="bn" lang="bn">বাংলা</a><button class="themebtn" type="button" aria-label="Night / day mode" title="Night / day mode"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
 </div></header>
 <main>
 <div class="wrap"><div class="page">
@@ -70,11 +72,12 @@ f.addEventListener('submit',function(ev){
 <a href="/en/news/" class=""><span>📰</span>News</a>
 </nav>
 <button class="totop" type="button" aria-label="top">↑</button>
-<footer><div class="wrap">
-<strong>Iqamly</strong> — Iqama help &amp; Saudi guides in your language
-<p>Iqamly is an independent guide. It is not part of any government agency. Information is for help only — the official website or app is always the final word.</p>
-<div class="row"><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a></div>
-</div></footer>
+<footer><div class="fcrenel"></div><div class="wrap fgrid">
+<div><a class="logo flogo" href="/en/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<p class="ftag">Iqama help &amp; Saudi guides in your language</p><p class="fdis">Iqamly is an independent guide. It is not part of any government agency. Information is for help only — the official website or app is always the final word.</p></div>
+<div><b>Guides</b><a href="/en/guides/">See all guides</a><a href="/en/tools/">Tools</a><a href="/en/news/">News</a></div>
+<div><b>Iqamly</b><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><a class="langsw" href="/bn/tools/end-of-service/" hreflang="bn" lang="bn">বাংলা</a></div>
+</div><div class="wrap fbottom">© 2026 Iqamly · 🔒 We never ask for your password or OTP</div></footer>
 <script src="/assets/app.js" defer></script>
 </body>
 </html>

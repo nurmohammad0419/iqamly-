@@ -14,11 +14,13 @@
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/style.css">
+<meta name="color-scheme" content="light dark">
+<script>try{var th=localStorage.getItem("iq-theme");if(th)document.documentElement.dataset.theme=th;}catch(_){}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/bn/"><img src="/assets/logo.svg" alt="">Iqamly</a>
-<nav class="nav"><a href="/bn/guides/" class="">গাইড</a><a href="/bn/tools/" class="">টুল</a><a href="/bn/news/" class="on">খবর</a><a href="/bn/about/" class="">আমাদের কথা</a><a class="langsw" href="/en/news/" hreflang="en" lang="en">English</a></nav>
+<nav class="nav"><a href="/bn/guides/" class="">গাইড</a><a href="/bn/tools/" class="">টুল</a><a href="/bn/news/" class="on">খবর</a><a href="/bn/about/" class="">আমাদের কথা</a><a class="langsw" href="/en/news/" hreflang="en" lang="en">English</a><button class="themebtn" type="button" aria-label="রাত / দিন মোড" title="রাত / দিন মোড"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
 </div></header>
 <main>
 <div class="wrap"><div class="page"><h1>জরুরি খবর</h1><p class="note">সরকারি সূত্র থেকে যাচাই করা খবর, সহজ ভাষায়। শিগগিরই আসছে।</p>
@@ -34,11 +36,12 @@
 <a href="/bn/news/" class="on"><span>📰</span>খবর</a>
 </nav>
 <button class="totop" type="button" aria-label="top">↑</button>
-<footer><div class="wrap">
-<strong>Iqamly</strong> — ইকামা সাহায্য আর সৌদি গাইড, আপনার ভাষায়
-<p>Iqamly একটা স্বাধীন গাইড। এটা কোনো সরকারি সংস্থার অংশ নয়। তথ্যগুলো শুধু সাহায্যের জন্য — শেষ কথা সবসময় সরকারি ওয়েবসাইট বা অ্যাপের।</p>
-<div class="row"><a href="/bn/about/">আমাদের কথা</a><a href="/bn/privacy/">গোপনীয়তা</a></div>
-</div></footer>
+<footer><div class="fcrenel"></div><div class="wrap fgrid">
+<div><a class="logo flogo" href="/bn/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<p class="ftag">ইকামা সাহায্য আর সৌদি গাইড, আপনার ভাষায়</p><p class="fdis">Iqamly একটা স্বাধীন গাইড। এটা কোনো সরকারি সংস্থার অংশ নয়। তথ্যগুলো শুধু সাহায্যের জন্য — শেষ কথা সবসময় সরকারি ওয়েবসাইট বা অ্যাপের।</p></div>
+<div><b>গাইড</b><a href="/bn/guides/">সব গাইড দেখুন</a><a href="/bn/tools/">টুল</a><a href="/bn/news/">খবর</a></div>
+<div><b>Iqamly</b><a href="/bn/about/">আমাদের কথা</a><a href="/bn/privacy/">গোপনীয়তা</a><a class="langsw" href="/en/news/" hreflang="en" lang="en">English</a></div>
+</div><div class="wrap fbottom">© 2026 Iqamly · 🔒 আমরা কখনো আপনার পাসওয়ার্ড বা OTP চাই না</div></footer>
 <script src="/assets/app.js" defer></script>
 </body>
 </html>

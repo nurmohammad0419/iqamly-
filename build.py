@@ -68,11 +68,13 @@ def layout(t, lang, title, body, path, active="", desc=""):
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/style.css">
+<meta name="color-scheme" content="light dark">
+<script>try{{var th=localStorage.getItem("iq-theme");if(th)document.documentElement.dataset.theme=th;}}catch(_){{}}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/{lang}/"><img src="/assets/logo.svg" alt="">{e(t['site_name'])}</a>
-<nav class="nav">{nav}{switch}</nav>
+<nav class="nav">{nav}{switch}<button class="themebtn" type="button" aria-label="{e(t['theme_toggle'])}" title="{e(t['theme_toggle'])}"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
 </div></header>
 <main>
 {body}
@@ -84,11 +86,12 @@ def layout(t, lang, title, body, path, active="", desc=""):
 <a href="/{lang}/news/" class="{"on" if active == "news" else ""}"><span>📰</span>{e(t['nav_news'])}</a>
 </nav>
 <button class="totop" type="button" aria-label="top">↑</button>
-<footer><div class="wrap">
-<strong>{e(t['site_name'])}</strong> — {e(t['tagline'])}
-<p>{e(t['footer_disclaimer'])}</p>
-<div class="row"><a href="/{lang}/about/">{e(t['footer_about'])}</a><a href="/{lang}/privacy/">{e(t['footer_privacy'])}</a></div>
-</div></footer>
+<footer><div class="fcrenel"></div><div class="wrap fgrid">
+<div><a class="logo flogo" href="/{lang}/"><img src="/assets/logo.svg" alt="">{e(t['site_name'])}</a>
+<p class="ftag">{e(t['tagline'])}</p><p class="fdis">{e(t['footer_disclaimer'])}</p></div>
+<div><b>{e(t['nav_guides'])}</b><a href="/{lang}/guides/">{e(t['all_guides'])}</a><a href="/{lang}/tools/">{e(t['nav_tools'])}</a><a href="/{lang}/news/">{e(t['nav_news'])}</a></div>
+<div><b>Iqamly</b><a href="/{lang}/about/">{e(t['footer_about'])}</a><a href="/{lang}/privacy/">{e(t['footer_privacy'])}</a>{switch}</div>
+</div><div class="wrap fbottom">© 2026 Iqamly · 🔒 {e(t['trust_password'])}</div></footer>
 <script src="/assets/app.js" defer></script>
 </body>
 </html>
@@ -156,7 +159,7 @@ TOOLS = [("end-of-service", "🧮", "tool_eos_title", "tool_eos_desc"),
 
 def tool_cards(t, lang):
     return "".join(f'<a class="card" href="/{lang}/tools/{slug}/"><span class="ic">{ic}</span>'
-                   f'<h3>{e(t[tk])}</h3><p>{e(t[dk])}</p></a>' for slug, ic, tk, dk in TOOLS)
+                   f'<span class="cbody"><h3>{e(t[tk])}</h3><p>{e(t[dk])}</p></span></a>' for slug, ic, tk, dk in TOOLS)
 
 
 def lang_chips(lang):
@@ -232,8 +235,8 @@ def build_lang(lang):
         wa = "https://wa.me/?text=" + html.escape(g["title"] + " — " + url).replace(" ", "%20")
         nsteps = len(g["steps"]) + len(g.get("web_steps") or [])
         body = f"""<div class="wrap"><nav class="crumb"><a href="/{lang}/">{e(t['nav_home'])}</a> › <a href="/{lang}/guides/">{e(t['nav_guides'])}</a></nav><article class="page guide">
-<h1>{g['icon']} {e(g['title'])}</h1>
-<p class="lead">{e(g['summary'])}</p>
+<header class="ghead"><span class="gic">{g['icon']}</span><div><h1>{e(g['title'])}</h1>
+<p class="lead">{e(g['summary'])}</p></div></header>
 <ul class="facts"><li><b>{e(t['where'])}</b>{e(g['where'])}</li><li><b>{e(t['time'])}</b>{g['time']} {e(t['minutes'])}</li><li><b>{e(t['fee'])}</b>{e(g['fee'])}</li><li><b>{e(t['steps'])}</b>{nsteps}</li></ul>
 {badges}{draft}
 <h2>{e(t['you_need'])}</h2><ul>{needs}</ul>
