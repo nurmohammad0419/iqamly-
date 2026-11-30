@@ -4,25 +4,56 @@
   "icon": "🔧",
   "title": "How to book a Fahas (car inspection) appointment",
   "summary": "Every car needs a valid periodic inspection (Fahas / MVPI). Booking online is required before you go to the station.",
-  "where": "SASO inspection website or the Vehicles Safety app",
+  "where": "pti.saso.gov.sa (Vehicles Safety Center)",
   "time": 10,
-  "fee": "About SAR 115 for a private car (the booking shows the exact amount)",
+  "fee": "About SAR 115 for a private car — pay online at \"Review and pay\" or at the station",
   "channels": [
     "web"
   ],
   "needs": [
+    "Your iqama number and the mobile number registered in your name (or Nafath)",
     "The car owner's iqama/ID number (or the company's number if a company or bank owns the car)",
-    "The vehicle's Sequence Number (الرقم التسلسلي)",
-    "A mobile number for the SMS code"
+    "The vehicle's Sequence Number (الرقم التسلسلي)"
   ],
   "steps": [
-    "Open the official booking site [vi.vsafety.sa](https://vi.vsafety.sa/en) (it may move you to the new SASO platform) or the \"Vehicles Safety\" app, and tap \"Book Appointment\".",
-    "Enter your name and mobile number and type the SMS code.",
-    "Choose the owner type: Individuals, or Companies if a company or bank owns the car. Enter the OWNER's ID number — not yours if the car is in someone else's name.",
-    "Enter the vehicle's Sequence Number (الرقم التسلسلي). You find it printed on the istimara card, in Absher → My Vehicles → open the car, or in Tawakkalna under digital documents. Tap \"Vehicle Query\".",
-    "Choose the inspection station, date and time, then pay and confirm.",
-    "Save a screenshot of the booking. Go on time with your car and istimara.",
-    "If the car fails, fix the problems and go back for re-inspection within the time the station gives you (a lower re-inspection fee applies)."
+    {
+      "text": "Open the official platform [pti.saso.gov.sa](https://pti.saso.gov.sa) (the old vi.vsafety.sa opens it too) and tap \"Book Appointment\".",
+      "img": "book-fahas/home.webp"
+    },
+    {
+      "text": "First time only: create an account (name, iqama number, mobile, password) and tap \"Create A New Account\". If you have Nafath, you can skip this and log in with Nafath — see [How to set up Nafath](/en/guides/setup-nafath/).",
+      "img": "book-fahas/register.webp"
+    },
+    {
+      "text": "To log in, choose \"Login — For individuals and vehicle owners\".",
+      "img": "book-fahas/login.webp"
+    },
+    {
+      "text": "Enter the 4-digit code sent by SMS to your mobile (valid for 3 minutes) and tap \"Verify Code\".",
+      "img": "book-fahas/verify.webp"
+    },
+    {
+      "text": "You reach Appointments Management. Tap \"Book A New Appointment\".",
+      "img": "book-fahas/appointments.webp"
+    },
+    {
+      "text": "Step 1 \"Choose vehicle\": if your car is not listed under \"My Added Vehicles\", tap \"Reservation For Another Vehicle\".",
+      "img": "book-fahas/choose.webp"
+    },
+    {
+      "text": "In \"Inquiry method\" choose \"Vehicle Registration Inquiry\" (for a car with a Saudi istimara).",
+      "img": "book-fahas/inquiry.webp"
+    },
+    {
+      "text": "Choose the owner type exactly as on the istimara — Individuals, or Companies if a company or bank owns the car. Enter the OWNER's ID number (not yours if the car is in someone else's name) and the vehicle's Sequence Number, then tap \"Vehicle Query\". The sequence number is printed on the istimara card, and also shown in Absher → My Vehicles → open the car.",
+      "img": "book-fahas/query.webp"
+    },
+    "Step 2 \"Booking data\": choose the region, inspection station, date and time. Step 3 \"Review and pay\": check everything and pay. Step 4 \"Complete booking\": save the booking.",
+    {
+      "text": "Go on time with your car. After the inspection, the result (Pass or Fail) shows under \"Previous Appointments\". If the payment was not made online it shows \"Unpaid\" and you pay at the station.",
+      "img": "book-fahas/previous.webp"
+    },
+    "If the car fails, fix the problems and book a re-inspection within the time the station gives you (a lower re-inspection fee applies)."
   ],
   "problems": [
     {
@@ -43,6 +74,6 @@
     }
   ],
   "source": "https://vi.vsafety.sa/en",
-  "verified": false,
-  "last_checked": "2026-11-29"
+  "verified": true,
+  "last_checked": "2026-11-30"
 }
