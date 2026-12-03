@@ -169,6 +169,17 @@
     });
   }
 
+  // Guide video: load YouTube only after a tap (faster pages, more privacy)
+  document.querySelectorAll(".ytlite").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+      f.title = b.getAttribute("aria-label") || "video";
+      b.innerHTML = ""; b.appendChild(f);
+    }, { once: true });
+  });
+
   // "Did this guide help you?" — thanks the reader (no data is sent anywhere yet)
   document.querySelectorAll("[data-helpful]").forEach(function (b) {
     b.addEventListener("click", function () {

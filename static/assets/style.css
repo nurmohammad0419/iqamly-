@@ -274,3 +274,10 @@ ol.steps>li.speaking{background:var(--accent-soft);border-radius:12px;box-shadow
 html[data-theme=dark] .remout.ok{background:#14532d;color:#bbf7d0}
 html[data-theme=dark] .helpcta,html[data-theme=dark] .remout.warn{color:#fde68a;background:#422006}
 @media (prefers-color-scheme:dark){html:not([data-theme=light]) .remout.ok{background:#14532d;color:#bbf7d0}html:not([data-theme=light]) .helpcta,html:not([data-theme=light]) .remout.warn{color:#fde68a;background:#422006}}
+
+/* guide video (loads YouTube only when tapped) */
+.vbox{margin:18px 0}
+.ytlite{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:16px;overflow:hidden;background:#000;cursor:pointer;box-shadow:var(--shadow)}
+.ytlite img{width:100%;height:100%;object-fit:cover;opacity:.92}
+.ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:54px;border-radius:14px;background:#e11d48;color:#fff;font-size:26px;display:grid;place-items:center}
+.ytlite iframe{position:absolute;inset:0;width:100%;height:100%;border:0}

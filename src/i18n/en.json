@@ -166,5 +166,8 @@
   "pwa_ios": "On iPhone: tap the Share button in Safari, then \"Add to Home Screen\".",
   "pwa_done": "Installed ✓",
   "offline_title": "You are offline",
-  "offline_text": "This page is not saved on your phone yet. Guides you opened before still work — go back, or try again when you have internet."
+  "offline_text": "This page is not saved on your phone yet. Guides you opened before still work — go back, or try again when you have internet.",
+  "video_title": "Watch the video",
+  "video_play": "Play video",
+  "video_note": "The video plays from YouTube. Personal details in it are hidden."
 }

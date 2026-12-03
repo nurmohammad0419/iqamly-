@@ -128,6 +128,22 @@ CATS = [
 POPULAR = ["check-huroob", "check-iqama-expiry", "check-traffic-violations", "bangladesh-epassport-apply", "check-exit-reentry-visa", "check-sims-on-iqama"]
 
 
+def yt_id(v):
+    """Accept a YouTube id or any YouTube link."""
+    m = re.search(r"(?:v=|youtu\.be/|shorts/|embed/)([\w-]{11})", v or "")
+    return m.group(1) if m else (v if re.fullmatch(r"[\w-]{11}", v or "") else "")
+
+
+def video_html(g, t):
+    vid = yt_id(g.get("video", ""))
+    if not vid:
+        return ""
+    return (f'<div class="vbox"><h2>▶️ {e(t["video_title"])}</h2>'
+            f'<button class="ytlite" type="button" data-id="{vid}" aria-label="{e(t["video_play"])}">'
+            f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy"><span class="ytplay">▶</span></button>'
+            f'<p class="meta">{e(t["video_note"])}</p></div>')
+
+
 def card(g, lang, t=None):
     meta = ""
     if t:
@@ -246,6 +262,7 @@ def build_lang(lang):
 <ul class="facts"><li><b>{e(t['where'])}</b>{e(g['where'])}</li><li><b>{e(t['time'])}</b>{g['time']} {e(t['minutes'])}</li><li><b>{e(t['fee'])}</b>{e(g['fee'])}</li><li><b>{e(t['steps'])}</b>{nsteps}</li></ul>
 {badges}{draft}
 <div class="actbar" data-lang="{lang}" data-novoice="{e(t['tts_novoice'])}" data-stop="{e(t['tts_stop'])}" data-all="{e(t['tts_all'])}" data-step="{e(t['tts_step'])}"><button class="btn btn-soft tts-all" type="button" hidden>{e(t['tts_all'])}</button><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">🟢 {e(t['share_top'])}</a><button class="btn btn-soft nshare" type="button" data-title="{e(g['title'])}" data-url="{url}" hidden>↗ {e(t['share_more'])}</button></div><p class="ttsmsg" hidden></p>
+{video_html(g, t)}
 <h2>{e(t['you_need'])}</h2><ul>{needs}</ul>
 <h2>{e(t['steps'])}</h2><ol class="steps">{steps}</ol>{web_html}
 <p class="safety">🔒 {e(t['safety'])}</p>
