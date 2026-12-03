@@ -66,6 +66,81 @@
     up.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   }
 
+  // Read the steps aloud (uses the phone's own voice — nothing is sent anywhere)
+  var bar = document.querySelector(".actbar");
+  var synth = window.speechSynthesis;
+  if (bar && synth && window.SpeechSynthesisUtterance) {
+    var want = bar.dataset.lang === "bn" ? "bn" : "en";
+    var allBtn = bar.querySelector(".tts-all"), msg = document.querySelector(".ttsmsg");
+    var steps = Array.prototype.slice.call(document.querySelectorAll("ol.steps > li"));
+    var playing = false, active = null;
+    function voice() {
+      var vs = synth.getVoices();
+      return vs.filter(function (v) { return v.lang.toLowerCase().indexOf(want) === 0; })[0] || null;
+    }
+    function textOf(li) {
+      var c = li.cloneNode(true);
+      c.querySelectorAll("button,img").forEach(function (x) { x.remove(); });
+      return c.textContent.replace(/\s+/g, " ").trim();
+    }
+    function stop() {
+      synth.cancel(); playing = false;
+      allBtn.textContent = bar.dataset.all;
+      if (active) active.classList.remove("speaking"); active = null;
+    }
+    function say(list) {
+      var v = voice();
+      if (!v) { msg.textContent = bar.dataset.novoice; msg.hidden = false; return; }
+      synth.cancel(); playing = true; allBtn.textContent = bar.dataset.stop;
+      list.forEach(function (li, i) {
+        var u = new SpeechSynthesisUtterance(textOf(li));
+        u.voice = v; u.lang = v.lang; u.rate = 0.9;
+        u.onstart = function () { if (active) active.classList.remove("speaking"); active = li; li.classList.add("speaking"); };
+        if (i === list.length - 1) u.onend = stop;
+        synth.speak(u);
+      });
+    }
+    allBtn.hidden = false;
+    allBtn.addEventListener("click", function () { if (playing) stop(); else say(steps); });
+    steps.forEach(function (li) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "tts-one"; b.textContent = "🔊";
+      b.setAttribute("aria-label", bar.dataset.step); b.title = bar.dataset.step;
+      b.addEventListener("click", function () { say([li]); });
+      li.insertBefore(b, li.firstChild);
+    });
+    if (synth.getVoices().length === 0 && "onvoiceschanged" in synth) synth.onvoiceschanged = function () {};
+  }
+
+  // Phone's own share menu (WhatsApp, Messenger, IMO…)
+  var ns = document.querySelector(".nshare");
+  if (ns && navigator.share) {
+    ns.hidden = false;
+    ns.addEventListener("click", function () {
+      navigator.share({ title: ns.dataset.title, url: ns.dataset.url }).catch(function () {});
+    });
+  }
+
+  // Works offline + "install as app"
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    try { navigator.serviceWorker.register(root + "sw.js").catch(function () {}); } catch (_) {}
+  }
+  var pwa = document.querySelector(".pwa");
+  if (pwa) {
+    var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var pbtn = pwa.querySelector(".pwa-btn"), deferred = null;
+    if (!standalone && ios) { pwa.hidden = false; pwa.querySelector(".pwa-ios").hidden = false; }
+    window.addEventListener("beforeinstallprompt", function (ev) {
+      ev.preventDefault(); deferred = ev; pwa.hidden = false; pbtn.hidden = false;
+    });
+    pbtn.addEventListener("click", function () {
+      if (!deferred) return;
+      deferred.prompt();
+      deferred.userChoice.then(function (c) { if (c.outcome === "accepted") { pbtn.textContent = pbtn.dataset.done; pbtn.disabled = true; } deferred = null; });
+    });
+  }
+
   // "Did this guide help you?" — thanks the reader (no data is sent anywhere yet)
   document.querySelectorAll("[data-helpful]").forEach(function (b) {
     b.addEventListener("click", function () {

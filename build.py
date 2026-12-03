@@ -67,6 +67,9 @@ def layout(t, lang, title, body, path, active="", desc=""):
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Iqamly">
 <link rel="stylesheet" href="/assets/style.css">
 <meta name="color-scheme" content="light dark">
 <script>try{{var th=localStorage.getItem("iq-theme");if(th)document.documentElement.dataset.theme=th;}}catch(_){{}}</script>
@@ -154,7 +157,8 @@ def cat_sections(guides, t, lang):
 
 TOOLS = [("end-of-service", "🧮", "tool_eos_title", "tool_eos_desc"),
          ("overtime", "⏱️", "tool_ot_title", "tool_ot_desc"),
-         ("hijri-date", "📅", "tool_hijri_title", "tool_hijri_desc")]
+         ("hijri-date", "📅", "tool_hijri_title", "tool_hijri_desc"),
+         ("reminders", "⏰", "tool_rem_title", "tool_rem_desc")]
 
 
 def tool_cards(t, lang):
@@ -191,6 +195,7 @@ def build_lang(lang):
 <p class="sub">{e(t['hero_text'])}</p>
 <form class="search" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" aria-label="{e(t['search_placeholder'])}"><button type="submit" id="searchbtn">{e(t['search_btn'])}</button><ul id="results" class="results"></ul></form>
 <ul class="stats"><li><b>{len(guides)}</b> {e(t['stat_guides'])}</li><li>🌐 {e(t['stat_langs'])}</li><li>✓ {e(t['stat_free'])}</li></ul>
+<a class="helpcta" href="/{lang}/help/">🧭 {e(t['help_cta'])}</a>
 <p class="poptitle">{e(t['popular_now'])}</p><div class="pop">{pop}</div>
 </div>
 <div class="hero-art" aria-hidden="true">{HERO_ART}</div>
@@ -199,6 +204,7 @@ def build_lang(lang):
 <div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
 {cat_sections(guides, t, lang)}
 <section><h2><span class="cic">🧮</span>{e(t['tools_title'])}</h2><div class="grid">{tool_cards(t, lang)}</div></section>
+<section class="pwa" hidden><div><h2><span class="cic">📲</span>{e(t['pwa_title'])}</h2><p>{e(t['pwa_text'])}</p><p class="pwa-ios" hidden>{e(t['pwa_ios'])}</p></div><button class="btn btn-main pwa-btn" type="button" data-done="{e(t['pwa_done'])}" hidden>{e(t['pwa_btn'])}</button></section>
 <section><h2><span class="cic">🌐</span>{e(t['languages_title'])}</h2><p>{e(t['languages_text'])}</p>{lang_chips(lang)}</section>
 </div>"""
     write(base / "index.html", layout(t, lang, t["site_name"], body, ""))
@@ -239,6 +245,7 @@ def build_lang(lang):
 <p class="lead">{e(g['summary'])}</p></div></header>
 <ul class="facts"><li><b>{e(t['where'])}</b>{e(g['where'])}</li><li><b>{e(t['time'])}</b>{g['time']} {e(t['minutes'])}</li><li><b>{e(t['fee'])}</b>{e(g['fee'])}</li><li><b>{e(t['steps'])}</b>{nsteps}</li></ul>
 {badges}{draft}
+<div class="actbar" data-lang="{lang}" data-novoice="{e(t['tts_novoice'])}" data-stop="{e(t['tts_stop'])}" data-all="{e(t['tts_all'])}" data-step="{e(t['tts_step'])}"><button class="btn btn-soft tts-all" type="button" hidden>{e(t['tts_all'])}</button><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">🟢 {e(t['share_top'])}</a><button class="btn btn-soft nshare" type="button" data-title="{e(g['title'])}" data-url="{url}" hidden>↗ {e(t['share_more'])}</button></div><p class="ttsmsg" hidden></p>
 <h2>{e(t['you_need'])}</h2><ul>{needs}</ul>
 <h2>{e(t['steps'])}</h2><ol class="steps">{steps}</ol>{web_html}
 <p class="safety">🔒 {e(t['safety'])}</p>
@@ -382,6 +389,91 @@ document.getElementById('h2g').addEventListener('submit',function(ev){{
           layout(t, lang, t["tool_hijri_title"], body, "tools/hijri-date/", "tools", t["tool_hijri_desc"]))
     pages.append("tools/hijri-date/")
 
+    # "Find my guide" — situations mapped to guides in order
+    HELP = [("help_new", "👋", ["get-sim-card", "setup-nafath", "open-absher-account", "login-absher", "national-address", "check-health-insurance"]),
+            ("help_gohome", "✈️", ["check-iqama-expiry", "check-court-case", "check-huroob", "bangladesh-special-exit"]),
+            ("help_huroob", "⚠️", ["check-huroob", "check-court-case", "labor-complaint", "bangladesh-special-exit"]),
+            ("help_salary", "💰", ["qiwa-contract", "check-gosi", "qiwa-employment-certificate", "labor-complaint"]),
+            ("help_jobchange", "🔁", ["qiwa-contract", "check-huroob", "qiwa-accept-transfer", "qiwa-employment-certificate"]),
+            ("help_vacation", "🧳", ["check-passport", "check-court-case", "check-traffic-violations", "check-exit-reentry-visa"]),
+            ("help_passport", "🛂", ["check-passport", "bangladesh-epassport-apply", "bangladesh-embassy-appointment", "update-passport-info"]),
+            ("help_car", "🚗", ["check-driving-license", "renew-driving-license", "check-traffic-violations", "book-fahas", "renew-istimara", "vehicle-ownership"]),
+            ("help_lost", "🔎", ["report-lost-iqama", "absher-appointment", "bangladesh-embassy-appointment"]),
+            ("help_family", "👨‍👩‍👧", ["family-visit-visa", "nusuk-umrah-permit"])]
+    items = ""
+    for key, ic, slugs in HELP:
+        lis = "".join(f'<li><a href="/{lang}/guides/{x}/">{by[x]["icon"]} {e(by[x]["title"])}</a></li>' for x in slugs if x in by)
+        items += f'<details class="sit"><summary><span class="sic">{ic}</span>{e(t[key])}</summary><ol class="path">{lis}</ol></details>'
+    body = f"""<div class="wrap"><div class="page"><h1>🧭 {e(t['help_title'])}</h1><p class="lead">{e(t['help_intro'])}</p>{items}</div></div>"""
+    write(base / "help" / "index.html", layout(t, lang, t["help_title"], body, "help/", "guides", t["help_desc"]))
+    pages.append("help/")
+
+    # Expiry reminders (saved only in this browser)
+    rm = {k: t[k] for k in t if k.startswith("rem_")}
+    docs = [("iqama", "rem_iqama", "check-iqama-expiry"), ("passport", "rem_passport", "check-passport"),
+            ("license", "rem_license", "check-driving-license"), ("istimara", "rem_istimara", "renew-istimara")]
+    rows = "".join(f"""<div class="remrow" data-k="{k}"><div class="remhead"><b>{e(t[lk])}</b><span class="remout"></span></div>
+<input class="gd" type="date" aria-label="{e(t[lk])}"><span class="hd" hidden><input class="h-d" type="number" min="1" max="30" placeholder="{e(t['rem_day'])}"><input class="h-m" type="number" min="1" max="12" placeholder="{e(t['rem_month'])}"><input class="h-y" type="number" min="1440" max="1500" placeholder="{e(t['rem_year'])}"></span>
+<button class="btn btn-soft remcal" type="button" hidden>{e(t['rem_cal'])}</button></div>""" for k, lk, _ in docs)
+    links = " · ".join(f'<a href="/{lang}/guides/{g}/">{e(t[lk])}</a>' for _, lk, g in docs)
+    body = f"""<div class="wrap"><div class="page">
+<h1>⏰ {e(t['tool_rem_title'])}</h1><p class="lead">{e(t['rem_intro'])}</p>
+<label class="hjt"><input type="checkbox" id="hj"> {e(t['rem_hijri'])}</label>
+<div class="rems">{rows}</div>
+<p class="meta">{e(t['rem_note'])} {links}</p>
+<button class="btn btn-soft" type="button" id="remclear">{e(t['rem_clear'])}</button>
+</div></div>
+<script>
+(function(){{
+var T={json.dumps(rm, ensure_ascii=False)},KEY='iq-rem';
+var numH=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{{day:'numeric',month:'numeric',year:'numeric',timeZone:'UTC'}});
+var fmtG=new Intl.DateTimeFormat('{'bn-BD' if lang=='bn' else 'en-GB'}',{{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}});
+function parts(d){{var o={{}};numH.formatToParts(d).forEach(function(p){{o[p.type]=parseInt(p.value,10);}});return o;}}
+function h2g(dd,mm,yy){{var guess=Date.UTC(622,6,16)+((yy-1)*354.367+(mm-1)*29.53+dd-1)*86400000;
+  for(var i=-45;i<=45;i++){{var d=new Date(guess+i*86400000),p=parts(d);if(p.year===yy&&p.month===mm&&p.day===dd)return d;}}return null;}}
+function load(){{try{{return JSON.parse(localStorage.getItem(KEY)||'{{}}');}}catch(_){{return {{}};}}}}
+function save(o){{try{{localStorage.setItem(KEY,JSON.stringify(o));}}catch(_){{}}}}
+var data=load(),hj=document.getElementById('hj');
+hj.checked=!!data._hijri;
+function today(){{var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());}}
+function ymd(d){{return d.toISOString().slice(0,10);}}
+function render(row){{
+  var k=row.dataset.k,out=row.querySelector('.remout'),cal=row.querySelector('.remcal'),v=data[k];
+  row.querySelector('.gd').hidden=hj.checked;row.querySelector('.hd').hidden=!hj.checked;
+  out.className='remout';out.textContent='';cal.hidden=true;if(!v)return;
+  var d=new Date(v+'T00:00:00Z'),left=Math.round((d-today())/86400000);
+  out.textContent=left<0?T.rem_expired:left===0?T.rem_today:left+' '+T.rem_days;
+  out.classList.add(left<30?'bad':left<90?'warn':'ok');
+  out.title=fmtG.format(d);cal.hidden=false;
+}}
+document.querySelectorAll('.remrow').forEach(function(row){{
+  var k=row.dataset.k,gd=row.querySelector('.gd'),h=row.querySelectorAll('.hd input');
+  if(data[k]){{gd.value=data[k];var p=parts(new Date(data[k]+'T00:00:00Z'));h[0].value=p.day;h[1].value=p.month;h[2].value=p.year;}}
+  function setv(v){{if(v)data[k]=v;else delete data[k];save(data);render(row);}}
+  gd.addEventListener('change',function(){{setv(gd.value);}});
+  Array.prototype.forEach.call(h,function(inp){{inp.addEventListener('change',function(){{
+    var dd=+h[0].value,mm=+h[1].value,yy=+h[2].value;if(!(dd&&mm&&yy))return;
+    var d=h2g(dd,mm,yy);if(!d){{row.querySelector('.remout').textContent=T.rem_invalid;return;}}setv(ymd(d));gd.value=data[k];}});}});
+  row.querySelector('.remcal').addEventListener('click',function(){{
+    var name=row.querySelector('b').textContent,d=data[k].replace(/-/g,''),nx=new Date(Date.parse(data[k])+86400000).toISOString().slice(0,10).replace(/-/g,'');
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Iqamly//EN','BEGIN:VEVENT','UID:iqamly-'+k+'-'+d,'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
+      'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+nx,'SUMMARY:'+name+' '+T.rem_cal_title,
+      'BEGIN:VALARM','TRIGGER:-P30D','ACTION:DISPLAY','DESCRIPTION:'+name,'END:VALARM',
+      'BEGIN:VALARM','TRIGGER:-P7D','ACTION:DISPLAY','DESCRIPTION:'+name,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\\r\\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{{type:'text/calendar'}}));a.download='iqamly-'+k+'.ics';
+    document.body.appendChild(a);a.click();setTimeout(function(){{a.remove();}},1000);
+  }});
+  render(row);
+}});
+hj.addEventListener('change',function(){{data._hijri=hj.checked;save(data);document.querySelectorAll('.remrow').forEach(render);}});
+document.getElementById('remclear').addEventListener('click',function(){{data={{}};save(data);
+  document.querySelectorAll('.remrow input').forEach(function(i){{i.value='';}});document.querySelectorAll('.remrow').forEach(render);}});
+}})();
+</script>"""
+    write(base / "tools" / "reminders" / "index.html",
+          layout(t, lang, t["tool_rem_title"], body, "tools/reminders/", "tools", t["tool_rem_desc"]))
+    pages.append("tools/reminders/")
+
     # news
     body = f"""<div class="wrap"><div class="page"><h1>{e(t['news_title'])}</h1><p class="note">{e(t['news_soon'])}</p>
 <ul><li><a href="https://www.hrsd.gov.sa" target="_blank" rel="noopener">Ministry of Human Resources (HRSD)</a></li>
@@ -435,7 +527,14 @@ def main():
     write(OUT / "manifest.webmanifest", json.dumps({
         "name": "Iqamly", "short_name": "Iqamly", "description": t["tagline"], "start_url": "/en/",
         "display": "standalone", "background_color": "#f8fafc", "theme_color": "#0f766e",
-        "icons": [{"src": "/assets/logo.svg", "sizes": "any", "type": "image/svg+xml"}]}, indent=2))
+        "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+                  {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+                  {"src": "/assets/logo.svg", "sizes": "any", "type": "image/svg+xml"}]}, indent=2))
+    tb = load(SRC / "i18n" / "bn.json")
+    write(OUT / "offline.html", f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline | Iqamly</title><link rel="stylesheet" href="assets/style.css"></head><body><div class="wrap"><div class="page" style="margin-top:40px">
+<h1>📴 {e(t['offline_title'])}</h1><p>{e(t['offline_text'])}</p><hr><h2 lang="bn">{e(tb['offline_title'])}</h2><p lang="bn">{e(tb['offline_text'])}</p>
+<p><a class="btn btn-main" href="javascript:history.back()">←</a></p></div></div></body></html>""")
     print(f"Built {len(urls)} pages into {OUT}")
 
 
