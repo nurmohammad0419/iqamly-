@@ -75,8 +75,36 @@
     var steps = Array.prototype.slice.call(document.querySelectorAll("ol.steps > li"));
     var playing = false, active = null;
     function voice() {
-      var vs = synth.getVoices();
-      return vs.filter(function (v) { return v.lang.toLowerCase().indexOf(want) === 0; })[0] || null;
+      // best voice for the language: Bangladesh first, then "enhanced/premium" quality
+      var vs = synth.getVoices().filter(function (v) { return v.lang.toLowerCase().replace("_", "-").indexOf(want) === 0; });
+      function score(v) {
+        var n = (v.name + " " + v.lang).toLowerCase(), sc = 0;
+        if (/bd/.test(v.lang.toLowerCase())) sc += 4;
+        if (/premium|enhanced|natural|neural|online/.test(n)) sc += 3;
+        if (v.localService === false) sc += 1;
+        return sc;
+      }
+      vs.sort(function (a, b) { return score(b) - score(a); });
+      return vs[0] || null;
+    }
+    // words a Bangla voice cannot read well: say them in Bangla letters
+    var BN = { "Absher": "আবশের", "Qiwa": "কিওয়া", "Nafath": "নাফাজ", "Najiz": "নাজিজ", "Nusuk": "নুসুক", "Tawakkalna": "তাওয়াক্কালনা",
+      "GOSI": "গোসি", "Muqeem": "মুকিম", "Jawazat": "জাওয়াজাত", "WhatsApp": "হোয়াটসঅ্যাপ", "iPhone": "আইফোন", "Android": "অ্যান্ড্রয়েড",
+      "App Store": "অ্যাপ স্টোর", "Google Play": "গুগল প্লে", "Login": "লগইন", "login": "লগইন", "Log in": "লগইন", "Settings": "সেটিংস",
+      "Services": "সার্ভিসেস", "My Services": "মাই সার্ভিসেস", "Continue": "কন্টিনিউ", "Search": "সার্চ", "Submit": "সাবমিট",
+      "Individual account": "ইন্ডিভিজুয়াল অ্যাকাউন্ট", "Individuals": "ইন্ডিভিজুয়ালস", "Iqama": "ইকামা", "iqama": "ইকামা",
+      "SEP": "এস ই পি", "PDF": "পি ডি এফ", "QR": "কিউ আর", "OTP": "ও টি পি", "SMS": "এস এম এস", "SAR": "রিয়াল", "PRO": "পি আর ও", "HR": "এইচ আর",
+      "Hurub": "হুরুব", "Iqama Expire": "ইকামা এক্সপায়ার", "Fahas": "ফাহাস", "Ejar": "ইজার", "Mudad": "মুদাদ", "Saudi": "সৌদি", "Embassy": "এমব্যাসি", "Passports": "পাসপোর্টস", "Passport": "পাসপোর্ট", "passport": "পাসপোর্ট", "Update": "আপডেট", "information": "ইনফরমেশন", "Appointment": "অ্যাপয়েন্টমেন্ট", "Accept the Request": "অ্যাকসেপ্ট দ্য রিকোয়েস্ট", "Transfer Request": "ট্রান্সফার রিকোয়েস্ট", "Employee Transfer": "এমপ্লয়ি ট্রান্সফার", "Employment Certificates": "এমপ্লয়মেন্ট সার্টিফিকেটস", "Umrah": "ওমরাহ", "Rawdah": "রওজা" };
+    var BNKEYS = Object.keys(BN).sort(function (a, b) { return b.length - a.length; });
+    function speakable(t) {
+      t = t.replace(/https?:\/\/\S+/g, " ")                      // web addresses
+           .replace(/\b[\w.-]+\.(sa|com|org|gov|bd|net)(\/\S*)?/gi, " ") // site names like najiz.sa
+           .replace(/[\u0600-\u06FF]+/g, " ")                        // Arabic words (shown on screen, not read)
+           .replace(/[→›»]/g, ", ").replace(/[“”"«»]/g, " ").replace(/\(\s*\)/g, " ")
+           .replace(/—|–/g, ", ").replace(/…/g, ". ");
+      if (want === "bn") t = t.replace(/SAR\s*([\d.,]+)/g, "$1 রিয়াল");
+      if (want === "bn") BNKEYS.forEach(function (k) { t = t.split(k).join(BN[k]); });
+      return t.replace(/\s*,\s*(,\s*)+/g, ", ").replace(/\s+/g, " ").trim();
     }
     function textOf(li) {
       var c = li.cloneNode(true);
@@ -93,8 +121,8 @@
       if (!v) { msg.textContent = bar.dataset.novoice; msg.hidden = false; return; }
       synth.cancel(); playing = true; allBtn.textContent = bar.dataset.stop;
       list.forEach(function (li, i) {
-        var u = new SpeechSynthesisUtterance(textOf(li));
-        u.voice = v; u.lang = v.lang; u.rate = 0.9;
+        var u = new SpeechSynthesisUtterance(speakable(textOf(li)));
+        u.voice = v; u.lang = v.lang; u.rate = want === "bn" ? 0.85 : 0.9;
         u.onstart = function () { if (active) active.classList.remove("speaking"); active = li; li.classList.add("speaking"); };
         if (i === list.length - 1) u.onend = stop;
         synth.speak(u);
