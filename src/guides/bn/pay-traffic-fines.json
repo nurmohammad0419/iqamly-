@@ -1,0 +1,86 @@
+{
+  "slug": "pay-traffic-fines",
+  "order": 24,
+  "icon": "💳",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-03",
+  "title": "ব্যাংক অ্যাপ থেকে ট্রাফিক জরিমানা কীভাবে দেবেন (SADAD)",
+  "summary": "যেকোনো সৌদি ব্যাংক অ্যাপ থেকে SADAD দিয়ে এক মিনিটেই নিজের ট্রাফিক জরিমানা দিন — শুধু ইকামা নম্বর লাগে।",
+  "where": "আপনার ব্যাংক অ্যাপ (SADAD → Government Payments) বা Absher",
+  "time": 5,
+  "fee": "শুধু জরিমানার টাকা",
+  "needs": [
+    "মোবাইল ব্যাংকিংসহ সৌদি ব্যাংক অ্যাকাউন্ট",
+    "আপনার ইকামা নম্বর"
+  ],
+  "steps": [
+    "আগে দেখুন কী কী জরিমানা আছে — দেখুন [ট্রাফিক জরিমানা দেখার গাইড](/bn/guides/check-traffic-violations/)।",
+    {
+      "text": "ব্যাংক অ্যাপ খুলুন (আল রাজি, SNB, রিয়াদ ব্যাংক, STC Bank ইত্যাদি) আর \"Payments\" → \"SADAD\" / \"Government Payments\"-এ যান।",
+      "art": {
+        "kind": "menu",
+        "app": "Bank app",
+        "title": "Payments",
+        "items": [
+          "SADAD bills",
+          "Government payments",
+          "Transfers"
+        ],
+        "pick": 1
+      }
+    },
+    {
+      "text": "\"Traffic Violations\" বেছে নিন (ট্রাফিকের বিলার, অনেক অ্যাপে কোড 093)।",
+      "art": {
+        "kind": "menu",
+        "app": "Bank app",
+        "title": "Government payments",
+        "items": [
+          "Traffic Violations",
+          "Passports (Jawazat)",
+          "Ministry of Interior"
+        ],
+        "pick": 0
+      }
+    },
+    "Violator ID-তে আপনার ইকামা নম্বর দিন। বকেয়া জরিমানাগুলো নম্বর আর টাকাসহ দেখাবে।",
+    {
+      "text": "যেগুলো দিতে চান বেছে নিয়ে নিশ্চিত করুন। Absher-এ দ্রুত আপডেট হয় — কয়েক মিনিট পর আবার দেখুন।",
+      "art": {
+        "kind": "result",
+        "app": "Bank app",
+        "title": "Traffic violations",
+        "rows": [
+          [
+            "Fine",
+            "•••• SAR"
+          ],
+          [
+            "Status",
+            "Paid ✓"
+          ]
+        ],
+        "pick": 1
+      }
+    }
+  ],
+  "problems": [
+    {
+      "q": "তাড়াতাড়ি দেওয়া কি জরুরি?",
+      "a": "হ্যাঁ। বকেয়া জরিমানা থাকলে ইকামা নবায়ন, ফাইনাল এক্সিট আর লাইসেন্স নবায়নের মতো সেবা আটকে যেতে পারে। ছাড়ের সময় এলে অফিসিয়াল ঘোষণা দেখুন।"
+    },
+    {
+      "q": "মনে হচ্ছে জরিমানাটা ভুল",
+      "a": "দেওয়ার আগে Absher থেকে ট্রাফিক জরিমানায় আপত্তি জানানো যায়। আগে বিস্তারিত পড়ুন।"
+    },
+    {
+      "q": "আমার ব্যাংক অ্যাকাউন্ট নেই",
+      "a": "অনেকে বন্ধুর ব্যাংক অ্যাপ থেকে ইকামা নম্বর দিয়ে দেন — শুধু বিশ্বস্ত কাউকে দিয়ে করান, আর রসিদ রাখুন।"
+    }
+  ],
+  "source": "https://www.mof.gov.sa/en/w/payment-of-government-violations-registered-against-individuals"
+}

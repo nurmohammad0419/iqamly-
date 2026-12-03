@@ -1,0 +1,86 @@
+{
+  "slug": "pay-traffic-fines",
+  "order": 24,
+  "icon": "💳",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-03",
+  "title": "How to pay traffic fines from your bank app (SADAD)",
+  "summary": "Pay your traffic violations yourself in a minute through any Saudi bank app using SADAD — with just your iqama number.",
+  "where": "Your bank app (SADAD → Government Payments) or Absher",
+  "time": 5,
+  "fee": "The fine amount only",
+  "needs": [
+    "A Saudi bank account with mobile banking",
+    "Your iqama number"
+  ],
+  "steps": [
+    "First see which fines you have — see [How to check your traffic violations](/en/guides/check-traffic-violations/).",
+    {
+      "text": "Open your bank app (Al Rajhi, SNB, Riyad Bank, STC Bank and others) and go to \"Payments\" → \"SADAD\" / \"Government Payments\".",
+      "art": {
+        "kind": "menu",
+        "app": "Bank app",
+        "title": "Payments",
+        "items": [
+          "SADAD bills",
+          "Government payments",
+          "Transfers"
+        ],
+        "pick": 1
+      }
+    },
+    {
+      "text": "Choose \"Traffic Violations\" (the traffic biller, code 093 in many apps).",
+      "art": {
+        "kind": "menu",
+        "app": "Bank app",
+        "title": "Government payments",
+        "items": [
+          "Traffic Violations",
+          "Passports (Jawazat)",
+          "Ministry of Interior"
+        ],
+        "pick": 0
+      }
+    },
+    "Enter your iqama number as the violator ID. Your unpaid fines appear with their numbers and amounts.",
+    {
+      "text": "Select the fines you want to pay and confirm. The payment updates in Absher quickly — check again after a few minutes.",
+      "art": {
+        "kind": "result",
+        "app": "Bank app",
+        "title": "Traffic violations",
+        "rows": [
+          [
+            "Fine",
+            "•••• SAR"
+          ],
+          [
+            "Status",
+            "Paid ✓"
+          ]
+        ],
+        "pick": 1
+      }
+    }
+  ],
+  "problems": [
+    {
+      "q": "Should I pay quickly?",
+      "a": "Yes. Unpaid fines can block services like iqama renewal, final exit and license renewal. Watch the official announcements for discount periods."
+    },
+    {
+      "q": "I think a fine is wrong",
+      "a": "You can object to a traffic violation through Absher before paying. Read the details first."
+    },
+    {
+      "q": "I don't have a bank account",
+      "a": "Some people pay through a friend's bank app with the iqama number — only do this with someone you trust, and keep the receipt."
+    }
+  ],
+  "source": "https://www.mof.gov.sa/en/w/payment-of-government-violations-registered-against-individuals"
+}

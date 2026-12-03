@@ -1,0 +1,86 @@
+{
+  "slug": "sehhaty-appointment",
+  "order": 41,
+  "icon": "🩺",
+  "channels": [
+    "app"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-03",
+  "title": "How to book a doctor appointment at a government health centre (Sehhaty)",
+  "summary": "The Ministry of Health's Sehhaty app lets citizens and residents book, change or cancel appointments at primary health care centres, and add family members.",
+  "where": "Sehhaty app (صحتي)",
+  "time": 10,
+  "fee": "Booking is free",
+  "needs": [
+    "Your iqama number",
+    "Nafath or Absher login",
+    "The mobile number registered in Absher"
+  ],
+  "steps": [
+    {
+      "text": "Install the official \"Sehhaty | صحتي\" app from the Ministry of Health (App Store or Google Play).",
+      "art": {
+        "kind": "store",
+        "app": "App Store",
+        "name": "Sehhaty صحتي"
+      }
+    },
+    "Register and log in with your iqama (through Nafath or Absher) — see [How to set up Nafath](/en/guides/setup-nafath/).",
+    {
+      "text": "Tap \"Book new appointment\" at the bottom of the screen.",
+      "art": {
+        "kind": "menu",
+        "app": "Sehhaty",
+        "title": "Services",
+        "items": [
+          "Book new appointment",
+          "My appointments",
+          "Medical leave",
+          "Vaccines"
+        ],
+        "pick": 0
+      }
+    },
+    "Choose the health centre (the app can show the nearest one), the clinic or doctor, then a date and time.",
+    {
+      "text": "Confirm. You can see, change or cancel the appointment later in \"My appointments\", and add it to your phone's calendar.",
+      "art": {
+        "kind": "result",
+        "app": "Sehhaty",
+        "title": "Appointment",
+        "rows": [
+          [
+            "Centre",
+            "Health centre"
+          ],
+          [
+            "Date",
+            "dd/mm/yyyy"
+          ],
+          [
+            "Status",
+            "Confirmed"
+          ]
+        ],
+        "pick": 2
+      }
+    },
+    "You can add family members (dependents) under your account and book for them too."
+  ],
+  "problems": [
+    {
+      "q": "Do I use this or my health insurance?",
+      "a": "Most private-sector workers use their company health insurance at private clinics — see [How to check your health insurance](/en/guides/check-health-insurance/). Ask the health centre which services are available to you."
+    },
+    {
+      "q": "Emergency?",
+      "a": "Do not book — go to the nearest emergency department or call 997 / 911."
+    },
+    {
+      "q": "I need help in the app",
+      "a": "Call the Ministry of Health line 937."
+    }
+  ],
+  "source": "https://www.moh.gov.sa/en/eServices/Sehhaty/Pages/Appointment-booking-on-Sehhaty.aspx"
+}

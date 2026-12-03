@@ -1,6 +1,6 @@
 {
   "slug": "qiwa-accept-transfer",
-  "order": 32,
+  "order": 36,
   "icon": "🔁",
   "channels": [
     "web",

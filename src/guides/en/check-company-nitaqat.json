@@ -1,0 +1,71 @@
+{
+  "slug": "check-company-nitaqat",
+  "order": 33,
+  "icon": "🟢",
+  "channels": [
+    "web"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-03",
+  "title": "How to check your company's Nitaqat colour (red or green)",
+  "summary": "Your company's Nitaqat colour (Platinum, Green or Red) affects iqama renewal and job transfers. You can check it yourself with your iqama number.",
+  "where": "HRSD inquiry page (es.hrsd.gov.sa)",
+  "time": 5,
+  "fee": "Free",
+  "needs": [
+    "Your iqama number"
+  ],
+  "steps": [
+    "Open the official HRSD inquiry page [es.hrsd.gov.sa](https://es.hrsd.gov.sa/Services/Inquiry/NonSaudiEmpInquiry.aspx) — the same page used in [How to check if you have huroob](/en/guides/check-huroob/).",
+    {
+      "text": "Enter your iqama number and the picture code, then tap search (the page is in Arabic).",
+      "art": {
+        "kind": "menu",
+        "app": "HRSD",
+        "title": "استعلام",
+        "items": [
+          "رقم الإقامة (Iqama no.)",
+          "رمز التحقق (Code)",
+          "بحث (Search)"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "Look at your establishment's details: the Nitaqat colour (نطاق) shows Platinum, High/Mid/Low Green, or Red.",
+      "art": {
+        "kind": "result",
+        "app": "HRSD",
+        "title": "Establishment",
+        "rows": [
+          [
+            "Nitaqat",
+            "Green"
+          ],
+          [
+            "Your status",
+            "On the job"
+          ]
+        ],
+        "pick": 0
+      }
+    },
+    "What it means: Platinum and Green companies can normally renew iqamas and hire. A Red company has many services stopped.",
+    "If your company is Red, or your salary is 3 months late, your contract is not documented, or your iqama expired and was not renewed, you may be able to transfer to a new employer without your current employer's approval — see [How to accept a job transfer in Qiwa](/en/guides/qiwa-accept-transfer/)."
+  ],
+  "problems": [
+    {
+      "q": "My company is Red — will I lose my iqama?",
+      "a": "Not automatically, but renewals may be blocked. Talk to HR, and look for a new employer through Qiwa before your iqama expires."
+    },
+    {
+      "q": "The colour changes every month",
+      "a": "Nitaqat is recalculated regularly. Check again before important steps like transfer or renewal."
+    },
+    {
+      "q": "The page shows an error",
+      "a": "Retype the picture code, or try again later — the site is sometimes slow."
+    }
+  ],
+  "source": "https://www.hrsd.gov.sa/en/ministry-services/services/الاستعلام-عن-نطاق-المنشأة"
+}

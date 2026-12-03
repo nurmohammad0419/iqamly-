@@ -1,0 +1,85 @@
+{
+  "slug": "najm-accident-report",
+  "order": 27,
+  "icon": "💥",
+  "channels": [
+    "app"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-03",
+  "title": "Car accident: how to report it with the Najm app",
+  "summary": "After a car accident where at least one car is insured, report it to Najm. The Najm report is needed for every insurance claim.",
+  "where": "Najm app, call 199033, or WhatsApp 920000560",
+  "time": 15,
+  "fee": "Free",
+  "needs": [
+    "Your iqama, driving license and car registration (istimara)",
+    "Valid car insurance (at least one of the cars)",
+    "A phone with location turned on"
+  ],
+  "steps": [
+    "Check for injuries first. If anyone is hurt, call the emergency number 911 (or 997 ambulance) right away. If the accident is minor, move the cars to a safe place if you can. Do not leave the scene.",
+    {
+      "text": "Install the official \"Najm | نجم\" app now, before you ever need it (App Store or Google Play).",
+      "art": {
+        "kind": "store",
+        "app": "App Store",
+        "name": "Najm نجم"
+      }
+    },
+    {
+      "text": "Open the app and report the accident. It uses your location and sends the nearest Najm investigator, or reviews minor accidents remotely.",
+      "art": {
+        "kind": "menu",
+        "app": "Najm",
+        "title": "Services",
+        "items": [
+          "Report an accident",
+          "My accidents",
+          "Report status"
+        ],
+        "pick": 0
+      }
+    },
+    "Take clear photos in the app: both cars, the damage, number plates, and the road around you. Exchange details with the other driver.",
+    {
+      "text": "Follow the status in the app until the accident report is ready. Najm decides who is at fault and sends the report to the insurance company.",
+      "art": {
+        "kind": "result",
+        "app": "Najm",
+        "title": "Accident report",
+        "rows": [
+          [
+            "Status",
+            "Report issued"
+          ],
+          [
+            "Fault",
+            "Other party 100%"
+          ],
+          [
+            "Sent to",
+            "Insurance company"
+          ]
+        ],
+        "pick": 0
+      }
+    },
+    "Download the report and keep it. If the other party is at fault, the claim goes to their insurance. If they have no insurance, ask Muroor (traffic police) about the next steps."
+  ],
+  "problems": [
+    {
+      "q": "Can we just agree privately?",
+      "a": "Do not settle without a Najm report — without it the insurance will not pay and you have no proof."
+    },
+    {
+      "q": "The app does not accept my login",
+      "a": "Call Najm on 199033 or message on WhatsApp 920000560 and report by phone."
+    },
+    {
+      "q": "Nobody has insurance",
+      "a": "Najm handles insured cars. Call the traffic police (Muroor) — 993 in many areas, or 911."
+    }
+  ],
+  "source": "https://apps.apple.com/app/id953140409"
+}
