@@ -1,0 +1,84 @@
+{
+  "slug": "musaned-domestic-worker",
+  "order": 33,
+  "icon": "🧹",
+  "channels": [
+    "app"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-03",
+  "title": "House drivers and domestic workers: check your contract and salary (Musaned)",
+  "summary": "If you work for a family (house driver, cook, cleaner, guard), your contract is on Musaned. With the Musaned worker app you can see your contract, salary payments and file a complaint.",
+  "where": "Musaned worker app",
+  "time": 10,
+  "fee": "Free",
+  "needs": [
+    "Your iqama number",
+    "The mobile number linked to your iqama"
+  ],
+  "steps": [
+    {
+      "text": "Install the official \"Musaned – domestic labor\" worker app (from Tamkeen Technologies, for the Ministry of Human Resources) from the App Store or Google Play.",
+      "art": {
+        "kind": "store",
+        "app": "App Store",
+        "name": "Musaned – domestic labor"
+      }
+    },
+    "When your employer documents your contract on Musaned, you get an SMS link. Open it, enter your iqama number and the verification code to confirm the contract.",
+    {
+      "text": "In the app, open your contract and check: job, salary, working hours and rest days, and contract dates.",
+      "art": {
+        "kind": "result",
+        "app": "Musaned",
+        "title": "My contract",
+        "rows": [
+          [
+            "Job",
+            "House driver"
+          ],
+          [
+            "Salary",
+            "•••• SAR"
+          ],
+          [
+            "Status",
+            "Documented"
+          ]
+        ],
+        "pick": 1
+      }
+    },
+    "Check your salary payments. Employers can pay domestic workers through approved digital wallets, so payments can be tracked.",
+    {
+      "text": "If your salary is late or the contract is broken, file a complaint in the app. You get a tracking number — keep it.",
+      "art": {
+        "kind": "menu",
+        "app": "Musaned",
+        "title": "Services",
+        "items": [
+          "My contract",
+          "Salaries",
+          "Complaints",
+          "Transfer request"
+        ],
+        "pick": 2
+      }
+    }
+  ],
+  "problems": [
+    {
+      "q": "I don't see any contract",
+      "a": "Ask your employer to document your contract in Musaned. A documented contract protects your rights."
+    },
+    {
+      "q": "My employer filed huroob against me",
+      "a": "See [How to check if you have huroob](/en/guides/check-huroob/) and talk to your embassy's labour welfare section."
+    },
+    {
+      "q": "I want to work for another family",
+      "a": "Musaned has a domestic worker transfer service between employers. Ask in the app or at the labor office."
+    }
+  ],
+  "source": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%AA%D9%88%D8%AB%D9%8A%D9%82-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9"
+}

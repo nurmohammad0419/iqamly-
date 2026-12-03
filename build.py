@@ -117,13 +117,13 @@ HERO_ART = """<svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg"><rec
 
 
 CATS = [
-    ("start", "🚀", ["get-sim-card", "open-absher-account", "setup-nafath", "login-absher", "national-address", "check-sims-on-iqama"]),
-    ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "update-passport-info", "check-exit-reentry-visa", "digital-documents",
+    ("start", "🚀", ["get-sim-card", "open-absher-account", "setup-nafath", "login-absher", "tawakkalna-app", "national-address", "check-sims-on-iqama"]),
+    ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "update-passport-info", "check-exit-reentry-visa", "check-final-exit", "digital-documents",
                      "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "pay-iqama-renewal-fee"]),
-    ("work", "💼", ["check-huroob", "check-court-case", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint"]),
+    ("work", "💼", ["check-huroob", "check-court-case", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "musaned-domestic-worker"]),
     ("vehicle", "🚗", ["check-driving-license", "renew-driving-license", "check-traffic-violations", "vehicle-ownership", "book-fahas", "renew-istimara"]),
     ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit"]),
-    ("life", "🏠", ["family-visit-visa", "nusuk-umrah-permit", "pay-electricity-bill", "pay-mobile-internet-bill"]),
+    ("life", "🏠", ["family-visit-visa", "nusuk-umrah-permit", "ejar-rent-contract", "report-scam-kollona-amn", "pay-electricity-bill", "pay-mobile-internet-bill"]),
 ]
 POPULAR = ["check-huroob", "check-iqama-expiry", "check-traffic-violations", "bangladesh-epassport-apply", "check-exit-reentry-visa", "check-sims-on-iqama"]
 
@@ -390,10 +390,10 @@ document.getElementById('h2g').addEventListener('submit',function(ev){{
     pages.append("tools/hijri-date/")
 
     # "Find my guide" — situations mapped to guides in order
-    HELP = [("help_new", "👋", ["get-sim-card", "setup-nafath", "open-absher-account", "login-absher", "national-address", "check-health-insurance"]),
-            ("help_gohome", "✈️", ["check-iqama-expiry", "check-court-case", "check-huroob", "bangladesh-special-exit"]),
+    HELP = [("help_new", "👋", ["get-sim-card", "setup-nafath", "open-absher-account", "login-absher", "tawakkalna-app", "national-address", "check-health-insurance", "ejar-rent-contract"]),
+            ("help_gohome", "✈️", ["check-iqama-expiry", "check-court-case", "check-huroob", "bangladesh-special-exit", "check-final-exit"]),
             ("help_huroob", "⚠️", ["check-huroob", "check-court-case", "labor-complaint", "bangladesh-special-exit"]),
-            ("help_salary", "💰", ["qiwa-contract", "check-gosi", "qiwa-employment-certificate", "labor-complaint"]),
+            ("help_salary", "💰", ["qiwa-contract", "check-gosi", "qiwa-employment-certificate", "labor-complaint", "musaned-domestic-worker", "report-scam-kollona-amn"]),
             ("help_jobchange", "🔁", ["qiwa-contract", "check-huroob", "qiwa-accept-transfer", "qiwa-employment-certificate"]),
             ("help_vacation", "🧳", ["check-passport", "check-court-case", "check-traffic-violations", "check-exit-reentry-visa"]),
             ("help_passport", "🛂", ["check-passport", "bangladesh-epassport-apply", "bangladesh-embassy-appointment", "update-passport-info"]),

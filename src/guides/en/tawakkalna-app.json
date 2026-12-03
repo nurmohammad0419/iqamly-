@@ -1,0 +1,82 @@
+{
+  "slug": "tawakkalna-app",
+  "order": 5,
+  "icon": "📱",
+  "channels": [
+    "app"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-03",
+  "title": "How to register on Tawakkalna and keep your iqama on your phone",
+  "summary": "Tawakkalna is the Saudi government's official super app. Residents can keep a digital iqama, work card, driving license, national address and many services in one place.",
+  "where": "Tawakkalna app",
+  "time": 5,
+  "fee": "Free",
+  "needs": [
+    "Your iqama number and date of birth (as written on your iqama)",
+    "The mobile number registered in Absher"
+  ],
+  "steps": [
+    {
+      "text": "Install the official \"Tawakkalna\" app (توكلنا) from the App Store or Google Play.",
+      "art": {
+        "kind": "store",
+        "app": "App Store",
+        "name": "Tawakkalna توكلنا"
+      }
+    },
+    {
+      "text": "Open the app, tap Register and choose \"Citizen / Resident\".",
+      "art": {
+        "kind": "menu",
+        "app": "Tawakkalna",
+        "title": "Register",
+        "items": [
+          "Citizen / Resident",
+          "Visitor"
+        ],
+        "pick": 0
+      }
+    },
+    "Enter your iqama number and date of birth. If your iqama shows a Hijri date, enter the Hijri date — see the [Hijri date converter](/en/tools/hijri-date/).",
+    "Enter the code sent to the mobile number registered in Absher, and set a passcode.",
+    {
+      "text": "On the home screen you find your digital cards — iqama, work card, driving license — and your national address. You can change the app language in settings.",
+      "art": {
+        "kind": "result",
+        "app": "Tawakkalna",
+        "title": "My cards",
+        "rows": [
+          [
+            "Iqama",
+            "Digital card"
+          ],
+          [
+            "Driving license",
+            "Digital card"
+          ],
+          [
+            "National address",
+            "Saved"
+          ]
+        ],
+        "pick": 0
+      }
+    }
+  ],
+  "problems": [
+    {
+      "q": "The code goes to an old number",
+      "a": "Your mobile number in Absher must be updated first. Ask your employer, or update it through Absher."
+    },
+    {
+      "q": "Is the digital iqama accepted?",
+      "a": "Digital documents are widely accepted, but carry your original iqama when you travel or visit government offices. See also [Digital documents in Absher](/en/guides/digital-documents/)."
+    },
+    {
+      "q": "Date of birth error",
+      "a": "Enter it exactly as on your iqama, in the same calendar (Hijri or Gregorian)."
+    }
+  ],
+  "source": "https://apps.apple.com/app/id1613539452"
+}

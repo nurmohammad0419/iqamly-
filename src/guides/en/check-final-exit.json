@@ -1,0 +1,79 @@
+{
+  "slug": "check-final-exit",
+  "order": 13,
+  "icon": "🛫",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-03",
+  "title": "How to check your final exit visa and the date you must leave",
+  "summary": "Your employer issues the final exit visa, but you can check it yourself in Absher — and see how many days you have to leave Saudi Arabia.",
+  "where": "Absher app (or the HRSD inquiry page)",
+  "time": 5,
+  "fee": "Free to check. The final exit itself is issued by your employer",
+  "needs": [
+    "Absher account (see: How to log in to Absher)",
+    "Passport valid for at least 60 days",
+    "No car registered in your name, no unpaid dues or traffic fines"
+  ],
+  "steps": [
+    "Before your employer applies, make sure: passport valid for at least 60 days, no car in your name (sell or transfer it — see [Manage vehicle ownership](/en/guides/vehicle-ownership/)), no unpaid traffic fines and no court case — see [Court case check](/en/guides/check-court-case/).",
+    "Your employer issues the final exit in Absher Business or Muqeem. If your iqama has less than 30 days left, it must be renewed first. With 30–60 days left, the visa only lasts until the iqama ends; with 60 days or more, you get 60 days.",
+    {
+      "text": "Log in to Absher (see [How to log in to Absher](/en/guides/login-absher/)) and open your visas — the same place as in [Check your exit/re-entry visa](/en/guides/check-exit-reentry-visa/).",
+      "art": {
+        "kind": "menu",
+        "app": "Absher",
+        "title": "My Services",
+        "items": [
+          "Visas",
+          "Passports",
+          "Traffic"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "If the final exit is issued, the visa type shows \"FINAL\" (خروج نهائي) with the issue date and the last date to leave.",
+      "art": {
+        "kind": "result",
+        "app": "Absher",
+        "title": "Visa",
+        "rows": [
+          [
+            "Visa class",
+            "FINAL"
+          ],
+          [
+            "Issued",
+            "dd/mm/yyyy"
+          ],
+          [
+            "Leave before",
+            "dd/mm/yyyy"
+          ]
+        ],
+        "pick": 0
+      }
+    },
+    "You can also check on the HRSD page [es.hrsd.gov.sa](https://es.hrsd.gov.sa/Services/Inquiry/NonSaudiEmpInquiry.aspx) (see [Huroob check](/en/guides/check-huroob/)): \"خروج نهائي\" means final exit is issued; \"على رأس العمل\" means you are still on the job.",
+    "Book your ticket and leave before the last date. Collect your end-of-service money before you go — see the [End-of-service calculator](/en/tools/end-of-service/)."
+  ],
+  "problems": [
+    {
+      "q": "What if I do not leave in time?",
+      "a": "The visa expires. Your employer must cancel it and pay a fine (reported as SAR 1,000), which can delay your exit and cause problems later. Do not overstay."
+    },
+    {
+      "q": "My employer issued final exit without telling me",
+      "a": "Check the date in Absher right away so you do not miss it. If your salary or end-of-service is unpaid, see [How to file a labor complaint](/en/guides/labor-complaint/) quickly."
+    },
+    {
+      "q": "The employer says it can't be issued",
+      "a": "Common reasons: car in your name, unpaid fines or dues, passport under 60 days, an old unused visa, or huroob. Fix the reason first."
+    }
+  ],
+  "source": "https://www.absher.sa"
+}

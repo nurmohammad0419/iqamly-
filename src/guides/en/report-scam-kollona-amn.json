@@ -1,0 +1,65 @@
+{
+  "slug": "report-scam-kollona-amn",
+  "order": 40,
+  "icon": "🚨",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-03",
+  "title": "How to report a scam, harassment or a crime (Kollona Amn and Absher)",
+  "summary": "If you are cheated, threatened or see a crime, you can report it yourself to the police through the official Kollona Amn app or Absher — with photos, video or a voice note.",
+  "where": "Kollona Amn app (كلنا أمن) or Absher",
+  "time": 10,
+  "fee": "Free",
+  "needs": [
+    "Your iqama number and mobile number",
+    "Screenshots, photos, receipts or chat messages as proof"
+  ],
+  "steps": [
+    "In danger right now? Call the emergency number 911 (or 999 for police) first.",
+    "If money was taken from your bank account or card, call your bank immediately to freeze the card and account.",
+    {
+      "text": "Install the official app \"كلنا أمن\" (Kollona Amn) from the App Store or Google Play. It is from the Saudi Public Security.",
+      "art": {
+        "kind": "store",
+        "app": "App Store",
+        "name": "كلنا أمن Kollona Amn"
+      }
+    },
+    "Log in with your iqama number and the code sent to your phone.",
+    {
+      "text": "Choose the type of report — for example scam and fraud, harassment, cybercrime or human trafficking.",
+      "art": {
+        "kind": "menu",
+        "app": "Kollona Amn",
+        "title": "New report",
+        "items": [
+          "Scam and fraud",
+          "Harassment",
+          "Cybercrime",
+          "Human trafficking"
+        ],
+        "pick": 0
+      }
+    },
+    "Pick the location on the map, write what happened, and attach your proof: photos, video, screenshots or a voice note. Then send. You can follow the status of your report in the app.",
+    "For money fraud you can also report in Absher: My Services → Public Security → Report Financial Fraud — see [How to log in to Absher](/en/guides/login-absher/)."
+  ],
+  "problems": [
+    {
+      "q": "Someone asked for my Absher/Nafath code and now money is gone",
+      "a": "Call your bank first, then report in Kollona Amn or Absher. Never share OTP or Nafath numbers — no real office asks for them."
+    },
+    {
+      "q": "I don't speak Arabic",
+      "a": "Write in simple English and attach screenshots. Proof matters more than long text."
+    },
+    {
+      "q": "My employer took my passport",
+      "a": "Keeping a worker's passport is not allowed. You can file a labor complaint — see [How to file a labor complaint](/en/guides/labor-complaint/)."
+    }
+  ],
+  "source": "https://apps.apple.com/app/id1085635249"
+}

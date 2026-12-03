@@ -1,0 +1,74 @@
+{
+  "slug": "ejar-rent-contract",
+  "order": 38,
+  "icon": "🏠",
+  "channels": [
+    "web"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-03",
+  "title": "How to approve your rent contract in Ejar",
+  "summary": "Every home rental in Saudi Arabia must be registered on Ejar. The landlord or agent creates the contract; you, the tenant, review and approve it online.",
+  "where": "eservices.ejar.sa (or Absher)",
+  "time": 10,
+  "fee": "Ejar fee is shown in the contract; agree with the landlord who pays it",
+  "needs": [
+    "Nafath app set up (see: How to set up Nafath)",
+    "Your iqama number and Saudi mobile number",
+    "Rent amount and terms you agreed with the landlord"
+  ],
+  "steps": [
+    "Agree on rent, deposit and length with the landlord. Then give the landlord or licensed real estate agent your iqama number and mobile number — they create the contract on Ejar, not you.",
+    {
+      "text": "You get an SMS from Ejar (and a notice in Absher) with a link to the contract.",
+      "art": {
+        "kind": "result",
+        "app": "SMS",
+        "title": "Ejar",
+        "rows": [
+          [
+            "Message",
+            "New rental contract"
+          ],
+          [
+            "Action",
+            "Open link to review"
+          ]
+        ],
+        "pick": 1
+      }
+    },
+    "Open the link or go to [eservices.ejar.sa](https://eservices.ejar.sa) and log in with your iqama number through Nafath — see [How to set up Nafath](/en/guides/setup-nafath/).",
+    {
+      "text": "Check everything carefully: your name, address and unit, rent amount, payment schedule, contract dates and the people living with you. The Arabic text is the official one.",
+      "art": {
+        "kind": "menu",
+        "app": "Ejar",
+        "title": "Contract",
+        "items": [
+          "Approve",
+          "Reject with reason",
+          "View details"
+        ],
+        "pick": 2
+      }
+    },
+    "If all is correct, approve. If something is wrong, reject and write the reason — the agent corrects it and sends it again. Both sides must approve within about 7 days, or the contract goes back to draft.",
+    "When it is registered, open Contracts → View contract and download the PDF. Keep it: it proves your address and is needed for the [national address](/en/guides/national-address/) and a [family visit visa](/en/guides/family-visit-visa/)."
+  ],
+  "problems": [
+    {
+      "q": "The landlord says Ejar is not needed",
+      "a": "Residential rentals must be registered on Ejar. Without it you have weak proof of your rights if there is a dispute."
+    },
+    {
+      "q": "I didn't get the SMS",
+      "a": "Check that the agent used your correct mobile number (the one registered in Absher). Ask them to resend."
+    },
+    {
+      "q": "How do I pay rent?",
+      "a": "Ejar can show rent bills that you pay by mada or SADAD. Keep every receipt."
+    }
+  ],
+  "source": "https://www.ejar.sa"
+}
