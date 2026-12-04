@@ -194,6 +194,7 @@ body.homeonly #wal,body.homeonly #fwrow,body.homeonly #ftype [data-t=tr],body.ho
 @media(max-width:600px){.nav b{min-width:0;font-size:15px}.seg button{padding:8px 10px}.fig{min-height:240px}.st b{font-size:16px}}
 @media(prefers-reduced-motion:no-preference){.meter span,.goalbar span{transition:width .4s ease}}
 [hidden]{display:none!important}
+.keeptip{position:relative;background:var(--card);border:1.5px solid var(--sv);border-radius:12px;padding:12px 40px 12px 14px;margin-top:10px;font-size:15px;line-height:1.5}.keeptip b{color:var(--sv)}.keeptip button{position:absolute;top:6px;right:6px;border:0;background:none;font-size:20px;line-height:1;width:32px;height:32px;cursor:pointer;color:var(--mute)}
 .iqback{display:inline-block;margin-bottom:6px;font-weight:700;font-size:14px;color:var(--in);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--card)}
 </style>
 </head>
@@ -212,7 +213,7 @@ body.homeonly #wal,body.homeonly #fwrow,body.homeonly #ftype [data-t=tr],body.ho
   </nav>
 
   <div class="wal" id="wal"><button data-w="a"></button><button data-w="h"></button></div>
-  <div id="alerts"><div id="alertsD"></div><div id="alertsS"></div><div id="alertsX"></div><div id="alertsB"></div><div id="alertsL"></div></div>
+  <div id="alerts"><div id="alertsD"></div><div id="alertsS"></div><div id="alertsX"></div><div id="alertsB"></div><div id="alertsL"></div><div id="alertsK"></div></div>
   <div id="sumtop">
     <div class="card welcome" id="welcome" hidden>
       <h2 data-en="Welcome! Start in 3 steps">স্বাগতম! ৩টি ধাপে শুরু করুন</h2>
@@ -1808,6 +1809,33 @@ applyTheme();
 const _r0=render;render=function(){_r0();showWelcome();pick('langpick',L);pick('remon',remOn()?'1':'0');renderDaily();renderQuick();$('alertsX').innerHTML=xAlerts();renderMore()};
 const _r1=render;render=function(){applyMode();_r1();renderAtt();renderModeCard();applyTheme();syncSw();planBars();$('alertsS').innerHTML=sAlerts()};
 applyLang();applyZoom();status('local');render();
+
+/* Iqamly: keep entries safe — backup reminder + "Add to Home Screen" tip (iPhone) */
+(function(){
+ var A2HS='hisab-a2hs-off';
+ function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+ function standalone(){try{return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(_){return false}}
+ function off(){try{return localStorage.getItem(A2HS)==='1'}catch(_){return false}}
+ function keep(){
+  var box=document.getElementById('alertsK');if(!box)return;var h='';
+  try{
+   var n=all().length,lb=settings.lastBackup,age=lb?Math.round((today0()-parse(lb))/864e5):null;
+   if(mode!=='db'&&n>=5&&(!lb||age>30)){
+    h+='<button class="alert" data-keepbk="1"><b>'+(lb?T('শেষ ব্যাকআপ '+NF.format(age)+' দিন আগে','Last backup was '+age+' days ago'):T('এখনো কোনো ব্যাকআপ নেওয়া হয়নি','No backup taken yet'))+'</b> — '+T('হিসাব শুধু এই ফোনে আছে। ফোন হারালে বা ব্রাউজারের তথ্য মুছলে সব হারাবে। এখন ব্যাকআপ নিন →','Your entries are only on this phone. Take a backup now so you never lose them →')+'</button>';
+   }
+  }catch(_){}
+  if(isIOS()&&!standalone()&&!off()){
+   h+='<div class="keeptip"><button type="button" data-keepx="1" aria-label="'+T('বন্ধ করুন','Close')+'">×</button><b>📲 '+T('হোম স্ক্রিনে যোগ করুন','Add to Home Screen')+'</b><br>'+T('iPhone-এ অনেক দিন না খুললে Safari সাইটের তথ্য মুছে ফেলতে পারে। নিচের Share বাটন (⬆️) চেপে "Add to Home Screen" দিন, তারপর সবসময় ওই আইকন থেকে খুলুন — হিসাব নিরাপদ থাকবে।','On iPhone, Safari may delete a site\'s data if you don\'t open it for a while. Tap Share (⬆️) → "Add to Home Screen" and always open it from that icon to keep your entries safe.')+'</div>';
+  }
+  box.innerHTML=h;
+ }
+ document.addEventListener('click',function(e){
+  var x=e.target.closest('[data-keepx]');if(x){try{localStorage.setItem(A2HS,'1')}catch(_){}keep();return}
+  var b=e.target.closest('[data-keepbk]');if(b){try{document.querySelector('.tabs [data-tab="plan"]').click();showMp('set');setTimeout(function(){var d=document.getElementById('bkdl');if(d)d.scrollIntoView({block:'center'})},150)}catch(_){}}
+ });
+ try{var _rk=render;render=function(){_rk();keep()};}catch(_){}
+ keep();
+})();
 
 /* account sync */
 (async()=>{try{
