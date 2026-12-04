@@ -554,7 +554,7 @@ def main():
     write(OUT / "404.html", layout(t, "en", t["notfound_title"],
           f'<div class="wrap"><div class="page"><h1>{e(t["notfound_title"])}</h1><p>{e(t["notfound_text"])}</p><a class="btn btn-main" href="/en/">{e(t["site_name"])}</a></div></div>', "404"))
     write(OUT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls + [f"{DOMAIN}/hisab/"]) + "</urlset>\n")
     write(OUT / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
     write(OUT / "manifest.webmanifest", json.dumps({
         "name": "Iqamly", "short_name": "Iqamly", "description": t["tagline"], "start_url": "/en/",
