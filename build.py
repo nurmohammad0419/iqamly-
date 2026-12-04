@@ -88,7 +88,7 @@ def layout(t, lang, title, body, path, active="", desc=""):
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/{lang}/"><img src="/assets/logo.svg" alt="">{e(t['site_name'])}</a>
-<nav class="nav">{nav}{switch}<button class="themebtn" type="button" aria-label="{e(t['theme_toggle'])}" title="{e(t['theme_toggle'])}"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
+<nav class="nav"><a class="navhisab{" on" if active == "hisab" else ""}" href="/hisab/#{lang}">💰 <span class="hl">{e(t['nav_hisab'])}</span><span class="hs">{e(t['nav_hisab_short'])}</span></a>{nav}{switch}<button class="themebtn" type="button" aria-label="{e(t['theme_toggle'])}" title="{e(t['theme_toggle'])}"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
 </div></header>
 <main>
 {body}
@@ -96,6 +96,7 @@ def layout(t, lang, title, body, path, active="", desc=""):
 <nav class="tabbar" aria-label="menu">
 <a href="/{lang}/" class="{"on" if active == "" and path == "" else ""}"><span>🏠</span>{e(t['nav_home'])}</a>
 <a href="/{lang}/guides/" class="{"on" if active == "guides" else ""}"><span>📘</span>{e(t['nav_guides'])}</a>
+<a href="/hisab/#{lang}"><span>💰</span>{e(t['nav_hisab_short'])}</a>
 <a href="/{lang}/tools/" class="{"on" if active == "tools" else ""}"><span>🧮</span>{e(t['nav_tools'])}</a>
 <a href="/{lang}/news/" class="{"on" if active == "news" else ""}"><span>📰</span>{e(t['nav_news'])}</a>
 </nav>
@@ -190,7 +191,9 @@ TOOLS = [("end-of-service", "🧮", "tool_eos_title", "tool_eos_desc"),
 
 
 def tool_cards(t, lang):
-    return "".join(f'<a class="card" href="/{lang}/tools/{slug}/"><span class="ic">{ic}</span>'
+    hisab = (f'<a class="card hisabcard" href="/hisab/#{lang}"><span class="ic">💰</span>'
+             f'<span class="cbody"><h3>{e(t["hisab_title"])}</h3><p>{e(t["hisab_desc"])}</p></span></a>')
+    return hisab + "".join(f'<a class="card" href="/{lang}/tools/{slug}/"><span class="ic">{ic}</span>'
                    f'<span class="cbody"><h3>{e(t[tk])}</h3><p>{e(t[dk])}</p></span></a>' for slug, ic, tk, dk in TOOLS)
 
 
@@ -223,7 +226,7 @@ def build_lang(lang):
 <p class="sub">{e(t['hero_text'])}</p>
 <form class="search" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" aria-label="{e(t['search_placeholder'])}"><button type="submit" id="searchbtn">{e(t['search_btn'])}</button><ul id="results" class="results"></ul></form>
 <ul class="stats"><li><b>{len(guides)}</b> {e(t['stat_guides'])}</li><li>🌐 {e(t['stat_langs'])}</li><li>✓ {e(t['stat_free'])}</li></ul>
-<a class="helpcta" href="/{lang}/help/">🧭 {e(t['help_cta'])}</a>
+<a class="helpcta" href="/{lang}/help/">🧭 {e(t['help_cta'])}</a> <a class="helpcta hisabcta" href="/hisab/#{lang}">💰 {e(t['hisab_cta'])}</a>
 <p class="poptitle">{e(t['popular_now'])}</p><div class="pop">{pop}</div>
 </div>
 <div class="hero-art" aria-hidden="true">{HERO_ART}</div>

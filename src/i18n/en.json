@@ -172,5 +172,11 @@
   "video_note": "The video plays from YouTube. Personal details in it are hidden.",
   "fb_no_q": "Sorry. What was missing or wrong? (optional)",
   "fb_warn": "Do not write your iqama number, phone number, password or any personal details.",
-  "fb_send": "Send"
+  "fb_send": "Send",
+  "nav_hisab": "Money Book",
+  "nav_hisab_short": "Money",
+  "hisab_title": "Money Book — income & expense tracker",
+  "hisab_desc": "Track salary, expenses, money sent home, loans and savings — by day, week, month and year. Saved only on your phone.",
+  "hisab_cta": "Track your money →",
+  "hisab_back": "Iqamly"
 }

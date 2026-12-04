@@ -283,3 +283,13 @@ html[data-theme=dark] .helpcta,html[data-theme=dark] .remout.warn{color:#fde68a;
 .ytlite iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .feedback .fbnote{flex-basis:100%;width:100%;min-height:80px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card,#fff);color:inherit;resize:vertical}
 .feedback .fbwarn{flex-basis:100%;color:var(--muted,#64748b)}
+
+/* Money Book (হিসাব খাতা) links */
+.nav a.navhisab{background:#f59e0b;color:#3b2300;border-radius:999px;padding:7px 14px;font-weight:800;display:inline-block}
+.nav a.navhisab:hover{background:#fbbf24;color:#3b2300}
+@media (max-width:720px){.nav a.navhisab{display:inline-block;font-size:14px;padding:6px 12px}}
+@media (max-width:720px){.tabbar{grid-template-columns:repeat(5,1fr)}}
+.hisabcta{background:#fef3c7;color:#7c4a03}
+.card.hisabcard{border:2px solid #f59e0b;background:linear-gradient(135deg,var(--card),rgba(245,158,11,.08))}
+.nav a.navhisab{white-space:nowrap}.nav a.navhisab .hs{display:none}
+@media (max-width:720px){.nav a.navhisab .hl{display:none}.nav a.navhisab .hs{display:inline}}

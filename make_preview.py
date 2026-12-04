@@ -12,6 +12,8 @@ for f in OUT.rglob("*.html"):
         attr, path = m.group(1), m.group(2)
         if path == "" or path.endswith("/"):
             path += "index.html"
+        elif "/#" in path:
+            path = path.replace("/#", "/index.html#", 1)
         return f'{attr}="{pre}{path}"'
     s = re.sub(r'(href|src)="/(?!/)([^"]*)"', fix, f.read_text(encoding="utf-8"))
     s = s.replace('content="0; url=en/"', 'content="0; url=en/index.html"').replace("+'/');", "+'/index.html');")
