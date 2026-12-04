@@ -1,10 +1,21 @@
 {
-  // Cloudflare: publish the Iqamly website in site/ as static files
+  // Cloudflare: the Iqamly website (site/) plus a small server (worker/index.js)
+  // that saves the "Did this guide help you?" answers in a D1 database.
   "name": "iqamly-site",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "assets": {
     "directory": "./site",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // only /api/... goes to the server first; every other page is served straight from site/
+    "run_worker_first": ["/api/*"]
+  },
+  // The database for feedback. Cloudflare creates it on the first deploy.
+  // If Cloudflare asks for an id instead: create a D1 database named "iqamly-db"
+  // in the dashboard (Storage & Databases → D1) and add its id here as "database_id".
+  "d1_databases": [
+    { "binding": "DB", "database_name": "iqamly-db" }
+  ]
 }

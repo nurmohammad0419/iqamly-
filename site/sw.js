@@ -1,5 +1,5 @@
 // Iqamly offline support: keeps the pages and pictures you open, so they work without internet.
-var V = "iqamly-v1";
+var V = "iqamly-v2";
 var BASE = self.location.pathname.replace(/sw\.js$/, "");
 var CORE = ["", "en/", "bn/", "offline.html", "assets/style.css", "assets/app.js", "assets/logo.svg"].map(function (p) { return BASE + p; });
 
@@ -16,7 +16,8 @@ self.addEventListener("activate", function (ev) {
 
 self.addEventListener("fetch", function (ev) {
   var req = ev.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  var u = new URL(req.url);
+  if (req.method !== "GET" || u.origin !== self.location.origin || u.pathname.indexOf(BASE + "api/") === 0) return;
   // always try the internet first (fresh info); use the saved copy only when offline
   var isPage = req.mode === "navigate";
   ev.respondWith(fetch(req).then(function (res) {

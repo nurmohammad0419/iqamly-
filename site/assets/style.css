@@ -281,3 +281,5 @@ html[data-theme=dark] .helpcta,html[data-theme=dark] .remout.warn{color:#fde68a;
 .ytlite img{width:100%;height:100%;object-fit:cover;opacity:.92}
 .ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:54px;border-radius:14px;background:#e11d48;color:#fff;font-size:26px;display:grid;place-items:center}
 .ytlite iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.feedback .fbnote{flex-basis:100%;width:100%;min-height:80px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--card,#fff);color:inherit;resize:vertical}
+.feedback .fbwarn{flex-basis:100%;color:var(--muted,#64748b)}

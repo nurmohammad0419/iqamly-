@@ -24,6 +24,10 @@ SRC = ROOT / "src"
 OUT = ROOT / "site"
 DOMAIN = "https://iqamly.com"
 LANGS = ["en", "bn"]  # add "bn", "ur", "hi", "ne", "tl" ... when translated
+# Cloudflare Web Analytics (visit counts, no cookies). Paste the token from
+# Cloudflare dashboard → Analytics & Logs → Web Analytics → Add a site → the "token" in the snippet.
+# Leave empty to turn it off.
+CF_ANALYTICS_TOKEN = ""
 LANG_LABELS = {"en": "English", "bn": "বাংলা", "hi": "हिन्दी", "ur": "اردو",
                "ne": "नेपाली", "tl": "Tagalog", "ml": "മലയാളം", "id": "Indonesia", "ar": "العربية"}
 
@@ -37,6 +41,13 @@ def load(path):
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
+
+
+def analytics():
+    if not CF_ANALYTICS_TOKEN:
+        return ""
+    beacon = e(json.dumps({"token": CF_ANALYTICS_TOKEN}))
+    return f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{beacon}"></script>'
 
 
 def layout(t, lang, title, body, path, active="", desc=""):
@@ -96,6 +107,7 @@ def layout(t, lang, title, body, path, active="", desc=""):
 <div><b>Iqamly</b><a href="/{lang}/about/">{e(t['footer_about'])}</a><a href="/{lang}/privacy/">{e(t['footer_privacy'])}</a>{switch}</div>
 </div><div class="wrap fbottom">© 2026 Iqamly · 🔒 {e(t['trust_password'])}</div></footer>
 <script src="/assets/app.js" defer></script>
+{analytics()}
 </body>
 </html>
 """
@@ -268,7 +280,7 @@ def build_lang(lang):
 <p class="safety">🔒 {e(t['safety'])}</p>
 {f"<h2>{e(t['problems'])}</h2>{problems}" if problems else ""}
 <p class="meta">{e(t['source'])}: <a href="{e(g['source'])}" rel="noopener" target="_blank">{e(g['source'])}</a>{checked}</p>
-<div class="feedback" data-thanks="{e(t['thanks'])}"><strong>{e(t['helpful_q'])}</strong>
+<div class="feedback" data-guide="{e(g['slug'])}" data-lang="{lang}" data-thanks="{e(t['thanks'])}" data-noq="{e(t['fb_no_q'])}" data-warn="{e(t['fb_warn'])}" data-send="{e(t['fb_send'])}"><strong>{e(t['helpful_q'])}</strong>
 <button class="btn btn-soft" data-helpful="yes">👍 {e(t['yes'])}</button><button class="btn btn-soft" data-helpful="no">👎 {e(t['no'])}</button>
 <a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">{e(t['share'])}</a></div>
 <p><a href="/{lang}/guides/">← {e(t['back'])}</a></p>

@@ -1,0 +1,102 @@
+// Iqamly server: serves the website from site/, and keeps the "Did this guide help you?" answers.
+//
+//   POST /api/feedback   saves one answer (guide, language, yes/no, optional short note)
+//   GET  /api/stats?key=YOUR_ADMIN_KEY   shows the answers per guide (only for you)
+//
+// Everything else is the normal website (site/).
+// No names, iqama numbers, phone numbers or IP addresses are stored.
+
+const SLUG = /^[a-z0-9-]{1,80}$/;
+const LANG = /^[a-z]{2}$/;
+
+const SCHEMA = `CREATE TABLE IF NOT EXISTS feedback (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  guide TEXT NOT NULL,
+  lang TEXT NOT NULL,
+  helpful INTEGER NOT NULL,
+  note TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+)`;
+
+let ready = false;
+async function setup(db) {
+  if (!ready) {
+    await db.prepare(SCHEMA).run();
+    ready = true;
+  }
+}
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
+async function saveFeedback(request, env) {
+  if (!env.DB) return json({ ok: false, error: "no database" }, 503);
+  const origin = request.headers.get("origin");
+  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ ok: false }, 403);
+  const text = await request.text();
+  if (text.length > 2000) return json({ ok: false }, 413);
+  let body;
+  try { body = JSON.parse(text); } catch { return json({ ok: false }, 400); }
+  const guide = String(body.guide || "");
+  const lang = String(body.lang || "");
+  const helpful = body.helpful === "yes" ? 1 : body.helpful === "no" ? 0 : -1;
+  if (!SLUG.test(guide) || !LANG.test(lang) || helpful < 0) return json({ ok: false }, 400);
+  // the optional note: plain text, short; long digit runs (iqama, phone, card numbers) are removed
+  let note = typeof body.note === "string" ? body.note.trim().slice(0, 500) : "";
+  note = note.replace(/\d[\d\s-]{6,}\d/g, "[number removed]");
+  await setup(env.DB);
+  await env.DB.prepare("INSERT INTO feedback (guide, lang, helpful, note) VALUES (?, ?, ?, ?)")
+    .bind(guide, lang, helpful, note || null).run();
+  return json({ ok: true });
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+async function stats(request, env) {
+  const key = new URL(request.url).searchParams.get("key") || "";
+  if (!env.ADMIN_KEY || key !== env.ADMIN_KEY) return new Response("Not found", { status: 404 });
+  if (!env.DB) return new Response("No database connected", { status: 503 });
+  await setup(env.DB);
+  const totals = await env.DB.prepare(
+    `SELECT guide, lang, SUM(helpful) AS yes, COUNT(*) - SUM(helpful) AS no, COUNT(*) AS total
+     FROM feedback GROUP BY guide, lang ORDER BY total DESC`).all();
+  const notes = await env.DB.prepare(
+    `SELECT guide, lang, note, created_at FROM feedback WHERE note IS NOT NULL
+     ORDER BY id DESC LIMIT 100`).all();
+  const rows = totals.results.map((r) => {
+    const pct = r.total ? Math.round((r.yes / r.total) * 100) : 0;
+    return `<tr><td>${esc(r.guide)}</td><td>${esc(r.lang)}</td><td>${r.yes}</td><td>${r.no}</td><td>${r.total}</td><td>${pct}%</td></tr>`;
+  }).join("");
+  const noteRows = notes.results.map((n) =>
+    `<tr><td>${esc(n.created_at)}</td><td>${esc(n.guide)}</td><td>${esc(n.lang)}</td><td>${esc(n.note)}</td></tr>`).join("");
+  const all = totals.results.reduce((a, r) => a + r.total, 0);
+  const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Iqamly feedback</title>
+<style>body{font-family:system-ui,sans-serif;margin:16px;color:#0b1220}table{border-collapse:collapse;width:100%;margin-bottom:28px}
+td,th{border-bottom:1px solid #e3e8ef;padding:8px;text-align:left;font-size:14px}th{background:#f4f7f9}</style></head><body>
+<h1>Iqamly feedback</h1><p>${all} answers in total. "No" answers with a note show what to fix first.</p>
+<h2>Per guide</h2><table><tr><th>Guide</th><th>Lang</th><th>Yes</th><th>No</th><th>Total</th><th>Helpful</th></tr>${rows}</table>
+<h2>Latest notes</h2><table><tr><th>When (UTC)</th><th>Guide</th><th>Lang</th><th>Note</th></tr>${noteRows}</table>
+</body></html>`;
+  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/feedback" && request.method === "POST") {
+      try { return await saveFeedback(request, env); } catch { return json({ ok: false }, 500); }
+    }
+    if (url.pathname === "/api/stats" && request.method === "GET") {
+      return stats(request, env);
+    }
+    if (url.pathname.startsWith("/api/")) return json({ ok: false }, 404);
+    return env.ASSETS.fetch(request);
+  },
+};

@@ -180,11 +180,33 @@
     }, { once: true });
   });
 
-  // "Did this guide help you?" — thanks the reader (no data is sent anywhere yet)
-  document.querySelectorAll("[data-helpful]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var wrap = b.closest(".feedback");
-      if (wrap) wrap.innerHTML = "<strong>" + wrap.dataset.thanks + "</strong>";
+  // "Did this guide help you?" — sends the answer (guide, language, yes/no, optional note) to /api/feedback.
+  // Nothing personal is sent. One answer per guide per browser.
+  document.querySelectorAll(".feedback[data-guide]").forEach(function (wrap) {
+    var key = "iq-fb-" + wrap.dataset.lang + "-" + wrap.dataset.guide, sent = false;
+    function thanks() { wrap.innerHTML = "<strong></strong>"; wrap.firstChild.textContent = wrap.dataset.thanks; }
+    function send(helpful, note, beacon) {
+      if (sent) return; sent = true;
+      try { localStorage.setItem(key, helpful); } catch (_) {}
+      var data = JSON.stringify({ guide: wrap.dataset.guide, lang: wrap.dataset.lang, helpful: helpful, note: note || "" });
+      if (beacon && navigator.sendBeacon) { navigator.sendBeacon("/api/feedback", new Blob([data], { type: "application/json" })); return; }
+      fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: data, keepalive: true }).catch(function () {});
+    }
+    try { if (localStorage.getItem(key)) { thanks(); return; } } catch (_) {}
+    wrap.querySelectorAll("[data-helpful]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.dataset.helpful === "yes") { send("yes"); thanks(); return; }
+        // "No": ask what was missing; the answer is sent with the note, or when the page is closed
+        wrap.innerHTML = "";
+        var q = document.createElement("strong"); q.textContent = wrap.dataset.noq;
+        var ta = document.createElement("textarea"); ta.className = "fbnote"; ta.maxLength = 500; ta.rows = 3;
+        var warn = document.createElement("small"); warn.className = "fbwarn"; warn.textContent = "🔒 " + wrap.dataset.warn;
+        var btn = document.createElement("button"); btn.type = "button"; btn.className = "btn btn-main"; btn.textContent = wrap.dataset.send;
+        btn.addEventListener("click", function () { send("no", ta.value); thanks(); });
+        [q, ta, warn, btn].forEach(function (el) { wrap.appendChild(el); });
+        ta.focus();
+        window.addEventListener("pagehide", function () { send("no", ta.value, true); });
+      });
     });
   });
 })();

@@ -25,6 +25,14 @@ in the real app (with screenshots), set `"verified": true` and add `"last_checke
 Copy `src/i18n/en.json` to e.g. `bn.json` and translate it, copy `src/guides/en/` to `src/guides/bn/`
 and translate, add `"bn"` to `LANGS` in `build.py`, then build.
 
+## Visitor counts and feedback
+
+- **Visit counts:** Cloudflare dashboard → Web Analytics → add the site, copy the `token` from the snippet,
+  paste it into `CF_ANALYTICS_TOKEN` in `build.py`, build and push.
+- **"Did this guide help you?"** answers are saved by `worker/index.js` in a D1 database (`iqamly-db`).
+  Set a secret named `ADMIN_KEY` in Cloudflare (Workers → iqamly-site → Settings → Variables and Secrets),
+  then open `https://iqamly.com/api/stats?key=YOUR_KEY` to see the answers per guide and the latest notes.
+
 ## Rules
 
 - Never ask users for passwords, OTP or Nafath codes. Never do government tasks for them.

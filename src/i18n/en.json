@@ -102,7 +102,7 @@
   "about_p3": "Iqamly is independent and is not connected to any government agency.",
   "privacy_p1": "Iqamly does not ask for, collect or store your iqama number, passport, passwords or any personal documents.",
   "privacy_p2": "The calculators work only inside your browser. The numbers you type are not sent to us.",
-  "privacy_p3": "We may use privacy-friendly visit statistics (how many people read each guide) to improve the site.",
+  "privacy_p3": "We count visits with privacy-friendly statistics (no cookies), and we keep the answers to \"Did this guide help you?\": the guide, the language, yes or no, and your short note if you write one. We do not store your name, phone number or IP address with them.",
   "nav_home": "Home",
   "with_photos": "Real screenshots",
   "being_checked": "Being checked",
@@ -169,5 +169,8 @@
   "offline_text": "This page is not saved on your phone yet. Guides you opened before still work — go back, or try again when you have internet.",
   "video_title": "Watch the video",
   "video_play": "Play video",
-  "video_note": "The video plays from YouTube. Personal details in it are hidden."
+  "video_note": "The video plays from YouTube. Personal details in it are hidden.",
+  "fb_no_q": "Sorry. What was missing or wrong? (optional)",
+  "fb_warn": "Do not write your iqama number, phone number, password or any personal details.",
+  "fb_send": "Send"
 }
