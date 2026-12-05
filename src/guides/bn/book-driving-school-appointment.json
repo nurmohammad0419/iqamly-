@@ -1,0 +1,90 @@
+{
+  "slug": "book-driving-school-appointment",
+  "order": 23,
+  "icon": "🚘",
+  "channels": [
+    "web"
+  ],
+  "verified": true,
+  "last_checked": "2026-12-05",
+  "title": "Absher থেকে নতুন ড্রাইভিং লাইসেন্সের জন্য ড্রাইভিং স্কুলের অ্যাপয়েন্টমেন্ট নেওয়ার নিয়ম",
+  "summary": "absher.sa থেকে নতুন সৌদি ড্রাইভিং লাইসেন্সের জন্য ড্রাইভিং স্কুলের অ্যাপয়েন্টমেন্ট নিন — লগইন লাগে না, শুধু ইকামা নম্বর আর জন্ম তারিখ লাগে।",
+  "where": "absher.sa → Traffic Appointments (Issue Driving License)",
+  "time": 10,
+  "fee": "অ্যাপয়েন্টমেন্ট নেওয়া ফ্রি। ড্রাইভিং স্কুলের কোর্স, মেডিক্যাল টেস্ট আর লাইসেন্স ফি আলাদা দিতে হয়।",
+  "needs": [
+    "আপনার ইকামা নম্বর",
+    "আপনার জন্ম তারিখ (ইকামায় যেভাবে আছে — হিজরি বা ইংরেজি)",
+    "ইন্টারনেটসহ ফোন বা কম্পিউটার"
+  ],
+  "steps": [
+    {
+      "text": "Google-এ **absher driving license appointment** লিখে সার্চ করুন, তারপর **absher.sa**-র **Issue Driving License** লিংকে ঢুকুন। শুধু অফিসিয়াল absher.sa সাইট ব্যবহার করুন।",
+      "img": "book-driving-school-appointment/search.webp"
+    },
+    {
+      "text": "*Traffic Appointments – User Verification* পেজে আপনার **ইকামা নম্বর** লিখুন, ক্যালেন্ডার (**Hijri** বা **Gregorian**) বেছে নিন, তারপর **জন্ম তারিখ** দিন।",
+      "img": "book-driving-school-appointment/form.webp"
+    },
+    {
+      "text": "ছবির নম্বরগুলো **Enter Image code** ঘরে লিখুন, তারপর **Verify My Details** চাপুন। কোড পড়তে না পারলে পাশের রিফ্রেশ চিহ্নে চাপুন।",
+      "img": "book-driving-school-appointment/verify.webp"
+    },
+    {
+      "text": "*Welcome in Issue Driving License Service* দেখাবে। **Proceed to service** চাপুন।",
+      "img": "book-driving-school-appointment/proceed.webp"
+    },
+    {
+      "text": "*Appointments List* পেজে **Book New Appointment** চাপুন। একসাথে মাত্র ১টি অ্যাপয়েন্টমেন্ট রাখা যায়।",
+      "img": "book-driving-school-appointment/book-new.webp"
+    },
+    {
+      "text": "ধাপ ২ *Choosing Service*: লিস্টের কিছু অংশ আরবিতে। টিপস: **Google Lens** (বা ফোনের ট্রান্সলেট) দিয়ে পড়ে নিন। একদম নতুন হলে **Driving school training: Application for beginner driving training (30 hours)** বেছে নিন। আগে থেকে গাড়ি চালাতে পারলে *Driving assessment* অপশনে আগে আপনার লেভেল দেখা হয়।",
+      "img": "book-driving-school-appointment/lens.webp"
+    },
+    {
+      "text": "আপনার সার্ভিসে টিক দিন, **Region** বেছে নিন (যেমন Al-Riyad), তারপর **Next** চাপুন।",
+      "img": "book-driving-school-appointment/service-region.webp"
+    },
+    {
+      "text": "ধাপ ৩ *Choosing Branch*: **Sorry, there are no appointment available…** দেখালে ওই স্কুলে এখন ফাঁকা সময় নেই। নিচের লিস্টে অন্য স্কুল দেখুন, অথবা পরে আবার চেষ্টা করুন।",
+      "img": "book-driving-school-appointment/no-slot.webp"
+    },
+    {
+      "text": "আপনার শহরের একটি স্কুল খুঁজে তার পাশে **Select** চাপুন।",
+      "img": "book-driving-school-appointment/branch.webp"
+    },
+    {
+      "text": "ধাপ ৪: যে তারিখে **সবুজ টিক** আছে সেগুলো খালি। আপনার পছন্দের সময়ে চাপুন (যেমন 4 PM)।",
+      "img": "book-driving-school-appointment/time.webp"
+    },
+    {
+      "text": "ধাপ ৫ *Appointment Confirmation*: **Required Documents** পড়ুন — **আসল ইকামা** আর **অ্যাপয়েন্টমেন্টের প্রিন্ট কপি** সাথে নিতে হবে।",
+      "img": "book-driving-school-appointment/documents.webp"
+    },
+    {
+      "text": "স্কুলের ঠিকানা, দিন, তারিখ ও সময় মিলিয়ে নিয়ে **Confirm Appointment Details** চাপুন। শেষ ধাপ থেকে অ্যাপয়েন্টমেন্ট সেভ বা প্রিন্ট করে রাখুন।",
+      "img": "book-driving-school-appointment/confirm.webp"
+    },
+    "নির্দিষ্ট দিনে ইকামা আর প্রিন্ট করা অ্যাপয়েন্টমেন্ট নিয়ে স্কুলে যান। এরপর মেডিক্যাল টেস্ট, কোর্স আর পরীক্ষা — দেখুন [সৌদি ড্রাইভিং লাইসেন্স কিভাবে পাবেন](/bn/guides/get-driving-license/)।"
+  ],
+  "problems": [
+    {
+      "q": "লেখা আসছে কোনো অ্যাপয়েন্টমেন্ট খালি নেই।",
+      "a": "ওই স্কুল এখন পূর্ণ। আপনার রিজিয়নের অন্য স্কুল বা ব্রাঞ্চ বেছে নিন, অথবা পরে চেষ্টা করুন — নতুন সময় প্রায়ই খোলে।"
+    },
+    {
+      "q": "লেখা আসছে মাত্র ১টি অ্যাপয়েন্টমেন্ট রাখা যায়।",
+      "a": "আপনার আগে থেকেই একটি অ্যাপয়েন্টমেন্ট আছে। Welcome পেজ থেকে আগেরটা দেখুন, পরিবর্তন করুন বা বাতিল করুন।"
+    },
+    {
+      "q": "আমি অ্যাপয়েন্টমেন্টের দিনে যেতে পারিনি।",
+      "a": "Absher-এ লেখা আছে: অ্যাপয়েন্টমেন্টে না গেলে আগেরটার ৩০ দিন পার হওয়ার পরেই নতুন অ্যাপয়েন্টমেন্ট নেওয়া যাবে।"
+    },
+    {
+      "q": "জন্ম তারিখ নিচ্ছে না।",
+      "a": "ইকামায় যে ক্যালেন্ডার (হিজরি বা ইংরেজি) আছে সেটাই বেছে আবার তারিখ দিন।"
+    }
+  ],
+  "source": "https://www.absher.sa"
+}

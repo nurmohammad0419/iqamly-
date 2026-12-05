@@ -1,6 +1,6 @@
 {
   "slug": "pay-traffic-fines",
-  "order": 24,
+  "order": 25,
   "icon": "💳",
   "channels": [
     "app",

@@ -1,0 +1,90 @@
+{
+  "slug": "book-driving-school-appointment",
+  "order": 23,
+  "icon": "🚘",
+  "channels": [
+    "web"
+  ],
+  "verified": true,
+  "last_checked": "2026-12-05",
+  "title": "How to book a driving school appointment for a new license (Absher)",
+  "summary": "Book your driving school appointment for a new Saudi driving license on absher.sa — no login needed, only your iqama number and date of birth.",
+  "where": "absher.sa → Traffic Appointments (Issue Driving License)",
+  "time": 10,
+  "fee": "Booking is free. The driving school course, medical test and license fee are paid separately.",
+  "needs": [
+    "Your iqama number",
+    "Your date of birth (Hijri or Gregorian, as on your iqama)",
+    "A phone or computer with internet"
+  ],
+  "steps": [
+    {
+      "text": "Search Google for **absher driving license appointment** and open the result **Issue Driving License** from **absher.sa**. Use only the official absher.sa site.",
+      "img": "book-driving-school-appointment/search.webp"
+    },
+    {
+      "text": "On *Traffic Appointments – User Verification*, type your **iqama number**, choose the calendar (**Hijri** or **Gregorian**) and pick your **date of birth**.",
+      "img": "book-driving-school-appointment/form.webp"
+    },
+    {
+      "text": "Type the numbers from the picture into **Enter Image code**, then tap **Verify My Details**. If the code is hard to read, tap the refresh arrow for a new one.",
+      "img": "book-driving-school-appointment/verify.webp"
+    },
+    {
+      "text": "You see *Welcome in Issue Driving License Service*. Tap **Proceed to service**.",
+      "img": "book-driving-school-appointment/proceed.webp"
+    },
+    {
+      "text": "On *Appointments List* tap **Book New Appointment**. Only 1 valid appointment is allowed at a time.",
+      "img": "book-driving-school-appointment/book-new.webp"
+    },
+    {
+      "text": "Step 2 *Choosing Service*: part of the list is in Arabic. Tip: use **Google Lens** (or your phone's translate) to read it. If you are new to driving choose **Driving school training: Application for beginner driving training (30 hours)**. If you can already drive, the *Driving assessment* option checks your level first.",
+      "img": "book-driving-school-appointment/lens.webp"
+    },
+    {
+      "text": "Tick your service, choose your **Region** (for example Al-Riyad) and tap **Next**.",
+      "img": "book-driving-school-appointment/service-region.webp"
+    },
+    {
+      "text": "Step 3 *Choosing Branch*: if you see **Sorry, there are no appointment available…**, that school has no free time. Look at the other schools in the list below, or try again later.",
+      "img": "book-driving-school-appointment/no-slot.webp"
+    },
+    {
+      "text": "Find a school in your city and tap **Select** next to it.",
+      "img": "book-driving-school-appointment/branch.webp"
+    },
+    {
+      "text": "Step 4: dates with a **green tick** are available. Tap the time you want (for example 4 PM).",
+      "img": "book-driving-school-appointment/time.webp"
+    },
+    {
+      "text": "Step 5 *Appointment Confirmation*: read **Required Documents** — bring your **original iqama** and a **printed copy of the appointment**.",
+      "img": "book-driving-school-appointment/documents.webp"
+    },
+    {
+      "text": "Check the school address, day, date and time, then tap **Confirm Appointment Details**. Save or print the appointment from the last step.",
+      "img": "book-driving-school-appointment/confirm.webp"
+    },
+    "On the day, go to the school with your iqama and the printed appointment. Then continue with the medical test, course and tests — see [How to get a Saudi driving license](/en/guides/get-driving-license/)."
+  ],
+  "problems": [
+    {
+      "q": "It says there are no appointments available.",
+      "a": "That school is full right now. Choose another school or branch in your region, or try again later — new times open often."
+    },
+    {
+      "q": "It says only 1 valid appointment is allowed.",
+      "a": "You already have an appointment. On the Welcome page you can view, update or cancel the existing appointment first."
+    },
+    {
+      "q": "I missed my appointment.",
+      "a": "Absher shows a note that if you did not attend, a new appointment can be booked only after 30 days have passed since the previous one."
+    },
+    {
+      "q": "My date of birth is not accepted.",
+      "a": "Choose the same calendar as on your iqama (Hijri or Gregorian) and pick the date again."
+    }
+  ],
+  "source": "https://www.absher.sa"
+}

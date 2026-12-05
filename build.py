@@ -134,7 +134,7 @@ CATS = [
     ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "update-passport-info", "check-exit-reentry-visa", "check-final-exit", "digital-documents",
                      "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "pay-iqama-renewal-fee"]),
     ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "musaned-domestic-worker"]),
-    ("vehicle", "🚗", ["get-driving-license", "check-driving-license", "renew-driving-license", "check-traffic-violations", "pay-traffic-fines", "najm-accident-report", "vehicle-ownership", "book-fahas", "renew-istimara"]),
+    ("vehicle", "🚗", ["get-driving-license", "book-driving-school-appointment", "check-driving-license", "renew-driving-license", "check-traffic-violations", "pay-traffic-fines", "najm-accident-report", "vehicle-ownership", "book-fahas", "renew-istimara"]),
     ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit"]),
     ("life", "🏠", ["family-visit-visa", "nusuk-umrah-permit", "ejar-rent-contract", "sehhaty-appointment", "report-scam-kollona-amn", "pay-electricity-bill", "pay-mobile-internet-bill"]),
 ]
@@ -429,7 +429,7 @@ document.getElementById('h2g').addEventListener('submit',function(ev){{
             ("help_jobchange", "🔁", ["qiwa-contract", "check-huroob", "check-company-nitaqat", "qiwa-accept-transfer", "qiwa-employment-certificate"]),
             ("help_vacation", "🧳", ["check-passport", "check-court-case", "check-traffic-violations", "pay-traffic-fines", "check-exit-reentry-visa"]),
             ("help_passport", "🛂", ["check-passport", "bangladesh-epassport-apply", "bangladesh-embassy-appointment", "update-passport-info"]),
-            ("help_car", "🚗", ["get-driving-license", "check-traffic-violations", "pay-traffic-fines", "renew-driving-license", "book-fahas", "renew-istimara", "najm-accident-report", "vehicle-ownership"]),
+            ("help_car", "🚗", ["get-driving-license", "book-driving-school-appointment", "check-traffic-violations", "pay-traffic-fines", "renew-driving-license", "book-fahas", "renew-istimara", "najm-accident-report", "vehicle-ownership"]),
             ("help_lost", "🔎", ["report-lost-iqama", "absher-appointment", "bangladesh-embassy-appointment"]),
             ("help_family", "👨‍👩‍👧", ["family-visit-visa", "nusuk-umrah-permit"])]
     items = ""

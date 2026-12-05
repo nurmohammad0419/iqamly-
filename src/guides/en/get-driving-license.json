@@ -22,7 +22,7 @@
   "steps": [
     "Check which way fits you: a new license through driving school, or an exchange of your home-country license (only for approved countries — check in Absher or at Muroor).",
     {
-      "text": "Log in to Absher (see [How to log in to Absher](/en/guides/login-absher/)) and open Traffic → driving license issuance / book driving school. Choose the school, branch and date.",
+      "text": "Log in to Absher (see [How to log in to Absher](/en/guides/login-absher/)) and open Traffic → driving license issuance / book driving school. Choose the school, branch and date. Step-by-step with pictures: [How to book a driving school appointment](/en/guides/book-driving-school-appointment/).",
       "art": {
         "kind": "menu",
         "app": "Absher",
