@@ -22,18 +22,28 @@
   "steps": [
     "Check which way fits you: a new license through driving school, or an exchange of your home-country license (only for approved countries — check in Absher or at Muroor).",
     {
-      "text": "Log in to Absher (see [How to log in to Absher](/en/guides/login-absher/)) and open Traffic → driving license issuance / book driving school. Choose the school, branch and date. Step-by-step with pictures: [How to book a driving school appointment](/en/guides/book-driving-school-appointment/).",
-      "art": {
-        "kind": "menu",
-        "app": "Absher",
-        "title": "Traffic",
-        "items": [
-          "Book driving school",
-          "Driving license",
-          "Appointments"
-        ],
-        "pick": 0
-      }
+      "text": "Book the driving school appointment on absher.sa — no login needed. Search Google for **absher driving license appointment** and open **Issue Driving License**.",
+      "img": "book-driving-school-appointment/search.webp"
+    },
+    {
+      "text": "Enter your **iqama number**, choose Hijri or Gregorian, pick your **date of birth**, type the image code and tap **Verify My Details**.",
+      "img": "book-driving-school-appointment/form.webp"
+    },
+    {
+      "text": "Tap **Proceed to service**, then **Book New Appointment**.",
+      "img": "book-driving-school-appointment/book-new.webp"
+    },
+    {
+      "text": "Choose **Driving school training: beginner (30 hours)** (or the driving assessment if you can already drive), pick your **Region** and tap **Next**.",
+      "img": "book-driving-school-appointment/service-region.webp"
+    },
+    {
+      "text": "Tap **Select** next to a driving school, then pick a date and time with a green tick.",
+      "img": "book-driving-school-appointment/time.webp"
+    },
+    {
+      "text": "Check the **required documents** (original iqama + printed appointment) and tap **Confirm Appointment Details**. Full picture guide: [Book a driving school appointment](/en/guides/book-driving-school-appointment/).",
+      "img": "book-driving-school-appointment/confirm.webp"
     },
     "Do the medical test (eye test and blood group) at an approved centre — many driving schools do it on the same day.",
     "Go to the school on your date with your iqama. You take an assessment drive; depending on your level you get a short or long course, then the theory and practical tests.",

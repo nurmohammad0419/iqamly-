@@ -22,18 +22,28 @@
   "steps": [
     "আপনার জন্য কোন পথ ঠিক দেখুন: ড্রাইভিং স্কুল দিয়ে নতুন লাইসেন্স, নাকি দেশের লাইসেন্স বদলে নেওয়া (শুধু অনুমোদিত দেশের জন্য — Absher বা মুরুরে দেখে নিন)।",
     {
-      "text": "Absher-এ লগইন করুন (দেখুন [Absher লগইনের গাইড](/bn/guides/login-absher/)) আর Traffic → ড্রাইভিং লাইসেন্স ইস্যু / ড্রাইভিং স্কুল বুক খুলুন। স্কুল, শাখা আর তারিখ বেছে নিন। ছবিসহ ধাপে ধাপে: [ড্রাইভিং স্কুলের অ্যাপয়েন্টমেন্ট নেওয়ার নিয়ম](/bn/guides/book-driving-school-appointment/)।",
-      "art": {
-        "kind": "menu",
-        "app": "Absher",
-        "title": "Traffic",
-        "items": [
-          "Book driving school",
-          "Driving license",
-          "Appointments"
-        ],
-        "pick": 0
-      }
+      "text": "absher.sa থেকে ড্রাইভিং স্কুলের অ্যাপয়েন্টমেন্ট নিন — লগইন লাগে না। Google-এ **absher driving license appointment** সার্চ করে **Issue Driving License** খুলুন।",
+      "img": "book-driving-school-appointment/search.webp"
+    },
+    {
+      "text": "**ইকামা নম্বর** লিখুন, হিজরি বা ইংরেজি ক্যালেন্ডার বেছে **জন্ম তারিখ** দিন, ছবির কোড লিখে **Verify My Details** চাপুন।",
+      "img": "book-driving-school-appointment/form.webp"
+    },
+    {
+      "text": "**Proceed to service** চাপুন, তারপর **Book New Appointment**।",
+      "img": "book-driving-school-appointment/book-new.webp"
+    },
+    {
+      "text": "**Driving school training: beginner (30 hours)** বেছে নিন (আগে থেকে চালাতে পারলে Driving assessment), **Region** দিয়ে **Next** চাপুন।",
+      "img": "book-driving-school-appointment/service-region.webp"
+    },
+    {
+      "text": "একটা ড্রাইভিং স্কুলের পাশে **Select** চাপুন, তারপর সবুজ টিক দেওয়া তারিখ ও সময় বেছে নিন।",
+      "img": "book-driving-school-appointment/time.webp"
+    },
+    {
+      "text": "**Required Documents** দেখুন (আসল ইকামা + অ্যাপয়েন্টমেন্টের প্রিন্ট কপি), তারপর **Confirm Appointment Details** চাপুন। ছবিসহ পুরো গাইড: [ড্রাইভিং স্কুলের অ্যাপয়েন্টমেন্ট নেওয়ার নিয়ম](/bn/guides/book-driving-school-appointment/)।",
+      "img": "book-driving-school-appointment/confirm.webp"
     },
     "অনুমোদিত সেন্টারে মেডিকেল টেস্ট (চোখ আর রক্তের গ্রুপ) দিন — অনেক ড্রাইভিং স্কুলে একই দিনে হয়ে যায়।",
     "নির্ধারিত দিনে ইকামা নিয়ে স্কুলে যান। প্রথমে একটা যাচাই ড্রাইভ হয়; আপনার দক্ষতা অনুযায়ী ছোট বা লম্বা কোর্স, তারপর লিখিত আর ব্যবহারিক পরীক্ষা।",
