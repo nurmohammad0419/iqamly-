@@ -1,6 +1,6 @@
 {
   "slug": "check-court-case",
-  "order": 35,
+  "order": 38,
   "icon": "⚖️",
   "channels": [
     "web"

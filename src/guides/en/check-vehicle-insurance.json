@@ -1,0 +1,39 @@
+{
+  "slug": "check-vehicle-insurance",
+  "order": 30,
+  "icon": "🛡️",
+  "title": "How to check if your car insurance is valid",
+  "summary": "See your car's insurance company and expiry date in Absher, Tawakkalna or the Najm app — driving without valid insurance can bring a fine.",
+  "where": "Absher app → Vehicles, or the Najm app",
+  "time": 2,
+  "fee": "Free to check",
+  "source": "https://www.absher.sa",
+  "verified": false,
+  "channels": [
+    "app",
+    "web"
+  ],
+  "last_checked": "2026-12-07",
+  "needs": [
+    "Absher login (or Najm app login)",
+    "Your car registered in your name or one you are allowed to drive"
+  ],
+  "steps": [
+    "Log in to the Absher app — see [how to log in to Absher](/en/guides/login-absher/).",
+    "Open **Vehicles** (My Vehicles / Vehicles Management).",
+    "Tap the car you want to check.",
+    "Scroll down to the **insurance** part: insurance company, policy status and expiry date.",
+    "Other ways: the **Najm** app → **My Vehicles** (add the car with its plate number) or the **Tawakkalna** app → vehicles.",
+    "Insurance expired? Renew it with any licensed insurance company before you drive. A new policy can take a little time to show in Absher."
+  ],
+  "problems": [
+    {
+      "q": "I bought insurance but Absher still shows no insurance.",
+      "a": "Wait a day. If it still does not show, ask the insurance company to upload the policy to Najm / Absher — sometimes a wrong sequence number is the reason."
+    },
+    {
+      "q": "I drive a company car.",
+      "a": "Check the car in Absher if you are an authorized driver, or ask the company for the insurance copy."
+    }
+  ]
+}

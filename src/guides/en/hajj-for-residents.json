@@ -1,0 +1,41 @@
+{
+  "slug": "hajj-for-residents",
+  "order": 52,
+  "icon": "🕋",
+  "title": "Hajj for residents: how to register in the Nusuk app",
+  "summary": "Residents with a valid iqama register for Hajj inside Saudi Arabia through the official Nusuk app or nusuk.sa — first register, then book a package and pay.",
+  "where": "Nusuk app or nusuk.sa (the only official channel)",
+  "time": 15,
+  "fee": "The package price you choose (paid through SADAD)",
+  "source": "https://www.nusuk.sa",
+  "verified": false,
+  "channels": [
+    "app",
+    "web"
+  ],
+  "last_checked": "2026-12-07",
+  "needs": [
+    "A valid iqama",
+    "Absher / Nafath login",
+    "Required vaccinations (the ministry announces them each season)"
+  ],
+  "steps": [
+    "Registration for residents opens once a year — for Hajj 2026 it opened on 23 February 2026 (Ramadan 6). Follow the Ministry of Hajj and Umrah news for the 2027 date.",
+    "Install the official **Nusuk** app or open **nusuk.sa** and log in (Nafath).",
+    "Choose **Hajj** for citizens and residents (domestic pilgrims) and fill in your details and companions.",
+    "When package booking opens, compare the packages and book one.",
+    "Pay through **SADAD** (bank app) before the deadline shown, or the booking is cancelled.",
+    "Your Hajj permit appears in Nusuk after payment. Priority is usually given to people who have not done Hajj before.",
+    "Questions: the ministry's unified number **1966**."
+  ],
+  "problems": [
+    {
+      "q": "Someone sells Hajj packages on WhatsApp or Facebook.",
+      "a": "Do not pay. Only Nusuk is the official channel for registration, booking and payment."
+    },
+    {
+      "q": "Is the international Direct Hajj registration for me?",
+      "a": "No — that is for pilgrims coming from abroad. Residents inside Saudi Arabia use the domestic registration, which is announced separately."
+    }
+  ]
+}

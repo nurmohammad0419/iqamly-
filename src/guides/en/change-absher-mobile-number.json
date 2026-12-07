@@ -1,0 +1,45 @@
+{
+  "slug": "change-absher-mobile-number",
+  "order": 5,
+  "icon": "📱",
+  "title": "How to change your mobile number in Absher (even without the old SIM)",
+  "summary": "Lost your old number? Change the mobile number of your Absher / Nafath digital identity yourself in the Absher app with a face scan — no login needed.",
+  "where": "Absher app (before login) — or an Absher self-service kiosk",
+  "time": 5,
+  "fee": "Free",
+  "source": "https://www.absher.sa",
+  "verified": false,
+  "channels": [
+    "app"
+  ],
+  "last_checked": "2026-12-07",
+  "needs": [
+    "Your iqama number",
+    "A new SIM registered in YOUR iqama (check: “Which SIMs are on my iqama” guide)",
+    "The Absher app on your phone"
+  ],
+  "steps": [
+    "Put the new SIM in your phone. It must be registered under your own iqama — see [which SIM numbers are on your iqama](/en/guides/check-sims-on-iqama/).",
+    "Open the Absher app but do NOT log in. On the first screen open **Digital Identity** management.",
+    "Choose **Update Mobile Number** (for your digital identity).",
+    "Enter your **iqama number** and your **new mobile number**, then tap to continue.",
+    "Type the code sent by SMS to the NEW number.",
+    "Finish the **face scan** (biometric check) with the front camera — good light, no glasses or cap.",
+    "Wait about 10 minutes before you log in to Absher or Nafath with the new number.",
+    "No app or face scan not working? Go to an **Absher self-service kiosk** (in many malls and Jawazat offices): enter your iqama number, choose **Update Mobile** and confirm with your fingerprint."
+  ],
+  "problems": [
+    {
+      "q": "It says the number is not registered to me.",
+      "a": "The new SIM must be in your own name. Register it on your iqama at the mobile company shop with your fingerprint, then try again — or use a kiosk / Jawazat office."
+    },
+    {
+      "q": "The face scan keeps failing.",
+      "a": "Use bright, even light, remove glasses and head cover, hold the phone at eye level. Still failing: use a self-service kiosk with your fingerprint."
+    },
+    {
+      "q": "Someone offers to change my number for money.",
+      "a": "Never give your iqama, password, OTP or Nafath code to anyone. This service is free in the app or at a kiosk."
+    }
+  ]
+}
