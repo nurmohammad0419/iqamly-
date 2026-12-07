@@ -50,15 +50,66 @@ def analytics():
     return f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{beacon}"></script>'
 
 
-def layout(t, lang, title, body, path, active="", desc=""):
+LASTMOD = {}
+
+
+def sm_url(u):
+    """Sitemap entry with last-modified date and language alternates."""
+    out = f"<url><loc>{u}</loc>"
+    if LASTMOD.get(u): out += f"<lastmod>{LASTMOD[u]}</lastmod>"
+    m = re.match(rf"{re.escape(DOMAIN)}/({'|'.join(LANGS)})/(.*)$", u)
+    if m:
+        out += "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{DOMAIN}/{l}/{m.group(2)}"/>' for l in LANGS)
+    return out + "</url>\n"
+
+
+def og_card(lang, slug, title, icon):
+    """1200x630 share/search image for a guide (Facebook, WhatsApp, Google). Cached by title."""
+    from PIL import Image, ImageDraw, ImageFont
+    import hashlib
+    rel = f"og/{lang}/{slug}-{hashlib.md5(title.encode()).hexdigest()[:6]}.png"
+    dst = ROOT / "static" / rel  # kept in static/ so it is built once
+    if not dst.exists():
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        for old in dst.parent.glob(f"{slug}-*.png"): old.unlink()
+        W, H = 1200, 630
+        im = Image.new("RGB", (W, H), (238, 247, 244)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((0, -60, W, 430), 60, fill=(15, 118, 110))
+        fdir = ROOT / "tools" / "fonts"
+        bn = lambda w, s: ImageFont.truetype(str(fdir / f"NotoSansBengali-{w}.ttf"), s)
+        inter = lambda w, s: ImageFont.truetype(f"/usr/share/fonts/opentype/inter/Inter-{w}.otf", s) if Path(f"/usr/share/fonts/opentype/inter/Inter-{w}.otf").exists() else bn(w if w != "ExtraBold" else "Bold", s)
+        d.rounded_rectangle((64, 52, 124, 112), 14, fill=(255, 255, 255)); d.text((94, 83), "i", font=inter("Bold", 42), fill=(15, 118, 110), anchor="mm")
+        d.text((140, 82), "Iqamly", font=inter("Bold", 40), fill=(255, 255, 255), anchor="lm")
+        f = bn("Bold", 60) if lang == "bn" else inter("Bold", 62)
+        words, lines = title.split(), [""]
+        for w_ in words:
+            tt = (lines[-1] + " " + w_).strip()
+            if d.textlength(tt, font=f) <= W - 128: lines[-1] = tt
+            else: lines.append(w_)
+        if len(lines) > 3:
+            lines = lines[:3]; lines[2] = lines[2].rstrip(".,") + "…"
+        y = 150 if len(lines) < 3 else 135
+        for l in lines: d.text((64, y), l, font=f, fill=(255, 255, 255)); y += 82
+        d.rounded_rectangle((64, 480, 1136, 570), 24, fill=(11, 61, 58))
+        cta = "ধাপে ধাপে ছবিসহ গাইড, একদম ফ্রি" if lang == "bn" else "Step-by-step guide with pictures · Free"
+        d.text((96, 525), cta, font=bn("SemiBold", 34) if lang == "bn" else inter("SemiBold", 34), fill=(255, 255, 255), anchor="lm")
+        d.text((1104, 525), "iqamly.com", font=inter("Bold", 36), fill=(252, 211, 77), anchor="rm")
+        im.save(dst, optimize=True)
+    (OUT / rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy(dst, OUT / rel)
+    return f"{DOMAIN}/{rel}"
+
+
+def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None):
     desc = desc or t["tagline"]
+    image = image or f"{DOMAIN}/assets/og-default.png"
+    ld = ("".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)) if jsonld else ""
     nav = "".join(
         f'<a href="/{lang}/{slug}/" class="{"on" if active == slug else ""}">{e(t[key])}</a>'
         for slug, key in [("guides", "nav_guides"), ("tools", "nav_tools"), ("news", "nav_news"), ("about", "nav_about")]
     )
     alternates = "".join(
         f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{l}/{path}">' for l in LANGS
-    )
+    ) + f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}/en/{path}">'
     sw_path = "" if path == "404" else path
     switch = "".join(f'<a class="langsw" href="/{l}/{sw_path}" hreflang="{l}" lang="{l}">{LANG_LABELS[l]}</a>'
                      for l in LANGS if l != lang)
@@ -75,7 +126,12 @@ def layout(t, lang, title, body, path, active="", desc=""):
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0f766e">
+<meta property="og:url" content="{DOMAIN}/{lang}/{path}">
+<meta property="og:site_name" content="Iqamly">
+<meta property="og:image" content="{image}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f766e">{ld}
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -289,7 +345,20 @@ def build_lang(lang):
 <p><a href="/{lang}/guides/">← {e(t['back'])}</a></p>
 </article></div>"""
         path = f"guides/{g['slug']}/"
-        write(base / path / "index.html", layout(t, lang, g["title"], body, path, "guides", g["summary"]))
+        img = og_card(lang, g["slug"], g["title"], g["icon"])
+        ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["summary"],
+               "inLanguage": lang, "image": img, "url": url, "dateModified": g.get("last_checked") or None,
+               "author": {"@type": "Organization", "name": "Iqamly", "url": DOMAIN},
+               "publisher": {"@type": "Organization", "name": "Iqamly", "logo": {"@type": "ImageObject", "url": f"{DOMAIN}/assets/apple-touch-icon.png"}}},
+              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": t["nav_home"], "item": f"{DOMAIN}/{lang}/"},
+                  {"@type": "ListItem", "position": 2, "name": t["nav_guides"], "item": f"{DOMAIN}/{lang}/guides/"},
+                  {"@type": "ListItem", "position": 3, "name": g["title"], "item": url}]}]
+        if g.get("problems"):
+            ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}} for q in g["problems"]]})
+        LASTMOD[f"{DOMAIN}/{lang}/{path}"] = g.get("last_checked")
+        write(base / path / "index.html", layout(t, lang, g["title"], body, path, "guides", g["summary"], img, ld))
         pages.append(path)
 
     # tools
@@ -553,8 +622,8 @@ def main():
 </head><body><a href="/en/">{e(t['site_name'])}</a></body></html>""")
     write(OUT / "404.html", layout(t, "en", t["notfound_title"],
           f'<div class="wrap"><div class="page"><h1>{e(t["notfound_title"])}</h1><p>{e(t["notfound_text"])}</p><a class="btn btn-main" href="/en/">{e(t["site_name"])}</a></div></div>', "404"))
-    write(OUT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls + [f"{DOMAIN}/hisab/"]) + "</urlset>\n")
+    write(OUT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+          + "".join(sm_url(u) for u in urls + [f"{DOMAIN}/hisab/"]) + "</urlset>\n")
     write(OUT / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
     write(OUT / "manifest.webmanifest", json.dumps({
         "name": "Iqamly", "short_name": "Iqamly", "description": t["tagline"], "start_url": "/en/",
