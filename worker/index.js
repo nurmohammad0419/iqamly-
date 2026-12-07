@@ -3,8 +3,12 @@
 //   POST /api/feedback   saves one answer (guide, language, yes/no, optional short note)
 //   GET  /api/stats?key=YOUR_ADMIN_KEY   shows the answers per guide (only for you)
 //
+//   /studio and /api/studio/...   the private video-bot page (see studio.js)
+//
 // Everything else is the normal website (site/).
 // No names, iqama numbers, phone numbers or IP addresses are stored.
+
+import { handleStudio } from "./studio.js";
 
 const SLUG = /^[a-z0-9-]{1,80}$/;
 const LANG = /^[a-z]{2}$/;
@@ -95,6 +99,10 @@ export default {
     }
     if (url.pathname === "/api/stats" && request.method === "GET") {
       return stats(request, env);
+    }
+    if (url.pathname.startsWith("/studio") || url.pathname.startsWith("/api/studio/")) {
+      const r = await handleStudio(request, env, url);
+      if (r) return r;
     }
     if (url.pathname.startsWith("/api/")) return json({ ok: false }, 404);
     return env.ASSETS.fetch(request);

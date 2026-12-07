@@ -9,8 +9,8 @@
     "directory": "./site",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // only /api/... goes to the server first; every other page is served straight from site/
-    "run_worker_first": ["/api/*"]
+    // only /api/... and the private /studio page go to the server first; every other page is served straight from site/
+    "run_worker_first": ["/api/*", "/studio", "/studio/", "/studio.webmanifest"]
   },
   // The database for feedback. Cloudflare creates it on the first deploy.
   // If Cloudflare asks for an id instead: create a D1 database named "iqamly-db"
