@@ -75,7 +75,7 @@ function ago(t) {
   const s = (Date.now() - Date.parse(t)) / 1000;
   if (s < 3600) return bn(Math.max(1, Math.round(s / 60))) + " মিনিট আগে";
   if (s < 86400) return bn(Math.round(s / 3600)) + " ঘণ্টা আগে";
-  return new Date(t).toLocaleDateString("bn-BD", { day: "numeric", month: "short" });
+  return bn(new Date(t).toLocaleDateString("bn-BD", { day: "numeric", month: "short" }));
 }
 function bn(n) { return String(n).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]); }
 
