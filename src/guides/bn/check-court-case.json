@@ -5,8 +5,8 @@
   "channels": [
     "web"
   ],
-  "verified": false,
-  "last_checked": "2026-11-30",
+  "verified": true,
+  "last_checked": "2026-12-07",
   "title": "নামে মামলা বা ভ্রমণ নিষেধাজ্ঞা আছে কিনা কীভাবে দেখবেন (Najiz ও Absher)",
   "summary": "দেশে যাওয়া, ফাইনাল এক্সিট বা স্পেশাল এক্সিটের আগে নিজেই দেখে নিন আপনার ইকামায় কোনো আদালতের মামলা বা এনফোর্সমেন্ট ফাইল আছে কিনা।",
   "where": "najiz.sa (বিচার মন্ত্রণালয়) আর Absher",
@@ -18,52 +18,44 @@
   ],
   "steps": [
     {
-      "text": "ব্রাউজারে বিচার মন্ত্রণালয়ের প্ল্যাটফর্ম [najiz.sa](https://najiz.sa/applications/landing) খুলে \"أفراد\" (Individuals) চাপুন।",
-      "art": {
-        "kind": "menu",
-        "app": "Najiz ناجز",
-        "title": "تسجيل الدخول",
-        "items": [
-          "أفراد (Individuals)",
-          "أعمال (Business)",
-          "محامين (Lawyers)"
-        ],
-        "pick": 0
-      }
-    },
-    "ইকামা নম্বর দিয়ে Nafath অ্যাপে লগইন অনুমোদন দিন — দেখুন [Nafath সেট আপের গাইড](/bn/guides/setup-nafath/)।",
-    {
-      "text": "মেনু খুলে \"القضاء\" (বিচার) বেছে নিয়ে \"صحائف الدعوى\" (মামলার তালিকা) চাপুন।",
-      "art": {
-        "kind": "menu",
-        "app": "Najiz ناجز",
-        "title": "القضاء",
-        "items": [
-          "صحائف الدعوى",
-          "المواعيد",
-          "التنفيذ"
-        ],
-        "pick": 0
-      }
+      "text": "Google-এ **najiz** লিখে সার্চ করুন, তারপর **najiz.sa** (বিচার মন্ত্রণালয়ের প্ল্যাটফর্ম) খুলুন।",
+      "img": "check-court-case/google.webp"
     },
     {
-      "text": "\"عفواً، لم يتم العثور على بيانات\" (দুঃখিত, কোনো তথ্য পাওয়া যায়নি) দেখালে আপনার ইকামায় কোনো মামলা নেই। মামলা থাকলে তালিকায় দেখাবে, খুলে আদালত, তারিখ আর অবস্থা দেখুন।",
-      "art": {
-        "kind": "result",
-        "app": "Najiz ناجز",
-        "title": "صحائف الدعوى",
-        "rows": [
-          [
-            "Result",
-            "No data found"
-          ],
-          [
-            "Meaning",
-            "No court case"
-          ]
-        ],
-        "pick": 0
-      }
+      "text": "পাতাটা আরবিতে। Chrome-এ **•••** → **Translate** চাপুন, ইংরেজিতে পড়তে পারবেন (Safari-তে **aA** → Translate)।",
+      "img": "check-court-case/translate.webp"
+    },
+    {
+      "text": "এখন পাতায় লেখা **Najiz platform**। কার্ডগুলো সরিয়ে **Individuals | أفراد** বের করুন।",
+      "img": "check-court-case/najiz-en.webp"
+    },
+    {
+      "text": "Individuals কার্ডের সবুজ লগইন বাটনে চাপুন।",
+      "img": "check-court-case/login.webp"
+    },
+    {
+      "text": "আপনার **ইকামা নম্বর** লিখে **تسجيل الدخول** (লগইন) চাপুন।",
+      "img": "check-court-case/iqama.webp"
+    },
+    {
+      "text": "স্ক্রিনে একটা নম্বর দেখাবে (যেমন 19)। এই পাতা খোলা রাখুন।",
+      "img": "check-court-case/number.webp"
+    },
+    {
+      "text": "**Nafath** অ্যাপ খুলুন → বিচার মন্ত্রণালয়ের লগইন রিকোয়েস্ট → **Accept** চাপুন।",
+      "img": "check-court-case/nafath-accept.webp"
+    },
+    {
+      "text": "Najiz-এ যে নম্বর দেখেছিলেন **সেই নম্বরটা** বেছে Nafath PIN দিন। দরকার হলে দেখুন [Nafath সেট আপের গাইড](/bn/guides/setup-nafath/)।",
+      "img": "check-court-case/nafath-number.webp"
+    },
+    {
+      "text": "ব্রাউজারে ফিরলে লগইন হয়ে যাবে। আবার Translate করে নিচে **Legal file** (الملف العدلي) → **View all**-এ যান।",
+      "img": "check-court-case/legal-file.webp"
+    },
+    {
+      "text": "**Cases**, **Rulings** আর **Orders** ট্যাবগুলো দেখুন। **Sorry, no data was found** (عفواً، لم يتم العثور على بيانات) মানে আপনার ইকামায় কোনো মামলা নেই। মামলা থাকলে তালিকায় দেখাবে, খুলে আদালত, তারিখ আর অবস্থা দেখুন।",
+      "img": "check-court-case/no-data.webp"
     },
     "Najiz-এ \"التنفيذ\" (এনফোর্সমেন্ট)-ও দেখুন। এনফোর্সমেন্ট ফাইল (যেমন দেনা, লোন বা ভাড়া বাকি) থেকেই সাধারণত আদালতের ভ্রমণ নিষেধাজ্ঞা আসে।",
     "তারপর Absher-ও দেখুন: লগইন করুন (দেখুন [Absher লগইনের গাইড](/bn/guides/login-absher/)), My Services খুলে ইনকোয়ারিতে কোনো ভ্রমণ নিষেধাজ্ঞা আছে কিনা দেখুন। এক জায়গায় সব ধরনের নিষেধাজ্ঞা দেখায় না, তাই দুটোই দেখুন।",

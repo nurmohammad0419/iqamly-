@@ -5,8 +5,8 @@
   "channels": [
     "web"
   ],
-  "verified": false,
-  "last_checked": "2026-11-30",
+  "verified": true,
+  "last_checked": "2026-12-07",
   "title": "How to check if you have a court case or travel ban (Najiz and Absher)",
   "summary": "Before you travel, take a final exit, or apply for a special exit, check yourself whether any court case or enforcement file is registered on your iqama.",
   "where": "najiz.sa (Ministry of Justice) and Absher",
@@ -18,52 +18,44 @@
   ],
   "steps": [
     {
-      "text": "Open the Ministry of Justice platform [najiz.sa](https://najiz.sa/applications/landing) in your browser and tap \"أفراد\" (Individuals).",
-      "art": {
-        "kind": "menu",
-        "app": "Najiz ناجز",
-        "title": "تسجيل الدخول",
-        "items": [
-          "أفراد (Individuals)",
-          "أعمال (Business)",
-          "محامين (Lawyers)"
-        ],
-        "pick": 0
-      }
-    },
-    "Enter your iqama number and approve the login in the Nafath app — see [How to set up Nafath](/en/guides/setup-nafath/).",
-    {
-      "text": "Open the menu, choose \"القضاء\" (Judiciary), then \"صحائف الدعوى\" (Case sheets).",
-      "art": {
-        "kind": "menu",
-        "app": "Najiz ناجز",
-        "title": "القضاء",
-        "items": [
-          "صحائف الدعوى",
-          "المواعيد",
-          "التنفيذ"
-        ],
-        "pick": 0
-      }
+      "text": "Search Google for **najiz** and open **najiz.sa** (the Ministry of Justice platform).",
+      "img": "check-court-case/google.webp"
     },
     {
-      "text": "If you see \"عفواً، لم يتم العثور على بيانات\" (Sorry, no data found), there is no court case on your iqama. If a case is listed, open it to see the court, date and status.",
-      "art": {
-        "kind": "result",
-        "app": "Najiz ناجز",
-        "title": "صحائف الدعوى",
-        "rows": [
-          [
-            "Result",
-            "No data found"
-          ],
-          [
-            "Meaning",
-            "No court case"
-          ]
-        ],
-        "pick": 0
-      }
+      "text": "The page is in Arabic. In Chrome tap **•••** → **Translate** to read it in English (Safari: **aA** → Translate).",
+      "img": "check-court-case/translate.webp"
+    },
+    {
+      "text": "Now the page says **Najiz platform**. Swipe the cards to **Individuals | أفراد**.",
+      "img": "check-court-case/najiz-en.webp"
+    },
+    {
+      "text": "Tap the green login button on the Individuals card.",
+      "img": "check-court-case/login.webp"
+    },
+    {
+      "text": "Type your **iqama number** and tap **تسجيل الدخول** (Log in).",
+      "img": "check-court-case/iqama.webp"
+    },
+    {
+      "text": "A number appears on the screen (for example 19). Keep this page open.",
+      "img": "check-court-case/number.webp"
+    },
+    {
+      "text": "Open the **Nafath** app → the login request from the Ministry of Justice → **Accept**.",
+      "img": "check-court-case/nafath-accept.webp"
+    },
+    {
+      "text": "Choose the **same number** you saw on Najiz, then enter your Nafath PIN. See the [Nafath setup guide](/en/guides/setup-nafath/) if needed.",
+      "img": "check-court-case/nafath-number.webp"
+    },
+    {
+      "text": "Back in the browser you are logged in. Translate again and scroll down to **Legal file** (الملف العدلي) → **View all**.",
+      "img": "check-court-case/legal-file.webp"
+    },
+    {
+      "text": "Open the **Cases**, **Rulings** and **Orders** tabs. **Sorry, no data was found** (عفواً، لم يتم العثور على بيانات) means there is no case on your iqama. If there is a case, it is listed — open it to see the court, date and status.",
+      "img": "check-court-case/no-data.webp"
     },
     "Also check \"التنفيذ\" (Enforcement) in Najiz. An enforcement file (for example an unpaid debt, loan or rent) is what usually causes a court travel ban.",
     "Then check Absher too: log in (see [How to log in to Absher](/en/guides/login-absher/)), open My Services and look in the inquiries for any travel restriction. No single screen shows every type of ban, so check both.",
