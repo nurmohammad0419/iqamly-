@@ -288,6 +288,7 @@ body.homeonly #wal,body.homeonly #fwrow,body.homeonly #ftype [data-t=tr],body.ho
 
   <section id="t-list" hidden>
     <div class="srch"><input id="q" type="search" placeholder="খুঁজুন — নোট বা খাত (সব সময়ের হিসাবে)" data-en-ph="Search notes or categories (all time)"><select id="tf" style="width:9em"><option value="" data-en="All types">সব ধরন</option><option value="in" data-en="Income">আয়</option><option value="ex" data-en="Expenses">খরচ</option><option value="sv" data-en="Savings">সঞ্চয়</option><option value="tr" data-en="Sent home">দেশে পাঠানো</option><option value="mv" data-en="Moved">টাকা সরানো</option></select></div>
+    <div class="tt two pick" id="lscope" style="margin:4px 0 10px"><button type="button" data-v="p" data-en="This period">এই সময়ের</button><button type="button" data-v="all" data-en="All time">সব সময়ের</button></div>
     <div id="ltot" class="sub"></div>
     <div id="list"></div>
   </section>
@@ -814,7 +815,7 @@ function render(){
  if(S.tr)parts.push(T('দেশে পাঠানো: ','Sent home: ')+fmt(S.tr));
  if(S.lo||S.li)parts.push(T('ধার — বেরিয়েছে: ','Loans — out: ')+fmt(S.lo)+T(' · এসেছে: ',' · in: ')+fmt(S.li));
  $('isplit').textContent=parts.join(' · ');
- renderCats(list,S);renderTx($('recent'),list.slice().sort(byDate).slice(0,8),true);
+ renderCats(list,S);{const L2=list.slice().sort(byDate);renderTx($('recent'),L2.slice(0,15),true);if(L2.length>15||L2.length)$('recent').insertAdjacentHTML('beforeend',`<div class="tools" style="margin-top:12px"><button class="btn ghost" data-allx="1">${esc(T('সব লেনদেন দেখুন','See all entries'))} (${esc(NF.format(L2.length))}${esc(T('টি',''))})</button></div>`)}
  draw();renderList();renderPlan();renderLoans();renderPlaces();renderBills();}
 const byDate=(a,b)=>a.d<b.d?1:a.d>b.d?-1:(b.ts||0)-(a.ts||0);
 
@@ -838,12 +839,13 @@ function renderTx(el,list,compact){
   h+=`<button class="tx" ${t.loan?`data-loan="${esc(t.loan)}"`:`data-id="${esc(t.orig||t.id)}"`}>${icB(t.t==='lo'||t.t==='li'?'loan':t.t,col)}<span class="mid">${esc(cn(t.c))}<small>${esc(sub)}</small></span><span class="a ${ac}">${sign}${fmt(t.a)}</span></button>`});
  el.innerHTML=h;}
 
+let lScope='p';
 function renderList(){
  const q=$('q').value.trim().toLowerCase(),tf=$('tf').value;
- let list;if(q){list=wTx().filter(t=>(t.c+' '+(CAT_EN[t.c]||'')+' '+(t.n||'')).toLowerCase().includes(q))}else{const[s,e]=range();list=txIn(s,e)}
+ let list;pick('lscope',lScope);$('pbar').hidden=tab==='list'&&lScope==='all'||$('pbar').hidden&&tab!=='list';if(q||lScope==='all'){list=wTx().filter(t=>!q||(t.c+' '+(CAT_EN[t.c]||'')+' '+(t.n||'')).toLowerCase().includes(q))}else{const[s,e]=range();list=txIn(s,e)}
  if(tf)list=list.filter(t=>t.t===tf);
  list.sort(byDate);const S=sums(list);
- $('ltot').textContent=(q?T('সব সময়ে খোঁজার ফল: ','All-time search: '):'')+NF.format(list.length)+T('টি লেনদেন · আয় ',' transactions · Income ')+fmt(S.in)+T(' · খরচ ',' · Expenses ')+fmt(S.ex)+T(' · সঞ্চয় ',' · Savings ')+fmt(S.sv);
+ $('ltot').textContent=(q?T('সব সময়ে খোঁজার ফল: ','All-time search: '):lScope==='all'?T('শুরু থেকে আজ পর্যন্ত: ','Since the start: '):'')+NF.format(list.length)+T('টি লেনদেন · আয় ',' transactions · Income ')+fmt(S.in)+T(' · খরচ ',' · Expenses ')+fmt(S.ex)+T(' · সঞ্চয় ',' · Savings ')+fmt(S.sv);
  renderTx($('list'),list,false);}
 
 function buckets(){
@@ -988,7 +990,9 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
  ['sum','list','bill','loan','plan'].forEach(k=>$('t-'+k).hidden=k!==tab);$('sumtop').hidden=tab!=='sum';if(tab==='plan'&&!mpOpen){$('mmenu').hidden=false}try{window.scrollTo(0,0)}catch(_){}$('seg').hidden=tab==='plan';$('pbar').hidden=tab==='loan'||tab==='bill';$('wal').hidden=tab==='loan'||tab==='bill';
  if(tab==='plan'&&view!=='month'){prevView=view;view='month';anchor=new Date()}else if(tab!=='plan'&&prevView){view=prevView;prevView=null;anchor=new Date()}
  $('seg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===view));render()});
-$('q').addEventListener('input',renderList);$('tf').addEventListener('change',renderList);
+$('q').addEventListener('input',renderList);
+$('lscope').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lScope=b.dataset.v;$('pbar').hidden=lScope==='all';renderList()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-allx]')){document.querySelector('.tabs [data-tab="list"]').click()}});$('tf').addEventListener('change',renderList);
 $('goal').addEventListener('change',()=>{settings[wal==='h'?'goalH':'goal']=Math.max(0,+$('goal').value||0);persistSettings();renderPlan()});
 $('cur').addEventListener('change',()=>{settings[wal==='h'?'curH':'cur']=$('cur').value;persistSettings();render()});
 $('openb').addEventListener('change',()=>{settings.open={...(settings.open||{}),[wal]:+$('openb').value||0};persistSettings();render()});
