@@ -344,3 +344,29 @@ html[data-theme=dark] .helpcta,html[data-theme=dark] .remout.warn{color:#fde68a;
 .dt-lvb{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
 .dt-lvb.l1{background:#dcfce7;color:#166534}.dt-lvb.l2{background:#fef3c7;color:#92400e}.dt-lvb.l3{background:#fee2e2;color:#991b1b}
 .dt-emo{font-size:72px;text-align:center;line-height:1.1;margin:4px 0 10px}.dt-emo.sm{font-size:40px;margin:0;flex:none;width:64px}
+
+/* simulator: night mode */
+html[data-theme=dark] .dt-opt.ok,html[data-theme=dark] .dt-fb.ok,html[data-theme=dark] .dt-score.ok{background:#0f2e1f}
+html[data-theme=dark] .dt-opt.bad,html[data-theme=dark] .dt-fb.bad,html[data-theme=dark] .dt-score.bad{background:#3a1515}
+html[data-theme=dark] .dt-score.mid{background:#3a2a0c}
+html[data-theme=dark] .dt-opt.ok,html[data-theme=dark] .dt-opt.bad,html[data-theme=dark] .dt-fb,html[data-theme=dark] .dt-opt:disabled{color:var(--ink)}
+html[data-theme=dark] .dt-fb.ok b,html[data-theme=dark] .dt-score.ok,html[data-theme=dark] .dt-verdict.ok,html[data-theme=dark] .dt-rev .ok{color:#4ade80}
+html[data-theme=dark] .dt-fb.bad b,html[data-theme=dark] .dt-score.bad,html[data-theme=dark] .dt-verdict.bad,html[data-theme=dark] .dt-rev .bad{color:#f87171}
+html[data-theme=dark] .dt-score.mid,html[data-theme=dark] .dt-verdict.mid{color:#fbbf24}
+html[data-theme=dark] .dt-lvb.l1{background:#0f2e1f;color:#4ade80}
+html[data-theme=dark] .dt-lvb.l2{background:#3a2a0c;color:#fbbf24}
+html[data-theme=dark] .dt-lvb.l3{background:#3a1515;color:#f87171}
+html[data-theme=dark] .dt-timer.low{background:#3a1515;color:#f87171}
+@media (prefers-color-scheme:dark){
+html:not([data-theme=light]) .dt-opt.ok,html:not([data-theme=light]) .dt-fb.ok,html:not([data-theme=light]) .dt-score.ok{background:#0f2e1f}
+html:not([data-theme=light]) .dt-opt.bad,html:not([data-theme=light]) .dt-fb.bad,html:not([data-theme=light]) .dt-score.bad{background:#3a1515}
+html:not([data-theme=light]) .dt-score.mid{background:#3a2a0c}
+html:not([data-theme=light]) .dt-opt.ok,html:not([data-theme=light]) .dt-opt.bad,html:not([data-theme=light]) .dt-fb,html:not([data-theme=light]) .dt-opt:disabled{color:var(--ink)}
+html:not([data-theme=light]) .dt-fb.ok b,html:not([data-theme=light]) .dt-score.ok,html:not([data-theme=light]) .dt-verdict.ok,html:not([data-theme=light]) .dt-rev .ok{color:#4ade80}
+html:not([data-theme=light]) .dt-fb.bad b,html:not([data-theme=light]) .dt-score.bad,html:not([data-theme=light]) .dt-verdict.bad,html:not([data-theme=light]) .dt-rev .bad{color:#f87171}
+html:not([data-theme=light]) .dt-score.mid,html:not([data-theme=light]) .dt-verdict.mid{color:#fbbf24}
+html:not([data-theme=light]) .dt-lvb.l1{background:#0f2e1f;color:#4ade80}
+html:not([data-theme=light]) .dt-lvb.l2{background:#3a2a0c;color:#fbbf24}
+html:not([data-theme=light]) .dt-lvb.l3{background:#3a1515;color:#f87171}
+html:not([data-theme=light]) .dt-timer.low{background:#3a1515;color:#f87171}
+}
