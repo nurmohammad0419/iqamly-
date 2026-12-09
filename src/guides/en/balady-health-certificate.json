@@ -1,0 +1,46 @@
+{
+  "slug": "balady-health-certificate",
+  "icon": "🧑‍🍳",
+  "order": 33,
+  "title": "How to get the Balady health certificate (restaurant, salon, laundry workers)",
+  "summary": "Workers in food and public-health shops — restaurants, bakeries, salons, laundries — need a health certificate from Balady. Here is how to get or renew it without visiting the municipality.",
+  "where": "Balady app or balady.gov.sa",
+  "time": 30,
+  "fee": "Service fee per Balady's fee rules (shown when you apply) + the medical check fee",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "source": "https://balady.gov.sa/en/services/issuance-health-certificate",
+  "verified": false,
+  "last_checked": "2026-12-09",
+  "needs": [
+    "Your Iqama and a Balady account (log in with Nafath)",
+    "Your shop's municipal licence, and your profession matching the work",
+    "A medical check at a Ministry of Health approved centre",
+    "Pass the health-education course, if your city requires it — practise with the [Balady health test](/en/tools/health-test/)"
+  ],
+  "steps": [
+    "Open the **Balady** app or balady.gov.sa and log in with **Nafath**.",
+    "Go to **Health certificates** → **Issuance of Health Certificate** (or *Renewal* if you already have one). Your shop's authorised person can also apply for you.",
+    "Balady checks the shop's licence and that your profession fits the work.",
+    "Do the **medical examination** at a Ministry of Health approved centre (the service shows where).",
+    "If your city requires it, complete the **health-education course** online and pass its test.",
+    "Pay the service fee in the app (SADAD, mada, Visa/Mastercard or Apple Pay).",
+    "The certificate is issued in Balady — print it or show the **digital certificate** in the app when an inspector asks."
+  ],
+  "problems": [
+    {
+      "q": "Which jobs need it?",
+      "a": "Work in food and public-health businesses such as restaurants, cafés, bakeries, butchers, salons, barbershops and laundries. The municipality's rules decide the exact professions."
+    },
+    {
+      "q": "Can I start working before I get it?",
+      "a": "No. The owner must make sure no worker starts without a valid certificate — inspectors check it and the shop can be fined."
+    },
+    {
+      "q": "Seasonal work (Hajj, Ramadan)?",
+      "a": "Balady also has a seasonal health certificate service for short-term work."
+    }
+  ]
+}

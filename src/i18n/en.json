@@ -181,5 +181,8 @@
   "hisab_back": "Iqamly",
   "tool_dt_title": "Driving test practice (computer test)",
   "tool_dt_desc": "Practise the Saudi driving school computer test — road signs and rules, a timed 35-question test, in English and Bangla.",
-  "tool_dt_intro": "Practise for the computer theory test you take at the driving school. Choose Bangla or English, practise with explanations, or take a timed test like the real one."
+  "tool_dt_intro": "Practise for the computer theory test you take at the driving school. Choose Bangla or English, practise with explanations, or take a timed test like the real one.",
+  "tool_ht_title": "Balady health test practice",
+  "tool_ht_desc": "Practise the Balady health-education test for food, salon and laundry workers — food safety, hygiene and cleaning, in Bangla and English.",
+  "tool_ht_intro": "Workers in restaurants, bakeries, salons and laundries need a Balady health certificate, and in many cities they must pass a health-education course first. Learn and practise here."
 }

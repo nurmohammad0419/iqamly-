@@ -1,8 +1,11 @@
 /* Iqamly driving computer-test simulator. Needs dtest-signs.js and dtest-q.js. Mounts on #dt. */
 (function () {
   var root = document.getElementById("dt");
-  if (!root || !window.DTQ) return;
-  var EXAM_N = 35, EXAM_MIN = 30, PASS_REPORTED = 22, PASS_SAFE = 26;
+  // one engine for several tests: window.DTCFG picks the question bank, test size and texts
+  var CFG = window.DTCFG || {}, BANK = window[CFG.bank || "DTQ"];
+  if (!root || !BANK) return;
+  var EXAM_N = CFG.n || 35, EXAM_MIN = CFG.min || 30, PASS_REPORTED = CFG.pass1 || 22, PASS_SAFE = CFG.pass2 || 26;
+  var CATS = CFG.cats || [["sign", { bn: "শুধু ট্রাফিক সাইন", en: "Road signs only" }], ["rule", { bn: "শুধু নিয়ম", en: "Rules only" }]];
   var UI = {
     bn: {
       choose: "পরীক্ষার ভাষা বেছে নিন", practice: "অনুশীলন", practiceD: "প্রতিটা উত্তরের পর ঠিক-ভুল আর ব্যাখ্যা দেখুন",
@@ -35,13 +38,14 @@
   };
   // Bangla UI texts use Bangla digits
   Object.keys(UI.bn).forEach(function (k) { UI.bn[k] = UI.bn[k].replace(/\d/g, function (d) { return "০১২৩৪৫৬৭৮৯"[d]; }); });
+  ["bn", "en"].forEach(function (l) { var o = (CFG.ui || {})[l] || {}; for (var k in o) UI[l][k] = o[k]; });
   var LETTERS = ["A", "B", "C", "D"];
   var store = {
-    get: function (k, d) { try { var v = localStorage.getItem("dt_" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-    set: function (k, v) { try { localStorage.setItem("dt_" + k, JSON.stringify(v)); } catch (e) {} }
+    get: function (k, d) { try { var v = localStorage.getItem((CFG.bank || "dt") + "_" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem((CFG.bank || "dt") + "_" + k, JSON.stringify(v)); } catch (e) {} }
   };
   var lang = store.get("lang", document.documentElement.lang === "bn" ? "bn" : "en");
-  var Q = window.DTQ.map(function (r, i) { return { id: i, cat: r[0], sign: r[1], q: { bn: r[2], en: r[3] }, o: r[4].map(function (p) { return { bn: p[0], en: p[1] }; }), x: { bn: r[5], en: r[6] }, lv: r[7] || 2 }; });
+  var Q = BANK.map(function (r, i) { return { id: i, cat: r[0], sign: r[1], q: { bn: r[2], en: r[3] }, o: r[4].map(function (p) { return { bn: p[0], en: p[1] }; }), x: { bn: r[5], en: r[6] }, lv: r[7] || 2 }; });
   var st = null, timer = null;
   function t(k) { return UI[lang][k]; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -62,7 +66,7 @@
       '<div class="dt-langs"><button data-l="bn" class="' + (lang === "bn" ? "on" : "") + '">বাংলা</button><button data-l="en" class="' + (lang === "en" ? "on" : "") + '">English</button></div>' +
       '<button class="dt-mode" data-m="learn"><span>📖</span><b>' + esc(t("learn")) + "</b><small>" + esc(t("learnD")) + "</small></button>" +
       '<button class="dt-mode" data-m="practice"><span>📝</span><b>' + esc(t("practice")) + "</b><small>" + esc(t("practiceD")) + "</small></button>" +
-      '<div class="dt-filter"><label><input type="radio" name="cat" value="all" checked> ' + esc(t("all")) + '</label><label><input type="radio" name="cat" value="sign"> ' + esc(t("signs")) + '</label><label><input type="radio" name="cat" value="rule"> ' + esc(t("rules")) + "</label></div>" +
+      '<div class="dt-filter"><label><input type="radio" name="cat" value="all" checked> ' + esc(t("all")) + '</label>' + CATS.map(function (c) { return '<label><input type="radio" name="cat" value="' + c[0] + '"> ' + esc(c[1][lang]) + "</label>"; }).join("") + "</div>" +
       '<div class="dt-filter dt-lv"><b>' + esc(t("level")) + ':</b><label><input type="radio" name="lv" value="0" checked> ' + esc(t("lvAll")) + '</label><label><input type="radio" name="lv" value="1"> 🟢 ' + esc(t("lv1")) + '</label><label><input type="radio" name="lv" value="2"> 🟡 ' + esc(t("lv2")) + '</label><label><input type="radio" name="lv" value="3"> 🔴 ' + esc(t("lv3")) + "</label></div>" +
       '<button class="dt-mode" data-m="exam"><span>⏱️</span><b>' + esc(t("exam")) + "</b><small>" + esc(t("examD")) + "</small></button>" +
       '<button class="dt-mode" data-m="wrong"><span>🔁</span><b>' + esc(t("wrongs")) + " (" + num(wrongSet().length) + ")</b><small>" + esc(t("wrongsD")) + "</small></button>" +
@@ -83,6 +87,11 @@
   }
   function alertBox(msg) { var p = document.createElement("p"); p.className = "dt-warn"; p.textContent = msg; root.querySelector(".dt-start").appendChild(p); }
 
+  function pic(q, sm) {
+    if (!q.sign) return "";
+    if (q.sign.slice(0, 2) === "e:") return '<div class="dt-emo ' + (sm || "") + '">' + esc(q.sign.slice(2)) + "</div>";
+    return window.DTSIGN ? '<div class="dt-sign ' + (sm || "") + '">' + window.DTSIGN(q.sign) + "</div>" : "";
+  }
   function badge(q) { return '<span class="dt-lvb l' + q.lv + '">' + esc(t("lv" + q.lv)) + "</span>"; }
 
   function learn() {
@@ -91,7 +100,7 @@
       '<div class="dt-head"><span>' + "📖 " + num(st.i + 1) + " / " + num(st.items.length) + "</span>" + badge(q) +
       '<button class="dt-lang">' + esc(t("lang")) + "</button></div>" +
       '<div class="dt-bar"><i style="width:' + ((st.i + 1) / st.items.length * 100) + '%"></i></div>' +
-      (q.sign ? '<div class="dt-sign">' + window.DTSIGN(q.sign) + "</div>" : "") +
+      pic(q) +
       '<div class="dt-q">' + esc(q.q[lang]) + "</div>" +
       '<div class="dt-opt ok"><b>✓</b><span>' + esc(q.o[0][lang]) + "</span></div>" +
       '<div class="dt-fb ok">' + esc(q.x[lang]) + "</div>" +
@@ -106,8 +115,12 @@
   }
 
   function exam() {
-    var signs = shuffle(Q.filter(function (q) { return q.cat === "sign"; })), rules = shuffle(Q.filter(function (q) { return q.cat === "rule"; }));
-    var ns = Math.min(signs.length, Math.round(EXAM_N * 0.4)), picked = signs.slice(0, ns).concat(rules.slice(0, EXAM_N - ns));
+    var picked;
+    if (CFG.bank) picked = shuffle(Q).slice(0, EXAM_N);
+    else {
+      var signs = shuffle(Q.filter(function (q) { return q.cat === "sign"; })), rules = shuffle(Q.filter(function (q) { return q.cat === "rule"; }));
+      var ns = Math.min(signs.length, Math.round(EXAM_N * 0.4)); picked = signs.slice(0, ns).concat(rules.slice(0, EXAM_N - ns));
+    }
     st = { mode: "exam", items: shuffle(picked).map(item), i: 0, end: Date.now() + EXAM_MIN * 60000 };
     timer = setInterval(tick, 1000); show();
   }
@@ -125,7 +138,7 @@
       (ex ? '<span class="dt-timer" title="' + esc(t("time")) + '"></span>' : badge(q)) +
       '<button class="dt-lang">' + esc(t("lang")) + "</button></div>" +
       '<div class="dt-bar"><i style="width:' + ((st.i + 1) / st.items.length * 100) + '%"></i></div>' +
-      (q.sign ? '<div class="dt-sign">' + window.DTSIGN(q.sign) + "</div>" : "") +
+      pic(q) +
       '<div class="dt-q">' + esc(q.q[lang]) + "</div><div class=\"dt-opts\">";
     it.order.forEach(function (oi, k) {
       var cls = "";
@@ -182,7 +195,7 @@
       h += "<h3>" + esc(t("review")) + " (" + num(wrong.length) + ")</h3>";
       wrong.forEach(function (it) {
         var q = it.q;
-        h += '<div class="dt-rev">' + (q.sign ? '<div class="dt-sign sm">' + window.DTSIGN(q.sign) + "</div>" : "") +
+        h += '<div class="dt-rev">' + pic(q, "sm") +
           '<div><p class="dt-q sm">' + esc(q.q[lang]) + "</p>" +
           '<p class="bad">' + esc(t("yours")) + " " + esc(it.pick === null ? t("unanswered") : q.o[it.pick][lang]) + "</p>" +
           '<p class="ok">' + esc(t("right")) + " " + esc(q.o[0][lang]) + "</p><p class=\"dt-meta\">" + esc(q.x[lang]) + "</p></div></div>";

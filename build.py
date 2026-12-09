@@ -196,7 +196,7 @@ CATS = [
     ("start", "🚀", ["get-sim-card", "open-absher-account", "setup-nafath", "login-absher", "reset-absher-password", "change-absher-mobile-number", "tawakkalna-app", "national-address", "check-sims-on-iqama"]),
     ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "update-passport-info", "check-exit-reentry-visa", "check-final-exit", "digital-documents",
                      "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "pay-iqama-renewal-fee", "pay-dependent-fee", "family-exit-reentry-visa"]),
-    ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "check-professional-verification", "musaned-domestic-worker"]),
+    ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "check-professional-verification", "balady-health-certificate", "musaned-domestic-worker"]),
     ("vehicle", "🚗", ["get-driving-license", "book-driving-school-appointment", "check-driving-license", "renew-driving-license", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "najm-accident-report", "vehicle-ownership", "vehicle-driving-authorization", "book-fahas", "renew-istimara"]),
     ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive"]),
     ("life", "🏠", ["family-visit-visa", "nusuk-umrah-permit", "hajj-for-residents", "ejar-rent-contract", "sehhaty-appointment", "report-scam-kollona-amn", "pay-electricity-bill", "pay-mobile-internet-bill"]),
@@ -249,9 +249,12 @@ def cat_sections(guides, t, lang):
 
 import hashlib
 ASSET_V = hashlib.md5(b"".join(open(f"static/assets/{n}", "rb").read() for n in
-                               ("style.css", "app.js", "dtest-signs.js", "dtest-q.js", "dtest.js"))).hexdigest()[:8]
+                               ("style.css", "app.js", "dtest-signs.js", "dtest-q.js", "dtest.js", "htest-q.js"))).hexdigest()[:8]
+
+HT_CFG = json.dumps('{"bank": "BHQ", "n": 30, "min": 30, "pass1": 21, "pass2": 24, "cats": [["food", {"bn": "খাদ্য নিরাপত্তা", "en": "Food safety"}], ["personal", {"bn": "ব্যক্তিগত পরিচ্ছন্নতা", "en": "Personal hygiene"}], ["clean", {"bn": "পরিষ্কার ও পোকামাকড়", "en": "Cleaning & pests"}], ["salon", {"bn": "সেলুন ও লন্ড্রি", "en": "Salon & laundry"}]], "ui": {"bn": {"examD": "৩০টা প্রশ্ন · ৩০ মিনিট · শেষে ফলাফল", "passNote": "আসল পরীক্ষার প্রশ্নসংখ্যা আর পাস মার্ক শহর বা কোর্সভেদে আলাদা হতে পারে। এখানে ৩০টার মধ্যে ২৪+ পেলে প্রস্তুত ধরুন।", "note": "এই প্রশ্নগুলো খাদ্য নিরাপত্তা আর পরিচ্ছন্নতার সাধারণ নিয়ম দেখে Iqamly নিজে লিখেছে — এগুলো বলদিয়ার অফিসিয়াল পরীক্ষার প্রশ্ন নয়। অফিসিয়াল শিক্ষা উপকরণ Balady-র হেলথ সার্টিফিকেট সার্ভিসের পাতায় পাবেন।"}, "en": {"examD": "30 questions · 30 minutes · result at the end", "passNote": "The number of questions and pass mark of the real test can differ by city or course. Here, aim for 24+ out of 30.", "note": "These questions were written by Iqamly from general food-safety and hygiene rules — they are not Balady\'s official test questions. The official learning material is on Balady\'s health-certificate service page."}}}' and json.loads('{"bank": "BHQ", "n": 30, "min": 30, "pass1": 21, "pass2": 24, "cats": [["food", {"bn": "খাদ্য নিরাপত্তা", "en": "Food safety"}], ["personal", {"bn": "ব্যক্তিগত পরিচ্ছন্নতা", "en": "Personal hygiene"}], ["clean", {"bn": "পরিষ্কার ও পোকামাকড়", "en": "Cleaning & pests"}], ["salon", {"bn": "সেলুন ও লন্ড্রি", "en": "Salon & laundry"}]], "ui": {"bn": {"examD": "৩০টা প্রশ্ন · ৩০ মিনিট · শেষে ফলাফল", "passNote": "আসল পরীক্ষার প্রশ্নসংখ্যা আর পাস মার্ক শহর বা কোর্সভেদে আলাদা হতে পারে। এখানে ৩০টার মধ্যে ২৪+ পেলে প্রস্তুত ধরুন।", "note": "এই প্রশ্নগুলো খাদ্য নিরাপত্তা আর পরিচ্ছন্নতার সাধারণ নিয়ম দেখে Iqamly নিজে লিখেছে — এগুলো বলদিয়ার অফিসিয়াল পরীক্ষার প্রশ্ন নয়। অফিসিয়াল শিক্ষা উপকরণ Balady-র হেলথ সার্টিফিকেট সার্ভিসের পাতায় পাবেন।"}, "en": {"examD": "30 questions · 30 minutes · result at the end", "passNote": "The number of questions and pass mark of the real test can differ by city or course. Here, aim for 24+ out of 30.", "note": "These questions were written by Iqamly from general food-safety and hygiene rules — they are not Balady\'s official test questions. The official learning material is on Balady\'s health-certificate service page."}}}'), ensure_ascii=False).replace("</", "<\\/")
 
 TOOLS = [("driving-test", "🚦", "tool_dt_title", "tool_dt_desc"),
+         ("health-test", "🧑‍🍳", "tool_ht_title", "tool_ht_desc"),
          ("end-of-service", "🧮", "tool_eos_title", "tool_eos_desc"),
          ("overtime", "⏱️", "tool_ot_title", "tool_ot_desc"),
          ("hijri-date", "📅", "tool_hijri_title", "tool_hijri_desc"),
@@ -596,6 +599,17 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
     write(base / "tools" / "driving-test" / "index.html",
           layout(t, lang, t["tool_dt_title"], body, "tools/driving-test/", "tools", t["tool_dt_desc"]))
     pages.append("tools/driving-test/")
+
+    # Balady health-education test practice (same engine, other question bank)
+    body = f"""<div class="wrap"><div class="page"><h1>🧑‍🍳 {e(t['tool_ht_title'])}</h1><p>{e(t['tool_ht_intro'])}</p>
+<div id="dt"><p class="meta">…</p></div>
+<p class="meta"><a href="/{lang}/guides/balady-health-certificate/">{'হেলথ সার্টিফিকেট করার পুরো গাইড' if lang == 'bn' else 'Full guide: get the health certificate'}</a></p>
+</div></div>
+<script>window.DTCFG={HT_CFG};</script>
+<script src="/assets/htest-q.js?v={ASSET_V}" defer></script><script src="/assets/dtest.js?v={ASSET_V}" defer></script>"""
+    write(base / "tools" / "health-test" / "index.html",
+          layout(t, lang, t["tool_ht_title"], body, "tools/health-test/", "tools", t["tool_ht_desc"]))
+    pages.append("tools/health-test/")
 
     # news
     body = f"""<div class="wrap"><div class="page"><h1>{e(t['news_title'])}</h1><p class="note">{e(t['news_soon'])}</p>
