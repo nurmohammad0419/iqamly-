@@ -64,6 +64,18 @@
     camels: tri('<path d="M28 64 Q30 50 40 52 Q46 38 54 50 Q58 56 64 54 L67 42 Q68 36 74 36 L79 38 L78 42 L74 43 L72 58 Q71 64 66 64 L66 82 L62 82 L61 66 L44 66 L42 82 L38 82 L37 66 Q30 66 28 64 Z" fill="' + K + '"/>'),
     rocks: tri('<path d="M28 82 L28 40 L44 40 Z" fill="' + K + '"/><circle cx="52" cy="54" r="5" fill="' + K + '"/><circle cx="60" cy="66" r="6" fill="' + K + '"/><circle cx="66" cy="78" r="5" fill="' + K + '"/>'),
     descent: tri('<path d="M24 82 L76 82 L24 50 Z" fill="' + K + '"/>' + text("10%", 14, K, 46)),
+    keepleft: blue(arrow("M66 34 L38 62", W, 10) + head(33, 67, 225, W, 1.3)),
+    turnleft: blue(arrow("M60 78 L60 50 Q60 40 50 40 L38 40", W, 10) + head(30, 40, -90, W, 1.3)),
+    uturn: blue(arrow("M38 76 L38 46 Q38 30 52 30 Q66 30 66 46 L66 58", W, 9) + head(66, 66, 180, W, 1.2)),
+    speed60: ban(text("60", 34)), speed100: ban(text("100", 30)),
+    nocars: ban(car(50, 50, 1.1), true),
+    uneven: tri('<path d="M24 72 Q32 60 40 72 Q48 84 56 72 Q64 60 72 72" stroke="' + K + '" stroke-width="7" fill="none"/>'),
+    merge: tri(arrow("M44 84 L44 34", K, 7) + arrow("M66 80 L46 58", K, 6)),
+    tunnel: tri('<path d="M28 84 L28 62 Q28 42 50 42 Q72 42 72 62 L72 84 L60 84 L60 64 Q60 54 50 54 Q40 54 40 64 L40 84 Z" fill="' + K + '"/>'),
+    petrol: info('<rect x="30" y="22" width="40" height="64" rx="5" fill="' + W + '"/><rect x="36" y="30" width="28" height="18" fill="' + B + '"/><path d="M70 40 L78 48 L78 72" stroke="' + W + '" stroke-width="4" fill="none"/>'),
+    firstaid: info('<rect x="18" y="18" width="64" height="64" rx="6" fill="' + W + '"/><path d="M58 32 A20 20 0 1 0 58 68 A15 15 0 1 1 58 32 Z" fill="' + R + '"/>'),
+    endall: svg('<circle cx="50" cy="50" r="46" fill="' + W + '" stroke="#333" stroke-width="3"/><path d="M22 78 L78 22 M28 84 L84 28 M16 72 L72 16" stroke="#222" stroke-width="4"/>'),
+    lanes: info('<path d="M30 86 L30 20 M70 86 L70 20" stroke="' + W + '" stroke-width="5"/><path d="M50 86 L50 20" stroke="' + W + '" stroke-width="4" stroke-dasharray="9 7"/>' + head(40, 26, 0, W, 0.8) + head(60, 26, 0, W, 0.8)),
     warning: tri(text("!", 44, K, 60)),
     sand: tri('<path d="M26 76 Q38 66 50 74 Q62 82 74 70" stroke="' + K + '" stroke-width="5" fill="none"/><path d="M30 62 Q40 54 50 60 Q60 66 70 56" stroke="' + K + '" stroke-width="4" fill="none"/><path d="M36 48 Q44 42 52 48 Q60 52 66 46" stroke="' + K + '" stroke-width="3" fill="none"/>')
   };
