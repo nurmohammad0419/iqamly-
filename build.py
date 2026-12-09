@@ -249,12 +249,15 @@ def cat_sections(guides, t, lang):
 
 import hashlib
 ASSET_V = hashlib.md5(b"".join(open(f"static/assets/{n}", "rb").read() for n in
-                               ("style.css", "app.js", "dtest-signs.js", "dtest-q.js", "dtest.js", "htest-q.js"))).hexdigest()[:8]
+                               ("style.css", "app.js", "dtest-signs.js", "dtest-q.js", "dtest.js", "htest-q.js", "svp-q.js"))).hexdigest()[:8]
 
 HT_CFG = json.dumps('{"bank": "BHQ", "n": 30, "min": 30, "pass1": 21, "pass2": 24, "cats": [["food", {"bn": "খাদ্য নিরাপত্তা", "en": "Food safety"}], ["personal", {"bn": "ব্যক্তিগত পরিচ্ছন্নতা", "en": "Personal hygiene"}], ["clean", {"bn": "পরিষ্কার ও পোকামাকড়", "en": "Cleaning & pests"}], ["salon", {"bn": "সেলুন ও লন্ড্রি", "en": "Salon & laundry"}]], "ui": {"bn": {"examD": "৩০টা প্রশ্ন · ৩০ মিনিট · শেষে ফলাফল", "passNote": "আসল পরীক্ষার প্রশ্নসংখ্যা আর পাস মার্ক শহর বা কোর্সভেদে আলাদা হতে পারে। এখানে ৩০টার মধ্যে ২৪+ পেলে প্রস্তুত ধরুন।", "note": "এই প্রশ্নগুলো খাদ্য নিরাপত্তা আর পরিচ্ছন্নতার সাধারণ নিয়ম দেখে Iqamly নিজে লিখেছে — এগুলো বলদিয়ার অফিসিয়াল পরীক্ষার প্রশ্ন নয়। অফিসিয়াল শিক্ষা উপকরণ Balady-র হেলথ সার্টিফিকেট সার্ভিসের পাতায় পাবেন।"}, "en": {"examD": "30 questions · 30 minutes · result at the end", "passNote": "The number of questions and pass mark of the real test can differ by city or course. Here, aim for 24+ out of 30.", "note": "These questions were written by Iqamly from general food-safety and hygiene rules — they are not Balady\'s official test questions. The official learning material is on Balady\'s health-certificate service page."}}}' and json.loads('{"bank": "BHQ", "n": 30, "min": 30, "pass1": 21, "pass2": 24, "cats": [["food", {"bn": "খাদ্য নিরাপত্তা", "en": "Food safety"}], ["personal", {"bn": "ব্যক্তিগত পরিচ্ছন্নতা", "en": "Personal hygiene"}], ["clean", {"bn": "পরিষ্কার ও পোকামাকড়", "en": "Cleaning & pests"}], ["salon", {"bn": "সেলুন ও লন্ড্রি", "en": "Salon & laundry"}]], "ui": {"bn": {"examD": "৩০টা প্রশ্ন · ৩০ মিনিট · শেষে ফলাফল", "passNote": "আসল পরীক্ষার প্রশ্নসংখ্যা আর পাস মার্ক শহর বা কোর্সভেদে আলাদা হতে পারে। এখানে ৩০টার মধ্যে ২৪+ পেলে প্রস্তুত ধরুন।", "note": "এই প্রশ্নগুলো খাদ্য নিরাপত্তা আর পরিচ্ছন্নতার সাধারণ নিয়ম দেখে Iqamly নিজে লিখেছে — এগুলো বলদিয়ার অফিসিয়াল পরীক্ষার প্রশ্ন নয়। অফিসিয়াল শিক্ষা উপকরণ Balady-র হেলথ সার্টিফিকেট সার্ভিসের পাতায় পাবেন।"}, "en": {"examD": "30 questions · 30 minutes · result at the end", "passNote": "The number of questions and pass mark of the real test can differ by city or course. Here, aim for 24+ out of 30.", "note": "These questions were written by Iqamly from general food-safety and hygiene rules — they are not Balady\'s official test questions. The official learning material is on Balady\'s health-certificate service page."}}}'), ensure_ascii=False).replace("</", "<\\/")
 
+SV_CFG = json.dumps(json.loads('{"bank": "SVQ", "n": 30, "min": 30, "pass1": 15, "pass2": 21, "common": "safety", "cats": [["plumber", {"bn": "🔧 প্লাম্বার", "en": "🔧 Plumber"}], ["electric", {"bn": "⚡ ইলেকট্রিশিয়ান", "en": "⚡ Electrician"}], ["hvac", {"bn": "❄️ এসি টেকনিশিয়ান", "en": "❄️ AC technician"}], ["safety", {"bn": "🦺 সেফটি (সব ট্রেড)", "en": "🦺 Safety (all trades)"}]], "ui": {"bn": {"all": "সব ট্রেড", "examD": "৩০টা প্রশ্ন · ৩০ মিনিট — আগে ওপরে আপনার ট্রেড বেছে নিন", "choose": "পরীক্ষার ভাষা বেছে নিন", "passNote": "রিপোর্ট অনুযায়ী থিওরি পরীক্ষায় পাস মার্ক প্রায় ৫০%, তবে বদলাতে পারে। নিরাপদ থাকতে এখানে ৭০% (৩০-এ ২১+) লক্ষ্য রাখুন। প্র্যাকটিক্যাল পরীক্ষাও আলাদা পাস করতে হয়।", "note": "এই প্রশ্নগুলো ট্রেডের সাধারণ জ্ঞান দেখে Iqamly নিজে লিখেছে — এগুলো তাকামুলের অফিসিয়াল প্রশ্ন নয়। ভুল পেলে জানাবেন।"}, "en": {"all": "All trades", "examD": "30 questions · 30 minutes — pick your trade above first", "passNote": "The theory pass mark is reported to be about 50%, but it can change. Aim for 70% (21+ of 30) here to be safe. The practical test must be passed too.", "note": "These questions were written by Iqamly from general trade knowledge — they are not Takamol\'s official questions. Tell us if you find a mistake."}}}'), ensure_ascii=False).replace("</", "<\\/")
+
 TOOLS = [("driving-test", "🚦", "tool_dt_title", "tool_dt_desc"),
          ("health-test", "🧑‍🍳", "tool_ht_title", "tool_ht_desc"),
+         ("svp-test", "🔧", "tool_sv_title", "tool_sv_desc"),
          ("end-of-service", "🧮", "tool_eos_title", "tool_eos_desc"),
          ("overtime", "⏱️", "tool_ot_title", "tool_ot_desc"),
          ("hijri-date", "📅", "tool_hijri_title", "tool_hijri_desc"),
@@ -610,6 +613,17 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
     write(base / "tools" / "health-test" / "index.html",
           layout(t, lang, t["tool_ht_title"], body, "tools/health-test/", "tools", t["tool_ht_desc"]))
     pages.append("tools/health-test/")
+
+    # SVP / Takamol skill test practice (same engine)
+    body = f"""<div class="wrap"><div class="page"><h1>🔧 {e(t['tool_sv_title'])}</h1><p>{e(t['tool_sv_intro'])}</p>
+<div id="dt"><p class="meta">…</p></div>
+<p class="meta"><a href="/{lang}/guides/check-professional-verification/">{'আপনার SVP রেজাল্ট কীভাবে দেখবেন' if lang == 'bn' else 'How to check your SVP result'}</a></p>
+</div></div>
+<script>window.DTCFG={SV_CFG};</script>
+<script src="/assets/svp-q.js?v={ASSET_V}" defer></script><script src="/assets/dtest.js?v={ASSET_V}" defer></script>"""
+    write(base / "tools" / "svp-test" / "index.html",
+          layout(t, lang, t["tool_sv_title"], body, "tools/svp-test/", "tools", t["tool_sv_desc"]))
+    pages.append("tools/svp-test/")
 
     # news
     body = f"""<div class="wrap"><div class="page"><h1>{e(t['news_title'])}</h1><p class="note">{e(t['news_soon'])}</p>

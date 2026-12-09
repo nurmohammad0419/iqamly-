@@ -77,7 +77,7 @@
       b.onclick = function () {
         var m = b.dataset.m, cat = (root.querySelector("input[name=cat]:checked") || {}).value || "all";
         var lv = +((root.querySelector("input[name=lv]:checked") || {}).value || 0);
-        if (m === "exam") return exam();
+        if (m === "exam") return exam(cat);
         var pool = Q.filter(function (q) { return (cat === "all" || q.cat === cat) && (!lv || q.lv === lv); });
         if (m === "learn") { st = { mode: "learn", items: pool.slice().sort(function (a, b) { return a.lv - b.lv; }).map(item), i: 0 }; return learn(); }
         if (m === "wrong") { var w = wrongSet(); pool = Q.filter(function (q) { return w.indexOf(q.id) >= 0; }); if (!pool.length) return alertBox(t("noWrong")); }
@@ -114,14 +114,15 @@
     root.querySelector("[data-home]").onclick = start;
   }
 
-  function exam() {
+  function exam(cat) {
     var picked;
-    if (CFG.bank) picked = shuffle(Q).slice(0, EXAM_N);
+    // trade tests: the chosen trade plus the questions every trade gets (e.g. safety)
+    if (CFG.bank) picked = shuffle(Q.filter(function (q) { return !cat || cat === "all" || q.cat === cat || q.cat === CFG.common; })).slice(0, EXAM_N);
     else {
       var signs = shuffle(Q.filter(function (q) { return q.cat === "sign"; })), rules = shuffle(Q.filter(function (q) { return q.cat === "rule"; }));
       var ns = Math.min(signs.length, Math.round(EXAM_N * 0.4)); picked = signs.slice(0, ns).concat(rules.slice(0, EXAM_N - ns));
     }
-    st = { mode: "exam", items: shuffle(picked).map(item), i: 0, end: Date.now() + EXAM_MIN * 60000 };
+    st = { mode: "exam", cat: cat, items: shuffle(picked).map(item), i: 0, end: Date.now() + EXAM_MIN * 60000 };
     timer = setInterval(tick, 1000); show();
   }
   function tick() {
@@ -202,7 +203,7 @@
       });
     }
     root.innerHTML = h + "</div>";
-    root.querySelector("[data-again]").onclick = exam;
+    var lastCat = st.cat; root.querySelector("[data-again]").onclick = function () { exam(lastCat); };
     root.querySelectorAll("[data-home]").forEach(function (b) { b.onclick = start; });
     window.scrollTo(0, root.offsetTop - 70);
   }
