@@ -167,8 +167,9 @@ const isLink = (s) => /^https:\/\/\S+$/.test(s) || /^gh:[\w.-]+\/[\w.-]+$/.test(
 
 async function newJob(env, body) {
   const title = clean(body.title, 120), video = clean(body.video, 500), cut = clean(body.cut, 200);
-  if (!title || !isLink(video)) return json({ ok: false, error: "title and video link needed" }, 400);
-  const text = `title: ${title}\nvideo: ${video}\ncut: ${cut}\n`;
+  const images = (Array.isArray(body.images) ? body.images : []).map((x) => clean(x, 200)).filter(isLink).slice(0, 40);
+  if (!title || (!isLink(video) && !images.length)) return json({ ok: false, error: "title and video or screenshots needed" }, 400);
+  const text = images.length ? `title: ${title}\nimages: ${images.join(" ")}\n` : `title: ${title}\nvideo: ${video}\ncut: ${cut}\n`;
   const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title: `ভিডিও: ${title}`, body: text }) });
   return json({ ok: true, n: i.number });
 }
@@ -212,14 +213,14 @@ async function upload(request, env, url) {
   const len = Number(request.headers.get("content-length") || 0);
   if (!len || len > MAX_UPLOAD) return json({ ok: false, error: "too big" }, 413);
   const ext = (url.searchParams.get("ext") || "bin").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5) || "bin";
-  const kind = url.searchParams.get("kind") === "video" ? "video" : "voice";
+  const kind = ["video", "image"].includes(url.searchParams.get("kind")) ? url.searchParams.get("kind") : "voice";
   let rel = await gh(env, "/releases/tags/uploads");
   if (rel.status === 404) {
     rel = await gh(env, "/releases", { method: "POST", body: JSON.stringify({ tag_name: "uploads", name: "Uploads from Iqamly Studio", prerelease: true, body: "Files sent from iqamly.com/studio" }) });
   }
   if (!rel.ok) return json({ ok: false, error: `GitHub ${rel.status}` }, 502);
   const r = await rel.json();
-  const name = `${kind}-${Date.now()}.${ext}`;
+  const name = `${kind}-${Date.now()}-${crypto.randomUUID().slice(0, 6)}.${ext}`;
   const { readable, writable } = new FixedLengthStream(len);
   request.body.pipeTo(writable);
   const up = await gh(env, `https://uploads.github.com/repos/${env.BOT_REPO || REPO_DEFAULT}/releases/${r.id}/assets?name=${name}`, {

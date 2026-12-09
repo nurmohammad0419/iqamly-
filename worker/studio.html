@@ -56,6 +56,12 @@ pre{white-space:pre-wrap;background:#f6faf9;border:1px solid var(--line);border-
 .empty{text-align:center;color:var(--mut);padding:30px 10px}
 a.small{color:var(--teal);font-size:14px}
 .err{color:var(--red);font-weight:600;margin-top:8px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.th{position:relative;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#f6faf9}
+.th img{width:100%;aspect-ratio:9/19;object-fit:cover;display:block}
+.th b{position:absolute;top:4px;left:4px;background:var(--teal);color:#fff;border-radius:99px;font-size:12px;padding:1px 7px}
+.th button{position:absolute;bottom:4px;border:0;border-radius:8px;background:rgba(11,31,28,.75);color:#fff;font-size:14px;width:28px;height:28px}
+.th button[data-up]{left:4px}.th button[data-rm]{right:4px}
 </style>
 </head>
 <body>
@@ -136,30 +142,48 @@ function sendFile(f, kind, bar) {
 function newForm() {
   app.innerHTML = `<div class="card"><h2>নতুন ভিডিও</h2><form id="nf">
     <label for="ti">বাংলা শিরোনাম</label><input id="ti" type="text" maxlength="120" required placeholder="যেমন: নাজিজে মামলা চেক করার নিয়ম">
-    <label>স্ক্রিন রেকর্ডিং</label>
-    <div class="tabs"><button type="button" class="on" data-t="link">Drive লিংক</button><button type="button" data-t="file">ফোন থেকে</button></div>
-    <div id="t-link"><input id="vl" type="url" placeholder="https://drive.google.com/…"><div class="hint">Drive-এ Share → “Anyone with the link” করে লিংক কপি করুন।</div></div>
-    <div id="t-file" hidden><input id="vf" type="file" accept="video/*"><div class="hint">৯৫ MB পর্যন্ত। বড় ভিডিও হলে Drive লিংক দিন।</div><div class="bar"><i></i></div></div>
-    <label for="cu">কোনো অংশ বাদ দেবেন? (ঐচ্ছিক)</label><input id="cu" type="text" placeholder="যেমন: 1:10-1:40, 2:05-2:20">
+    <label>স্ক্রিনশট বা স্ক্রিন রেকর্ডিং</label>
+    <div class="tabs"><button type="button" class="on" data-t="shots">📸 স্ক্রিনশট</button><button type="button" data-t="file">🎥 ভিডিও</button><button type="button" data-t="link">Drive লিংক</button></div>
+    <div id="t-shots"><input id="sf" type="file" accept="image/*" multiple><div class="hint">প্রতিটা ধাপের একটা করে স্ক্রিনশট বাছুন। সবচেয়ে দ্রুত (৫–১০ মিনিট)। ক্রম ঠিক না থাকলে ↑ দিয়ে সাজান।</div>
+      <div id="thumbs" class="thumbs"></div><div class="bar"><i></i></div></div>
+    <div id="t-file" hidden><input id="vf" type="file" accept="video/*"><div class="hint">স্ক্রিন রেকর্ডিং, ৯৫ MB পর্যন্ত। বড় হলে Drive লিংক দিন। (৩০–৬০ মিনিট লাগে)</div><div class="bar"><i></i></div></div>
+    <div id="t-link" hidden><input id="vl" type="url" placeholder="https://drive.google.com/…"><div class="hint">Drive-এ Share → “Anyone with the link” করে লিংক কপি করুন।</div></div>
+    <div id="cutbox" hidden><label for="cu">কোনো অংশ বাদ দেবেন? (ঐচ্ছিক)</label><input id="cu" type="text" placeholder="যেমন: 1:10-1:40, 2:05-2:20"></div>
     <button class="btn" id="go">▶ এডিট শুরু করুন</button><div class="err" id="ne"></div></form></div>
     <a class="btn light" href="#/">← ফিরে যান</a>`;
-  let mode = "link";
+  let mode = "shots", shots = [];
   app.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => {
     mode = b.dataset.t; app.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === b));
-    $("#t-link").hidden = mode !== "link"; $("#t-file").hidden = mode !== "file";
+    for (const t of ["shots", "file", "link"]) $("#t-" + t).hidden = mode !== t;
+    $("#cutbox").hidden = mode === "shots";
   });
+  const drawThumbs = () => {
+    $("#thumbs").innerHTML = shots.map((f, i) => `<div class="th"><b>${bn(i + 1)}</b><img src="${URL.createObjectURL(f)}" alt="">${i ? `<button type="button" data-up="${i}">↑</button>` : ""}<button type="button" data-rm="${i}">✕</button></div>`).join("");
+    $("#thumbs").querySelectorAll("[data-up]").forEach((b) => b.onclick = () => { const i = +b.dataset.up; [shots[i - 1], shots[i]] = [shots[i], shots[i - 1]]; drawThumbs(); });
+    $("#thumbs").querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => { shots.splice(+b.dataset.rm, 1); drawThumbs(); });
+  };
+  $("#sf").onchange = () => { shots = shots.concat([...$("#sf").files]).slice(0, 40); $("#sf").value = ""; drawThumbs(); };
   $("#nf").onsubmit = async (e) => {
     e.preventDefault(); $("#ne").textContent = ""; $("#go").disabled = true;
     try {
-      let video = $("#vl").value.trim();
-      if (mode === "file") {
+      let video = $("#vl").value.trim(), images = [];
+      if (mode === "shots") {
+        if (shots.length < 2) throw new Error("অন্তত ২টা স্ক্রিনশট দিন");
+        const bar = $("#t-shots .bar");
+        for (let i = 0; i < shots.length; i++) {
+          $("#go").textContent = `ছবি পাঠানো হচ্ছে ${bn(i + 1)}/${bn(shots.length)}…`;
+          images.push(await sendFile(shots[i], "image", bar));
+        }
+        video = "";
+      } else if (mode === "file") {
         const f = $("#vf").files[0]; if (!f) throw new Error("ভিডিও বাছুন");
         $("#go").textContent = "আপলোড হচ্ছে…";
         video = await sendFile(f, "video", $("#t-file .bar"));
       } else if (!/^https:\/\//.test(video)) throw new Error("ঠিক লিংক দিন");
+      const T = mode === "shots" ? "৫–১০" : "৩০–৬০";
       $("#go").textContent = "পাঠানো হচ্ছে…";
-      const d = await api("new", { method: "POST", body: JSON.stringify({ title: $("#ti").value, video, cut: $("#cu").value }) });
-      toast("শুরু হয়েছে! ১০–৩০ মিনিট লাগবে।");
+      const d = await api("new", { method: "POST", body: JSON.stringify({ title: $("#ti").value, video, images, cut: $("#cu").value }) });
+      toast(`শুরু হয়েছে! ${T} মিনিট লাগবে।`);
       location.hash = "#/job/" + d.n;
     } catch (err) {
       if (err.message === "login") return;
@@ -177,7 +201,7 @@ async function jobView(n) {
   const f = j.files; for (const k in f) f[k].t = k.split(".").pop();
   const busy = j.status === "running" || j.status === "starting";
   let h = `<div class="card"><h2>${esc(j.title)}</h2><div class="status"><span class="chip ${j.status}">${STATUS[j.status]}</span>
-    ${busy ? `<span class="spin"></span><span class="hint">১০–৩০ মিনিট লাগে। পেজ খোলা না রাখলেও চলবে।</span>` : ""}</div>
+    ${busy ? `<span class="spin"></span><span class="hint">স্ক্রিনশট হলে ৫–১০, ভিডিও হলে ৩০–৬০ মিনিট লাগে। পেজ খোলা না রাখলেও চলবে।</span>` : ""}</div>
     ${j.status === "failed" ? `<p>ভিডিও লিংক খোলা যাচ্ছে কিনা দেখুন (Drive → Share → Anyone with the link), তারপর নিচের “আবার চালান” চাপুন।</p>${j.failLink ? `<a class="small" href="${esc(j.failLink)}" target="_blank" rel="noopener">বিস্তারিত (GitHub)</a>` : ""}` : ""}
     ${busy && j.made ? `<p class="hint">নিচে আগের ভার্সন দেখাচ্ছে — নতুনটা তৈরি হলে বদলে যাবে।</p>` : ""}</div>`;
   if (f["iqamly-vertical.mp4"]) {
