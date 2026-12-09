@@ -137,7 +137,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Iqamly">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={ASSET_V}">
 <meta name="color-scheme" content="light dark">
 <script>try{{var th=localStorage.getItem("iq-theme");if(th)document.documentElement.dataset.theme=th;}}catch(_){{}}</script>
 </head>
@@ -163,7 +163,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 <div><b>{e(t['nav_guides'])}</b><a href="/{lang}/guides/">{e(t['all_guides'])}</a><a href="/{lang}/tools/">{e(t['nav_tools'])}</a><a href="/{lang}/news/">{e(t['nav_news'])}</a></div>
 <div><b>Iqamly</b><a href="/{lang}/about/">{e(t['footer_about'])}</a><a href="/{lang}/privacy/">{e(t['footer_privacy'])}</a>{switch}</div>
 </div><div class="wrap fbottom">© 2026 Iqamly · 🔒 {e(t['trust_password'])}</div></footer>
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v={ASSET_V}" defer></script>
 {analytics()}
 </body>
 </html>
@@ -247,7 +247,12 @@ def cat_sections(guides, t, lang):
     return f'<div class="chips">{"".join(chips)}</div>' + "".join(secs)
 
 
-TOOLS = [("end-of-service", "🧮", "tool_eos_title", "tool_eos_desc"),
+import hashlib
+ASSET_V = hashlib.md5(b"".join(open(f"static/assets/{n}", "rb").read() for n in
+                               ("style.css", "app.js", "dtest-signs.js", "dtest-q.js", "dtest.js"))).hexdigest()[:8]
+
+TOOLS = [("driving-test", "🚦", "tool_dt_title", "tool_dt_desc"),
+         ("end-of-service", "🧮", "tool_eos_title", "tool_eos_desc"),
          ("overtime", "⏱️", "tool_ot_title", "tool_ot_desc"),
          ("hijri-date", "📅", "tool_hijri_title", "tool_hijri_desc"),
          ("reminders", "⏰", "tool_rem_title", "tool_rem_desc")]
@@ -581,6 +586,16 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
     write(base / "tools" / "reminders" / "index.html",
           layout(t, lang, t["tool_rem_title"], body, "tools/reminders/", "tools", t["tool_rem_desc"]))
     pages.append("tools/reminders/")
+
+    # driving computer-test simulator (questions + app in static/assets/dtest*.js)
+    body = f"""<div class="wrap"><div class="page"><h1>🚦 {e(t['tool_dt_title'])}</h1><p>{e(t['tool_dt_intro'])}</p>
+<div id="dt"><p class="meta">…</p></div>
+<p class="meta"><a href="/{lang}/guides/get-driving-license/">{e(t['tool_dt_title'])} → {'ড্রাইভিং লাইসেন্সের পুরো গাইড' if lang == 'bn' else 'Full driving licence guide'}</a></p>
+</div></div>
+<script src="/assets/dtest-signs.js?v={ASSET_V}" defer></script><script src="/assets/dtest-q.js?v={ASSET_V}" defer></script><script src="/assets/dtest.js?v={ASSET_V}" defer></script>"""
+    write(base / "tools" / "driving-test" / "index.html",
+          layout(t, lang, t["tool_dt_title"], body, "tools/driving-test/", "tools", t["tool_dt_desc"]))
+    pages.append("tools/driving-test/")
 
     # news
     body = f"""<div class="wrap"><div class="page"><h1>{e(t['news_title'])}</h1><p class="note">{e(t['news_soon'])}</p>
