@@ -1,0 +1,50 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-09",
+  "order": 43,
+  "slug": "vehicle-driving-authorization",
+  "icon": "🔑",
+  "title": "How to let someone else drive your car (Absher driving authorization)",
+  "summary": "Give a friend or family member permission to drive your car through Absher, so the police do not stop them for driving a car that is not theirs.",
+  "where": "Absher app or absher.sa → Vehicles",
+  "time": 5,
+  "fee": "Free inside Saudi Arabia (driving abroad needs a separate international authorization)",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "source": "https://www.absher.sa",
+  "needs": [
+    "You are the car's owner (or main user) and have an Absher login",
+    "The driver's Iqama or ID number and date of birth",
+    "The driver has a valid Saudi driving license and an Absher account",
+    "Car registration (Istimara), insurance and Fahas valid; no unpaid traffic fines on the car"
+  ],
+  "steps": [
+    "Log in to Absher — see [how to log in to Absher](/en/guides/login-absher/).",
+    "Open **Vehicles** (My Vehicles) and tap the car you want to lend.",
+    "Tap **Issue Driver Authorization** (also shown as *Vehicle Authorization* / *Add Vehicle User*).",
+    "Type the driver's **Iqama or ID number** and **date of birth**.",
+    "Choose the start and end date of the permission, then confirm.",
+    "The driver must now open **their own Absher** → driving authorization requests → **Accept**. Until they accept, the permission is not active.",
+    "To check, print or cancel it later: Absher → Vehicles → the car → authorizations."
+  ],
+  "problems": [
+    {
+      "q": "Absher says there are unpaid fines.",
+      "a": "Pay the car's traffic fines first — see [how to pay traffic fines](/en/guides/pay-traffic-fines/) — then try again."
+    },
+    {
+      "q": "The insurance or Istimara has expired.",
+      "a": "Renew them first: [car insurance](/en/guides/check-vehicle-insurance/), [Istimara](/en/guides/renew-istimara/)."
+    },
+    {
+      "q": "The driver's license type does not match the car.",
+      "a": "A private license only covers private cars. Heavy or public vehicles need the right license type."
+    },
+    {
+      "q": "Can my friend drive the car outside Saudi Arabia?",
+      "a": "Not with this permission. Driving abroad needs a separate international driving authorization, which has a fee."
+    }
+  ]
+}

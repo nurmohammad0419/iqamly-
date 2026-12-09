@@ -1,0 +1,45 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-09",
+  "order": 22,
+  "slug": "pay-dependent-fee",
+  "icon": "👨‍👩‍👧",
+  "title": "How to check and pay the dependent (family) fee",
+  "summary": "See how much dependent fee is due for your wife and children on your Iqama, and pay it through your bank app — without it Absher will not renew their Iqama or issue their visas.",
+  "where": "Your bank app (SADAD → MOI) + Absher",
+  "time": 10,
+  "fee": "SAR 400 per month for each dependent (SAR 4,800 a year)",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "source": "https://www.absher.sa",
+  "needs": [
+    "Your Absher login (as the family's sponsor)",
+    "Each family member's Iqama or border number",
+    "A Saudi bank account with SADAD payments"
+  ],
+  "steps": [
+    "Know the rule: the fee is **SAR 400 a month for every dependent** on your Iqama (wife, children…). It is paid **separately for each person**.",
+    "Find the exact amount: Absher → **Family Members** → choose the person → try the service you need (renew Iqama, exit re-entry or final exit). If money is missing, Absher shows **insufficient balance** and the amount needed.",
+    "Open your bank app → **Payments** → **SADAD** / **Government payments** → **Ministry of Interior (Passports / Jawazat)**.",
+    "Choose the service **Dependent fees** (also called *Associate fees* / *Companions*).",
+    "Enter **your Iqama number** as the sponsor and the **family member's Iqama or border number**, choose the months, and pay.",
+    "Repeat for each family member. Wait a few minutes, then go back to Absher and finish the service (renew, visa…).",
+    "Paid too much, or the family left on final exit? The unused balance can be refunded through your bank's SADAD **refund** option."
+  ],
+  "problems": [
+    {
+      "q": "I paid but Absher still says insufficient balance.",
+      "a": "Make sure you paid under the right family member's number and the right service. Payments can take a short time to show. Pay one person at a time so mistakes are small."
+    },
+    {
+      "q": "Who pays this fee — me or the company?",
+      "a": "Usually the worker pays it, unless your contract says the company will. It is not the same as the work permit levy, which the company pays."
+    },
+    {
+      "q": "Can I pay for a few months only?",
+      "a": "Yes, you can pay in parts (for example every 3 months), but the months must cover the period of the Iqama or visa you want."
+    }
+  ]
+}

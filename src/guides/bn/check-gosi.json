@@ -1,6 +1,6 @@
 {
   "slug": "check-gosi",
-  "order": 42,
+  "order": 30,
   "icon": "🏢",
   "channels": [
     "web",

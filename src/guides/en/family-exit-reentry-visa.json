@@ -1,0 +1,46 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-09",
+  "order": 23,
+  "slug": "family-exit-reentry-visa",
+  "icon": "🧳",
+  "title": "How to issue an exit re-entry visa for your wife and children",
+  "summary": "Issue the vacation (exit re-entry) visa for your family members yourself in Absher, without an agent.",
+  "where": "Absher app or absher.sa → Family Members",
+  "time": 10,
+  "fee": "Single visa: SAR 200 for up to 2 months + SAR 100 per extra month · Multiple: SAR 500 for up to 3 months + SAR 200 per extra month",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "source": "https://www.absher.sa",
+  "needs": [
+    "Your Absher login (you are the family's sponsor)",
+    "Family member's Iqama and passport valid for the whole trip",
+    "Dependent fee paid up — see [dependent fee](/en/guides/pay-dependent-fee/)",
+    "Visa fee paid first through SADAD on the family member's number; no unpaid traffic fines"
+  ],
+  "steps": [
+    "Pay the visa fee first: bank app → SADAD → **Ministry of Interior (Passports)** → **Exit re-entry visa**, with the **family member's Iqama number** and the number of months.",
+    "Log in to Absher — see [how to log in to Absher](/en/guides/login-absher/).",
+    "Open **Family Members** (My Dependents) → **Visa Services**.",
+    "Choose the family member who will travel.",
+    "Tap **Issue Exit Re-entry Visa**, choose **single** or **multiple**, and set the duration or the **return before** date.",
+    "Confirm. The visa number shows on the screen — open it and save or print the visa paper.",
+    "Repeat for each person. Check it any time — see [how to check an exit re-entry visa](/en/guides/check-exit-reentry-visa/)."
+  ],
+  "problems": [
+    {
+      "q": "Absher says insufficient balance.",
+      "a": "Either the visa fee or the dependent fee is missing for that person. Absher usually shows how much is needed — pay it on that person's number and try again."
+    },
+    {
+      "q": "The Iqama expires during the trip.",
+      "a": "Renew the family member's Iqama first. The visa cannot go past the Iqama's validity."
+    },
+    {
+      "q": "I cancelled the visa. Will I get the money back?",
+      "a": "No — the fee of an issued visa is not refunded after you cancel it."
+    }
+  ]
+}

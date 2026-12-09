@@ -179,7 +179,14 @@ def rich(text):
         label, url = m.group(1), m.group(2)
         ext = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
         return f'<a href="{url}"{ext}>{label}</a>'
-    return re.sub(r"\[([^\]]+)\]\(((?:/|https://)[^)\s]*)\)", link, e(text))
+    t = re.sub(r"\[([^\]]+)\]\(((?:/|https://)[^)\s]*)\)", link, e(text))
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+
+
+def plain(text):
+    """Text without **bold** marks and [link](/url) syntax, for alt text and search data."""
+    t = re.sub(r"\[([^\]]+)\]\([^)\s]*\)", r"\1", text or "")
+    return t.replace("**", "")
 
 
 HERO_ART = """<svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg"><rect x="55" y="10" width="150" height="280" rx="26" fill="#0b1220"/><rect x="63" y="20" width="134" height="260" rx="20" fill="#f4f7f9"/><rect x="108" y="27" width="44" height="7" rx="3.5" fill="#0b1220"/><rect x="75" y="52" width="110" height="68" rx="12" fill="#0f766e"/><circle cx="98" cy="80" r="12" fill="#fff" opacity=".85"/><rect x="117" y="70" width="54" height="7" rx="3.5" fill="#fff" opacity=".8"/><rect x="117" y="84" width="38" height="7" rx="3.5" fill="#fff" opacity=".55"/><rect x="83" y="102" width="70" height="6" rx="3" fill="#f59e0b"/><rect x="75" y="134" width="110" height="34" rx="10" fill="#fff" stroke="#e3e8ef"/><circle cx="91" cy="151" r="7" fill="#e7f5f3"/><rect x="104" y="147" width="62" height="7" rx="3.5" fill="#cbd5e1"/><rect x="75" y="176" width="110" height="34" rx="10" fill="#fff" stroke="#f59e0b" stroke-width="2.5"/><circle cx="91" cy="193" r="7" fill="#fff4dc"/><rect x="104" y="189" width="56" height="7" rx="3.5" fill="#94a3b8"/><rect x="75" y="218" width="110" height="34" rx="10" fill="#fff" stroke="#e3e8ef"/><circle cx="91" cy="235" r="7" fill="#e7f5f3"/><rect x="104" y="231" width="48" height="7" rx="3.5" fill="#cbd5e1"/><circle cx="206" cy="78" r="26" fill="#22c55e"/><path d="M194 78l8 8 16-17" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="200" r="22" fill="#f59e0b"/><path d="M38 200h16M46 192v16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>"""
@@ -188,10 +195,10 @@ HERO_ART = """<svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg"><rec
 CATS = [
     ("start", "🚀", ["get-sim-card", "open-absher-account", "setup-nafath", "login-absher", "reset-absher-password", "change-absher-mobile-number", "tawakkalna-app", "national-address", "check-sims-on-iqama"]),
     ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "update-passport-info", "check-exit-reentry-visa", "check-final-exit", "digital-documents",
-                     "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "pay-iqama-renewal-fee"]),
-    ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "musaned-domestic-worker"]),
-    ("vehicle", "🚗", ["get-driving-license", "book-driving-school-appointment", "check-driving-license", "renew-driving-license", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "najm-accident-report", "vehicle-ownership", "book-fahas", "renew-istimara"]),
-    ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit"]),
+                     "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "pay-iqama-renewal-fee", "pay-dependent-fee", "family-exit-reentry-visa"]),
+    ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "check-professional-verification", "musaned-domestic-worker"]),
+    ("vehicle", "🚗", ["get-driving-license", "book-driving-school-appointment", "check-driving-license", "renew-driving-license", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "najm-accident-report", "vehicle-ownership", "vehicle-driving-authorization", "book-fahas", "renew-istimara"]),
+    ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive"]),
     ("life", "🏠", ["family-visit-visa", "nusuk-umrah-permit", "hajj-for-residents", "ejar-rent-contract", "sehhaty-appointment", "report-scam-kollona-amn", "pay-electricity-bill", "pay-mobile-internet-bill"]),
 ]
 POPULAR = ["check-huroob", "check-iqama-expiry", "check-traffic-violations", "bangladesh-epassport-apply", "check-exit-reentry-visa", "check-sims-on-iqama"]
@@ -306,17 +313,17 @@ def build_lang(lang):
     # each guide
     for g in guides:
         url = f"{DOMAIN}/{lang}/guides/{g['slug']}/"
-        needs = "".join(f"<li>{e(n)}</li>" for n in g["needs"])
+        needs = "".join(f"<li>{rich(n)}</li>" for n in g["needs"])
         def step(s, i):
             # a step is either text, or {"text": ..., "img": "check-iqama-expiry/1.webp"} (image in static/guides/)
             if isinstance(s, str):
                 return f"<li>{rich(s)}</li>"
             src = s.get("img") or (f"{g['slug']}/{i}.svg" if s.get("art") else "")
-            img = (f'<img class="shot" src="/guides/{e(src)}" alt="{e(s["text"])}" loading="lazy">'
+            img = (f'<img class="shot" src="/guides/{e(src)}" alt="{e(plain(s["text"]))}" loading="lazy">'
                    if src else "")
             return f"<li>{rich(s['text'])}{img}</li>"
         steps = "".join(step(s, i) for i, s in enumerate(g["steps"], 1))
-        problems = "".join(f"<details><summary>{e(p['q'])}</summary><p>{e(p['a'])}</p></details>" for p in g.get("problems", []))
+        problems = "".join(f"<details><summary>{e(p['q'])}</summary><p>{rich(p['a'])}</p></details>" for p in g.get("problems", []))
         badge_txt = {"app": "📱 " + t["ch_app"], "web": "🌐 " + t["ch_web"], "store": "🏬 " + t["ch_store"]}
         badges = "".join(f'<span class="badge">{e(badge_txt[c])}</span>' for c in g.get("channels", []))
         badges = f'<p class="badges">{badges}</p>' if badges else ""
@@ -356,7 +363,7 @@ def build_lang(lang):
                   {"@type": "ListItem", "position": 3, "name": g["title"], "item": url}]}]
         if g.get("problems"):
             ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-                {"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}} for q in g["problems"]]})
+                {"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": plain(q["a"])}} for q in g["problems"]]})
         LASTMOD[f"{DOMAIN}/{lang}/{path}"] = g.get("last_checked")
         write(base / path / "index.html", layout(t, lang, g["title"], body, path, "guides", g["summary"], img, ld))
         pages.append(path)
@@ -493,7 +500,7 @@ document.getElementById('h2g').addEventListener('submit',function(ev){{
     # "Find my guide" — situations mapped to guides in order
     HELP = [("help_new", "👋", ["get-sim-card", "setup-nafath", "open-absher-account", "login-absher", "tawakkalna-app", "national-address", "check-health-insurance", "ejar-rent-contract"]),
             ("help_gohome", "✈️", ["check-iqama-expiry", "check-court-case", "check-huroob", "bangladesh-special-exit", "check-final-exit"]),
-            ("help_huroob", "⚠️", ["check-huroob", "check-court-case", "labor-complaint", "bangladesh-special-exit"]),
+            ("help_huroob", "⚠️", ["check-huroob", "check-court-case", "labor-complaint", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive"]),
             ("help_salary", "💰", ["qiwa-contract", "check-gosi", "qiwa-employment-certificate", "labor-complaint", "musaned-domestic-worker", "report-scam-kollona-amn"]),
             ("help_jobchange", "🔁", ["qiwa-contract", "check-huroob", "check-company-nitaqat", "qiwa-accept-transfer", "qiwa-employment-certificate"]),
             ("help_vacation", "🧳", ["check-passport", "check-court-case", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "check-exit-reentry-visa"]),

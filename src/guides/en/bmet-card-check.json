@@ -1,0 +1,38 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-09",
+  "order": 49,
+  "slug": "bmet-card-check",
+  "icon": "🪪",
+  "title": "How to check and download your BMET card (Bangladesh manpower card)",
+  "summary": "Check your BMET registration or emigration clearance and download the QR card from the government OEP portal — Ami Probashi no longer handles new clearances.",
+  "where": "oep.gov.bd (BMET's official portal)",
+  "time": 5,
+  "fee": "Free to check and download",
+  "channels": [
+    "web"
+  ],
+  "source": "https://oep.gov.bd",
+  "needs": [
+    "Your passport number and BMET registration number",
+    "Mobile number used at registration (for OTP)"
+  ],
+  "steps": [
+    "Open the official portal **oep.gov.bd** (Overseas Employment Platform — BMET links to it from its own website).",
+    "To download an existing card: menu **Download** → **Employee Card** (oep.gov.bd/employee-card).",
+    "Enter your **BMET registration number** / passport number as asked, then download the QR card (PDF) and save it on your phone.",
+    "New visa or new job abroad? You need a **new clearance**: register or log in at **employee.oep.gov.bd** (or self.oep.gov.bd for self-arranged visas) and apply — or ask your licensed recruiting agency.",
+    "Going home on leave with an exit re-entry visa to the **same employer**? A new clearance is usually not needed — carry your old BMET card, Iqama and re-entry visa. Rules can change: confirm with the OEP hotline **09614445271** before you fly.",
+    "Be careful: pay fees only on the official portal. Ami Probashi stopped processing new clearances in April 2025."
+  ],
+  "problems": [
+    {
+      "q": "I lost my BMET card.",
+      "a": "Download it again from oep.gov.bd/employee-card with your BMET number — you do not need a new card."
+    },
+    {
+      "q": "The portal does not find my card.",
+      "a": "Cards made long ago may only be on the old system. Call the OEP hotline 09614445271 or visit the nearest DEMO / BMET office with your passport."
+    }
+  ]
+}

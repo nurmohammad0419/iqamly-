@@ -1,0 +1,40 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-09",
+  "order": 50,
+  "slug": "remittance-incentive",
+  "icon": "💸",
+  "title": "How to get the 2.5% government bonus when you send money to Bangladesh",
+  "summary": "Money sent home through a bank or licensed money-transfer app gets an extra 2.5% from the Bangladesh government — automatically. Hundi gets nothing and is illegal.",
+  "where": "Your bank or a licensed money-transfer app in Saudi Arabia",
+  "time": 5,
+  "fee": "Free — the 2.5% is added on top of what your family receives",
+  "channels": [
+    "app",
+    "store"
+  ],
+  "source": "https://www.bb.org.bd",
+  "needs": [
+    "A licensed channel: a Saudi bank or a licensed transfer company / app",
+    "Your family's bank account, mobile wallet (bKash, Nagad…) or cash pick-up details",
+    "Your Iqama (for registering with the transfer service)"
+  ],
+  "steps": [
+    "Send through a **legal channel**: your Saudi bank's transfer service, or a licensed money-transfer company or app. Never through hundi.",
+    "Choose Bangladesh, and the payout type: **bank account**, **mobile wallet** or **cash pick-up**.",
+    "Type the receiver's name exactly as on their NID / bank account to avoid delays.",
+    "Send the money as usual. You do **not** apply for the bonus — the 2.5% is added **automatically** in Bangladesh.",
+    "Your family receives the amount **plus 2.5%** (for example, Tk 50,000 sent → about Tk 1,250 extra).",
+    "Up to **Tk 5 lakh** per transfer needs no papers. Above that, the bank may ask your family for documents (for example a salary paper) within a few working days."
+  ],
+  "problems": [
+    {
+      "q": "My family did not get the 2.5%.",
+      "a": "Ask the receiving bank or wallet to check the 'remittance incentive'. Sometimes it is paid a little later or as a separate credit."
+    },
+    {
+      "q": "Hundi gives a better rate — why not use it?",
+      "a": "Hundi is illegal, has no protection if the money is lost, and gets no government bonus. Legal transfers also build a record that helps for loans and other benefits."
+    }
+  ]
+}

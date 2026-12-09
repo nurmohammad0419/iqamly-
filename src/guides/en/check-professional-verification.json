@@ -1,0 +1,37 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-09",
+  "order": 32,
+  "slug": "check-professional-verification",
+  "icon": "🧰",
+  "title": "How to check your skill test (Professional Verification / SVP) result",
+  "summary": "See if you have passed the Saudi skill test for your profession on the official Qiwa SVP site, with only your Iqama or passport number.",
+  "where": "svp.qiwa.sa (website)",
+  "time": 2,
+  "fee": "Free to check (the test itself is booked and paid by the employer)",
+  "channels": [
+    "web"
+  ],
+  "source": "https://svp.qiwa.sa",
+  "needs": [
+    "Your Iqama number (or passport number if you are outside Saudi Arabia)"
+  ],
+  "steps": [
+    "Open the official site **svp.qiwa.sa** (search Google for *Qiwa professional verification check*).",
+    "Find the check part: **Check labor eligibility** / **Check worker's result**.",
+    "Choose **Iqama number** — or **Passport number** if you have no Iqama yet.",
+    "Type the number, tick **I'm not a robot**, and tap **Check**.",
+    "Read the result: *passed the exam in occupation …* = you passed. *did not pass* = a new test is needed. No record = no test has been done yet.",
+    "Need a test? Your employer books and pays for it on the SVP portal. The result is valid for **5 years**."
+  ],
+  "problems": [
+    {
+      "q": "The profession shown is wrong.",
+      "a": "The test follows the profession on your Iqama/Qiwa. Ask your company HR to correct it in Qiwa before booking a test."
+    },
+    {
+      "q": "Do I have to pay for the test myself?",
+      "a": "Normally the employer books and pays. Be careful of agents who ask for money to 'pass' you — results come only from the official test centers."
+    }
+  ]
+}
