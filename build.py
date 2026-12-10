@@ -197,7 +197,7 @@ CATS = [
     ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "update-passport-info", "check-exit-reentry-visa", "check-final-exit", "digital-documents",
                      "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "pay-iqama-renewal-fee", "pay-dependent-fee", "family-exit-reentry-visa"]),
     ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "check-professional-verification", "balady-health-certificate", "musaned-domestic-worker"]),
-    ("vehicle", "🚗", ["get-driving-license", "book-driving-school-appointment", "check-driving-license", "renew-driving-license", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "najm-accident-report", "vehicle-ownership", "vehicle-driving-authorization", "book-fahas", "renew-istimara"]),
+    ("vehicle", "🚗", ["get-driving-license", "book-driving-school-appointment", "prepare-driving-computer-test", "check-driving-license", "renew-driving-license", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "najm-accident-report", "vehicle-ownership", "vehicle-driving-authorization", "book-fahas", "renew-istimara"]),
     ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive"]),
     ("life", "🏠", ["family-visit-visa", "nusuk-umrah-permit", "hajj-for-residents", "ejar-rent-contract", "sehhaty-appointment", "report-scam-kollona-amn", "pay-electricity-bill", "pay-mobile-internet-bill"]),
 ]

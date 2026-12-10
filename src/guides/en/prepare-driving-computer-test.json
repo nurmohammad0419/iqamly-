@@ -1,0 +1,61 @@
+{
+  "slug": "prepare-driving-computer-test",
+  "icon": "🚦",
+  "order": 37,
+  "title": "How to prepare for the driving licence computer test in Saudi Arabia",
+  "summary": "After the driving-school training you take a computer theory test on road signs and traffic rules. Practise it free on Iqamly — in Bangla or English, with explanations and a timed test like the real one.",
+  "where": "iqamly.com → Tools → Driving test practice",
+  "time": 20,
+  "fee": "Free",
+  "channels": [
+    "web"
+  ],
+  "source": "https://www.absher.sa",
+  "verified": true,
+  "last_checked": "2026-12-10",
+  "needs": [
+    "A phone with internet",
+    "About 20 minutes a day for a few days before your test"
+  ],
+  "steps": [
+    {
+      "text": "Open **iqamly.com** in your browser.",
+      "img": "prepare-driving-computer-test/home-en.webp"
+    },
+    {
+      "text": "Tap **Tools** at the bottom, then **Driving computer test practice**.",
+      "img": "prepare-driving-computer-test/tools.webp"
+    },
+    {
+      "text": "Read the short introduction — the practice works for the computer test you take at the driving school.",
+      "img": "prepare-driving-computer-test/driving-test.webp"
+    },
+    {
+      "text": "Choose the test language (**বাংলা** or **English**). Then choose **Learn first**, or **Practice**. You can pick only signs or only rules, and the level: easy, medium or hard.",
+      "img": "prepare-driving-computer-test/start.webp"
+    },
+    {
+      "text": "In **Learn first**, every question shows the right answer and a short explanation. Go through them all once.",
+      "img": "prepare-driving-computer-test/learn.webp"
+    },
+    {
+      "text": "Then practise: choose an answer and see at once if it is right. Your wrong answers are saved — use **My wrong answers only** to repeat them.",
+      "img": "prepare-driving-computer-test/practice.webp"
+    },
+    "When you feel ready, take **Real test mode**: 35 questions in 30 minutes, with your score and the right answers at the end. Aim for 26 or more."
+  ],
+  "problems": [
+    {
+      "q": "Are these the real test questions?",
+      "a": "No. Iqamly wrote them from Saudi traffic rules and road signs. They cover the same topics, but the real questions are not published."
+    },
+    {
+      "q": "Can I take the real test in Bangla?",
+      "a": "Yes — at the driving school you choose the language on the computer before the test starts."
+    },
+    {
+      "q": "What comes before the computer test?",
+      "a": "Booking the driving school and the training. See [how to get a driving licence](/en/guides/get-driving-license/)."
+    }
+  ]
+}
