@@ -1,0 +1,34 @@
+{
+  "slug": "dhaka-third-terminal-flights",
+  "date": "2026-12-10",
+  "title": "Dhaka airport's Third Terminal opens on 16 December: which Biman flights use it",
+  "summary": "Biman's Kuala Lumpur and Abu Dhabi flights will leave from the new Third Terminal at Hazrat Shahjalal Airport, and flights from Bangkok and Singapore will arrive there. See the schedule and where to check in.",
+  "image": "/news/dhaka-third-terminal-flights.webp",
+  "og": "/news/dhaka-third-terminal-flights-og.jpg",
+  "blocks": [
+    {"p": "According to a notice from Biman Bangladesh Airlines, the first flight from the new **Third Terminal** at Hazrat Shahjalal International Airport, Dhaka, leaves on **16 December 2026**. Only a few routes use the terminal at first. All times are Bangladesh time."},
+    {"h": "Opening flight"},
+    {"table": {"head": ["Route", "Flight", "Date", "Time"], "rows": [
+      ["Dhaka → Kuala Lumpur", "BG 386", "16 Dec (Wednesday)", "7:55 pm"]
+    ]}},
+    {"h": "Dhaka → Kuala Lumpur (17–31 December)"},
+    {"table": {"head": ["Flight", "Days", "Time"], "rows": [
+      ["BG 386", "Thursday", "6:50 pm"],
+      ["BG 386", "Fri, Sat, Sun, Tue and Wed", "7:15 pm"]
+    ]}},
+    {"p": "**From 1 January 2027**, BG 386 leaves the Third Terminal at **7:15 pm** every day."},
+    {"note": "Flights from Kuala Lumpur to Dhaka still arrive at Terminal 1 or Terminal 2 until further notice."},
+    {"h": "Abu Dhabi flights (from 17 December)"},
+    {"table": {"head": ["Route", "Flight", "Days", "Time"], "rows": [
+      ["Dhaka → Chattogram → Abu Dhabi", "BG 127", "Sunday", "7:20 pm"],
+      ["Dhaka → Sylhet → Abu Dhabi", "BG 227", "Wednesday", "7:20 pm"],
+      ["Dhaka → Abu Dhabi", "BG 327", "Tue, Thu and Sat", "9:15 pm"]
+    ]}},
+    {"note": "Passengers flying from Dhaka to Abu Dhabi on these flights check in at the Third Terminal. Passengers going only to Chattogram or Sylhet check in at the **domestic terminal**."},
+    {"h": "Flights arriving at the Third Terminal"},
+    {"p": "**From 17 December 2026**, all Biman flights from Bangkok and Singapore to Dhaka arrive at the Third Terminal, and immigration, baggage and all other arrival steps happen there. Flights from Dhaka to Bangkok and Singapore still leave from Terminal 1 or 2."},
+    {"h": "For passengers to and from Saudi Arabia"},
+    {"p": "This notice does not include any Saudi routes (Riyadh, Jeddah, Dammam, Madinah). Before you travel home on leave or fly back, check the terminal number on your ticket and in your airline's messages, and ask the airline if you are unsure. If you travel via Kuala Lumpur or Abu Dhabi, check the schedule above."}
+  ],
+  "sources": [["Biman Bangladesh Airlines notice (image)", ""], ["Biman Bangladesh Airlines", "https://www.biman-airlines.com"]]
+}

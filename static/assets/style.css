@@ -370,3 +370,18 @@ html:not([data-theme=light]) .dt-lvb.l2{background:#3a2a0c;color:#fbbf24}
 html:not([data-theme=light]) .dt-lvb.l3{background:#3a1515;color:#f87171}
 html:not([data-theme=light]) .dt-timer.low{background:#3a1515;color:#f87171}
 }
+
+/* news */
+.nlist{display:grid;gap:12px;margin:18px 0 8px}
+.ndate{color:var(--muted);font-size:14px;margin:0 0 4px}
+.ncard p.ndate{margin:0 0 2px;font-size:13px}
+.news .lead{font-size:18px;color:var(--muted)}
+.ntable{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:12px}
+.ntable table{border-collapse:collapse;width:100%;font-size:14.5px}
+.ntable th,.ntable td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.ntable th{background:var(--brand-soft);color:var(--brand-dark);font-weight:700}
+.ntable tr:last-child td{border-bottom:0}
+.nimg{display:block;margin:20px 0;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.nimg img{display:block;width:100%}
+.nimg span{display:block;padding:10px 14px;font-size:14px;color:var(--brand-dark)}
+.ntable td.nw{white-space:nowrap}

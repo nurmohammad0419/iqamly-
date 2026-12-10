@@ -626,7 +626,41 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
     pages.append("tools/svp-test/")
 
     # news
+    BN_D = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+    MON = {"en": "January February March April May June July August September October November December".split(),
+           "bn": "জানুয়ারি ফেব্রুয়ারি মার্চ এপ্রিল মে জুন জুলাই আগস্ট সেপ্টেম্বর অক্টোবর নভেম্বর ডিসেম্বর".split()}
+    def nday(iso):
+        y, m, d = iso.split("-"); s_ = f"{int(d)} {MON[lang][int(m) - 1]} {y}"
+        return s_.translate(BN_D) if lang == "bn" else s_
+    NT = {"bn": {"src": "সূত্র", "back": "← সব খবর", "img": "আসল নোটিশটি বড় করে দেখুন", "official": "অফিসিয়াল ওয়েবসাইট", "upd": "প্রকাশ"},
+          "en": {"src": "Source", "back": "← All news", "img": "Open the original notice", "official": "Official websites", "upd": "Published"}}[lang]
+    news = sorted((load(p) for p in (SRC / "news" / lang).glob("*.json")), key=lambda n: n["date"], reverse=True) if (SRC / "news" / lang).exists() else []
+    for n in news:
+        parts = []
+        for b in n["blocks"]:
+            if "p" in b: parts.append(f"<p>{rich(b['p'])}</p>")
+            elif "h" in b: parts.append(f"<h2>{e(b['h'])}</h2>")
+            elif "note" in b: parts.append(f'<p class="note">{rich(b["note"])}</p>')
+            elif "table" in b:
+                tb = b["table"]
+                parts.append('<div class="ntable"><table><thead><tr>' + "".join(f"<th>{e(h)}</th>" for h in tb["head"]) + "</tr></thead><tbody>"
+                             + "".join("<tr>" + "".join(f'<td{" class=nw" if re.match(r"(BG|বিজি) ", c) else ""}>{e(c)}</td>' for c in r) + "</tr>" for r in tb["rows"]) + "</tbody></table></div>")
+        img = f'<a class="nimg" href="{n["image"]}" target="_blank" rel="noopener"><img src="{n["image"]}" alt="{e(n["title"])}" loading="lazy"><span>{e(NT["img"])} ↗</span></a>' if n.get("image") else ""
+        srcs = " · ".join((f'<a href="{u}" target="_blank" rel="noopener">{e(nm)}</a>' if u else e(nm)) for nm, u in n.get("sources", []))
+        body = f"""<div class="wrap"><article class="page news"><p class="ndate">{e(NT['upd'])}: {nday(n['date'])}</p><h1>{e(n['title'])}</h1>
+<p class="lead">{e(n['summary'])}</p>{"".join(parts)}{img}
+<p class="meta">{e(NT['src'])}: {srcs}</p><p><a class="btn" href="/{lang}/news/">{e(NT['back'])}</a></p></article></div>"""
+        ld = [{"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["title"], "description": n["summary"],
+               "datePublished": n["date"], "dateModified": n["date"], "inLanguage": lang,
+               "image": [DOMAIN + n.get("og", n.get("image", ""))], "mainEntityOfPage": f"{DOMAIN}/{lang}/news/{n['slug']}/",
+               "publisher": {"@type": "Organization", "name": "Iqamly", "logo": {"@type": "ImageObject", "url": f"{DOMAIN}/assets/logo.svg"}}}]
+        write(base / "news" / n["slug"] / "index.html",
+              layout(t, lang, n["title"], body, f"news/{n['slug']}/", "news", n["summary"], DOMAIN + n["og"] if n.get("og") else "", ld))
+        pages.append(f"news/{n['slug']}/")
+    cards = "".join(f'<a class="card ncard" href="/{lang}/news/{n["slug"]}/"><div class="ic">📰</div><div><p class="ndate">{nday(n["date"])}</p><h3>{e(n["title"])}</h3><p>{e(n["summary"])}</p></div></a>' for n in news)
     body = f"""<div class="wrap"><div class="page"><h1>{e(t['news_title'])}</h1><p class="note">{e(t['news_soon'])}</p>
+<div class="nlist">{cards}</div>
+<h2>{e(NT['official'])}</h2>
 <ul><li><a href="https://www.hrsd.gov.sa" target="_blank" rel="noopener">Ministry of Human Resources (HRSD)</a></li>
 <li><a href="https://www.absher.sa" target="_blank" rel="noopener">Absher</a></li>
 <li><a href="https://www.qiwa.sa" target="_blank" rel="noopener">Qiwa</a></li>
