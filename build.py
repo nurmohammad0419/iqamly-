@@ -638,7 +638,7 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
     for n in news:
         parts = []
         for b in n["blocks"]:
-            if "p" in b: parts.append(f"<p>{rich(b['p'])}</p>")
+            if "p" in b: parts.append("<p>" + rich(b["p"]).replace("\n", "<br>") + "</p>")
             elif "h" in b: parts.append(f"<h2>{e(b['h'])}</h2>")
             elif "note" in b: parts.append(f'<p class="note">{rich(b["note"])}</p>')
             elif "table" in b:
