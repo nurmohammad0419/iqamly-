@@ -683,7 +683,7 @@ def main():
                   {"src": "/assets/logo.svg", "sizes": "any", "type": "image/svg+xml"}]}, indent=2))
     tb = load(SRC / "i18n" / "bn.json")
     write(OUT / "offline.html", f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Offline | Iqamly</title><link rel="stylesheet" href="assets/style.css"></head><body><div class="wrap"><div class="page" style="margin-top:40px">
+<title>Offline | Iqamly</title><meta name="robots" content="noindex"><link rel="stylesheet" href="assets/style.css"></head><body><div class="wrap"><div class="page" style="margin-top:40px">
 <h1>📴 {e(t['offline_title'])}</h1><p>{e(t['offline_text'])}</p><hr><h2 lang="bn">{e(tb['offline_title'])}</h2><p lang="bn">{e(tb['offline_text'])}</p>
 <p><a class="btn btn-main" href="javascript:history.back()">←</a></p></div></div></body></html>""")
     print(f"Built {len(urls)} pages into {OUT}")
