@@ -150,6 +150,19 @@
   }
 
   // Works offline + "install as app"
+  // load a page the moment a finger touches its link, so it opens instantly
+  var warmed = {};
+  function warm(e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || a.target === "_blank" || !navigator.serviceWorker || !navigator.serviceWorker.controller) return;
+    var url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || url.pathname === location.pathname || /^\/(api|studio)/.test(url.pathname) || warmed[url.pathname]) return;
+    if (/\.[a-z0-9]{2,5}$/i.test(url.pathname) && !/\.html$/i.test(url.pathname)) return;
+    warmed[url.pathname] = 1;
+    fetch(url.pathname, { headers: { "x-prefetch": "1" }, credentials: "same-origin" }).catch(function () {});
+  }
+  document.addEventListener("touchstart", warm, { passive: true });
+  document.addEventListener("mouseover", warm, { passive: true });
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     try { navigator.serviceWorker.register(root + "sw.js").catch(function () {}); } catch (_) {}
   }

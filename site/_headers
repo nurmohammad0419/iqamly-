@@ -1,0 +1,11 @@
+# Browser cache. CSS/JS links carry ?v=<hash>, so a change always loads fresh.
+/assets/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/guides/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/news/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/og/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/sw.js
+  Cache-Control: no-cache
