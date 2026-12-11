@@ -12,7 +12,10 @@ jobs:
       - uses: actions/checkout@v4
       # rebuild site/ so news published from Iqamly Studio (only src/news/*.json is committed) shows up
       - name: Build site
-        run: python3 build.py
+        run: |
+          pip install -q "pillow==12.3.0"
+          python3 -c "from PIL import features; assert features.check('raqm'), 'Bangla text shaping (raqm) missing'"
+          python3 build.py
       - name: Deploy (site/ + worker)
         uses: cloudflare/wrangler-action@v3
         with:
