@@ -141,12 +141,13 @@ async function job(env, n) {
     .filter((r) => r.tag_name.startsWith(`video-${n}-`))
     .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0];
   const files = {};
-  let captions = "", script = "";
+  let captions = "", script = "", yt = null;
   if (rel) {
     for (const a of rel.assets) files[a.name] = { id: a.id, size: a.size };
     const tasks = [];
     if (files["captions.txt"]) tasks.push(assetText(env, files["captions.txt"].id).then((t) => (captions = t)));
     if (files["voice-script.txt"]) tasks.push(assetText(env, files["voice-script.txt"].id).then((t) => (script = t)));
+    if (files["youtube.json"]) tasks.push(assetText(env, files["youtube.json"].id).then((t) => { try { yt = JSON.parse(t); } catch {} }));
     await Promise.all(tasks);
   }
   const fail = [...comments].reverse().find((c) => isBot(c) && c.body.startsWith("❌"));
@@ -158,6 +159,7 @@ async function job(env, n) {
     files,
     captions: captions.split("\n").filter((l) => /^\s*\d+\s*\|/.test(l)).join("\n"),
     script: script.split("\n").slice(2).join("\n").trim(),
+    youtube: yt && { title: String(yt.title || ""), shorts_title: String(yt.shorts_title || ""), description: String(yt.description || ""), tags: String(yt.tags || "") },
     failLink: fail ? (fail.body.match(/https:\/\/github\.com\/\S+/) || [""])[0] : "",
   };
 }

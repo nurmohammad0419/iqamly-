@@ -160,7 +160,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 <footer><div class="fcrenel"></div><div class="wrap fgrid">
 <div><a class="logo flogo" href="/{lang}/"><img src="/assets/logo.svg" alt="">{e(t['site_name'])}</a>
 <p class="ftag">{e(t['tagline'])}</p><p class="fdis">{e(t['footer_disclaimer'])}</p></div>
-<div><b>{e(t['nav_guides'])}</b><a href="/{lang}/guides/">{e(t['all_guides'])}</a><a href="/{lang}/tools/">{e(t['nav_tools'])}</a><a href="/{lang}/news/">{e(t['nav_news'])}</a></div>
+<div><b>{e(t['nav_guides'])}</b><a href="/{lang}/guides/">{e(t['all_guides'])}</a><a href="/{lang}/tools/">{e(t['nav_tools'])}</a><a href="/{lang}/news/">{e(t['nav_news'])}</a><a href="{YT_CHANNEL}" target="_blank" rel="noopener">▶ YouTube</a></div>
 <div><b>Iqamly</b><a href="/{lang}/about/">{e(t['footer_about'])}</a><a href="/{lang}/privacy/">{e(t['footer_privacy'])}</a>{switch}</div>
 </div><div class="wrap fbottom">© 2026 Iqamly · 🔒 {e(t['trust_password'])}</div></footer>
 <script src="/assets/app.js?v={ASSET_V}" defer></script>
@@ -208,6 +208,14 @@ def yt_id(v):
     """Accept a YouTube id or any YouTube link."""
     m = re.search(r"(?:v=|youtu\.be/|shorts/|embed/)([\w-]{11})", v or "")
     return m.group(1) if m else (v if re.fullmatch(r"[\w-]{11}", v or "") else "")
+
+
+YT_CHANNEL = "https://www.youtube.com/@iqamly?sub_confirmation=1"
+
+
+def yt_sub(t):
+    return (f'<a class="ytsub" href="{YT_CHANNEL}" target="_blank" rel="noopener"><span class="ytsub-ic" aria-hidden="true">▶</span>'
+            f'<span><b>{e(t["yt_sub_title"])}</b><small>{e(t["yt_sub_text"])}</small></span><span class="ytsub-btn">{e(t["yt_sub_btn"])}</span></a>')
 
 
 def video_html(g, t):
@@ -356,6 +364,7 @@ def build_lang(lang):
 <h2>{e(t['steps'])}</h2><ol class="steps">{steps}</ol>{web_html}
 <p class="safety">🔒 {e(t['safety'])}</p>
 {f"<h2>{e(t['problems'])}</h2>{problems}" if problems else ""}
+{yt_sub(t)}
 <p class="meta">{e(t['source'])}: <a href="{e(g['source'])}" rel="noopener" target="_blank">{e(g['source'])}</a>{checked}</p>
 <div class="feedback" data-guide="{e(g['slug'])}" data-lang="{lang}" data-thanks="{e(t['thanks'])}" data-noq="{e(t['fb_no_q'])}" data-warn="{e(t['fb_warn'])}" data-send="{e(t['fb_send'])}"><strong>{e(t['helpful_q'])}</strong>
 <button class="btn btn-soft" data-helpful="yes">👍 {e(t['yes'])}</button><button class="btn btn-soft" data-helpful="no">👎 {e(t['no'])}</button>
@@ -649,7 +658,7 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
         srcs = " · ".join((f'<a href="{u}" target="_blank" rel="noopener">{e(nm)}</a>' if u else e(nm)) for nm, u in n.get("sources", []))
         body = f"""<div class="wrap"><article class="page news"><p class="ndate">{e(NT['upd'])}: {nday(n['date'])}</p><h1>{e(n['title'])}</h1>
 <p class="lead">{e(n['summary'])}</p>{"".join(parts)}{img}
-<p class="meta">{e(NT['src'])}: {srcs}</p><p><a class="btn" href="/{lang}/news/">{e(NT['back'])}</a></p></article></div>"""
+<p class="meta">{e(NT['src'])}: {srcs}</p>{yt_sub(t)}<p><a class="btn" href="/{lang}/news/">{e(NT['back'])}</a></p></article></div>"""
         ld = [{"@context": "https://schema.org", "@type": "NewsArticle", "headline": n["title"], "description": n["summary"],
                "datePublished": n["date"], "dateModified": n["date"], "inLanguage": lang,
                "image": [DOMAIN + n.get("og", n.get("image", ""))], "mainEntityOfPage": f"{DOMAIN}/{lang}/news/{n['slug']}/",

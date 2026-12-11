@@ -62,6 +62,7 @@ a.small{color:var(--teal);font-size:14px}
 .th b{position:absolute;top:4px;left:4px;background:var(--teal);color:#fff;border-radius:99px;font-size:12px;padding:1px 7px}
 .th button{position:absolute;bottom:4px;border:0;border-radius:8px;background:rgba(11,31,28,.75);color:#fff;font-size:14px;width:28px;height:28px}
 .th button[data-up]{left:4px}.th button[data-rm]{right:4px}
+.ytf{margin:12px 0}.ytf b{display:block;margin-bottom:6px}.ytf .btn{margin-top:6px}
 </style>
 </head>
 <body>
@@ -209,6 +210,11 @@ async function jobView(n) {
       <video id="vid" controls playsinline preload="metadata" src="${fileUrl(f["iqamly-vertical.mp4"])}"></video>
       <a class="btn" id="dl" href="${fileUrl(f["iqamly-vertical.mp4"], `iqamly-${n}-vertical.mp4`)}">⬇ ভিডিও ডাউনলোড</a>
       <div class="hint">ডাউনলোড হলে Files অ্যাপে যাবে। গ্যালারিতে নিতে: Files-এ ভিডিও খুলে শেয়ার → “Save Video”।</div></div>`;
+    if (j.youtube) {
+      const yt = [["title", "টাইটেল (YouTube)"], ["shorts_title", "টাইটেল (Shorts / Reels)"], ["description", "বিবরণ (Description)"], ["tags", "ট্যাগ (Tags)"]];
+      h += `<div class="card"><h2>📺 YouTube-এর জন্য</h2><div class="hint" style="margin-bottom:8px">প্রতিটা অংশ কপি করে YouTube-এ আপলোডের সময় বসান।</div>` +
+        yt.map(([k, label]) => `<div class="ytf"><b>${label}</b><pre id="yt-${k}">${esc(j.youtube[k])}</pre><button class="btn light ytcp" data-k="${k}">কপি</button></div>`).join("") + `</div>`;
+    }
     if (j.script) h += `<div class="card"><h2>🎙️ ভয়েস স্ক্রিপ্ট</h2><div class="hint" style="margin-bottom:8px">সব লাইন এক রেকর্ডিং-এ পড়ুন, প্রতি লাইনের পর ১ সেকেন্ড থামুন।</div>
       <pre id="sc">${esc(j.script)}</pre><button class="btn light" id="cp">কপি করুন</button></div>`;
     h += `<div class="card"><h2>🎤 ভয়েস বসান</h2>
@@ -240,6 +246,7 @@ async function jobView(n) {
     app.querySelectorAll("[data-t]").forEach((x) => x.classList.toggle("on", x === b));
     $("#t-vrec").hidden = b.dataset.t !== "vrec"; $("#t-vlink").hidden = b.dataset.t !== "vlink";
   });
+  document.querySelectorAll(".ytcp").forEach((b) => (b.onclick = () => navigator.clipboard.writeText($("#yt-" + b.dataset.k).textContent).then(() => toast("কপি হয়েছে"))));
   $("#cp") && ($("#cp").onclick = () => navigator.clipboard.writeText($("#sc").textContent).then(() => toast("কপি হয়েছে")));
   $("#sc2") && ($("#sc2").onclick = (e) => send({ captions: $("#caps").value }, e.target));
   $("#sv") && ($("#sv").onclick = async (e) => {
