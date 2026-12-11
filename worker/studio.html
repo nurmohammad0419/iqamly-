@@ -38,6 +38,17 @@ input:focus,textarea:focus{outline:none;border-color:var(--teal2)}
 .job .d{color:var(--mut);font-size:13px;font-weight:400}
 .chip{font-size:13px;padding:4px 10px;border-radius:99px;white-space:nowrap;font-weight:600}
 .done{background:#dcfce7;color:#166534}.running,.starting{background:#fef3c7;color:var(--amber)}.failed{background:#fee2e2;color:var(--red)}.idle{background:#eef2f1;color:var(--mut)}
+.fabs{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 16px);display:flex;gap:10px;max-width:612px;margin:0 auto}
+.fab2{flex:1;text-align:center;background:var(--teal);color:#fff;border-radius:99px;padding:15px 10px;font-weight:700;box-shadow:0 8px 24px rgba(15,118,110,.3);text-decoration:none}
+.fab2.light{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.np{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.np h3{font-size:19px;margin:4px 0 8px}.np h4{font-size:16px;margin:16px 0 6px}
+.np .lead{color:var(--mut)}.np .nt{background:#e9f6f3;border-radius:10px;padding:10px;color:#0b5e57}
+.np table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.np td,.np th{border:1px solid var(--line);padding:6px;text-align:start;vertical-align:top}.np th{background:#e9f6f3}
+.np img{width:100%;border-radius:10px;margin-top:10px}
+.warn{background:#fff7e6;border:1px solid #f5d08a;border-radius:12px;padding:10px 12px;color:#7a4b00;font-size:14px;margin-top:10px}
+.ok{background:#dcfce7;border-radius:12px;padding:10px 12px;color:#166534;margin-top:10px;word-break:break-all}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-weight:600}.chk input{width:20px;height:20px}
 .fab{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom) + 18px);background:var(--teal);color:#fff;border:0;border-radius:99px;padding:15px 22px;font:inherit;font-weight:700;box-shadow:0 8px 24px rgba(15,118,110,.35);text-decoration:none}
 video{width:100%;border-radius:12px;background:#000;display:block}
 .vids{display:grid;grid-template-columns:1fr;gap:14px}
@@ -114,13 +125,13 @@ function showLogin() {
 }
 
 async function home() {
-  app.innerHTML = `<div class="card"><h2>আমার ভিডিও</h2><div id="list"><div class="empty"><span class="spin"></span></div></div></div>
-    <a class="fab" href="#/new">＋ নতুন ভিডিও</a>`;
+  app.innerHTML = `<div class="card"><h2>আমার ভিডিও ও খবর</h2><div id="list"><div class="empty"><span class="spin"></span></div></div></div>
+    <div class="fabs"><a class="fab2 light" href="#/news">＋ খবর</a><a class="fab2" href="#/new">＋ ভিডিও</a></div>`;
   const { jobs } = await api("jobs");
   $("#list").innerHTML = jobs.length ? jobs.map((j) => `<a class="job" href="#/job/${j.n}">
-      <div class="t">${esc(j.title)}<div class="d">#${bn(j.n)} · ${ago(j.created)}</div></div>
+      <div class="t">${j.kind === "news" ? "📰 " : "🎬 "}${esc(j.title)}<div class="d">#${bn(j.n)} · ${ago(j.created)}</div></div>
       <span class="chip ${j.status}">${STATUS[j.status]}</span></a>`).join("")
-    : `<div class="empty">এখনো কোনো ভিডিও নেই।<br>নিচের “নতুন ভিডিও” চাপুন।</div>`;
+    : `<div class="empty">এখনো কিছু নেই।<br>নিচের “＋ ভিডিও” বা “＋ খবর” চাপুন।</div>`;
   if (jobs.some((j) => j.status === "running" || j.status === "starting")) timer = setInterval(() => location.hash === "#/" || location.hash === "" ? home() : 0, 30000);
 }
 
@@ -194,6 +205,102 @@ function newForm() {
   };
 }
 
+
+function newsForm() {
+  app.innerHTML = `<div class="card"><h2>📰 নতুন খবর</h2><form id="wf">
+    <label for="nu">খবরের লিংক</label><input id="nu" type="url" placeholder="https://www.arabnews.com/…">
+    <div class="hint">Facebook-এর লিংক কাজ করে না — তখন খবরের স্ক্রিনশট দিন।</div>
+    <label>অথবা ছবি (পোস্টার / খবরের স্ক্রিনশট)</label>
+    <input id="ni" type="file" accept="image/*" multiple><div id="nthumbs" class="thumbs"></div><div class="bar"><i></i></div>
+    <label class="chk"><input id="nshow" type="checkbox" checked> প্রথম ছবিটা খবরেও দেখান</label>
+    <div class="hint">স্ক্রিনশটে আপনার নাম, নম্বর বা নোটিফিকেশন থাকলে টিক তুলে দিন।</div>
+    <label for="nn">নোট (ঐচ্ছিক)</label><textarea id="nn" placeholder="যেমন: ছোট করে লিখুন / বা খবরের লেখা এখানে পেস্ট করুন"></textarea>
+    <button class="btn" id="ngo">✍️ খবর লিখুন</button><div class="err" id="nerr"></div></form></div>
+    <a class="btn light" href="#/">← ফিরে যান</a>`;
+  let pics = [];
+  const draw = () => {
+    $("#nthumbs").innerHTML = pics.map((f, i) => `<div class="th"><b>${bn(i + 1)}</b><img src="${URL.createObjectURL(f)}" alt=""><button type="button" data-rm="${i}">✕</button></div>`).join("");
+    $("#nthumbs").querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => { pics.splice(+b.dataset.rm, 1); draw(); });
+  };
+  $("#ni").onchange = () => { pics = pics.concat([...$("#ni").files]).slice(0, 6); $("#ni").value = ""; draw(); };
+  $("#wf").onsubmit = async (e) => {
+    e.preventDefault(); $("#nerr").textContent = ""; const go = $("#ngo"); go.disabled = true;
+    try {
+      const url = $("#nu").value.trim(), note = $("#nn").value.trim();
+      if (url && !/^https:\/\//.test(url)) throw new Error("ঠিক লিংক দিন (https://…)");
+      if (!url && !pics.length && note.length < 80) throw new Error("লিংক, ছবি বা খবরের লেখা — যেকোনো একটা দিন");
+      const images = [];
+      for (let i = 0; i < pics.length; i++) { go.textContent = `ছবি পাঠানো হচ্ছে ${bn(i + 1)}/${bn(pics.length)}…`; images.push(await sendFile(pics[i], "image", $("#wf .bar"))); }
+      go.textContent = "পাঠানো হচ্ছে…";
+      const d = await api("news/new", { method: "POST", body: JSON.stringify({ url, images, note, show_image: $("#nshow").checked }) });
+      toast("শুরু হয়েছে! ২–৫ মিনিট লাগবে।"); location.hash = "#/job/" + d.n;
+    } catch (err) {
+      if (err.message === "login") return;
+      $("#nerr").textContent = /[ঀ-৿]/.test(err.message) ? err.message : "পাঠানো যায়নি, আবার চেষ্টা করুন।";
+      go.disabled = false; go.textContent = "✍️ খবর লিখুন";
+    }
+  };
+}
+
+function richText(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>"); }
+function newsPreview(L, img) {
+  return `<div class="np"><h3>${esc(L.title)}</h3><p class="lead">${esc(L.summary)}</p>` + (L.blocks || []).map((b) =>
+    b.p != null ? `<p>${richText(b.p)}</p>` : b.h != null ? `<h4>${esc(b.h)}</h4>` : b.note != null ? `<p class="nt">${richText(b.note)}</p>` :
+    b.table ? `<table><tr>${b.table.head.map((x) => `<th>${esc(x)}</th>`).join("")}</tr>${b.table.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : "").join("")
+    + (img ? `<img src="${img}" alt="">` : "")
+    + `<p class="hint">সূত্র: ${(L.sources || []).map((s) => esc(s[0])).join(", ")}</p></div>`;
+}
+
+function newsView(n, j, f, busy) {
+  let h = `<div class="card"><h2>📰 খবর: ${esc(j.title)}</h2><div class="status"><span class="chip ${j.status}">${STATUS[j.status]}</span></div>
+    ${j.status === "failed" ? `<p>লেখা যায়নি। লিংক না খুললে খবরের স্ক্রিনশট দিয়ে নতুন খবর দিন, বা নিচে নোটে খবরের লেখা পেস্ট করে “আবার লিখুন” চাপুন।</p>${j.failLink ? `<a class="small" href="${esc(j.failLink)}" target="_blank" rel="noopener">বিস্তারিত (GitHub)</a>` : ""}` : ""}
+    ${busy ? `<p class="hint">AI খবর লিখছে… এই পাতা নিজে থেকে রিফ্রেশ হবে।</p>` : ""}
+    ${j.published ? `<div class="ok">✅ ওয়েবসাইটে আছে: <a href="${esc(j.published)}" target="_blank" rel="noopener">${esc(j.published)}</a><br><span class="hint">প্রকাশের ১–২ মিনিট পর দেখা যাবে।</span></div>` : ""}</div>`;
+  if (j.news) {
+    const img = f["image.webp"] ? fileUrl(f["image.webp"]) : "";
+    h += `<div class="card"><h2>খসড়া দেখুন</h2><div class="tabs"><button class="on" data-l="bn">বাংলা</button><button data-l="en">English</button></div>
+      ${(j.news.check || []).length ? `<div class="warn"><b>⚠️ মিলিয়ে নিন:</b><br>${j.news.check.map(esc).join("<br>")}</div>` : ""}
+      <div id="npv">${newsPreview(j.news.bn, img)}</div>
+      <button class="btn" id="pub">${j.published ? "🔄 আপডেট করে আবার প্রকাশ করুন" : "✅ ওয়েবসাইটে প্রকাশ করুন"}</button>
+      <div class="hint">প্রকাশের আগে তথ্যগুলো আসল খবরের সাথে একবার মিলিয়ে নিন।</div></div>`;
+    h += `<div class="card"><h2>✏️ কিছু বদলাতে চান?</h2><textarea id="fix" placeholder="যেমন: আরও ছোট করুন / ৩ নম্বর তারিখটা ভুল, ১৭ ডিসেম্বর হবে"></textarea>
+      <button class="btn light" id="rw">↻ আবার লিখুন</button></div>`;
+    if (j.published) h += `<div class="card"><button class="btn light" id="unpub" style="color:var(--red)">🗑️ ওয়েবসাইট থেকে সরান</button></div>`;
+  }
+  h += `<a class="btn light" href="#/">← সব তালিকা</a>`;
+  app.innerHTML = h;
+  if (j.news) {
+    const img = f["image.webp"] ? fileUrl(f["image.webp"]) : "";
+    app.querySelectorAll("[data-l]").forEach((b) => b.onclick = () => {
+      app.querySelectorAll("[data-l]").forEach((x) => x.classList.toggle("on", x === b));
+      $("#npv").innerHTML = newsPreview(j.news[b.dataset.l], img);
+    });
+    $("#pub").onclick = async (e) => {
+      const btn = e.target; btn.disabled = true; btn.textContent = "প্রকাশ হচ্ছে…";
+      try { const d = await api(`job/${n}/publish`, { method: "POST", body: "{}" }); toast("প্রকাশ হয়েছে! ১–২ মিনিটে সাইটে দেখা যাবে।"); setTimeout(() => jobView(n), 1200); }
+      catch (err) {
+        if (err.message === "login") return;
+        btn.disabled = false; btn.textContent = "✅ ওয়েবসাইটে প্রকাশ করুন";
+        if (err.message === "token-site") alert("GitHub token-এ ওয়েবসাইটের রিপো (iqamly-) যোগ করা নেই। GitHub → Settings → Developer settings → Fine-grained tokens → আপনার Studio token → Repository access-এ iqamly- যোগ করুন, আর Permissions → Contents: Read and write দিন।");
+        else toast("প্রকাশ হয়নি, আবার চেষ্টা করুন।");
+      }
+    };
+    $("#rw").onclick = async (e) => {
+      const note = $("#fix").value.trim(); if (!note) return toast("কী বদলাতে হবে লিখুন");
+      e.target.disabled = true;
+      try { await api(`job/${n}/update`, { method: "POST", body: JSON.stringify({ note }) }); toast("পাঠানো হয়েছে — নতুন করে লিখছে।"); setTimeout(() => jobView(n), 1500); }
+      catch (err) { if (err.message !== "login") toast("পাঠানো যায়নি"); e.target.disabled = false; }
+    };
+    $("#unpub") && ($("#unpub").onclick = async (e) => {
+      if (!confirm("খবরটা ওয়েবসাইট থেকে সরিয়ে দেবেন?")) return;
+      e.target.disabled = true;
+      try { await api(`job/${n}/unpublish`, { method: "POST", body: "{}" }); toast("সরানো হয়েছে"); setTimeout(() => jobView(n), 1200); }
+      catch (err) { if (err.message !== "login") toast("সরানো যায়নি"); e.target.disabled = false; }
+    });
+  }
+  if (busy) timer = setInterval(() => location.hash === "#/job/" + n && !document.hidden ? jobView(n) : 0, 20000);
+}
+
 const fileUrl = (f, name) => f ? `/api/studio/file/${f.id}?t=${f.t}` + (name ? `&name=${name}` : "") : "";
 
 async function jobView(n) {
@@ -201,6 +308,7 @@ async function jobView(n) {
   const { job: j } = await api("job/" + n);
   const f = j.files; for (const k in f) f[k].t = k.split(".").pop();
   const busy = j.status === "running" || j.status === "starting";
+  if (j.kind === "news") return newsView(n, j, f, busy);
   let h = `<div class="card"><h2>${esc(j.title)}</h2><div class="status"><span class="chip ${j.status}">${STATUS[j.status]}</span>
     ${busy ? `<span class="spin"></span><span class="hint">স্ক্রিনশট হলে ৫–১০, ভিডিও হলে ৩০–৬০ মিনিট লাগে। পেজ খোলা না রাখলেও চলবে।</span>` : ""}</div>
     ${j.status === "failed" ? `<p>ভিডিও লিংক খোলা যাচ্ছে কিনা দেখুন (Drive → Share → Anyone with the link), তারপর নিচের “আবার চালান” চাপুন।</p>${j.failLink ? `<a class="small" href="${esc(j.failLink)}" target="_blank" rel="noopener">বিস্তারিত (GitHub)</a>` : ""}` : ""}
@@ -270,6 +378,7 @@ async function route() {
   try {
     let m;
     if (h === "#/new") newForm();
+    else if (h === "#/news") newsForm();
     else if ((m = h.match(/^#\/job\/(\d+)$/))) await jobView(m[1]);
     else await home();
   } catch (e) {

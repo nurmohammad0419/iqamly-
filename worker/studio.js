@@ -5,11 +5,14 @@
 //   STUDIO_PASSWORD  the password for the page (at least 10 characters)
 //   GITHUB_TOKEN     a fine-grained GitHub token for ONLY the iqamly-video-bot repo:
 //                    Issues = Read and write, Contents = Read and write
-// The token never reaches the browser. Optional: BOT_REPO (default below).
+//                    For news publishing the token also needs the iqamly- site repo: Contents = Read and write
+// The token never reaches the browser. Optional: BOT_REPO, SITE_REPO (defaults below).
 
 import PAGE from "./studio.html";
 
 const REPO_DEFAULT = "nurmohammad0419/iqamly-video-bot";
+const SITE_DEFAULT = "nurmohammad0419/iqamly-";
+const SITE_URL = "https://iqamly.com";
 const MAX_UPLOAD = 95 * 1024 * 1024; // Cloudflare's request limit is 100 MB
 const DAY = 86400;
 
@@ -87,14 +90,16 @@ async function ghJson(env, path, opts) {
 }
 // the title the user typed (the issue body has "title: …"); the issue title is the fallback
 const titleOf = (i) => ((i.body || "").match(/^[ \t]*(?:title|টাইটেল|শিরোনাম)[ \t]*[:：][ \t]*(\S.*)$/im) || [])[1]?.trim()
-  || i.title.replace(/^ভিডিও:\s*/, "") || `ভিডিও #${i.number}`;
+  || i.title.replace(/^(ভিডিও|খবর):\s*/, "") || `ভিডিও #${i.number}`;
+const isNews = (i) => /^খবর:/.test(i.title || "");
+const isNote = (c) => /^📢/.test((c.body || "").trim()); // "published" notes written by Studio itself
 const isBot = (c) => c.user && c.user.type === "Bot";
 
 // what the bot's last message says
 function status(issue, comments) {
   const bot = comments.filter(isBot);
   const last = bot[bot.length - 1];
-  const lastMine = [...comments].reverse().find((c) => !isBot(c));
+  const lastMine = [...comments].reverse().find((c) => !isBot(c) && !isNote(c));
   const age = (t) => (Date.now() - Date.parse(t)) / 1000;
   if (lastMine && (!last || Date.parse(lastMine.created_at) > Date.parse(last.created_at)) && age(lastMine.created_at) < 600)
     return "starting";
@@ -121,6 +126,7 @@ async function jobs(env) {
     title: titleOf(i),
     created: i.created_at,
     status: status(i, byIssue[i.number] || []),
+    kind: isNews(i) ? "news" : "video",
   }));
 }
 
@@ -137,22 +143,29 @@ async function job(env, n) {
     ghJson(env, `/issues/${n}/comments?per_page=100`),
     ghJson(env, "/releases?per_page=100"),
   ]);
+  const news = isNews(issue);
   const rel = releases
-    .filter((r) => r.tag_name.startsWith(`video-${n}-`))
+    .filter((r) => r.tag_name.startsWith(`${news ? "news" : "video"}-${n}-`))
     .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0];
   const files = {};
-  let captions = "", script = "", yt = null;
+  let captions = "", script = "", yt = null, post = null;
   if (rel) {
     for (const a of rel.assets) files[a.name] = { id: a.id, size: a.size };
     const tasks = [];
     if (files["captions.txt"]) tasks.push(assetText(env, files["captions.txt"].id).then((t) => (captions = t)));
     if (files["voice-script.txt"]) tasks.push(assetText(env, files["voice-script.txt"].id).then((t) => (script = t)));
+    if (files["news.json"]) tasks.push(assetText(env, files["news.json"].id).then((t) => { try { post = JSON.parse(t); } catch {} }));
     if (files["youtube.json"]) tasks.push(assetText(env, files["youtube.json"].id).then((t) => { try { yt = JSON.parse(t); } catch {} }));
     await Promise.all(tasks);
   }
   const fail = [...comments].reverse().find((c) => isBot(c) && c.body.startsWith("❌"));
+  const pub = [...comments].reverse().find(isNote);
+  const pubUrl = pub && /প্রকাশিত/.test(pub.body) ? (pub.body.match(/https:\/\/iqamly\.com\S+/) || [""])[0] : "";
   return {
     n,
+    kind: news ? "news" : "video",
+    news: post,
+    published: pubUrl,
     title: titleOf(issue),
     status: status(issue, comments),
     made: rel ? rel.created_at : null,
@@ -186,6 +199,8 @@ async function update(env, n, body) {
   if (voice) { if (!isLink(voice)) return json({ ok: false, error: "bad link" }, 400); lines.push(`voice: ${voice}`); }
   const cut = clean(body.cut, 200);
   if (cut) lines.push(`cut: ${cut}`);
+  const note = String(body.note || "").trim().slice(0, 1500);
+  if (note) lines.push("আবার (again)", `note: ${note.replace(/\r?\n/g, " ")}`);
   if (body.fresh) lines.push("আবার নতুন (again)");
   else if (!lines.length) lines.push("আবার (again)");
   await ghJson(env, `/issues/${n}/comments`, { method: "POST", body: JSON.stringify({ body: lines.join("\n") }) });
@@ -194,7 +209,7 @@ async function update(env, n, body) {
 
 // a file the browser can play or save. GitHub gives a short-lived link with a generic type that
 // iPhone will not play, so the bytes pass through here with the right type (and seeking still works).
-const TYPES = { mp4: "video/mp4", jpg: "image/jpeg", zip: "application/zip", txt: "text/plain; charset=utf-8", json: "application/json" };
+const TYPES = { mp4: "video/mp4", jpg: "image/jpeg", webp: "image/webp", zip: "application/zip", txt: "text/plain; charset=utf-8", json: "application/json" };
 async function file(request, env, id, url) {
   const r = await gh(env, `/releases/assets/${id}`, { headers: { accept: "application/octet-stream" }, redirect: "manual" });
   const loc = r.headers.get("location");
@@ -234,6 +249,101 @@ async function upload(request, env, url) {
   return json({ ok: true, ref: `gh:uploads/${name}` });
 }
 
+// ---------- news ----------
+async function newNews(env, body) {
+  const url = clean(body.url, 500), note = String(body.note || "").trim().slice(0, 4000);
+  const images = (Array.isArray(body.images) ? body.images : []).map((x) => clean(x, 200)).filter((x) => /^gh:[\w.-]+\/[\w.-]+$/.test(x)).slice(0, 6);
+  if (url && !/^https:\/\/\S+$/.test(url)) return json({ ok: false, error: "bad link" }, 400);
+  if (!url && !images.length && note.length < 80) return json({ ok: false, error: "need source" }, 400);
+  let label = "ছবি থেকে";
+  if (url) { try { label = new URL(url).hostname.replace(/^www\./, ""); } catch {} }
+  const text = [`title: ${label}`, url && `url: ${url}`, images.length && `news_images: ${images.join(" ")}`,
+    `show_image: ${body.show_image === false ? "no" : "yes"}`, note && `note: ${note.replace(/\r?\n/g, " ")}`].filter(Boolean).join("\n");
+  const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title: `খবর: ${label}`, body: text }) });
+  return json({ ok: true, n: i.number });
+}
+
+const site = (env, path) => `https://api.github.com/repos/${env.SITE_REPO || SITE_DEFAULT}${path}`;
+async function assetBytes(env, id) {
+  const r = await gh(env, `/releases/assets/${id}`, { headers: { accept: "application/octet-stream" }, redirect: "manual" });
+  const loc = r.headers.get("location");
+  const r2 = loc ? await fetch(loc) : r;
+  if (!r2.ok) throw new Error("asset");
+  return new Uint8Array(await r2.arrayBuffer());
+}
+function b64(bytes) {
+  let s = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+// one commit to the site repo: files = [{path, text}|{path, bytes}|{path, remove:true}]
+async function commitSite(env, files, message) {
+  try { await commitSite1(env, files, message); }
+  catch (e) { throw new Error(/GitHub (403|404)/.test(e.message) ? "token-site" : e.message); }
+}
+async function commitSite1(env, files, message) {
+  const ref = await gh(env, site(env, "/git/ref/heads/main"));
+  if (ref.status === 403 || ref.status === 404) throw new Error("token-site");
+  if (!ref.ok) throw new Error(`GitHub ${ref.status}`);
+  const head = (await ref.json()).object.sha;
+  const base = await ghJson(env, site(env, `/git/commits/${head}`));
+  const tree = [];
+  for (const f of files) {
+    if (f.remove) { tree.push({ path: f.path, mode: "100644", type: "blob", sha: null }); continue; }
+    const blob = await ghJson(env, site(env, "/git/blobs"), { method: "POST",
+      body: JSON.stringify(f.bytes ? { content: b64(f.bytes), encoding: "base64" } : { content: f.text, encoding: "utf-8" }) });
+    tree.push({ path: f.path, mode: "100644", type: "blob", sha: blob.sha });
+  }
+  const t = await ghJson(env, site(env, "/git/trees"), { method: "POST", body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
+  const c = await ghJson(env, site(env, "/git/commits"), { method: "POST", body: JSON.stringify({ message, tree: t.sha, parents: [head] }) });
+  const up = await gh(env, site(env, "/git/refs/heads/main"), { method: "PATCH", body: JSON.stringify({ sha: c.sha }) });
+  if (up.status === 403 || up.status === 404) throw new Error("token-site");
+  if (!up.ok) throw new Error(`GitHub ${up.status}`);
+}
+
+async function publish(env, n) {
+  const j = await job(env, n);
+  if (j.kind !== "news" || !j.news) return json({ ok: false, error: "no news" }, 400);
+  const p = j.news;
+  let slug = String(p.slug || "").replace(/[^a-z0-9-]/g, "").slice(0, 60) || `news-${n}`;
+  // a different news post already uses this address → add the job number
+  const ex = await gh(env, site(env, `/contents/src/news/bn/${slug}.json?ref=main`));
+  if (ex.ok) {
+    let old = {};
+    try { const b = Uint8Array.from(atob((await ex.json()).content.replace(/\s/g, "")), (c) => c.charCodeAt(0)); old = JSON.parse(new TextDecoder().decode(b)); } catch {}
+    if (String(old.issue) !== String(n)) slug = `${slug}-${n}`;
+  } else if (ex.status === 403) throw new Error("token-site");
+  const files = [];
+  const img = j.files["image.webp"], og = j.files["og.jpg"];
+  if (img) files.push({ path: `static/news/${slug}.webp`, bytes: await assetBytes(env, img.id) });
+  if (og) files.push({ path: `static/news/${slug}-og.jpg`, bytes: await assetBytes(env, og.id) });
+  for (const lang of ["bn", "en"]) {
+    const L = p[lang];
+    if (!L) continue;
+    const out = { slug, date: L.date || p.date, title: L.title, summary: L.summary, blocks: L.blocks, sources: L.sources || [], issue: Number(n) };
+    if (img) { out.image = `/news/${slug}.webp`; out.og = og ? `/news/${slug}-og.jpg` : out.image; }
+    files.push({ path: `src/news/${lang}/${slug}.json`, text: JSON.stringify(out, null, 2) + "\n" });
+  }
+  await commitSite(env, files, `News: ${p.en ? p.en.title : slug} (from Iqamly Studio #${n})`);
+  const link = `${SITE_URL}/bn/news/${slug}/`;
+  await ghJson(env, `/issues/${n}/comments`, { method: "POST", body: JSON.stringify({ body: `📢 প্রকাশিত: ${link}\nslug: ${slug}` }) });
+  return json({ ok: true, url: link });
+}
+
+async function unpublish(env, n) {
+  const comments = await ghJson(env, `/issues/${n}/comments?per_page=100`);
+  const pub = [...comments].reverse().find(isNote);
+  const slug = pub && /প্রকাশিত/.test(pub.body) ? ((pub.body.match(/^slug:\s*([a-z0-9-]+)/m) || [])[1]) : "";
+  if (!slug) return json({ ok: false, error: "not published" }, 400);
+  const files = ["bn", "en"].map((l) => ({ path: `src/news/${l}/${slug}.json`, remove: true }));
+  const tree = await ghJson(env, site(env, "/git/trees/main?recursive=1"));
+  for (const f of [`static/news/${slug}.webp`, `static/news/${slug}-og.jpg`])
+    if (tree.tree.some((t) => t.path === f)) files.push({ path: f, remove: true });
+  await commitSite(env, files, `News: remove ${slug} (from Iqamly Studio #${n})`);
+  await ghJson(env, `/issues/${n}/comments`, { method: "POST", body: JSON.stringify({ body: `📢 সরানো হয়েছে: ${slug}` }) });
+  return json({ ok: true });
+}
+
 // ---------- router ----------
 export async function handleStudio(request, env, url) {
   const p = url.pathname;
@@ -262,9 +372,12 @@ export async function handleStudio(request, env, url) {
     if (route === "jobs" && request.method === "GET") return json({ ok: true, jobs: await jobs(env) });
     if (route === "new" && request.method === "POST") return await newJob(env, await request.json());
     if (route === "upload" && request.method === "POST") return await upload(request, env, url);
+    if (route === "news/new" && request.method === "POST") return await newNews(env, await request.json());
     let m;
     if ((m = route.match(/^job\/(\d{1,6})$/)) && request.method === "GET") return json({ ok: true, job: await job(env, m[1]) });
     if ((m = route.match(/^job\/(\d{1,6})\/update$/)) && request.method === "POST") return await update(env, m[1], await request.json());
+    if ((m = route.match(/^job\/(\d{1,6})\/publish$/)) && request.method === "POST") return await publish(env, m[1]);
+    if ((m = route.match(/^job\/(\d{1,6})\/unpublish$/)) && request.method === "POST") return await unpublish(env, m[1]);
     if ((m = route.match(/^file\/(\d{1,12})$/)) && request.method === "GET") return await file(request, env, m[1], url);
   } catch (e) {
     return json({ ok: false, error: String(e.message || e).slice(0, 100) }, 502);
