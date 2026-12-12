@@ -160,10 +160,14 @@ function newForm() {
       <div id="thumbs" class="thumbs"></div><div class="bar"><i></i></div></div>
     <div id="t-file" hidden><input id="vf" type="file" accept="video/*"><div class="hint">স্ক্রিন রেকর্ডিং, ৯৫ MB পর্যন্ত। বড় হলে Drive লিংক দিন। (৩০–৬০ মিনিট লাগে)</div><div class="bar"><i></i></div></div>
     <div id="t-link" hidden><input id="vl" type="url" placeholder="https://drive.google.com/…"><div class="hint">Drive-এ Share → “Anyone with the link” করে লিংক কপি করুন।</div></div>
+    <label>কোন ভিডিও বানাবে?</label>
+    <div class="tabs" id="md"><button type="button" class="on" data-m="both">দুটোই</button><button type="button" data-m="wide">🖥️ YouTube</button><button type="button" data-m="short">📱 Short</button></div>
+    <div class="hint">“দুটোই” দিলে দুটো আলাদা ভিডিও হবে — ২–৪ মিনিটের পুরো টিউটোরিয়াল আর ৩৫–৫৫ সেকেন্ডের দ্রুত Short। একই ভিডিও দুবার আপলোড করবেন না।</div>
     <div id="cutbox" hidden><label for="cu">কোনো অংশ বাদ দেবেন? (ঐচ্ছিক)</label><input id="cu" type="text" placeholder="যেমন: 1:10-1:40, 2:05-2:20"></div>
     <button class="btn" id="go">▶ এডিট শুরু করুন</button><div class="err" id="ne"></div></form></div>
     <a class="btn light" href="#/">← ফিরে যান</a>`;
-  let mode = "shots", shots = [];
+  let mode = "shots", shots = [], vmode = "both";
+  app.querySelectorAll("#md [data-m]").forEach((b) => b.onclick = () => { vmode = b.dataset.m; app.querySelectorAll("#md [data-m]").forEach((x) => x.classList.toggle("on", x === b)); });
   app.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => {
     mode = b.dataset.t; app.querySelectorAll(".tabs button").forEach((x) => x.classList.toggle("on", x === b));
     for (const t of ["shots", "file", "link"]) $("#t-" + t).hidden = mode !== t;
@@ -194,7 +198,7 @@ function newForm() {
       } else if (!/^https:\/\//.test(video)) throw new Error("ঠিক লিংক দিন");
       const T = mode === "shots" ? "৫–১০" : "৩০–৬০";
       $("#go").textContent = "পাঠানো হচ্ছে…";
-      const d = await api("new", { method: "POST", body: JSON.stringify({ title: $("#ti").value, video, images, cut: $("#cu").value }) });
+      const d = await api("new", { method: "POST", body: JSON.stringify({ title: $("#ti").value, video, images, cut: $("#cu").value, mode: vmode }) });
       toast(`শুরু হয়েছে! ${T} মিনিট লাগবে।`);
       location.hash = "#/job/" + d.n;
     } catch (err) {
@@ -313,11 +317,15 @@ async function jobView(n) {
     ${busy ? `<span class="spin"></span><span class="hint">স্ক্রিনশট হলে ৫–১০, ভিডিও হলে ৩০–৬০ মিনিট লাগে। পেজ খোলা না রাখলেও চলবে।</span>` : ""}</div>
     ${j.status === "failed" ? `<p>ভিডিও লিংক খোলা যাচ্ছে কিনা দেখুন (Drive → Share → Anyone with the link), তারপর নিচের “আবার চালান” চাপুন।</p>${j.failLink ? `<a class="small" href="${esc(j.failLink)}" target="_blank" rel="noopener">বিস্তারিত (GitHub)</a>` : ""}` : ""}
     ${busy && j.made ? `<p class="hint">নিচে আগের ভার্সন দেখাচ্ছে — নতুনটা তৈরি হলে বদলে যাবে।</p>` : ""}</div>`;
-  if (f["iqamly-vertical.mp4"]) {
-    h += `<div class="card"><h2>ভিডিও</h2><div class="tabs"><button class="on" data-v="v">📱 Short</button><button data-v="w">🖥️ YouTube টিউটোরিয়াল</button></div>
-      <video id="vid" controls playsinline preload="metadata" src="${fileUrl(f["iqamly-vertical.mp4"])}"></video>
-      <a class="btn" id="dl" href="${fileUrl(f["iqamly-vertical.mp4"], `iqamly-${n}-vertical.mp4`)}">⬇ ভিডিও ডাউনলোড</a>
+  if (f["iqamly-vertical.mp4"] || f["iqamly-wide.mp4"]) {
+    const first = f["iqamly-wide.mp4"] ? "w" : "v", fv = f[first === "w" ? "iqamly-wide.mp4" : "iqamly-vertical.mp4"];
+    h += `<div class="card"><h2>ভিডিও</h2><div class="tabs">${f["iqamly-wide.mp4"] ? `<button class="${first === "w" ? "on" : ""}" data-v="w">🖥️ YouTube টিউটোরিয়াল</button>` : ""}${f["iqamly-vertical.mp4"] ? `<button class="${first === "v" ? "on" : ""}" data-v="v">📱 Short</button>` : ""}</div>
+      <video id="vid" controls playsinline preload="metadata" src="${fileUrl(fv)}"></video>
+      <a class="btn" id="dl" href="${fileUrl(fv, `iqamly-${n}-${first === "w" ? "youtube" : "short"}.mp4`)}">⬇ ভিডিও ডাউনলোড</a>
       <div class="hint">ডাউনলোড হলে Files অ্যাপে যাবে। গ্যালারিতে নিতে: Files-এ ভিডিও খুলে শেয়ার → “Save Video”।</div></div>`;
+    if (f["thumbnail.png"]) h += `<div class="card"><h2>🖼️ থাম্বনেইল</h2><img src="${fileUrl(f["thumbnail.png"])}" alt="" style="width:100%;border-radius:12px">
+      <a class="btn light" href="${fileUrl(f["thumbnail.png"], `iqamly-${n}-thumbnail.png`)}">⬇ থাম্বনেইল ডাউনলোড</a>
+      ${f["subtitles-wide.srt"] ? `<a class="btn light" href="${fileUrl(f["subtitles-wide.srt"], `iqamly-${n}-bangla.srt`)}">💬 বাংলা সাবটাইটেল (.srt)</a><div class="hint">YouTube Studio → Subtitles → Bengali → Upload file-এ দিন।</div>` : ""}</div>`;
     if (j.youtube) {
       const yt = [["title", "টাইটেল (YouTube)"], ["shorts_title", "টাইটেল (Shorts / Reels)"], ["description", "বিবরণ (Description)"], ["tags", "ট্যাগ (Tags)"]];
       h += `<div class="card"><h2>📺 YouTube-এর জন্য</h2><div class="hint" style="margin-bottom:8px">প্রতিটা অংশ কপি করে YouTube-এ আপলোডের সময় বসান।</div>` +
@@ -348,7 +356,7 @@ async function jobView(n) {
   app.querySelectorAll("[data-v]").forEach((b) => b.onclick = () => {
     app.querySelectorAll("[data-v]").forEach((x) => x.classList.toggle("on", x === b));
     const u = fileUrl(f[b.dataset.v === "v" ? "iqamly-vertical.mp4" : "iqamly-wide.mp4"]);
-    $("#vid").src = u; $("#dl").href = fileUrl(f[b.dataset.v === "v" ? "iqamly-vertical.mp4" : "iqamly-wide.mp4"], `iqamly-${n}-${b.dataset.v === "v" ? "vertical" : "youtube"}.mp4`);
+    $("#vid").src = u; $("#dl").href = fileUrl(f[b.dataset.v === "v" ? "iqamly-vertical.mp4" : "iqamly-wide.mp4"], `iqamly-${n}-${b.dataset.v === "v" ? "short" : "youtube"}.mp4`);
   });
   app.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => {
     app.querySelectorAll("[data-t]").forEach((x) => x.classList.toggle("on", x === b));

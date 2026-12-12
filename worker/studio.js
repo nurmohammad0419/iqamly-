@@ -184,7 +184,8 @@ async function newJob(env, body) {
   const title = clean(body.title, 120), video = clean(body.video, 500), cut = clean(body.cut, 200);
   const images = (Array.isArray(body.images) ? body.images : []).map((x) => clean(x, 200)).filter(isLink).slice(0, 40);
   if (!title || (!isLink(video) && !images.length)) return json({ ok: false, error: "title and video or screenshots needed" }, 400);
-  const text = images.length ? `title: ${title}\nimages: ${images.join(" ")}\n` : `title: ${title}\nvideo: ${video}\ncut: ${cut}\n`;
+  const mode = ["wide", "short", "both"].includes(body.mode) ? body.mode : "both";
+  const text = (images.length ? `title: ${title}\nimages: ${images.join(" ")}\n` : `title: ${title}\nvideo: ${video}\ncut: ${cut}\n`) + `mode: ${mode}\n`;
   const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title: `ভিডিও: ${title}`, body: text }) });
   return json({ ok: true, n: i.number });
 }
@@ -209,7 +210,7 @@ async function update(env, n, body) {
 
 // a file the browser can play or save. GitHub gives a short-lived link with a generic type that
 // iPhone will not play, so the bytes pass through here with the right type (and seeking still works).
-const TYPES = { mp4: "video/mp4", jpg: "image/jpeg", webp: "image/webp", zip: "application/zip", txt: "text/plain; charset=utf-8", json: "application/json" };
+const TYPES = { mp4: "video/mp4", jpg: "image/jpeg", png: "image/png", webp: "image/webp", srt: "text/plain; charset=utf-8", zip: "application/zip", txt: "text/plain; charset=utf-8", json: "application/json" };
 async function file(request, env, id, url) {
   const r = await gh(env, `/releases/assets/${id}`, { headers: { accept: "application/octet-stream" }, redirect: "manual" });
   const loc = r.headers.get("location");
