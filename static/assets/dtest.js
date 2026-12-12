@@ -89,6 +89,7 @@
 
   function pic(q, sm) {
     if (!q.sign) return "";
+    if (q.sign.slice(0, 2) === "p:") return window.DTPIC && window.DTPIC[q.sign.slice(2)] ? '<div class="dt-sign ' + (sm || "") + '">' + window.DTPIC[q.sign.slice(2)] + "</div>" : "";
     if (q.sign.slice(0, 2) === "e:") return '<div class="dt-emo ' + (sm || "") + '">' + esc(q.sign.slice(2)) + "</div>";
     return window.DTSIGN ? '<div class="dt-sign ' + (sm || "") + '">' + window.DTSIGN(q.sign) + "</div>" : "";
   }
