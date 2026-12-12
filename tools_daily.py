@@ -1,0 +1,240 @@
+"""Batch 2 daily-use tools for Iqamly: SAR→BDT rate, prayer times, dependent fee, leave salary, Arabic phrases.
+Imported by build.py: build_daily_tools(t, lang, base, pages, layout, e, write)."""
+import json
+
+TX = {
+ "bn": {
+  "rate_title": "রিয়াল থেকে টাকা রেট ও রেমিট্যান্স হিসাব", "rate_desc": "আজকের SAR→BDT রেট দেখে দেশে কত টাকা পৌঁছাবে হিসাব করুন — ২.৫% সরকারি প্রণোদনাসহ।",
+  "rate_intro": "কত রিয়াল পাঠাবেন লিখুন। আজকের বাজার রেট আর ২.৫% সরকারি প্রণোদনা (বৈধ পথে পাঠালে) যোগ করে মোট টাকা দেখাবে।",
+  "rate_amount": "কত রিয়াল পাঠাবেন (SAR)", "rate_rate": "রেট: ১ রিয়াল = কত টাকা", "rate_rate_help": "আপনার অ্যাপ/ব্যাংকের রেট আলাদা হলে এখানে বদলে দিন।",
+  "rate_fee": "পাঠানোর ফি (SAR, ঐচ্ছিক)", "rate_inc": "২.৫% সরকারি প্রণোদনা যোগ করুন", "rate_calc": "হিসাব করুন",
+  "rate_base": "রেট অনুযায়ী টাকা", "rate_incentive": "২.৫% প্রণোদনা", "rate_total": "মোট পৌঁছাবে (প্রায়)",
+  "rate_live": "আজকের বাজার রেট", "rate_updated": "আপডেট", "rate_offline": "লাইভ রেট আনা যায়নি — শেষ জানা রেট বা নিজের রেট দিন।",
+  "rate_note": "বাজার রেট শুধু ধারণার জন্য — STC Pay, Urpay, ব্যাংক বা এক্সচেঞ্জের রেট একটু আলাদা হয়। প্রণোদনা শুধু বৈধ পথে (ব্যাংক/লাইসেন্সধারী অ্যাপ) পাঠালে পাওয়া যায়।",
+  "rate_guide": "প্রণোদনা কীভাবে পাবেন — গাইড দেখুন",
+  "pr_title": "সৌদি শহরের নামাজের সময়", "pr_desc": "রিয়াদ, জেদ্দা, মক্কা, মদিনা, দাম্মাম ও খামিস মুশাইতের আজকের নামাজের সময় আর হিজরি তারিখ।",
+  "pr_intro": "শহর বেছে নিন। উম্মুল কুরা পদ্ধতিতে আজকের ফজর, যোহর, আসর, মাগরিব আর এশার সময় দেখাবে।",
+  "pr_city": "শহর", "pr_next": "পরের নামাজ", "pr_hijri": "হিজরি তারিখ", "pr_loading": "সময় আনা হচ্ছে…",
+  "pr_offline": "ইন্টারনেট নেই — শেষবার দেখা সময় দেখানো হচ্ছে (না থাকলে পরে আবার চেষ্টা করুন)।",
+  "pr_note": "সময় Aladhan থেকে, উম্মুল কুরা পদ্ধতিতে। স্থানীয় মসজিদের সময় এক-দুই মিনিট আলাদা হতে পারে।",
+  "pr_names": ["ফজর", "সূর্যোদয়", "যোহর", "আসর", "মাগরিব", "এশা"],
+  "cities": ["রিয়াদ", "জেদ্দা", "মক্কা", "মদিনা", "দাম্মাম", "খামিস মুশাইত"],
+  "df_title": "ডিপেনডেন্ট ফি ক্যালকুলেটর", "df_desc": "পরিবারের সদস্যদের মাসিক ৪০০ রিয়াল ফি — কতজন, কত মাস হিসাব করুন।",
+  "df_intro": "ইকামায় থাকা পরিবারের প্রতিজনের জন্য মাসে ৪০০ রিয়াল ফি দিতে হয়। সংখ্যা আর মাস দিন।",
+  "df_n": "কতজন পরিবারের সদস্য (স্ত্রী, সন্তান…)", "df_m": "কত মাসের জন্য", "df_calc": "হিসাব করুন",
+  "df_total": "মোট ফি", "df_month": "প্রতি মাসে", "df_year": "বছরে (১২ মাস)",
+  "df_note": "রেট: প্রতিজন মাসে ৪০০ রিয়াল। আসল টাকার পরিমাণ পেমেন্টের সময় Absher/SADAD-এ যা দেখায় সেটাই চূড়ান্ত। নতুন আসা সদস্যদের জন্য শুরুতে ছাড় থাকতে পারে — Absher-এ দেখে নিন।",
+  "df_guide": "ডিপেনডেন্ট ফি কীভাবে দেবেন — গাইড",
+  "lv_title": "বার্ষিক ছুটির বেতন ক্যালকুলেটর", "lv_desc": "সৌদি শ্রম আইন অনুযায়ী ২১ বা ৩০ দিনের ছুটিতে কত বেতন পাবেন হিসাব করুন।",
+  "lv_intro": "সৌদি শ্রম আইনের ১০৯ ধারা: ৫ বছরের কম চাকরিতে বছরে কমপক্ষে ২১ দিন, একই কোম্পানিতে টানা ৫ বছর হলে কমপক্ষে ৩০ দিন ছুটি — পুরো বেতনসহ, আগে দিতে হয়।",
+  "lv_wage": "মাসিক বেতন (বেসিক + ভাতা, SAR)", "lv_years": "এই কোম্পানিতে কত বছর", "lv_days": "ছুটির দিন", "lv_days_help": "খালি রাখলে আইনের ন্যূনতম (২১ বা ৩০) ধরা হবে।",
+  "lv_calc": "হিসাব করুন", "lv_daily": "দৈনিক বেতন", "lv_pay": "ছুটির বেতন", "lv_for": "দিনের জন্য",
+  "lv_note": "হিসাব: মাসিক বেতন ÷ ৩০ × ছুটির দিন। আপনার চুক্তিতে বেশি দিন থাকলে সেটাই প্রযোজ্য। চাকরি শেষে না-নেওয়া ছুটির টাকাও পাওনা হয়।",
+  "lv_guide": "সার্ভিস বেনিফিট হিসাব করুন",
+  "ar_title": "প্রবাসীদের দরকারি আরবি বাক্য", "ar_desc": "কাজ, হাসপাতাল, দোকান আর ট্রাফিক পুলিশের সাথে কথা বলার আরবি — বাংলা অর্থ, উচ্চারণ আর শোনার সুবিধা।",
+  "ar_intro": "প্রতিটা বাক্যের পাশে 🔊 চাপলে আরবি উচ্চারণ শুনবেন (ফোনে আরবি ভয়েস থাকলে)।",
+  "ar_search": "খুঁজুন: বেতন, ডাক্তার, দাম…", "ar_all": "সব", "ar_novoice": "এই ফোনে আরবি ভয়েস নেই — উচ্চারণ দেখে পড়ুন।", "ar_none": "কিছু পাওয়া যায়নি।",
+  "ar_cats": {"basic": "প্রতিদিন", "work": "কাজ ও কফিল", "hosp": "হাসপাতাল", "shop": "দোকান", "traffic": "ট্রাফিক ও পুলিশ"},
+ },
+ "en": {
+  "rate_title": "SAR to BDT rate & remittance calculator", "rate_desc": "Today's riyal-to-taka rate and how much reaches home — with the 2.5% Bangladesh incentive.",
+  "rate_intro": "Enter how many riyals you send. It adds today's market rate and the 2.5% government incentive (for legal channels) and shows the total in taka.",
+  "rate_amount": "Amount to send (SAR)", "rate_rate": "Rate: 1 SAR = how many BDT", "rate_rate_help": "Change it if your app or bank gives a different rate.",
+  "rate_fee": "Transfer fee (SAR, optional)", "rate_inc": "Add the 2.5% government incentive", "rate_calc": "Calculate",
+  "rate_base": "Taka at this rate", "rate_incentive": "2.5% incentive", "rate_total": "Total received (approx.)",
+  "rate_live": "Today's market rate", "rate_updated": "Updated", "rate_offline": "Could not load the live rate — using the last known rate, or enter your own.",
+  "rate_note": "The market rate is a guide only — STC Pay, Urpay, banks and exchange houses give slightly different rates. The incentive is paid only for money sent through legal channels (banks, licensed apps).",
+  "rate_guide": "How to get the incentive — guide",
+  "pr_title": "Prayer times in Saudi cities", "pr_desc": "Today's prayer times and Hijri date for Riyadh, Jeddah, Makkah, Madinah, Dammam and Khamis Mushait.",
+  "pr_intro": "Choose a city to see today's Fajr, Dhuhr, Asr, Maghrib and Isha times (Umm al-Qura method).",
+  "pr_city": "City", "pr_next": "Next prayer", "pr_hijri": "Hijri date", "pr_loading": "Loading times…",
+  "pr_offline": "No internet — showing the last saved times (if any). Try again later.",
+  "pr_note": "Times from Aladhan, Umm al-Qura method. Your local mosque may differ by a minute or two.",
+  "pr_names": ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"],
+  "cities": ["Riyadh", "Jeddah", "Makkah", "Madinah", "Dammam", "Khamis Mushait"],
+  "df_title": "Dependent fee calculator", "df_desc": "The SAR 400 monthly fee for each family member — calculate by people and months.",
+  "df_intro": "Each family member on your iqama costs SAR 400 a month. Enter how many and for how many months.",
+  "df_n": "Number of dependents (wife, children…)", "df_m": "Number of months", "df_calc": "Calculate",
+  "df_total": "Total fee", "df_month": "Per month", "df_year": "Per year (12 months)",
+  "df_note": "Rate: SAR 400 per person per month. The amount shown in Absher/SADAD when you pay is final. Newly arrived dependents may get an initial exemption — check Absher.",
+  "df_guide": "How to pay the dependent fee — guide",
+  "lv_title": "Annual leave salary calculator", "lv_desc": "How much leave pay you get for 21 or 30 days under Saudi Labor Law.",
+  "lv_intro": "Saudi Labor Law, Article 109: at least 21 days of paid leave a year, rising to at least 30 days after 5 consecutive years with the same employer — on full pay, paid in advance.",
+  "lv_wage": "Monthly wage (basic + allowances, SAR)", "lv_years": "Years with this employer", "lv_days": "Leave days", "lv_days_help": "Leave empty to use the legal minimum (21 or 30).",
+  "lv_calc": "Calculate", "lv_daily": "Daily wage", "lv_pay": "Leave pay", "lv_for": "days",
+  "lv_note": "Formula: monthly wage ÷ 30 × leave days. If your contract gives more days, that applies. Unused leave is also paid at the end of service.",
+  "lv_guide": "Calculate your end-of-service benefit",
+  "ar_title": "Everyday Arabic phrases for expats", "ar_desc": "Arabic for work, hospital, shops and traffic police — with Bangla meaning, pronunciation and audio.",
+  "ar_intro": "Tap 🔊 next to a phrase to hear it in Arabic (if your phone has an Arabic voice).",
+  "ar_search": "Search: salary, doctor, price…", "ar_all": "All", "ar_novoice": "No Arabic voice on this phone — read the pronunciation.", "ar_none": "Nothing found.",
+  "ar_cats": {"basic": "Everyday", "work": "Work & kafeel", "hosp": "Hospital", "shop": "Shopping", "traffic": "Traffic & police"},
+ },
+}
+
+# cat, Arabic, Bangla pronunciation, Bangla meaning, English pronunciation, English meaning
+PHRASES = [
+ ("basic", "السلام عليكم", "আসসালামু আলাইকুম", "সালাম", "as-salamu alaykum", "Peace be upon you (hello)"),
+ ("basic", "وعليكم السلام", "ওয়া আলাইকুমুস সালাম", "সালামের উত্তর", "wa alaykum as-salam", "Reply to the greeting"),
+ ("basic", "شكراً", "শুকরান", "ধন্যবাদ", "shukran", "Thank you"),
+ ("basic", "عفواً", "আফওয়ান", "কিছু না / স্বাগতম", "afwan", "You're welcome"),
+ ("basic", "لو سمحت", "লাও সামাহত", "দয়া করে / শুনুন", "law samaht", "Please / excuse me"),
+ ("basic", "نعم", "নাআম", "হ্যাঁ", "na'am", "Yes"),
+ ("basic", "لا", "লা", "না", "la", "No"),
+ ("basic", "ما أفهم عربي", "মা আফহাম আরাবি", "আমি আরবি বুঝি না", "ma afham arabi", "I don't understand Arabic"),
+ ("basic", "تتكلم إنجليزي؟", "তাতাকাল্লাম ইংলিজি?", "আপনি কি ইংরেজি বলেন?", "tatakallam ingleezi?", "Do you speak English?"),
+ ("basic", "شوي شوي", "শুওয়াই শুওয়াই", "আস্তে আস্তে বলুন", "shway shway", "Slowly, please"),
+ ("basic", "كم؟", "কাম?", "কত?", "kam?", "How much / how many?"),
+ ("basic", "وين؟", "ওয়েন?", "কোথায়?", "wein?", "Where?"),
+ ("basic", "متى؟", "মাতা?", "কখন?", "mata?", "When?"),
+ ("basic", "مع السلامة", "মাআস সালামা", "বিদায়", "ma'a as-salama", "Goodbye"),
+ ("work", "متى الراتب؟", "মাতা আর-রাতিব?", "বেতন কবে দেবেন?", "mata ar-ratib?", "When is the salary?"),
+ ("work", "ما استلمت راتبي", "মা ইস্তালামতু রাতিবি", "আমি বেতন পাইনি", "ma istalamtu ratibi", "I have not received my salary"),
+ ("work", "أبغى إجازة", "আবগা ইজাযা", "আমি ছুটি চাই", "abgha ijaza", "I want leave"),
+ ("work", "أبغى خروج وعودة", "আবগা খুরুজ ওয়া আওদা", "আমি এক্সিট-রিএন্ট্রি ভিসা চাই", "abgha khuruj wa awda", "I want an exit/re-entry visa"),
+ ("work", "الإقامة انتهت", "আল-ইকামা ইনতাহাত", "ইকামার মেয়াদ শেষ", "al-iqama intahat", "The iqama has expired"),
+ ("work", "متى تجدد الإقامة؟", "মাতা তুজাদ্দিদ আল-ইকামা?", "ইকামা কবে নবায়ন করবেন?", "mata tujaddid al-iqama?", "When will you renew the iqama?"),
+ ("work", "أبغى عقد مكتوب", "আবগা আকদ মাকতুব", "আমি লিখিত চুক্তি চাই", "abgha aqd maktub", "I want a written contract"),
+ ("work", "الدوام كم ساعة؟", "আদ-দাওয়াম কাম সাআ?", "ডিউটি কত ঘণ্টা?", "ad-dawam kam sa'a?", "How many hours is the shift?"),
+ ("work", "أنا تعبان اليوم", "আনা তাবান আল-ইয়াওম", "আজ আমি অসুস্থ / ক্লান্ত", "ana ta'ban al-yawm", "I am unwell / tired today"),
+ ("work", "وين المدير؟", "ওয়েন আল-মুদির?", "ম্যানেজার কোথায়?", "wein al-mudir?", "Where is the manager?"),
+ ("work", "خلصت الشغل", "খাল্লাসতুশ শুগল", "কাজ শেষ করেছি", "khallast ash-shughl", "I have finished the work"),
+ ("hosp", "أبغى دكتور", "আবগা দুকতুর", "আমি ডাক্তার দেখাতে চাই", "abgha duktur", "I need a doctor"),
+ ("hosp", "عندي ألم هنا", "ইনদি আলাম হুনা", "এখানে ব্যথা", "indi alam huna", "I have pain here"),
+ ("hosp", "عندي حرارة", "ইনদি হারারা", "আমার জ্বর", "indi harara", "I have a fever"),
+ ("hosp", "عندي تأمين", "ইনদি তা'মীন", "আমার ইন্স্যুরেন্স আছে", "indi ta'meen", "I have insurance"),
+ ("hosp", "طوارئ", "তাওয়ারি", "জরুরি বিভাগ (ইমার্জেন্সি)", "tawari'", "Emergency"),
+ ("hosp", "وين الصيدلية؟", "ওয়েন আস-সাইদালিয়্যা?", "ফার্মেসি কোথায়?", "wein as-saydaliyya?", "Where is the pharmacy?"),
+ ("hosp", "عندي حساسية", "ইনদি হাসাসিয়্যা", "আমার এলার্জি আছে", "indi hasasiyya", "I have an allergy"),
+ ("hosp", "كم مرة في اليوم؟", "কাম মাররা ফিল ইয়াওম?", "(ওষুধ) দিনে কতবার?", "kam marra fil-yawm?", "How many times a day?"),
+ ("shop", "بكم هذا؟", "বিকাম হাযা?", "এটার দাম কত?", "bikam hatha?", "How much is this?"),
+ ("shop", "غالي", "গালি", "দাম বেশি", "ghali", "Expensive"),
+ ("shop", "فيه خصم؟", "ফি খাসম?", "ছাড় আছে?", "fih khasm?", "Is there a discount?"),
+ ("shop", "أبغى فاتورة", "আবগা ফাতুরা", "রসিদ / বিল দিন", "abgha fatura", "I want a receipt"),
+ ("shop", "أدفع بالشبكة", "আদফা বিশ-শাবাকা", "কার্ডে (মাদা) দেব", "adfa' bish-shabaka", "I'll pay by card"),
+ ("shop", "كاش", "কাশ", "নগদ", "cash", "Cash"),
+ ("shop", "عندك فكة؟", "ইনদাক ফাক্কা?", "ভাংতি আছে?", "indak fakka?", "Do you have change?"),
+ ("shop", "أبغى أرجع هذا", "আবগা আরাজ্জিআ হাযা", "এটা ফেরত দিতে চাই", "abgha arajji' hatha", "I want to return this"),
+ ("traffic", "رخصة القيادة", "রুখসাত আল-কিয়াদা", "ড্রাইভিং লাইসেন্স", "rukhsat al-qiyada", "Driving licence"),
+ ("traffic", "الاستمارة", "আল-ইস্তিমারা", "গাড়ির রেজিস্ট্রেশন কার্ড", "al-istimara", "Vehicle registration card"),
+ ("traffic", "تفضل الإقامة", "তাফাদ্দাল আল-ইকামা", "এই যে ইকামা, দেখুন", "tafaddal al-iqama", "Here is my iqama"),
+ ("traffic", "صار حادث", "সার হাদিস", "একটা দুর্ঘটনা হয়েছে", "sar hadith", "There has been an accident"),
+ ("traffic", "اتصل بنجم", "ইত্তাসিল বি নাজম", "নাজম (দুর্ঘটনা সেবা)-কে ফোন করুন", "ittasil bi Najm", "Call Najm (accident service)"),
+ ("traffic", "وش المخالفة؟", "ওশ আল-মুখালাফা?", "আমার কী ভুল (আইন ভঙ্গ) হয়েছে?", "wesh al-mukhalafa?", "What is the violation?"),
+ ("traffic", "ما أعرف الطريق", "মা আরিফ আত-তারিক", "আমি রাস্তা চিনি না", "ma a'rif at-tariq", "I don't know the way"),
+ ("traffic", "ممنوع الوقوف", "মামনু আল-উকুফ", "এখানে পার্কিং নিষেধ", "mamnu' al-wuquf", "No parking"),
+]
+
+CITIES = [("Riyadh", "Saudi Arabia"), ("Jeddah", "Saudi Arabia"), ("Makkah", "Saudi Arabia"), ("Madinah", "Saudi Arabia"),
+          ("Dammam", "Saudi Arabia"), ("Khamis Mushait", "Saudi Arabia")]
+
+
+def build_daily_tools(t, lang, base, pages, layout, e, write):
+    X = TX[lang]; J = lambda o: json.dumps(o, ensure_ascii=False)
+
+    def page(slug, icon, title, desc, inner, script):
+        body = f'<div class="wrap"><div class="page"><h1>{icon} {e(title)}</h1>{inner}</div></div><script>(function(){{{script}}})();</script>'
+        write(base / "tools" / slug / "index.html", layout(t, lang, title, body, f"tools/{slug}/", "tools", desc))
+        pages.append(f"tools/{slug}/")
+
+    fmt_js = "var NF=new Intl.NumberFormat('" + ("bn-BD" if lang == "bn" else "en-US") + "',{maximumFractionDigits:2});"
+
+    # 1) SAR → BDT
+    page("riyal-rate", "💱", X["rate_title"], X["rate_desc"], f"""<p class="lead">{e(X['rate_intro'])}</p>
+<p class="rlive" id="rlive">…</p>
+<form class="form" id="rf">
+<label>{e(X['rate_amount'])}<input id="amt" type="number" min="1" step="any" inputmode="decimal" value="1000" required></label>
+<label>{e(X['rate_rate'])}<input id="rate" type="number" min="1" step="any" inputmode="decimal" required><small>{e(X['rate_rate_help'])}</small></label>
+<label>{e(X['rate_fee'])}<input id="fee" type="number" min="0" step="any" inputmode="decimal" value="0"></label>
+<label class="chk"><input id="inc" type="checkbox" checked> {e(X['rate_inc'])}</label>
+<button class="btn btn-main" type="submit">{e(X['rate_calc'])}</button></form>
+<div class="result" id="out"></div>
+<p class="meta">{e(X['rate_note'])}</p><p><a href="/{lang}/guides/remittance-incentive/">🎁 {e(X['rate_guide'])} →</a></p>""",
+         fmt_js + f"""var T={J({k: X[k] for k in X if k.startswith('rate_')})};
+var $=function(i){{return document.getElementById(i)}},K='iq-sarbdt';
+function show(r,when,stale){{$('rate').value=(+r).toFixed(2);$('rlive').innerHTML=(stale?'⚠️ '+T.rate_offline+'<br>':'')+'💱 '+T.rate_live+': <b>1 SAR = '+NF.format(r)+' BDT</b>'+(when?' · '+T.rate_updated+': '+when:'');calc();}}
+function calc(){{var a=+$('amt').value,r=+$('rate').value,f=+$('fee').value||0,o=$('out');if(!(a>0)||!(r>0))return;
+ var bdt=a*r,inc=$('inc').checked?bdt*0.025:0;o.style.display='block';
+ o.innerHTML='<div>'+T.rate_base+': <b>'+NF.format(bdt)+' ৳</b></div>'+(inc?'<div>'+T.rate_incentive+': <b>+'+NF.format(inc)+' ৳</b></div>':'')+
+ '<div>'+T.rate_total+'</div><div class="big">'+NF.format(bdt+inc)+' ৳</div>'+(f?'<div class="meta">+ fee '+NF.format(f)+' SAR → '+NF.format(a+f)+' SAR</div>':'');}}
+var c=null;try{{c=JSON.parse(localStorage.getItem(K)||'null')}}catch(_){{}}
+if(c)show(c.r,c.w,false);
+function save(r,w){{try{{localStorage.setItem(K,JSON.stringify({{r:r,w:w,t:Date.now()}}))}}catch(_){{}}show(r,w,false);}}
+fetch('https://open.er-api.com/v6/latest/SAR').then(function(x){{return x.json()}}).then(function(d){{
+ if(d&&d.rates&&d.rates.BDT)save(d.rates.BDT,(d.time_last_update_utc||'').slice(5,16));else throw 0;}}).catch(function(){{
+ return fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json').then(function(x){{return x.json()}}).then(function(d){{
+  if(d&&d.sar&&d.sar.bdt)save(d.sar.bdt,d.date||'');else throw 0;}});}}).catch(function(){{if(c)show(c.r,c.w,true);else $('rlive').textContent='⚠️ '+T.rate_offline;}});
+$('rf').addEventListener('submit',function(ev){{ev.preventDefault();calc();}});['amt','rate','fee','inc'].forEach(function(i){{$(i).addEventListener('input',calc)}});""")
+
+    # 2) prayer times
+    opts = "".join(f'<option value="{i}">{e(n)}</option>' for i, n in enumerate(X["cities"]))
+    page("prayer-times", "🕌", X["pr_title"], X["pr_desc"], f"""<p class="lead">{e(X['pr_intro'])}</p>
+<form class="form" onsubmit="return false"><label>{e(X['pr_city'])}<select id="city">{opts}</select></label></form>
+<p class="meta" id="hij"></p><div id="pt" class="ptable">{e(X['pr_loading'])}</div><p class="meta" id="pmsg"></p>
+<p class="meta">{e(X['pr_note'])}</p>""",
+         f"""var C={J(CITIES)},N={J(X['pr_names'])},T={J({k: X[k] for k in X if k.startswith('pr_')})},KEYS=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+var $=function(i){{return document.getElementById(i)}},bn={J(lang == 'bn')};
+function dig(s){{return bn?String(s).replace(/[0-9]/g,function(d){{return '০১২৩৪৫৬৭৮৯'[d]}}):s}}
+function today(){{var p=new Intl.DateTimeFormat('en-GB',{{timeZone:'Asia/Riyadh',day:'2-digit',month:'2-digit',year:'numeric'}}).formatToParts(new Date()),o={{}};p.forEach(function(x){{o[x.type]=x.value}});return o.day+'-'+o.month+'-'+o.year;}}
+function nowMin(){{var p=new Intl.DateTimeFormat('en-GB',{{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit',hour12:false}}).format(new Date()).split(':');return +p[0]*60+ +p[1];}}
+function h12(s){{var a=s.slice(0,5).split(':'),h=+a[0],m=a[1];return dig(((h+11)%12+1)+':'+m)+(h<12?' AM':' PM');}}
+function draw(d){{var t=d.timings,now=nowMin(),nx=-1;
+ KEYS.forEach(function(k,i){{if(nx<0&&k!=='Sunrise'){{var a=t[k].slice(0,5).split(':');if(+a[0]*60+ +a[1]>now)nx=i;}}}});if(nx<0)nx=0;
+ $('pt').innerHTML=KEYS.map(function(k,i){{return '<div class="prow'+(i===nx?' pnext':'')+'"><span>'+N[i]+(i===nx?' <small>('+T.pr_next+')</small>':'')+'</span><b>'+h12(t[k])+'</b></div>'}}).join('');
+ var h=d.date&&d.date.hijri;if(h)$('hij').innerHTML='📅 '+T.pr_hijri+': <b>'+dig(h.day)+' '+(bn?h.month.en:h.month.en)+' '+dig(h.year)+'</b> · <span lang="ar">'+h.month.ar+'</span>';}}
+function load(){{var i=+$('city').value,day=today(),K='iq-pt-'+i+'-'+day,c=null;try{{localStorage.setItem('iq-pt-city',i);c=JSON.parse(localStorage.getItem(K)||'null')}}catch(_){{}}
+ $('pmsg').textContent='';if(c){{draw(c);return;}}$('pt').textContent=T.pr_loading;
+ fetch('https://api.aladhan.com/v1/timingsByCity/'+day+'?city='+encodeURIComponent(C[i][0])+'&country='+encodeURIComponent(C[i][1])+'&method=4')
+ .then(function(x){{return x.json()}}).then(function(j){{if(!j||!j.data)throw 0;try{{localStorage.setItem(K,JSON.stringify(j.data))}}catch(_){{}}draw(j.data);}})
+ .catch(function(){{var last=null;try{{for(var k in localStorage)if(k.indexOf('iq-pt-'+i+'-')===0)last=JSON.parse(localStorage.getItem(k))}}catch(_){{}}
+   $('pmsg').textContent='⚠️ '+T.pr_offline;if(last)draw(last);else $('pt').textContent='';}});}}
+try{{var sc=localStorage.getItem('iq-pt-city');if(sc!==null)$('city').value=sc}}catch(_){{}}
+$('city').addEventListener('change',load);load();""")
+
+    # 3) dependent fee
+    page("dependent-fee", "👨‍👩‍👧", X["df_title"], X["df_desc"], f"""<p class="lead">{e(X['df_intro'])}</p>
+<form class="form" id="df"><label>{e(X['df_n'])}<input id="n" type="number" min="1" max="20" value="1" inputmode="numeric" required></label>
+<label>{e(X['df_m'])}<input id="m" type="number" min="1" max="120" value="12" inputmode="numeric" required></label>
+<button class="btn btn-main" type="submit">{e(X['df_calc'])}</button></form><div class="result" id="out"></div>
+<p class="meta">{e(X['df_note'])}</p><p><a href="/{lang}/guides/pay-dependent-fee/">👨‍👩‍👧 {e(X['df_guide'])} →</a></p>""",
+         fmt_js + f"""var T={J({k: X[k] for k in X if k.startswith('df_')})},$=function(i){{return document.getElementById(i)}};
+function calc(){{var n=Math.floor(+$('n').value),m=Math.floor(+$('m').value),o=$('out');if(!(n>0)||!(m>0))return;o.style.display='block';
+ o.innerHTML='<div>'+T.df_total+'</div><div class="big">'+NF.format(400*n*m)+' SAR</div><div>'+T.df_month+': '+NF.format(400*n)+' SAR · '+T.df_year+': '+NF.format(4800*n)+' SAR</div>';}}
+$('df').addEventListener('submit',function(ev){{ev.preventDefault();calc();}});['n','m'].forEach(function(i){{$(i).addEventListener('input',calc)}});calc();""")
+
+    # 4) annual leave salary
+    page("leave-salary", "🏖️", X["lv_title"], X["lv_desc"], f"""<p class="lead">{e(X['lv_intro'])}</p>
+<form class="form" id="lv"><label>{e(X['lv_wage'])}<input id="w" type="number" min="1" step="any" inputmode="decimal" required></label>
+<label>{e(X['lv_years'])}<input id="y" type="number" min="0" max="50" step="any" value="1" inputmode="decimal" required></label>
+<label>{e(X['lv_days'])}<input id="d" type="number" min="1" max="60" inputmode="numeric"><small>{e(X['lv_days_help'])}</small></label>
+<button class="btn btn-main" type="submit">{e(X['lv_calc'])}</button></form><div class="result" id="out"></div>
+<p class="meta">{e(X['lv_note'])}</p><p><a href="/{lang}/tools/end-of-service/">🧮 {e(X['lv_guide'])} →</a></p>""",
+         fmt_js + f"""var T={J({k: X[k] for k in X if k.startswith('lv_')})},$=function(i){{return document.getElementById(i)}};
+$('lv').addEventListener('submit',function(ev){{ev.preventDefault();var w=+$('w').value,y=+$('y').value,d=Math.floor(+$('d').value)||(y>=5?30:21),o=$('out');
+ if(!(w>0))return;var day=w/30;o.style.display='block';
+ o.innerHTML='<div>'+T.lv_pay+' ('+NF.format(d)+' '+T.lv_for+')</div><div class="big">'+NF.format(day*d)+' SAR</div><div>'+T.lv_daily+': '+NF.format(day)+' SAR</div>';}});""")
+
+    # 5) Arabic phrases
+    cats = X["ar_cats"]
+    chips = f'<button type="button" class="on" data-c="">{e(X["ar_all"])}</button>' + "".join(f'<button type="button" data-c="{k}">{e(v)}</button>' for k, v in cats.items())
+    rows = []
+    for c, ar, pbn, mbn, pen, men in PHRASES:
+        pr, mean = (pbn, mbn) if lang == "bn" else (pen, men)
+        sub = f'<small>{e(men)}</small>' if lang == "bn" else f'<small lang="bn">{e(mbn)} · {e(pbn)}</small>'
+        rows.append(f'<div class="phr" data-c="{c}" data-s="{e((ar + " " + pbn + " " + mbn + " " + pen + " " + men).lower())}">'
+                    f'<button type="button" class="say" data-ar="{e(ar)}" aria-label="🔊">🔊</button>'
+                    f'<div><p class="ar" lang="ar" dir="rtl">{e(ar)}</p><p class="pr">🗣️ {e(pr)}</p><p class="mn">{e(mean)} {sub}</p></div></div>')
+    page("arabic-phrases", "🗣️", X["ar_title"], X["ar_desc"], f"""<p class="lead">{e(X['ar_intro'])}</p>
+<input id="q" class="phq" type="search" placeholder="{e(X['ar_search'])}" aria-label="{e(X['ar_search'])}">
+<div class="phchips" id="chips">{chips}</div><div id="list">{''.join(rows)}</div><p class="meta" id="none" hidden>{e(X['ar_none'])}</p><p class="meta" id="nov" hidden>{e(X['ar_novoice'])}</p>""",
+         f"""var $=function(i){{return document.getElementById(i)}},cat='',L=[].slice.call(document.querySelectorAll('.phr'));
+function f(){{var q=$('q').value.trim().toLowerCase(),n=0;L.forEach(function(r){{var ok=(!cat||r.dataset.c===cat)&&(!q||r.dataset.s.indexOf(q)>-1);r.hidden=!ok;if(ok)n++}});$('none').hidden=n>0;}}
+$('q').addEventListener('input',f);
+[].forEach.call(document.querySelectorAll('#chips button'),function(b){{b.onclick=function(){{cat=b.dataset.c;[].forEach.call(document.querySelectorAll('#chips button'),function(x){{x.classList.toggle('on',x===b)}});f();}}}});
+function voice(){{var v=(window.speechSynthesis&&speechSynthesis.getVoices())||[];return v.filter(function(x){{return /^ar/i.test(x.lang)}})[0];}}
+[].forEach.call(document.querySelectorAll('.say'),function(b){{b.onclick=function(){{if(!window.speechSynthesis){{$('nov').hidden=false;return;}}
+ var u=new SpeechSynthesisUtterance(b.dataset.ar),v=voice();u.lang='ar-SA';u.rate=0.85;if(v)u.voice=v;else $('nov').hidden=false;speechSynthesis.cancel();speechSynthesis.speak(u);}}}});""")
+
+
+DAILY_TOOLS = [("riyal-rate", "💱", "rate_title", "rate_desc"), ("prayer-times", "🕌", "pr_title", "pr_desc"),
+               ("dependent-fee", "👨‍👩‍👧", "df_title", "df_desc"), ("leave-salary", "🏖️", "lv_title", "lv_desc"),
+               ("arabic-phrases", "🗣️", "ar_title", "ar_desc")]

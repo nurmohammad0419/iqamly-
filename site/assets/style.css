@@ -392,3 +392,20 @@ html:not([data-theme=light]) .dt-timer.low{background:#3a1515;color:#f87171}
 .ytsub b{display:block;font-size:15px;line-height:1.4}
 .ytsub small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .ytsub-btn{flex:none;margin-inline-start:auto;background:#e62117;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+
+/* daily tools */
+.rlive{background:var(--brand-soft);border-radius:12px;padding:12px 14px;font-size:16px}
+.form .chk{display:flex;align-items:center;gap:10px;font-weight:600}.form .chk input{width:22px;height:22px}
+.ptable{display:grid;gap:8px;max-width:520px;margin:14px 0}
+.prow{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:18px}
+.prow b{font-size:20px}.prow small{color:var(--muted);font-weight:600}
+.prow.pnext{background:var(--brand-soft);border-color:var(--brand)}
+.phq{width:100%;max-width:520px;font-size:17px;padding:13px;border:1px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink)}
+.phchips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.phchips button{border:1px solid var(--line2);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.phchips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.phr{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
+.phr .say{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--brand-soft);font-size:20px;cursor:pointer}
+.phr p{margin:0}.phr .ar{font-size:24px;font-weight:700;font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",serif;text-align:start}
+.phr .pr{color:var(--brand-dark);font-weight:700;margin-top:4px}.phr .mn{margin-top:2px}.phr .mn small{display:block;color:var(--muted)}
+.phr[hidden]{display:none}

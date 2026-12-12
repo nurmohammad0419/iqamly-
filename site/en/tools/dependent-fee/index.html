@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dependent fee calculator - Iqamly</title>
+<meta name="description" content="The SAR 400 monthly fee for each family member — calculate by people and months.">
+<link rel="canonical" href="https://iqamly.com/en/tools/dependent-fee/">
+<link rel="alternate" hreflang="en" href="https://iqamly.com/en/tools/dependent-fee/"><link rel="alternate" hreflang="bn" href="https://iqamly.com/bn/tools/dependent-fee/"><link rel="alternate" hreflang="x-default" href="https://iqamly.com/en/tools/dependent-fee/">
+<meta property="og:title" content="Dependent fee calculator - Iqamly">
+<meta property="og:description" content="The SAR 400 monthly fee for each family member — calculate by people and months.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://iqamly.com/en/tools/dependent-fee/">
+<meta property="og:site_name" content="Iqamly">
+<meta property="og:image" content="https://iqamly.com/assets/og-default.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dependent fee calculator - Iqamly">
+<meta name="twitter:description" content="The SAR 400 monthly fee for each family member — calculate by people and months.">
+<meta name="twitter:image" content="https://iqamly.com/assets/og-default.png">
+<meta name="theme-color" content="#0f766e"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Dependent fee calculator", "description": "The SAR 400 monthly fee for each family member — calculate by people and months.", "url": "https://iqamly.com/en/tools/dependent-fee/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR"}, "publisher": {"@type": "Organization", "name": "Iqamly", "url": "https://iqamly.com"}}</script>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Iqamly">
+<link rel="stylesheet" href="/assets/style.css?v=6c66be9a">
+<meta name="color-scheme" content="light dark">
+<script>try{var th=localStorage.getItem("iq-theme");if(th)document.documentElement.dataset.theme=th;}catch(_){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/en/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<nav class="nav"><a class="navhisab" href="/hisab/#en">💰 <span class="hl">Money Book</span><span class="hs">Money</span></a><a href="/en/guides/" class="">Guides</a><a href="/en/tools/" class="on">Tools</a><a href="/en/news/" class="">News</a><a href="/en/about/" class="">About</a><a class="langsw" href="/bn/tools/dependent-fee/" hreflang="bn" lang="bn">বাংলা</a><button class="themebtn" type="button" aria-label="Night / day mode" title="Night / day mode"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
+</div></header>
+<main>
+<div class="wrap"><div class="page"><h1>👨‍👩‍👧 Dependent fee calculator</h1><p class="lead">Each family member on your iqama costs SAR 400 a month. Enter how many and for how many months.</p>
+<form class="form" id="df"><label>Number of dependents (wife, children…)<input id="n" type="number" min="1" max="20" value="1" inputmode="numeric" required></label>
+<label>Number of months<input id="m" type="number" min="1" max="120" value="12" inputmode="numeric" required></label>
+<button class="btn btn-main" type="submit">Calculate</button></form><div class="result" id="out"></div>
+<p class="meta">Rate: SAR 400 per person per month. The amount shown in Absher/SADAD when you pay is final. Newly arrived dependents may get an initial exemption — check Absher.</p><p><a href="/en/guides/pay-dependent-fee/">👨‍👩‍👧 How to pay the dependent fee — guide →</a></p></div></div><script>(function(){var NF=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});var T={"df_title": "Dependent fee calculator", "df_desc": "The SAR 400 monthly fee for each family member — calculate by people and months.", "df_intro": "Each family member on your iqama costs SAR 400 a month. Enter how many and for how many months.", "df_n": "Number of dependents (wife, children…)", "df_m": "Number of months", "df_calc": "Calculate", "df_total": "Total fee", "df_month": "Per month", "df_year": "Per year (12 months)", "df_note": "Rate: SAR 400 per person per month. The amount shown in Absher/SADAD when you pay is final. Newly arrived dependents may get an initial exemption — check Absher.", "df_guide": "How to pay the dependent fee — guide"},$=function(i){return document.getElementById(i)};
+function calc(){var n=Math.floor(+$('n').value),m=Math.floor(+$('m').value),o=$('out');if(!(n>0)||!(m>0))return;o.style.display='block';
+ o.innerHTML='<div>'+T.df_total+'</div><div class="big">'+NF.format(400*n*m)+' SAR</div><div>'+T.df_month+': '+NF.format(400*n)+' SAR · '+T.df_year+': '+NF.format(4800*n)+' SAR</div>';}
+$('df').addEventListener('submit',function(ev){ev.preventDefault();calc();});['n','m'].forEach(function(i){$(i).addEventListener('input',calc)});calc();})();</script>
+</main>
+<nav class="tabbar" aria-label="menu">
+<a href="/en/" class=""><span>🏠</span>Home</a>
+<a href="/en/guides/" class=""><span>📘</span>Guides</a>
+<a href="/hisab/#en"><span>💰</span>Money</a>
+<a href="/en/tools/" class="on"><span>🧮</span>Tools</a>
+<a href="/en/news/" class=""><span>📰</span>News</a>
+</nav>
+<button class="totop" type="button" aria-label="top">↑</button>
+<footer><div class="fcrenel"></div><div class="wrap fgrid">
+<div><a class="logo flogo" href="/en/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<p class="ftag">Iqama help &amp; Saudi guides in your language</p><p class="fdis">Iqamly is an independent guide. It is not part of any government agency. Information is for help only — the official website or app is always the final word.</p></div>
+<div><b>Guides</b><a href="/en/guides/">See all guides</a><a href="/en/tools/">Tools</a><a href="/en/news/">News</a><a href="https://www.youtube.com/@iqamly?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a></div>
+<div><b>Iqamly</b><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><a class="langsw" href="/bn/tools/dependent-fee/" hreflang="bn" lang="bn">বাংলা</a></div>
+</div><div class="wrap fbottom">© 2026 Iqamly · 🔒 We never ask for your password or OTP</div></footer>
+<script src="/assets/app.js?v=6c66be9a" defer></script>
+
+</body>
+</html>

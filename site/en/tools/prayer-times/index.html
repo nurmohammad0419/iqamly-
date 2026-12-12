@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prayer times in Saudi cities - Iqamly</title>
+<meta name="description" content="Today&#x27;s prayer times and Hijri date for Riyadh, Jeddah, Makkah, Madinah, Dammam and Khamis Mushait.">
+<link rel="canonical" href="https://iqamly.com/en/tools/prayer-times/">
+<link rel="alternate" hreflang="en" href="https://iqamly.com/en/tools/prayer-times/"><link rel="alternate" hreflang="bn" href="https://iqamly.com/bn/tools/prayer-times/"><link rel="alternate" hreflang="x-default" href="https://iqamly.com/en/tools/prayer-times/">
+<meta property="og:title" content="Prayer times in Saudi cities - Iqamly">
+<meta property="og:description" content="Today&#x27;s prayer times and Hijri date for Riyadh, Jeddah, Makkah, Madinah, Dammam and Khamis Mushait.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://iqamly.com/en/tools/prayer-times/">
+<meta property="og:site_name" content="Iqamly">
+<meta property="og:image" content="https://iqamly.com/assets/og-default.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prayer times in Saudi cities - Iqamly">
+<meta name="twitter:description" content="Today&#x27;s prayer times and Hijri date for Riyadh, Jeddah, Makkah, Madinah, Dammam and Khamis Mushait.">
+<meta name="twitter:image" content="https://iqamly.com/assets/og-default.png">
+<meta name="theme-color" content="#0f766e"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Prayer times in Saudi cities", "description": "Today's prayer times and Hijri date for Riyadh, Jeddah, Makkah, Madinah, Dammam and Khamis Mushait.", "url": "https://iqamly.com/en/tools/prayer-times/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR"}, "publisher": {"@type": "Organization", "name": "Iqamly", "url": "https://iqamly.com"}}</script>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Iqamly">
+<link rel="stylesheet" href="/assets/style.css?v=6c66be9a">
+<meta name="color-scheme" content="light dark">
+<script>try{var th=localStorage.getItem("iq-theme");if(th)document.documentElement.dataset.theme=th;}catch(_){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/en/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<nav class="nav"><a class="navhisab" href="/hisab/#en">💰 <span class="hl">Money Book</span><span class="hs">Money</span></a><a href="/en/guides/" class="">Guides</a><a href="/en/tools/" class="on">Tools</a><a href="/en/news/" class="">News</a><a href="/en/about/" class="">About</a><a class="langsw" href="/bn/tools/prayer-times/" hreflang="bn" lang="bn">বাংলা</a><button class="themebtn" type="button" aria-label="Night / day mode" title="Night / day mode"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
+</div></header>
+<main>
+<div class="wrap"><div class="page"><h1>🕌 Prayer times in Saudi cities</h1><p class="lead">Choose a city to see today&#x27;s Fajr, Dhuhr, Asr, Maghrib and Isha times (Umm al-Qura method).</p>
+<form class="form" onsubmit="return false"><label>City<select id="city"><option value="0">Riyadh</option><option value="1">Jeddah</option><option value="2">Makkah</option><option value="3">Madinah</option><option value="4">Dammam</option><option value="5">Khamis Mushait</option></select></label></form>
+<p class="meta" id="hij"></p><div id="pt" class="ptable">Loading times…</div><p class="meta" id="pmsg"></p>
+<p class="meta">Times from Aladhan, Umm al-Qura method. Your local mosque may differ by a minute or two.</p></div></div><script>(function(){var C=[["Riyadh", "Saudi Arabia"], ["Jeddah", "Saudi Arabia"], ["Makkah", "Saudi Arabia"], ["Madinah", "Saudi Arabia"], ["Dammam", "Saudi Arabia"], ["Khamis Mushait", "Saudi Arabia"]],N=["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"],T={"pr_title": "Prayer times in Saudi cities", "pr_desc": "Today's prayer times and Hijri date for Riyadh, Jeddah, Makkah, Madinah, Dammam and Khamis Mushait.", "pr_intro": "Choose a city to see today's Fajr, Dhuhr, Asr, Maghrib and Isha times (Umm al-Qura method).", "pr_city": "City", "pr_next": "Next prayer", "pr_hijri": "Hijri date", "pr_loading": "Loading times…", "pr_offline": "No internet — showing the last saved times (if any). Try again later.", "pr_note": "Times from Aladhan, Umm al-Qura method. Your local mosque may differ by a minute or two.", "pr_names": ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"]},KEYS=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+var $=function(i){return document.getElementById(i)},bn=false;
+function dig(s){return bn?String(s).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]}):s}
+function today(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return o.day+'-'+o.month+'-'+o.year;}
+function nowMin(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date()).split(':');return +p[0]*60+ +p[1];}
+function h12(s){var a=s.slice(0,5).split(':'),h=+a[0],m=a[1];return dig(((h+11)%12+1)+':'+m)+(h<12?' AM':' PM');}
+function draw(d){var t=d.timings,now=nowMin(),nx=-1;
+ KEYS.forEach(function(k,i){if(nx<0&&k!=='Sunrise'){var a=t[k].slice(0,5).split(':');if(+a[0]*60+ +a[1]>now)nx=i;}});if(nx<0)nx=0;
+ $('pt').innerHTML=KEYS.map(function(k,i){return '<div class="prow'+(i===nx?' pnext':'')+'"><span>'+N[i]+(i===nx?' <small>('+T.pr_next+')</small>':'')+'</span><b>'+h12(t[k])+'</b></div>'}).join('');
+ var h=d.date&&d.date.hijri;if(h)$('hij').innerHTML='📅 '+T.pr_hijri+': <b>'+dig(h.day)+' '+(bn?h.month.en:h.month.en)+' '+dig(h.year)+'</b> · <span lang="ar">'+h.month.ar+'</span>';}
+function load(){var i=+$('city').value,day=today(),K='iq-pt-'+i+'-'+day,c=null;try{localStorage.setItem('iq-pt-city',i);c=JSON.parse(localStorage.getItem(K)||'null')}catch(_){}
+ $('pmsg').textContent='';if(c){draw(c);return;}$('pt').textContent=T.pr_loading;
+ fetch('https://api.aladhan.com/v1/timingsByCity/'+day+'?city='+encodeURIComponent(C[i][0])+'&country='+encodeURIComponent(C[i][1])+'&method=4')
+ .then(function(x){return x.json()}).then(function(j){if(!j||!j.data)throw 0;try{localStorage.setItem(K,JSON.stringify(j.data))}catch(_){}draw(j.data);})
+ .catch(function(){var last=null;try{for(var k in localStorage)if(k.indexOf('iq-pt-'+i+'-')===0)last=JSON.parse(localStorage.getItem(k))}catch(_){}
+   $('pmsg').textContent='⚠️ '+T.pr_offline;if(last)draw(last);else $('pt').textContent='';});}
+try{var sc=localStorage.getItem('iq-pt-city');if(sc!==null)$('city').value=sc}catch(_){}
+$('city').addEventListener('change',load);load();})();</script>
+</main>
+<nav class="tabbar" aria-label="menu">
+<a href="/en/" class=""><span>🏠</span>Home</a>
+<a href="/en/guides/" class=""><span>📘</span>Guides</a>
+<a href="/hisab/#en"><span>💰</span>Money</a>
+<a href="/en/tools/" class="on"><span>🧮</span>Tools</a>
+<a href="/en/news/" class=""><span>📰</span>News</a>
+</nav>
+<button class="totop" type="button" aria-label="top">↑</button>
+<footer><div class="fcrenel"></div><div class="wrap fgrid">
+<div><a class="logo flogo" href="/en/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<p class="ftag">Iqama help &amp; Saudi guides in your language</p><p class="fdis">Iqamly is an independent guide. It is not part of any government agency. Information is for help only — the official website or app is always the final word.</p></div>
+<div><b>Guides</b><a href="/en/guides/">See all guides</a><a href="/en/tools/">Tools</a><a href="/en/news/">News</a><a href="https://www.youtube.com/@iqamly?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a></div>
+<div><b>Iqamly</b><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><a class="langsw" href="/bn/tools/prayer-times/" hreflang="bn" lang="bn">বাংলা</a></div>
+</div><div class="wrap fbottom">© 2026 Iqamly · 🔒 We never ask for your password or OTP</div></footer>
+<script src="/assets/app.js?v=6c66be9a" defer></script>
+
+</body>
+</html>

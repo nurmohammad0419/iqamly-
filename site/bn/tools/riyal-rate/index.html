@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="bn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>রিয়াল থেকে টাকা রেট ও রেমিট্যান্স হিসাব - Iqamly</title>
+<meta name="description" content="আজকের SAR→BDT রেট দেখে দেশে কত টাকা পৌঁছাবে হিসাব করুন — ২.৫% সরকারি প্রণোদনাসহ।">
+<link rel="canonical" href="https://iqamly.com/bn/tools/riyal-rate/">
+<link rel="alternate" hreflang="en" href="https://iqamly.com/en/tools/riyal-rate/"><link rel="alternate" hreflang="bn" href="https://iqamly.com/bn/tools/riyal-rate/"><link rel="alternate" hreflang="x-default" href="https://iqamly.com/en/tools/riyal-rate/">
+<meta property="og:title" content="রিয়াল থেকে টাকা রেট ও রেমিট্যান্স হিসাব - Iqamly">
+<meta property="og:description" content="আজকের SAR→BDT রেট দেখে দেশে কত টাকা পৌঁছাবে হিসাব করুন — ২.৫% সরকারি প্রণোদনাসহ।">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:url" content="https://iqamly.com/bn/tools/riyal-rate/">
+<meta property="og:site_name" content="Iqamly">
+<meta property="og:image" content="https://iqamly.com/assets/og-default.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="রিয়াল থেকে টাকা রেট ও রেমিট্যান্স হিসাব - Iqamly">
+<meta name="twitter:description" content="আজকের SAR→BDT রেট দেখে দেশে কত টাকা পৌঁছাবে হিসাব করুন — ২.৫% সরকারি প্রণোদনাসহ।">
+<meta name="twitter:image" content="https://iqamly.com/assets/og-default.png">
+<meta name="theme-color" content="#0f766e"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "রিয়াল থেকে টাকা রেট ও রেমিট্যান্স হিসাব", "description": "আজকের SAR→BDT রেট দেখে দেশে কত টাকা পৌঁছাবে হিসাব করুন — ২.৫% সরকারি প্রণোদনাসহ।", "url": "https://iqamly.com/bn/tools/riyal-rate/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "bn", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR"}, "publisher": {"@type": "Organization", "name": "Iqamly", "url": "https://iqamly.com"}}</script>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Iqamly">
+<link rel="stylesheet" href="/assets/style.css?v=6c66be9a">
+<meta name="color-scheme" content="light dark">
+<script>try{var th=localStorage.getItem("iq-theme");if(th)document.documentElement.dataset.theme=th;}catch(_){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/bn/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<nav class="nav"><a class="navhisab" href="/hisab/#bn">💰 <span class="hl">হিসাব খাতা</span><span class="hs">হিসাব</span></a><a href="/bn/guides/" class="">গাইড</a><a href="/bn/tools/" class="on">টুল</a><a href="/bn/news/" class="">খবর</a><a href="/bn/about/" class="">আমাদের কথা</a><a class="langsw" href="/en/tools/riyal-rate/" hreflang="en" lang="en">English</a><button class="themebtn" type="button" aria-label="রাত / দিন মোড" title="রাত / দিন মোড"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
+</div></header>
+<main>
+<div class="wrap"><div class="page"><h1>💱 রিয়াল থেকে টাকা রেট ও রেমিট্যান্স হিসাব</h1><p class="lead">কত রিয়াল পাঠাবেন লিখুন। আজকের বাজার রেট আর ২.৫% সরকারি প্রণোদনা (বৈধ পথে পাঠালে) যোগ করে মোট টাকা দেখাবে।</p>
+<p class="rlive" id="rlive">…</p>
+<form class="form" id="rf">
+<label>কত রিয়াল পাঠাবেন (SAR)<input id="amt" type="number" min="1" step="any" inputmode="decimal" value="1000" required></label>
+<label>রেট: ১ রিয়াল = কত টাকা<input id="rate" type="number" min="1" step="any" inputmode="decimal" required><small>আপনার অ্যাপ/ব্যাংকের রেট আলাদা হলে এখানে বদলে দিন।</small></label>
+<label>পাঠানোর ফি (SAR, ঐচ্ছিক)<input id="fee" type="number" min="0" step="any" inputmode="decimal" value="0"></label>
+<label class="chk"><input id="inc" type="checkbox" checked> ২.৫% সরকারি প্রণোদনা যোগ করুন</label>
+<button class="btn btn-main" type="submit">হিসাব করুন</button></form>
+<div class="result" id="out"></div>
+<p class="meta">বাজার রেট শুধু ধারণার জন্য — STC Pay, Urpay, ব্যাংক বা এক্সচেঞ্জের রেট একটু আলাদা হয়। প্রণোদনা শুধু বৈধ পথে (ব্যাংক/লাইসেন্সধারী অ্যাপ) পাঠালে পাওয়া যায়।</p><p><a href="/bn/guides/remittance-incentive/">🎁 প্রণোদনা কীভাবে পাবেন — গাইড দেখুন →</a></p></div></div><script>(function(){var NF=new Intl.NumberFormat('bn-BD',{maximumFractionDigits:2});var T={"rate_title": "রিয়াল থেকে টাকা রেট ও রেমিট্যান্স হিসাব", "rate_desc": "আজকের SAR→BDT রেট দেখে দেশে কত টাকা পৌঁছাবে হিসাব করুন — ২.৫% সরকারি প্রণোদনাসহ।", "rate_intro": "কত রিয়াল পাঠাবেন লিখুন। আজকের বাজার রেট আর ২.৫% সরকারি প্রণোদনা (বৈধ পথে পাঠালে) যোগ করে মোট টাকা দেখাবে।", "rate_amount": "কত রিয়াল পাঠাবেন (SAR)", "rate_rate": "রেট: ১ রিয়াল = কত টাকা", "rate_rate_help": "আপনার অ্যাপ/ব্যাংকের রেট আলাদা হলে এখানে বদলে দিন।", "rate_fee": "পাঠানোর ফি (SAR, ঐচ্ছিক)", "rate_inc": "২.৫% সরকারি প্রণোদনা যোগ করুন", "rate_calc": "হিসাব করুন", "rate_base": "রেট অনুযায়ী টাকা", "rate_incentive": "২.৫% প্রণোদনা", "rate_total": "মোট পৌঁছাবে (প্রায়)", "rate_live": "আজকের বাজার রেট", "rate_updated": "আপডেট", "rate_offline": "লাইভ রেট আনা যায়নি — শেষ জানা রেট বা নিজের রেট দিন।", "rate_note": "বাজার রেট শুধু ধারণার জন্য — STC Pay, Urpay, ব্যাংক বা এক্সচেঞ্জের রেট একটু আলাদা হয়। প্রণোদনা শুধু বৈধ পথে (ব্যাংক/লাইসেন্সধারী অ্যাপ) পাঠালে পাওয়া যায়।", "rate_guide": "প্রণোদনা কীভাবে পাবেন — গাইড দেখুন"};
+var $=function(i){return document.getElementById(i)},K='iq-sarbdt';
+function show(r,when,stale){$('rate').value=(+r).toFixed(2);$('rlive').innerHTML=(stale?'⚠️ '+T.rate_offline+'<br>':'')+'💱 '+T.rate_live+': <b>1 SAR = '+NF.format(r)+' BDT</b>'+(when?' · '+T.rate_updated+': '+when:'');calc();}
+function calc(){var a=+$('amt').value,r=+$('rate').value,f=+$('fee').value||0,o=$('out');if(!(a>0)||!(r>0))return;
+ var bdt=a*r,inc=$('inc').checked?bdt*0.025:0;o.style.display='block';
+ o.innerHTML='<div>'+T.rate_base+': <b>'+NF.format(bdt)+' ৳</b></div>'+(inc?'<div>'+T.rate_incentive+': <b>+'+NF.format(inc)+' ৳</b></div>':'')+
+ '<div>'+T.rate_total+'</div><div class="big">'+NF.format(bdt+inc)+' ৳</div>'+(f?'<div class="meta">+ fee '+NF.format(f)+' SAR → '+NF.format(a+f)+' SAR</div>':'');}
+var c=null;try{c=JSON.parse(localStorage.getItem(K)||'null')}catch(_){}
+if(c)show(c.r,c.w,false);
+function save(r,w){try{localStorage.setItem(K,JSON.stringify({r:r,w:w,t:Date.now()}))}catch(_){}show(r,w,false);}
+fetch('https://open.er-api.com/v6/latest/SAR').then(function(x){return x.json()}).then(function(d){
+ if(d&&d.rates&&d.rates.BDT)save(d.rates.BDT,(d.time_last_update_utc||'').slice(5,16));else throw 0;}).catch(function(){
+ return fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json').then(function(x){return x.json()}).then(function(d){
+  if(d&&d.sar&&d.sar.bdt)save(d.sar.bdt,d.date||'');else throw 0;});}).catch(function(){if(c)show(c.r,c.w,true);else $('rlive').textContent='⚠️ '+T.rate_offline;});
+$('rf').addEventListener('submit',function(ev){ev.preventDefault();calc();});['amt','rate','fee','inc'].forEach(function(i){$(i).addEventListener('input',calc)});})();</script>
+</main>
+<nav class="tabbar" aria-label="menu">
+<a href="/bn/" class=""><span>🏠</span>হোম</a>
+<a href="/bn/guides/" class=""><span>📘</span>গাইড</a>
+<a href="/hisab/#bn"><span>💰</span>হিসাব</a>
+<a href="/bn/tools/" class="on"><span>🧮</span>টুল</a>
+<a href="/bn/news/" class=""><span>📰</span>খবর</a>
+</nav>
+<button class="totop" type="button" aria-label="top">↑</button>
+<footer><div class="fcrenel"></div><div class="wrap fgrid">
+<div><a class="logo flogo" href="/bn/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<p class="ftag">ইকামা সাহায্য আর সৌদি গাইড, আপনার ভাষায়</p><p class="fdis">Iqamly একটা স্বাধীন গাইড। এটা কোনো সরকারি সংস্থার অংশ নয়। তথ্যগুলো শুধু সাহায্যের জন্য — শেষ কথা সবসময় সরকারি ওয়েবসাইট বা অ্যাপের।</p></div>
+<div><b>গাইড</b><a href="/bn/guides/">সব গাইড দেখুন</a><a href="/bn/tools/">টুল</a><a href="/bn/news/">খবর</a><a href="https://www.youtube.com/@iqamly?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a></div>
+<div><b>Iqamly</b><a href="/bn/about/">আমাদের কথা</a><a href="/bn/privacy/">গোপনীয়তা</a><a class="langsw" href="/en/tools/riyal-rate/" hreflang="en" lang="en">English</a></div>
+</div><div class="wrap fbottom">© 2026 Iqamly · 🔒 আমরা কখনো আপনার পাসওয়ার্ড বা OTP চাই না</div></footer>
+<script src="/assets/app.js?v=6c66be9a" defer></script>
+
+</body>
+</html>

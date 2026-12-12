@@ -262,11 +262,12 @@ RELATED = {   # hand-picked links; the rest comes from the same category
     "prepare-driving-computer-test": ["tool:driving-test", "book-driving-school-appointment"],
     "balady-health-certificate": ["tool:health-test"],
     "check-professional-verification": ["tool:svp-test"],
-    "remittance-incentive": ["hisab", "bmet-card-check"],
+    "remittance-incentive": ["tool:riyal-rate", "hisab", "bmet-card-check"],
+    "pay-dependent-fee": ["tool:dependent-fee"],
     "check-final-exit": ["tool:end-of-service"],
 }
 TOOL_HINTS = [("driving", "tool:driving-test"), ("balady", "tool:health-test"), ("health-cert", "tool:health-test"),
-              ("professional", "tool:svp-test"), ("svp", "tool:svp-test"), ("final-exit", "tool:end-of-service"),
+              ("professional", "tool:svp-test"), ("svp", "tool:svp-test"), ("final-exit", "tool:end-of-service"), ("dependent", "tool:dependent-fee"), ("remittance", "tool:riyal-rate"),
               ("end-of-service", "tool:end-of-service"), ("salary", "tool:overtime"), ("remittance", "hisab"), ("expiry", "tool:reminders")]
 
 
@@ -336,9 +337,11 @@ HT_CFG = json.dumps('{"bank": "BHQ", "n": 30, "min": 30, "pass1": 21, "pass2": 2
 
 SV_CFG = json.dumps(json.loads('{"bank": "SVQ", "n": 30, "min": 30, "pass1": 15, "pass2": 21, "common": "safety", "cats": [["plumber", {"bn": "🔧 প্লাম্বার", "en": "🔧 Plumber"}], ["electric", {"bn": "⚡ ইলেকট্রিশিয়ান", "en": "⚡ Electrician"}], ["hvac", {"bn": "❄️ এসি টেকনিশিয়ান", "en": "❄️ AC technician"}], ["safety", {"bn": "🦺 সেফটি (সব ট্রেড)", "en": "🦺 Safety (all trades)"}]], "ui": {"bn": {"all": "সব ট্রেড", "examD": "৩০টা প্রশ্ন · ৩০ মিনিট — আগে ওপরে আপনার ট্রেড বেছে নিন", "choose": "পরীক্ষার ভাষা বেছে নিন", "passNote": "রিপোর্ট অনুযায়ী থিওরি পরীক্ষায় পাস মার্ক প্রায় ৫০%, তবে বদলাতে পারে। নিরাপদ থাকতে এখানে ৭০% (৩০-এ ২১+) লক্ষ্য রাখুন। প্র্যাকটিক্যাল পরীক্ষাও আলাদা পাস করতে হয়।", "note": "এই প্রশ্নগুলো ট্রেডের সাধারণ জ্ঞান দেখে Iqamly নিজে লিখেছে — এগুলো তাকামুলের অফিসিয়াল প্রশ্ন নয়। ভুল পেলে জানাবেন।"}, "en": {"all": "All trades", "examD": "30 questions · 30 minutes — pick your trade above first", "passNote": "The theory pass mark is reported to be about 50%, but it can change. Aim for 70% (21+ of 30) here to be safe. The practical test must be passed too.", "note": "These questions were written by Iqamly from general trade knowledge — they are not Takamol\'s official questions. Tell us if you find a mistake."}}}'), ensure_ascii=False).replace("</", "<\\/")
 
+from tools_daily import build_daily_tools, DAILY_TOOLS, TX as DAILY_TX
 TOOLS = [("driving-test", "🚦", "tool_dt_title", "tool_dt_desc"),
          ("health-test", "🧑‍🍳", "tool_ht_title", "tool_ht_desc"),
          ("svp-test", "🔧", "tool_sv_title", "tool_sv_desc"),
+         *DAILY_TOOLS,
          ("end-of-service", "🧮", "tool_eos_title", "tool_eos_desc"),
          ("overtime", "⏱️", "tool_ot_title", "tool_ot_desc"),
          ("hijri-date", "📅", "tool_hijri_title", "tool_hijri_desc"),
@@ -361,6 +364,7 @@ def lang_chips(lang):
 
 def build_lang(lang):
     t = load(SRC / "i18n" / f"{lang}.json")
+    t.update({k: v for k, v in DAILY_TX[lang].items() if isinstance(v, str)})
     guides = sorted((load(p) for p in (SRC / "guides" / lang).glob("*.json")), key=lambda g: g["order"])
     base = OUT / lang
     pages = []
@@ -715,6 +719,7 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
     write(base / "tools" / "svp-test" / "index.html",
           layout(t, lang, t["tool_sv_title"], body, "tools/svp-test/", "tools", t["tool_sv_desc"]))
     pages.append("tools/svp-test/")
+    build_daily_tools(t, lang, base, pages, layout, e, write)
 
     # news
     BN_D = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
@@ -799,7 +804,7 @@ def main():
     write(OUT / "404.html", layout(t, "en", t["notfound_title"],
           f'<div class="wrap"><div class="page"><h1>{e(t["notfound_title"])}</h1><p>{e(t["notfound_text"])}</p><a class="btn btn-main" href="/en/">{e(t["site_name"])}</a></div></div>', "404"))
     TOOL_SRC = {"driving-test": ["static/assets/dtest-q.js", "static/assets/dtest.js"], "health-test": ["static/assets/htest-q.js"],
-                "svp-test": ["static/assets/svp-q.js"]}
+                "svp-test": ["static/assets/svp-q.js"], **{d[0]: ["tools_daily.py"] for d in DAILY_TOOLS}}
     for u in urls:
         if LASTMOD.get(u): continue
         m_ = re.match(rf"{re.escape(DOMAIN)}/(\w+)/(.*)$", u); lg, pth = m_.group(1), m_.group(2)

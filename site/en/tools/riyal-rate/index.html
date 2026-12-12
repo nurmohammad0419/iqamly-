@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAR to BDT rate &amp; remittance calculator - Iqamly</title>
+<meta name="description" content="Today&#x27;s riyal-to-taka rate and how much reaches home — with the 2.5% Bangladesh incentive.">
+<link rel="canonical" href="https://iqamly.com/en/tools/riyal-rate/">
+<link rel="alternate" hreflang="en" href="https://iqamly.com/en/tools/riyal-rate/"><link rel="alternate" hreflang="bn" href="https://iqamly.com/bn/tools/riyal-rate/"><link rel="alternate" hreflang="x-default" href="https://iqamly.com/en/tools/riyal-rate/">
+<meta property="og:title" content="SAR to BDT rate &amp; remittance calculator - Iqamly">
+<meta property="og:description" content="Today&#x27;s riyal-to-taka rate and how much reaches home — with the 2.5% Bangladesh incentive.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://iqamly.com/en/tools/riyal-rate/">
+<meta property="og:site_name" content="Iqamly">
+<meta property="og:image" content="https://iqamly.com/assets/og-default.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SAR to BDT rate &amp; remittance calculator - Iqamly">
+<meta name="twitter:description" content="Today&#x27;s riyal-to-taka rate and how much reaches home — with the 2.5% Bangladesh incentive.">
+<meta name="twitter:image" content="https://iqamly.com/assets/og-default.png">
+<meta name="theme-color" content="#0f766e"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SAR to BDT rate & remittance calculator", "description": "Today's riyal-to-taka rate and how much reaches home — with the 2.5% Bangladesh incentive.", "url": "https://iqamly.com/en/tools/riyal-rate/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR"}, "publisher": {"@type": "Organization", "name": "Iqamly", "url": "https://iqamly.com"}}</script>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Iqamly">
+<link rel="stylesheet" href="/assets/style.css?v=6c66be9a">
+<meta name="color-scheme" content="light dark">
+<script>try{var th=localStorage.getItem("iq-theme");if(th)document.documentElement.dataset.theme=th;}catch(_){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/en/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<nav class="nav"><a class="navhisab" href="/hisab/#en">💰 <span class="hl">Money Book</span><span class="hs">Money</span></a><a href="/en/guides/" class="">Guides</a><a href="/en/tools/" class="on">Tools</a><a href="/en/news/" class="">News</a><a href="/en/about/" class="">About</a><a class="langsw" href="/bn/tools/riyal-rate/" hreflang="bn" lang="bn">বাংলা</a><button class="themebtn" type="button" aria-label="Night / day mode" title="Night / day mode"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
+</div></header>
+<main>
+<div class="wrap"><div class="page"><h1>💱 SAR to BDT rate &amp; remittance calculator</h1><p class="lead">Enter how many riyals you send. It adds today&#x27;s market rate and the 2.5% government incentive (for legal channels) and shows the total in taka.</p>
+<p class="rlive" id="rlive">…</p>
+<form class="form" id="rf">
+<label>Amount to send (SAR)<input id="amt" type="number" min="1" step="any" inputmode="decimal" value="1000" required></label>
+<label>Rate: 1 SAR = how many BDT<input id="rate" type="number" min="1" step="any" inputmode="decimal" required><small>Change it if your app or bank gives a different rate.</small></label>
+<label>Transfer fee (SAR, optional)<input id="fee" type="number" min="0" step="any" inputmode="decimal" value="0"></label>
+<label class="chk"><input id="inc" type="checkbox" checked> Add the 2.5% government incentive</label>
+<button class="btn btn-main" type="submit">Calculate</button></form>
+<div class="result" id="out"></div>
+<p class="meta">The market rate is a guide only — STC Pay, Urpay, banks and exchange houses give slightly different rates. The incentive is paid only for money sent through legal channels (banks, licensed apps).</p><p><a href="/en/guides/remittance-incentive/">🎁 How to get the incentive — guide →</a></p></div></div><script>(function(){var NF=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});var T={"rate_title": "SAR to BDT rate & remittance calculator", "rate_desc": "Today's riyal-to-taka rate and how much reaches home — with the 2.5% Bangladesh incentive.", "rate_intro": "Enter how many riyals you send. It adds today's market rate and the 2.5% government incentive (for legal channels) and shows the total in taka.", "rate_amount": "Amount to send (SAR)", "rate_rate": "Rate: 1 SAR = how many BDT", "rate_rate_help": "Change it if your app or bank gives a different rate.", "rate_fee": "Transfer fee (SAR, optional)", "rate_inc": "Add the 2.5% government incentive", "rate_calc": "Calculate", "rate_base": "Taka at this rate", "rate_incentive": "2.5% incentive", "rate_total": "Total received (approx.)", "rate_live": "Today's market rate", "rate_updated": "Updated", "rate_offline": "Could not load the live rate — using the last known rate, or enter your own.", "rate_note": "The market rate is a guide only — STC Pay, Urpay, banks and exchange houses give slightly different rates. The incentive is paid only for money sent through legal channels (banks, licensed apps).", "rate_guide": "How to get the incentive — guide"};
+var $=function(i){return document.getElementById(i)},K='iq-sarbdt';
+function show(r,when,stale){$('rate').value=(+r).toFixed(2);$('rlive').innerHTML=(stale?'⚠️ '+T.rate_offline+'<br>':'')+'💱 '+T.rate_live+': <b>1 SAR = '+NF.format(r)+' BDT</b>'+(when?' · '+T.rate_updated+': '+when:'');calc();}
+function calc(){var a=+$('amt').value,r=+$('rate').value,f=+$('fee').value||0,o=$('out');if(!(a>0)||!(r>0))return;
+ var bdt=a*r,inc=$('inc').checked?bdt*0.025:0;o.style.display='block';
+ o.innerHTML='<div>'+T.rate_base+': <b>'+NF.format(bdt)+' ৳</b></div>'+(inc?'<div>'+T.rate_incentive+': <b>+'+NF.format(inc)+' ৳</b></div>':'')+
+ '<div>'+T.rate_total+'</div><div class="big">'+NF.format(bdt+inc)+' ৳</div>'+(f?'<div class="meta">+ fee '+NF.format(f)+' SAR → '+NF.format(a+f)+' SAR</div>':'');}
+var c=null;try{c=JSON.parse(localStorage.getItem(K)||'null')}catch(_){}
+if(c)show(c.r,c.w,false);
+function save(r,w){try{localStorage.setItem(K,JSON.stringify({r:r,w:w,t:Date.now()}))}catch(_){}show(r,w,false);}
+fetch('https://open.er-api.com/v6/latest/SAR').then(function(x){return x.json()}).then(function(d){
+ if(d&&d.rates&&d.rates.BDT)save(d.rates.BDT,(d.time_last_update_utc||'').slice(5,16));else throw 0;}).catch(function(){
+ return fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json').then(function(x){return x.json()}).then(function(d){
+  if(d&&d.sar&&d.sar.bdt)save(d.sar.bdt,d.date||'');else throw 0;});}).catch(function(){if(c)show(c.r,c.w,true);else $('rlive').textContent='⚠️ '+T.rate_offline;});
+$('rf').addEventListener('submit',function(ev){ev.preventDefault();calc();});['amt','rate','fee','inc'].forEach(function(i){$(i).addEventListener('input',calc)});})();</script>
+</main>
+<nav class="tabbar" aria-label="menu">
+<a href="/en/" class=""><span>🏠</span>Home</a>
+<a href="/en/guides/" class=""><span>📘</span>Guides</a>
+<a href="/hisab/#en"><span>💰</span>Money</a>
+<a href="/en/tools/" class="on"><span>🧮</span>Tools</a>
+<a href="/en/news/" class=""><span>📰</span>News</a>
+</nav>
+<button class="totop" type="button" aria-label="top">↑</button>
+<footer><div class="fcrenel"></div><div class="wrap fgrid">
+<div><a class="logo flogo" href="/en/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<p class="ftag">Iqama help &amp; Saudi guides in your language</p><p class="fdis">Iqamly is an independent guide. It is not part of any government agency. Information is for help only — the official website or app is always the final word.</p></div>
+<div><b>Guides</b><a href="/en/guides/">See all guides</a><a href="/en/tools/">Tools</a><a href="/en/news/">News</a><a href="https://www.youtube.com/@iqamly?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a></div>
+<div><b>Iqamly</b><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><a class="langsw" href="/bn/tools/riyal-rate/" hreflang="bn" lang="bn">বাংলা</a></div>
+</div><div class="wrap fbottom">© 2026 Iqamly · 🔒 We never ask for your password or OTP</div></footer>
+<script src="/assets/app.js?v=6c66be9a" defer></script>
+
+</body>
+</html>

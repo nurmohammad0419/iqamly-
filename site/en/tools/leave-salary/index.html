@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annual leave salary calculator - Iqamly</title>
+<meta name="description" content="How much leave pay you get for 21 or 30 days under Saudi Labor Law.">
+<link rel="canonical" href="https://iqamly.com/en/tools/leave-salary/">
+<link rel="alternate" hreflang="en" href="https://iqamly.com/en/tools/leave-salary/"><link rel="alternate" hreflang="bn" href="https://iqamly.com/bn/tools/leave-salary/"><link rel="alternate" hreflang="x-default" href="https://iqamly.com/en/tools/leave-salary/">
+<meta property="og:title" content="Annual leave salary calculator - Iqamly">
+<meta property="og:description" content="How much leave pay you get for 21 or 30 days under Saudi Labor Law.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://iqamly.com/en/tools/leave-salary/">
+<meta property="og:site_name" content="Iqamly">
+<meta property="og:image" content="https://iqamly.com/assets/og-default.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Annual leave salary calculator - Iqamly">
+<meta name="twitter:description" content="How much leave pay you get for 21 or 30 days under Saudi Labor Law.">
+<meta name="twitter:image" content="https://iqamly.com/assets/og-default.png">
+<meta name="theme-color" content="#0f766e"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Annual leave salary calculator", "description": "How much leave pay you get for 21 or 30 days under Saudi Labor Law.", "url": "https://iqamly.com/en/tools/leave-salary/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR"}, "publisher": {"@type": "Organization", "name": "Iqamly", "url": "https://iqamly.com"}}</script>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Iqamly">
+<link rel="stylesheet" href="/assets/style.css?v=6c66be9a">
+<meta name="color-scheme" content="light dark">
+<script>try{var th=localStorage.getItem("iq-theme");if(th)document.documentElement.dataset.theme=th;}catch(_){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/en/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<nav class="nav"><a class="navhisab" href="/hisab/#en">💰 <span class="hl">Money Book</span><span class="hs">Money</span></a><a href="/en/guides/" class="">Guides</a><a href="/en/tools/" class="on">Tools</a><a href="/en/news/" class="">News</a><a href="/en/about/" class="">About</a><a class="langsw" href="/bn/tools/leave-salary/" hreflang="bn" lang="bn">বাংলা</a><button class="themebtn" type="button" aria-label="Night / day mode" title="Night / day mode"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
+</div></header>
+<main>
+<div class="wrap"><div class="page"><h1>🏖️ Annual leave salary calculator</h1><p class="lead">Saudi Labor Law, Article 109: at least 21 days of paid leave a year, rising to at least 30 days after 5 consecutive years with the same employer — on full pay, paid in advance.</p>
+<form class="form" id="lv"><label>Monthly wage (basic + allowances, SAR)<input id="w" type="number" min="1" step="any" inputmode="decimal" required></label>
+<label>Years with this employer<input id="y" type="number" min="0" max="50" step="any" value="1" inputmode="decimal" required></label>
+<label>Leave days<input id="d" type="number" min="1" max="60" inputmode="numeric"><small>Leave empty to use the legal minimum (21 or 30).</small></label>
+<button class="btn btn-main" type="submit">Calculate</button></form><div class="result" id="out"></div>
+<p class="meta">Formula: monthly wage ÷ 30 × leave days. If your contract gives more days, that applies. Unused leave is also paid at the end of service.</p><p><a href="/en/tools/end-of-service/">🧮 Calculate your end-of-service benefit →</a></p></div></div><script>(function(){var NF=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});var T={"lv_title": "Annual leave salary calculator", "lv_desc": "How much leave pay you get for 21 or 30 days under Saudi Labor Law.", "lv_intro": "Saudi Labor Law, Article 109: at least 21 days of paid leave a year, rising to at least 30 days after 5 consecutive years with the same employer — on full pay, paid in advance.", "lv_wage": "Monthly wage (basic + allowances, SAR)", "lv_years": "Years with this employer", "lv_days": "Leave days", "lv_days_help": "Leave empty to use the legal minimum (21 or 30).", "lv_calc": "Calculate", "lv_daily": "Daily wage", "lv_pay": "Leave pay", "lv_for": "days", "lv_note": "Formula: monthly wage ÷ 30 × leave days. If your contract gives more days, that applies. Unused leave is also paid at the end of service.", "lv_guide": "Calculate your end-of-service benefit"},$=function(i){return document.getElementById(i)};
+$('lv').addEventListener('submit',function(ev){ev.preventDefault();var w=+$('w').value,y=+$('y').value,d=Math.floor(+$('d').value)||(y>=5?30:21),o=$('out');
+ if(!(w>0))return;var day=w/30;o.style.display='block';
+ o.innerHTML='<div>'+T.lv_pay+' ('+NF.format(d)+' '+T.lv_for+')</div><div class="big">'+NF.format(day*d)+' SAR</div><div>'+T.lv_daily+': '+NF.format(day)+' SAR</div>';});})();</script>
+</main>
+<nav class="tabbar" aria-label="menu">
+<a href="/en/" class=""><span>🏠</span>Home</a>
+<a href="/en/guides/" class=""><span>📘</span>Guides</a>
+<a href="/hisab/#en"><span>💰</span>Money</a>
+<a href="/en/tools/" class="on"><span>🧮</span>Tools</a>
+<a href="/en/news/" class=""><span>📰</span>News</a>
+</nav>
+<button class="totop" type="button" aria-label="top">↑</button>
+<footer><div class="fcrenel"></div><div class="wrap fgrid">
+<div><a class="logo flogo" href="/en/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<p class="ftag">Iqama help &amp; Saudi guides in your language</p><p class="fdis">Iqamly is an independent guide. It is not part of any government agency. Information is for help only — the official website or app is always the final word.</p></div>
+<div><b>Guides</b><a href="/en/guides/">See all guides</a><a href="/en/tools/">Tools</a><a href="/en/news/">News</a><a href="https://www.youtube.com/@iqamly?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a></div>
+<div><b>Iqamly</b><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><a class="langsw" href="/bn/tools/leave-salary/" hreflang="bn" lang="bn">বাংলা</a></div>
+</div><div class="wrap fbottom">© 2026 Iqamly · 🔒 We never ask for your password or OTP</div></footer>
+<script src="/assets/app.js?v=6c66be9a" defer></script>
+
+</body>
+</html>
