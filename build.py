@@ -338,6 +338,7 @@ HT_CFG = json.dumps('{"bank": "BHQ", "n": 30, "min": 30, "pass1": 21, "pass2": 2
 SV_CFG = json.dumps(json.loads('{"bank": "SVQ", "n": 30, "min": 30, "pass1": 15, "pass2": 21, "common": "safety", "cats": [["plumber", {"bn": "🔧 প্লাম্বার", "en": "🔧 Plumber"}], ["electric", {"bn": "⚡ ইলেকট্রিশিয়ান", "en": "⚡ Electrician"}], ["hvac", {"bn": "❄️ এসি টেকনিশিয়ান", "en": "❄️ AC technician"}], ["safety", {"bn": "🦺 সেফটি (সব ট্রেড)", "en": "🦺 Safety (all trades)"}]], "ui": {"bn": {"all": "সব ট্রেড", "examD": "৩০টা প্রশ্ন · ৩০ মিনিট — আগে ওপরে আপনার ট্রেড বেছে নিন", "choose": "পরীক্ষার ভাষা বেছে নিন", "passNote": "রিপোর্ট অনুযায়ী থিওরি পরীক্ষায় পাস মার্ক প্রায় ৫০%, তবে বদলাতে পারে। নিরাপদ থাকতে এখানে ৭০% (৩০-এ ২১+) লক্ষ্য রাখুন। প্র্যাকটিক্যাল পরীক্ষাও আলাদা পাস করতে হয়।", "note": "এই প্রশ্নগুলো ট্রেডের সাধারণ জ্ঞান দেখে Iqamly নিজে লিখেছে — এগুলো তাকামুলের অফিসিয়াল প্রশ্ন নয়। ভুল পেলে জানাবেন।"}, "en": {"all": "All trades", "examD": "30 questions · 30 minutes — pick your trade above first", "passNote": "The theory pass mark is reported to be about 50%, but it can change. Aim for 70% (21+ of 30) here to be safe. The practical test must be passed too.", "note": "These questions were written by Iqamly from general trade knowledge — they are not Takamol\'s official questions. Tell us if you find a mistake."}}}'), ensure_ascii=False).replace("</", "<\\/")
 
 from tools_daily import build_daily_tools, DAILY_TOOLS, TX as DAILY_TX
+from refpages import build_refpages
 TOOLS = [("driving-test", "🚦", "tool_dt_title", "tool_dt_desc"),
          ("health-test", "🧑‍🍳", "tool_ht_title", "tool_ht_desc"),
          ("svp-test", "🔧", "tool_sv_title", "tool_sv_desc"),
@@ -374,6 +375,17 @@ def build_lang(lang):
         [{"title": g["title"], "summary": g["summary"], "where": g["where"], "icon": g["icon"],
           "url": f"/{lang}/guides/{g['slug']}/"} for g in guides], ensure_ascii=False))
 
+    # reference pages (tables, directories, checklists)
+    refs = build_refpages(t, lang, base, pages, layout, e, write, DOMAIN, {g["slug"]: g for g in guides}, None)
+    for slug_, ic_, ti_, su_ in refs:
+        LASTMOD[f"{DOMAIN}/{lang}/guides/{slug_}/"] = gdate("refpages.py")
+    ref_cards = "".join(f'<a class="card" href="/{lang}/guides/{s_}/"><span class="ic">{ic_}</span><span class="cbody"><h3>{e(ti_)}</h3><p>{e(su_)}</p></span></a>'
+                        for s_, ic_, ti_, su_ in refs)
+    gj = json.loads((base / "guides.json").read_text(encoding="utf-8"))
+    gj += [{"title": ti_, "summary": su_, "where": "", "icon": ic_, "url": f"/{lang}/guides/{s_}/"} for s_, ic_, ti_, su_ in refs]
+    write(base / "guides.json", json.dumps(gj, ensure_ascii=False))
+    ref_sec = f'<section><h2><span class="cic">📌</span>{e(t["ref_title"])}</h2><div class="grid">{ref_cards}</div></section>'
+
     # home
     by = {g["slug"]: g for g in guides}
     pop = "".join(f'<a href="/{lang}/guides/{x}/">{by[x]["icon"]} {e(by[x]["title"])}</a>' for x in POPULAR if x in by)
@@ -393,6 +405,7 @@ def build_lang(lang):
 <div class="wrap">
 <div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
 {cat_sections(guides, t, lang)}
+{ref_sec}
 <section><h2><span class="cic">🧮</span>{e(t['tools_title'])}</h2><div class="grid">{tool_cards(t, lang)}</div></section>
 <section class="pwa" hidden><div><h2><span class="cic">📲</span>{e(t['pwa_title'])}</h2><p>{e(t['pwa_text'])}</p><p class="pwa-ios" hidden>{e(t['pwa_ios'])}</p></div><button class="btn btn-main pwa-btn" type="button" data-done="{e(t['pwa_done'])}" hidden>{e(t['pwa_btn'])}</button></section>
 <section><h2><span class="cic">🌐</span>{e(t['languages_title'])}</h2><p>{e(t['languages_text'])}</p>{lang_chips(lang)}</section>
@@ -402,7 +415,7 @@ def build_lang(lang):
 
     # guides list
     body = f"""<div class="wrap"><div class="page"><h1>{e(t['guides_title'])}</h1><p class="lead">{e(t['guides_intro'])}</p>
-{cat_sections(guides, t, lang)}</div></div>"""
+{ref_sec}{cat_sections(guides, t, lang)}</div></div>"""
     write(base / "guides" / "index.html", layout(t, lang, t["guides_title"], body, "guides/", "guides"))
     pages.append("guides/")
 

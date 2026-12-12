@@ -409,3 +409,15 @@ html:not([data-theme=light]) .dt-timer.low{background:#3a1515;color:#f87171}
 .phr p{margin:0}.phr .ar{font-size:24px;font-weight:700;font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",serif;text-align:start}
 .phr .pr{color:var(--brand-dark);font-weight:700;margin-top:4px}.phr .mn{margin-top:2px}.phr .mn small{display:block;color:var(--muted)}
 .phr[hidden]{display:none}
+
+/* reference pages */
+.ntable tr[hidden]{display:none}
+.rsearch{margin:8px 0 4px}
+.tels{display:grid;gap:10px;margin:10px 0 18px}
+.tel{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none}
+.tel b{font-size:19px;color:var(--brand-dark);min-width:118px;direction:ltr}.tel span{flex:1;font-size:15px}.tel i{font-style:normal;font-size:20px}
+.cklist{display:grid;gap:8px;margin:8px 0 16px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--brand)}
+.ck input:checked+span{text-decoration:line-through;color:var(--muted)}
+.tel span{text-align:start}.ntable.wide table{min-width:680px}
