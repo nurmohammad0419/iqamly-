@@ -198,7 +198,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 <button class="totop" type="button" aria-label="top">↑</button>
 <footer><div class="fcrenel"></div><div class="wrap fgrid">
 <div><a class="logo flogo" href="/{lang}/"><img src="/assets/logo.svg" alt="">{e(t['site_name'])}</a>
-<p class="ftag">{e(t['tagline'])}</p><p class="fdis">{e(t['footer_disclaimer'])}</p></div>
+<p class="ftag">{e(t['tagline'])}</p><p class="fdis">{e(t['footer_disclaimer'])}</p>{community(t, "footer")}</div>
 <div><b>{e(t['nav_guides'])}</b><a href="/{lang}/guides/">{e(t['all_guides'])}</a><a href="/{lang}/tools/">{e(t['nav_tools'])}</a><a href="/{lang}/news/">{e(t['nav_news'])}</a><a href="{YT_CHANNEL}" target="_blank" rel="noopener">▶ YouTube</a></div>
 <div><b>Iqamly</b><a href="/{lang}/about/">{e(t['footer_about'])}</a><a href="/{lang}/privacy/">{e(t['footer_privacy'])}</a>{switch}</div>
 </div><div class="wrap fbottom">© 2026 Iqamly · 🔒 {e(t['trust_password'])}</div></footer>
@@ -250,6 +250,19 @@ def yt_id(v):
 
 
 YT_CHANNEL = "https://www.youtube.com/@iqamly?sub_confirmation=1"
+
+
+SITE = json.loads((Path(__file__).parent / "src" / "site.json").read_text(encoding="utf-8"))
+
+
+def community(t, where="guide"):
+    """WhatsApp / Telegram channel join buttons — only shown when the links are set in src/site.json."""
+    wa, tg = SITE.get("whatsapp_channel", "").strip(), SITE.get("telegram_channel", "").strip()
+    if not (wa or tg): return ""
+    b = ((f'<a class="btn cbtn cwa" href="{e(wa)}" target="_blank" rel="noopener">🟢 {e(t["comm_wa"])}</a>' if wa else "")
+         + (f'<a class="btn cbtn ctg" href="{e(tg)}" target="_blank" rel="noopener">✈️ {e(t["comm_tg"])}</a>' if tg else ""))
+    if where == "footer": return f'<div class="fcomm">{b}</div>'
+    return f'<section class="comm"><h2>🔔 {e(t["comm_title"])}</h2><p>{e(t["comm_text"])}</p><div class="cbtns">{b}</div></section>'
 
 
 def yt_sub(t):
@@ -455,6 +468,7 @@ def build_lang(lang):
 <p class="safety">🔒 {e(t['safety'])}</p>
 {f"<h2>{e(t['problems'])}</h2>{problems}" if problems else ""}
 {related_html(g, by, t, lang)}
+{community(t)}
 {yt_sub(t)}
 <p class="meta">{e(t['source'])}: <a href="{e(g['source'])}" rel="noopener" target="_blank">{e(g['source'])}</a>{checked}</p>
 <div class="feedback" data-guide="{e(g['slug'])}" data-lang="{lang}" data-thanks="{e(t['thanks'])}" data-noq="{e(t['fb_no_q'])}" data-warn="{e(t['fb_warn'])}" data-send="{e(t['fb_send'])}"><strong>{e(t['helpful_q'])}</strong>
@@ -828,12 +842,20 @@ def main():
     write(OUT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
           + "".join(sm_url(u) for u in urls + [f"{DOMAIN}/hisab/"]) + "</urlset>\n")
     write(OUT / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
-    write(OUT / "manifest.webmanifest", json.dumps({
-        "name": "Iqamly", "short_name": "Iqamly", "description": t["tagline"], "start_url": "/en/",
-        "display": "standalone", "background_color": "#f8fafc", "theme_color": "#0f766e",
-        "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-                  {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
-                  {"src": "/assets/logo.svg", "sizes": "any", "type": "image/svg+xml"}]}, indent=2))
+    man = {"id": "/", "name": "Iqamly — Saudi e-services guide", "short_name": "Iqamly", "description": t["tagline"],
+           "start_url": "/bn/?source=pwa", "scope": "/", "lang": "bn", "dir": "ltr", "display": "standalone", "orientation": "portrait",
+           "background_color": "#0b3b2e", "theme_color": "#0f766e", "categories": ["utilities", "productivity", "education"],
+           "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+                     {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+                     {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+                     {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+                     {"src": "/assets/logo.svg", "sizes": "any", "type": "image/svg+xml"}],
+           "shortcuts": [{"name": "গাইড · Guides", "url": "/bn/guides/", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]},
+                         {"name": "টুল · Tools", "url": "/bn/tools/", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]},
+                         {"name": "হিসাব খাতা · Money", "url": "/hisab/", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]},
+                         {"name": "খবর · News", "url": "/bn/news/", "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192"}]}]}
+    for name in ("manifest.webmanifest", "manifest.json"):
+        write(OUT / name, json.dumps(man, ensure_ascii=False, indent=2))
     tb = load(SRC / "i18n" / "bn.json")
     write(OUT / "offline.html", f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Offline | Iqamly</title><meta name="robots" content="noindex"><link rel="stylesheet" href="assets/style.css"></head><body><div class="wrap"><div class="page" style="margin-top:40px">

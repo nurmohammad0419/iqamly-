@@ -421,3 +421,8 @@ html:not([data-theme=light]) .dt-timer.low{background:#3a1515;color:#f87171}
 .ck input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--brand)}
 .ck input:checked+span{text-decoration:line-through;color:var(--muted)}
 .tel span{text-align:start}.ntable.wide table{min-width:680px}
+
+/* community channels */
+.comm{margin:22px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--brand-soft)}
+.comm h2{margin-top:0}.cbtns,.fcomm{display:flex;flex-wrap:wrap;gap:10px}.fcomm{margin-top:12px}
+.cbtn{color:#fff!important;border:0}.cwa{background:#25d366}.ctg{background:#229ed9}
