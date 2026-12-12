@@ -314,7 +314,7 @@ async function jobView(n) {
     ${j.status === "failed" ? `<p>ভিডিও লিংক খোলা যাচ্ছে কিনা দেখুন (Drive → Share → Anyone with the link), তারপর নিচের “আবার চালান” চাপুন।</p>${j.failLink ? `<a class="small" href="${esc(j.failLink)}" target="_blank" rel="noopener">বিস্তারিত (GitHub)</a>` : ""}` : ""}
     ${busy && j.made ? `<p class="hint">নিচে আগের ভার্সন দেখাচ্ছে — নতুনটা তৈরি হলে বদলে যাবে।</p>` : ""}</div>`;
   if (f["iqamly-vertical.mp4"]) {
-    h += `<div class="card"><h2>ভিডিও</h2><div class="tabs"><button class="on" data-v="v">📱 Reels/Shorts</button><button data-v="w">🖥️ YouTube</button></div>
+    h += `<div class="card"><h2>ভিডিও</h2><div class="tabs"><button class="on" data-v="v">📱 Short</button><button data-v="w">🖥️ YouTube টিউটোরিয়াল</button></div>
       <video id="vid" controls playsinline preload="metadata" src="${fileUrl(f["iqamly-vertical.mp4"])}"></video>
       <a class="btn" id="dl" href="${fileUrl(f["iqamly-vertical.mp4"], `iqamly-${n}-vertical.mp4`)}">⬇ ভিডিও ডাউনলোড</a>
       <div class="hint">ডাউনলোড হলে Files অ্যাপে যাবে। গ্যালারিতে নিতে: Files-এ ভিডিও খুলে শেয়ার → “Save Video”।</div></div>`;
