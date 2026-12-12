@@ -278,7 +278,7 @@ body.homeonly #wal,body.homeonly #fwrow,body.homeonly #ftype [data-t=tr],body.ho
       </div>
       <div class="card">
         <div class="leg"><span><i style="background:var(--in)"></i><span data-en="Income">আয়</span></span><span><i style="background:var(--ex)"></i><span data-en="Expenses">খরচ</span></span><span id="clab"></span></div>
-        <div class="fig"><svg id="chart" role="img" aria-label="আয় ও খরচের চার্ট"></svg></div>
+        <div class="fig"><svg id="chart" role="img" aria-label="আয় ও খরচের চার্ট" data-en-al="Income and expense chart"></svg></div>
       </div>
     </div>
     <div class="grid2">
@@ -466,10 +466,10 @@ body.homeonly #wal,body.homeonly #fwrow,body.homeonly #ftype [data-t=tr],body.ho
 <button class="btn fab" id="add"><span data-en="+ New entry">+ নতুন হিসাব</span></button>
 
 <div class="ov" id="ov"><form class="sheet" id="form" novalidate>
-  <h2 id="ftitle">নতুন হিসাব</h2>
+  <h2 id="ftitle" data-en="New entry">নতুন হিসাব</h2>
   <div class="tt" id="ftype"><button type="button" data-t="in" class="in" data-en="Income">আয়</button><button type="button" data-t="ex" class="ex" data-en="Expense">খরচ</button><button type="button" data-t="sv" class="sv" data-en="Savings">সঞ্চয়</button><button type="button" data-t="tr" class="tr" data-en="Send home">দেশে পাঠানো</button><button type="button" data-t="mv" class="tr" data-en="Move between my accounts">নিজের এক একাউন্ট থেকে আরেকটায়</button></div>
   <div id="fwrow"><label data-en="Which account?">কোন একাউন্টের হিসাব?</label><div class="tt two pick" id="fwal"><button type="button" data-v="a"></button><button type="button" data-v="h"></button></div></div>
-  <label for="famt" id="famtl">পরিমাণ</label><input id="famt" type="number" inputmode="decimal" min="0" step="any" required>
+  <label for="famt" id="famtl" data-en="Amount">পরিমাণ</label><input id="famt" type="number" inputmode="decimal" min="0" step="any" required>
   <div id="fbbox" hidden><label for="fb" id="fbl">দেশে কত টাকা পৌঁছেছে</label><input id="fb" type="number" inputmode="decimal" min="0" step="any"><p class="chkh" style="margin-left:0" id="frate"></p>
     <label for="fprov" data-en="Sent through">কোন মাধ্যমে পাঠালেন</label><input id="fprov" type="text" maxlength="40" list="provs" autocomplete="off" placeholder="যেমন: Al Rajhi, STC Pay, Enjaz" data-en-ph="e.g. Al Rajhi, STC Pay, Enjaz"><datalist id="provs"></datalist>
     <label for="fwho" data-en="Sent to">কাকে পাঠালেন</label><input id="fwho" type="text" maxlength="40" list="whos" autocomplete="off" placeholder="যেমন: আব্বা, আম্মা, স্ত্রী" data-en-ph="e.g. father, mother, wife"><datalist id="whos"></datalist>
@@ -492,7 +492,7 @@ body.homeonly #wal,body.homeonly #fwrow,body.homeonly #ftype [data-t=tr],body.ho
 </form></div>
 
 <div class="ov" id="lov"><form class="sheet" id="lform" novalidate>
-  <h2 id="lftitle">ধার যোগ করুন</h2>
+  <h2 id="lftitle" data-en="Add loan">ধার যোগ করুন</h2>
   <div class="tt two pick" id="ldir"><button type="button" data-v="give" data-en="I lent money">আমি ধার দিয়েছি</button><button type="button" data-v="take" data-en="I borrowed money">আমি ধার নিয়েছি</button></div>
   <label data-en="Home or abroad?">দেশের ধার নাকি বিদেশের ধার?</label>
   <div class="tt two pick" id="lwal"><button type="button" data-v="a"></button><button type="button" data-v="h"></button></div>
@@ -1557,7 +1557,7 @@ const KW=[[/বেতন|salary/i,'in','বেতন'],[/ওভারটাই�
  [/দেশে পাঠা|পাঠাইছি|পাঠালাম|sent home|remit/i,'tr','দেশে পাঠানো'],[/সঞ্চয়|জমা|জমালাম|saving|saved/i,'sv','সঞ্চয়'],
  [/সিগারেট|বিড়ি|cigarette|smoke/i,'ex','সিগারেট'],[/(^|\s)চা(\s|$)|কফি|tea|coffee/i,'ex','চা ও কফি'],[/কোল্ড ?ড্রিংক|পেপসি|কোক|সেভেন ?আপ|জুস|cold ?drink|pepsi|coke|juice/i,'ex','কোল্ড ড্রিংকস'],[/নাস্তা|স্ন্যাক|breakfast|snack/i,'ex','নাস্তা'],[/রেস্টুরেন্ট|হোটেলে খেলাম|বাইরে খাওয়া|restaurant/i,'ex','রেস্টুরেন্ট / বাইরে খাওয়া'],[/প্যাকেজ|নেটফ্লিক্স|ইউটিউব|সাবস্ক্রিপশন|package|netflix|youtube|subscription/i,'ex','ডিজিটাল প্যাকেজ'],[/অনলাইন|নুন|আমাজন|দারাজ|online|noon|amazon|daraz/i,'ex','অনলাইন কেনাকাটা'],[/চুল|সেলুন|নাপিত|haircut|salon|barber/i,'ex','চুল কাটা ও সাজসজ্জা'],[/লন্ড্রি|কাপড় ধোয়া|laundry/i,'ex','লন্ড্রি'],[/তেল|পেট্রোল|ডিজেল|petrol|fuel|diesel/i,'ex','গাড়ির তেল'],[/মেরামত|সার্ভিসিং|গ্যারেজ|repair|garage/i,'ex','গাড়ির মেরামত'],[/উপহার|গিফট|gift/i,'ex','উপহার দেওয়া'],[/জরিমানা|ফাইন|মুখালাফা|fine|penalty/i,'ex','জরিমানা'],
  [/বাজার|খাবার|হোটেল|food|grocer|lunch|dinner/i,'ex','খাবার ও বাজার'],[/ভাড়া|rent/i,'ex','বাসা ভাড়া'],[/রিচার্জ|মোবাইল|ইন্টারনেট|recharge|internet|mobile/i,'ex','মোবাইল ও ইন্টারনেট'],
- [/ট্যাক্সি|বাস|উবার|যাতায়াত|তেল|পেট্রোল|taxi|uber|bus|petrol|fuel/i,'ex','যাতায়াত'],[/ওষুধ|ডাক্তার|হাসপাতাল|চিকিৎসা|medicine|doctor|hospital/i,'ex','চিকিৎসা'],
+ [/ট্যাক্সি|বাস|উবার|যাতায়াত|তেল|পেট্রোল|taxi|uber|bus|petrol|fuel/i,'ex','যাতায়াত'],[/ওষুধ|ঔষধ|মেডিসিন|ফার্মেসি|ফার্মেসী|ডাক্তার|ক্লিনিক|হাসপাতাল|চিকিৎসা|medicine|medical|pharmacy|clinic|doctor|hospital/i,'ex','চিকিৎসা'],
  [/স্কুল|বেতন দিলাম|school/i,'ex','স্কুলের বেতন'],[/পরিবার|বাবা|মা|বউ|স্ত্রী|family/i,'ex','পরিবারকে দেওয়া'],[/দান|সদকা|charity|sadaqa/i,'ex','দান-সদকা'],
  [/কাপড়|জামা|জুতা|কেনাকাটা|shopping|clothes|shoes/i,'ex','কেনাকাটা'],[/বিদ্যুৎ|পানি|electric|water/i,'ex','বিদ্যুৎ ও পানি'],[/গ্যাস|gas/i,'ex','গ্যাস বিল'],[/ইকামা|iqama/i,'ex','ইকামা ও সরকারি ফি']];
 function parseSay(txt){const s=txt.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/,/g,'').trim();let amt=0;
