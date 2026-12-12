@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history: each page's <lastmod> comes from its last change
       # rebuild site/ so news published from Iqamly Studio (only src/news/*.json is committed) shows up
       - name: Build site
         run: |

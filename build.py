@@ -51,6 +51,26 @@ def analytics():
 
 
 LASTMOD = {}
+import datetime as _dt, subprocess as _sp
+YEAR = str(_dt.date.today().year)
+TODAY = _dt.date.today().isoformat()
+_GD = {}
+
+
+def gdate(*paths):
+    """Last git commit date (YYYY-MM-DD) of the newest of these files; today if git has none."""
+    best = ""
+    for p in paths:
+        p = str(p)
+        if p not in _GD:
+            try: _GD[p] = _sp.run(["git", "log", "-1", "--format=%cs", "--", p], capture_output=True, text=True, timeout=20).stdout.strip()
+            except Exception: _GD[p] = ""
+        best = max(best, _GD[p])
+    return best or TODAY
+
+
+def isodate(x):
+    return x if isinstance(x, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", x) else ""
 
 
 def sm_url(u):
@@ -60,6 +80,7 @@ def sm_url(u):
     m = re.match(rf"{re.escape(DOMAIN)}/({'|'.join(LANGS)})/(.*)$", u)
     if m:
         out += "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{DOMAIN}/{l}/{m.group(2)}"/>' for l in LANGS)
+        out += f'<xhtml:link rel="alternate" hreflang="x-default" href="{DOMAIN}/en/{m.group(2)}"/>'
     return out + "</url>\n"
 
 
@@ -99,9 +120,23 @@ def og_card(lang, slug, title, icon):
     return f"{DOMAIN}/{rel}"
 
 
-def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None):
+def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None, seo_title=None):
     desc = desc or t["tagline"]
     image = image or f"{DOMAIN}/assets/og-default.png"
+    page_url = f"{DOMAIN}/{lang}/{path}"
+    jsonld = list(jsonld or [])
+    if path == "":      # home: the site and who runs it
+        jsonld += [{"@context": "https://schema.org", "@type": "WebSite", "name": "Iqamly", "url": DOMAIN, "inLanguage": lang,
+                    "potentialAction": {"@type": "SearchAction", "target": f"{DOMAIN}/{lang}/guides/?q={{search_term_string}}",
+                                        "query-input": "required name=search_term_string"}},
+                   {"@context": "https://schema.org", "@type": "Organization", "name": "Iqamly", "url": DOMAIN,
+                    "logo": f"{DOMAIN}/assets/apple-touch-icon.png", "sameAs": ["https://www.youtube.com/@iqamly"]}]
+    elif path.startswith("tools/") and path != "tools/":
+        jsonld.append({"@context": "https://schema.org", "@type": "WebApplication", "name": title, "description": desc, "url": page_url,
+                       "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": lang,
+                       "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR"},
+                       "publisher": {"@type": "Organization", "name": "Iqamly", "url": DOMAIN}})
+    og_type = "article" if re.match(r"(guides|news)/.+", path) else "website"
     ld = ("".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)) if jsonld else ""
     nav = "".join(
         f'<a href="/{lang}/{slug}/" class="{"on" if active == slug else ""}">{e(t[key])}</a>'
@@ -113,7 +148,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
     sw_path = "" if path == "404" else path
     switch = "".join(f'<a class="langsw" href="/{l}/{sw_path}" hreflang="{l}" lang="{l}">{LANG_LABELS[l]}</a>'
                      for l in LANGS if l != lang)
-    full_title = title if title == t["site_name"] else f"{title} | {t['site_name']}"
+    full_title = f"{t['tagline']} - {t['site_name']}" if title == t["site_name"] else f"{seo_title or title} - {t['site_name']}"
     return f"""<!doctype html>
 <html lang="{lang}" dir="{t['dir']}">
 <head>
@@ -125,12 +160,16 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 {alternates}
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
+<meta property="og:locale" content="{'bn_BD' if lang == 'bn' else 'en_US'}">
 <meta property="og:url" content="{DOMAIN}/{lang}/{path}">
 <meta property="og:site_name" content="Iqamly">
 <meta property="og:image" content="{image}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(full_title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{image}">
 <meta name="theme-color" content="#0f766e">{ld}
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -218,8 +257,42 @@ def yt_sub(t):
             f'<span><b>{e(t["yt_sub_title"])}</b><small>{e(t["yt_sub_text"])}</small></span><span class="ytsub-btn">{e(t["yt_sub_btn"])}</span></a>')
 
 
+RELATED = {   # hand-picked links; the rest comes from the same category
+    "book-driving-school-appointment": ["tool:driving-test", "prepare-driving-computer-test", "check-traffic-violations"],
+    "prepare-driving-computer-test": ["tool:driving-test", "book-driving-school-appointment"],
+    "balady-health-certificate": ["tool:health-test"],
+    "check-professional-verification": ["tool:svp-test"],
+    "remittance-incentive": ["hisab", "bmet-card-check"],
+    "check-final-exit": ["tool:end-of-service"],
+}
+TOOL_HINTS = [("driving", "tool:driving-test"), ("balady", "tool:health-test"), ("health-cert", "tool:health-test"),
+              ("professional", "tool:svp-test"), ("svp", "tool:svp-test"), ("final-exit", "tool:end-of-service"),
+              ("end-of-service", "tool:end-of-service"), ("salary", "tool:overtime"), ("remittance", "hisab"), ("expiry", "tool:reminders")]
+
+
+def related_html(g, by, t, lang):
+    """'Related guides & tools' links under a guide."""
+    slug = g["slug"]; items = list(RELATED.get(slug, []))
+    for k, v in TOOL_HINTS:
+        if k in slug and v not in items: items.append(v)
+    cat = next((c for c in CATS if slug in c[2]), None)
+    if cat:
+        sib = cat[2]; i = sib.index(slug)
+        for x in sib[i + 1:] + sib[:i]:
+            if len([y for y in items if not y.startswith(("tool:", "hisab"))]) >= 3: break
+            if x in by and x not in items: items.append(x)
+    tools = {s_: (ic, tk) for s_, ic, tk, _ in TOOLS}
+    out = []
+    for it in items[:6]:
+        if it == "hisab": out.append(f'<a href="/hisab/#{lang}">💰 {e(t["hisab_title"])}</a>')
+        elif it.startswith("tool:") and it[5:] in tools:
+            ic, tk = tools[it[5:]]; out.append(f'<a href="/{lang}/tools/{it[5:]}/">{ic} {e(t[tk])}</a>')
+        elif it in by: out.append(f'<a href="/{lang}/guides/{it}/">{by[it]["icon"]} {e(by[it]["title"])}</a>')
+    return f'<section class="related"><h2>🔗 {e(t["related_title"])}</h2><div class="pop">{"".join(out)}</div></section>' if out else ""
+
+
 def video_html(g, t):
-    vid = yt_id(g.get("video", ""))
+    vid = yt_id(g.get("youtubeVideoId") or g.get("video", ""))
     if not vid:
         return ""
     return (f'<div class="vbox"><h2>▶️ {e(t["video_title"])}</h2>'
@@ -340,7 +413,7 @@ def build_lang(lang):
             src = s.get("img") or (f"{g['slug']}/{i}.svg" if s.get("art") else "")
             img = (f'<img class="shot" src="/guides/{e(src)}" alt="{e(plain(s["text"]))}" loading="lazy">'
                    if src else "")
-            return f"<li>{rich(s['text'])}{img}</li>"
+            return f'<li id="step{i}">{rich(s["text"])}{img}</li>'
         steps = "".join(step(s, i) for i, s in enumerate(g["steps"], 1))
         problems = "".join(f"<details><summary>{e(p['q'])}</summary><p>{rich(p['a'])}</p></details>" for p in g.get("problems", []))
         badge_txt = {"app": "📱 " + t["ch_app"], "web": "🌐 " + t["ch_web"], "store": "🏬 " + t["ch_store"]}
@@ -364,6 +437,7 @@ def build_lang(lang):
 <h2>{e(t['steps'])}</h2><ol class="steps">{steps}</ol>{web_html}
 <p class="safety">🔒 {e(t['safety'])}</p>
 {f"<h2>{e(t['problems'])}</h2>{problems}" if problems else ""}
+{related_html(g, by, t, lang)}
 {yt_sub(t)}
 <p class="meta">{e(t['source'])}: <a href="{e(g['source'])}" rel="noopener" target="_blank">{e(g['source'])}</a>{checked}</p>
 <div class="feedback" data-guide="{e(g['slug'])}" data-lang="{lang}" data-thanks="{e(t['thanks'])}" data-noq="{e(t['fb_no_q'])}" data-warn="{e(t['fb_warn'])}" data-send="{e(t['fb_send'])}"><strong>{e(t['helpful_q'])}</strong>
@@ -381,11 +455,19 @@ def build_lang(lang):
                   {"@type": "ListItem", "position": 1, "name": t["nav_home"], "item": f"{DOMAIN}/{lang}/"},
                   {"@type": "ListItem", "position": 2, "name": t["nav_guides"], "item": f"{DOMAIN}/{lang}/guides/"},
                   {"@type": "ListItem", "position": 3, "name": g["title"], "item": url}]}]
+        def _st(x): return x if isinstance(x, dict) else {"text": x}
+        ld.append({"@context": "https://schema.org", "@type": "HowTo", "name": g["title"], "description": g["summary"], "inLanguage": lang,
+                   "totalTime": f"PT{int(g.get('time') or 5)}M", "image": img, "step": [
+                       dict({"@type": "HowToStep", "position": k, "name": plain(_st(x)["text"])[:110], "text": plain(_st(x)["text"]), "url": f"{url}#step{k}"},
+                            **({"image": f"{DOMAIN}/guides/{_st(x)['img']}"} if _st(x).get("img") else {}))
+                       for k, x in enumerate(g["steps"], 1)],
+                   "supply": [{"@type": "HowToSupply", "name": plain(n_)} for n_ in g.get("needs", [])][:10]})
         if g.get("problems"):
             ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": plain(q["a"])}} for q in g["problems"]]})
-        LASTMOD[f"{DOMAIN}/{lang}/{path}"] = g.get("last_checked")
-        write(base / path / "index.html", layout(t, lang, g["title"], body, path, "guides", g["summary"], img, ld))
+        LASTMOD[f"{DOMAIN}/{lang}/{path}"] = isodate(g.get("last_checked")) or gdate(SRC / "guides" / lang / f"{g['slug']}.json")
+        seo = g["title"] if YEAR in g["title"] or YEAR.translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")) in g["title"] else f"{g['title']} ({YEAR})"
+        write(base / path / "index.html", layout(t, lang, g["title"], body, path, "guides", g["summary"], img, ld, seo_title=seo))
         pages.append(path)
 
     # tools
@@ -665,6 +747,7 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
                "publisher": {"@type": "Organization", "name": "Iqamly", "logo": {"@type": "ImageObject", "url": f"{DOMAIN}/assets/logo.svg"}}}]
         write(base / "news" / n["slug"] / "index.html",
               layout(t, lang, n["title"], body, f"news/{n['slug']}/", "news", n["summary"], DOMAIN + n["og"] if n.get("og") else "", ld))
+        LASTMOD[f"{DOMAIN}/{lang}/news/{n['slug']}/"] = isodate(n.get("date")) or TODAY
         pages.append(f"news/{n['slug']}/")
     cards = "".join(f'<a class="card ncard" href="/{lang}/news/{n["slug"]}/"><div class="ic">📰</div><div><p class="ndate">{nday(n["date"])}</p><h3>{e(n["title"])}</h3><p>{e(n["summary"])}</p></div></a>' for n in news)
     body = f"""<div class="wrap"><div class="page"><h1>{e(t['news_title'])}</h1><p class="note">{e(t['news_soon'])}</p>
@@ -715,6 +798,15 @@ def main():
 </head><body><a href="/en/">{e(t['site_name'])}</a></body></html>""")
     write(OUT / "404.html", layout(t, "en", t["notfound_title"],
           f'<div class="wrap"><div class="page"><h1>{e(t["notfound_title"])}</h1><p>{e(t["notfound_text"])}</p><a class="btn btn-main" href="/en/">{e(t["site_name"])}</a></div></div>', "404"))
+    TOOL_SRC = {"driving-test": ["static/assets/dtest-q.js", "static/assets/dtest.js"], "health-test": ["static/assets/htest-q.js"],
+                "svp-test": ["static/assets/svp-q.js"]}
+    for u in urls:
+        if LASTMOD.get(u): continue
+        m_ = re.match(rf"{re.escape(DOMAIN)}/(\w+)/(.*)$", u); lg, pth = m_.group(1), m_.group(2)
+        tl = re.match(r"tools/([\w-]+)/", pth)
+        srcs = TOOL_SRC.get(tl.group(1), ["build.py"]) if tl else [SRC / "i18n" / f"{lg}.json"]
+        LASTMOD[u] = gdate(*srcs, SRC / "i18n" / f"{lg}.json")
+    LASTMOD[f"{DOMAIN}/hisab/"] = gdate("static/hisab/index.html")
     write(OUT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
           + "".join(sm_url(u) for u in urls + [f"{DOMAIN}/hisab/"]) + "</urlset>\n")
     write(OUT / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")

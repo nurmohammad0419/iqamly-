@@ -1,5 +1,7 @@
+# home page → Bangla site in one step (no chain). English: /en/
+/ /bn/ 301
 # old addresses from the earlier site → home page
-/main / 301
-/main/ / 301
-/_blob / 301
-/_blob/ / 301
+/main /bn/ 301
+/main/ /bn/ 301
+/_blob /bn/ 301
+/_blob/ /bn/ 301
