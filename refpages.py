@@ -271,7 +271,8 @@ P["apply-jobs-online-cv"] = {
                                     "Skills: কাজের দক্ষতা (যেমন PPR, HDPE, ড্রইং পড়া, AutoCAD), ভাষা (বাংলা, ইংরেজি, আরবি, হিন্দি/উর্দু)",
                                     "Education ও সার্টিফিকেট: SVP/Takamol, ড্রাইভিং লাইসেন্স, সেফটি ট্রেনিং",
                                     "ছবি, পাসপোর্ট নম্বর, ইকামা নম্বর, জন্মতারিখ সিভিতে দেবেন না — দরকার হলে কোম্পানি পরে চাইবে",
-                                    "সিভি PDF করে রাখুন, ফাইলের নাম দিন যেমন Name_Plumbing_Supervisor_CV.pdf"]),
+                                    "সিভি PDF করে রাখুন, ফাইলের নাম দিন যেমন Name_Plumbing_Supervisor_CV.pdf",
+                                    "✨ সহজে বানাতে: DailyPdfLife-এর ফ্রি CV Maker (dailypdflife.com/cv-maker) — ঘর পূরণ করলেই সুন্দর সিভি PDF হিসেবে ডাউনলোড হবে"]),
           ("3️⃣ LinkedIn প্রোফাইল ঠিক করুন", ["অ্যাপ নামিয়ে ইমেইল দিয়ে অ্যাকাউন্ট খুলুন", "পরিষ্কার মুখের ছবি আর Headline দিন (যেমন \"Plumbing Supervisor | 9 yrs MEP | Saudi Arabia\")",
                                     "Experience আর Skills সিভির মতো পূরণ করুন", "Open to work চালু করুন — চাকরির ধরন আর শহর বেছে দিন",
                                     "নিজের কাজের ক্ষেত্রের মানুষ আর কোম্পানির HR-দের সাথে Connect করুন"]),
@@ -284,7 +285,7 @@ P["apply-jobs-online-cv"] = {
           ("🚩 সাবধান", ["আবেদন, ইন্টারভিউ, ভিসা বা মেডিকেলের নামে আগে টাকা চাইলে সেটা প্রতারণা", "Gmail/WhatsApp থেকে \"অফার লেটার\" পাঠিয়ে টাকা চাইলে কোম্পানির অফিসিয়াল ওয়েবসাইট বা নম্বরে খোঁজ নিন",
                          "Absher, Nafath, Qiwa-র পাসওয়ার্ড বা OTP কাউকে দেবেন না", "পাসপোর্ট বা ইকামার ছবি শুধু যাচাই করা কোম্পানিকে দিন"])],
         "note": "সৌদিতে থাকা অবস্থায় চাকরি বদলাতে নতুন কোম্পানির অফার Qiwa-তে আসতে হয়। নিজের চুক্তির শর্ত আর বর্তমান কোম্পানির সাথে নোটিশের নিয়ম আগে জেনে নিন।",
-        "links": [("guide:saudi-job-search-guide", "💼 নিরাপদে চাকরি খোঁজা ও প্রতারণা চেনা")]},
+        "links": [("url:https://dailypdflife.com/cv-maker", "📄 ফ্রি সিভি বানান (DailyPdfLife CV Maker)"), ("guide:saudi-job-search-guide", "💼 নিরাপদে চাকরি খোঁজা ও প্রতারণা চেনা")]},
  "en": {"title": "Find a job online without an agent: LinkedIn, Bayt, Indeed profile, CV and applying",
         "summary": "Set up LinkedIn, Bayt, Indeed and Naukrigulf, write a good CV, apply yourself and avoid scams — step by step.",
         "intro": "Real companies never charge you to apply. Follow these steps and you can apply from your own phone — no agent needed.",
@@ -298,7 +299,8 @@ P["apply-jobs-online-cv"] = {
                                 "Skills: trade skills (e.g. PPR, HDPE, reading drawings, AutoCAD), languages (Bangla, English, Arabic, Hindi/Urdu)",
                                 "Education and certificates: SVP/Takamol, driving licence, safety training",
                                 "Don't put your passport number, iqama number or date of birth on the CV — the company will ask later if needed",
-                                "Save it as a PDF named like Name_Plumbing_Supervisor_CV.pdf"]),
+                                "Save it as a PDF named like Name_Plumbing_Supervisor_CV.pdf",
+                                "✨ Easiest way: the free DailyPdfLife CV Maker (dailypdflife.com/cv-maker) — fill in the fields and download a clean CV as a PDF"]),
           ("3️⃣ Set up LinkedIn", ["Install the app and sign up with your email", "Add a clear face photo and a headline (e.g. \"Plumbing Supervisor | 9 yrs MEP | Saudi Arabia\")",
                                  "Fill in Experience and Skills like your CV", "Turn on Open to work and choose job types and cities",
                                  "Connect with people in your field and with company HR staff"]),
@@ -311,7 +313,7 @@ P["apply-jobs-online-cv"] = {
           ("🚩 Be careful", ["Anyone asking money for applying, interview, visa or medical is a scam", "If an \"offer letter\" comes from Gmail/WhatsApp asking for money, check with the company's official website or number",
                              "Never share your Absher, Nafath or Qiwa password or OTP", "Send passport or iqama copies only to a verified company"])],
         "note": "To change jobs while in Saudi Arabia, the new company's offer must come through Qiwa. Check your contract terms and notice rules with your current employer first.",
-        "links": [("guide:saudi-job-search-guide", "💼 Safe job search and spotting scams")]},
+        "links": [("url:https://dailypdflife.com/cv-maker", "📄 Make a free CV (DailyPdfLife CV Maker)"), ("guide:saudi-job-search-guide", "💼 Safe job search and spotting scams")]},
 }
 
 
@@ -350,7 +352,8 @@ def build_refpages(t, lang, base, pages, layout, e, write, DOMAIN, by, tool_name
         links = []
         for ref, lab in L.get("links", []):
             kind, s = ref.split(":", 1)
-            if kind == "tool": links.append(f'<a href="/{lang}/tools/{s}/">{e(lab)}</a>')
+            if kind == "url": links.append(f'<a href="{e(s)}" target="_blank" rel="noopener">{e(lab)} ↗</a>')
+            elif kind == "tool": links.append(f'<a href="/{lang}/tools/{s}/">{e(lab)}</a>')
             elif s in by or s in P: links.append(f'<a href="/{lang}/guides/{s}/">{e(lab)}</a>')
         rel = f'<section class="related"><h2>🔗 {e(t["related_title"])}</h2><div class="pop">{"".join(links)}</div></section>' if links else ""
         script = ""
