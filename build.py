@@ -272,6 +272,30 @@ def yt_sub(t):
             f'<span><b>{e(t["yt_sub_title"])}</b><small>{e(t["yt_sub_text"])}</small></span><span class="ytsub-btn">{e(t["yt_sub_btn"])}</span></a>')
 
 
+# DailyPdfLife tools that help with a guide (photos, scans, PDFs)
+PDF_TOOLS = {"kb": ("image-to-kb", "🗜️", "ছবি KB-তে ছোট করুন", "Resize photo to KB"),
+             "photo": ("passport-photo", "🧑", "পাসপোর্ট সাইজ ছবি", "Passport-size photo"),
+             "bdphoto": ("photo-signature-resizer", "✍️", "বাংলাদেশি ফর্মের ছবি ও সই", "Photo & signature for Bangladesh forms"),
+             "jpg2pdf": ("merge-and-jpg#jpg", "📸", "ছবি থেকে PDF", "Photos to PDF"),
+             "merge": ("merge-and-jpg#merge", "📎", "PDF জোড়া দিন", "Merge PDFs"),
+             "compress": ("split-and-compress#compress", "📉", "PDF ছোট করুন", "Compress PDF"),
+             "pdf2jpg": ("pdf-to-jpg", "🖼️", "PDF থেকে ছবি", "PDF to image")}
+PDF_FOR = {"update-resident-photo": ["photo", "kb"], "bangladesh-epassport-apply": ["bdphoto", "jpg2pdf", "kb"],
+           "bangladesh-embassy-appointment": ["photo", "jpg2pdf"], "family-visit-visa": ["jpg2pdf", "merge", "compress"],
+           "get-driving-license": ["photo", "kb"], "renew-driving-license": ["photo", "kb"], "book-driving-school-appointment": ["photo", "kb"],
+           "report-lost-iqama": ["jpg2pdf", "kb"], "report-scam-kollona-amn": ["kb"], "check-vehicle-insurance": ["jpg2pdf", "kb"],
+           "bangladesh-special-exit": ["jpg2pdf", "kb"], "qiwa-employment-certificate": ["pdf2jpg", "compress"],
+           "check-gosi": ["pdf2jpg", "compress"], "ejar-rent-contract": ["pdf2jpg", "compress", "merge"], "bmet-card-check": ["pdf2jpg"],
+           "book-fahas": ["pdf2jpg"]}
+
+
+def pdf_tools_html(g, t, lang):
+    keys = PDF_FOR.get(g["slug"])
+    if not keys: return ""
+    links = "".join(f'<a href="{PDF_URL}{PDF_TOOLS[k][0]}" target="_blank" rel="noopener">{PDF_TOOLS[k][1]} {e(PDF_TOOLS[k][2] if lang == "bn" else PDF_TOOLS[k][3])} ↗</a>' for k in keys)
+    return f'<section class="related pdftools"><h2>📄 {e(t["pdf_box_title"])}</h2><p class="meta">{e(t["pdf_box_text"])}</p><div class="pop">{links}</div></section>'
+
+
 RELATED = {   # hand-picked links; the rest comes from the same category
     "book-driving-school-appointment": ["tool:driving-test", "prepare-driving-computer-test", "check-traffic-violations"],
     "prepare-driving-computer-test": ["tool:driving-test", "book-driving-school-appointment"],
@@ -473,6 +497,7 @@ def build_lang(lang):
 <h2>{e(t['steps'])}</h2><ol class="steps">{steps}</ol>{web_html}
 <p class="safety">🔒 {e(t['safety'])}</p>
 {f"<h2>{e(t['problems'])}</h2>{problems}" if problems else ""}
+{pdf_tools_html(g, t, lang)}
 {related_html(g, by, t, lang)}
 {community(t)}
 {yt_sub(t)}
