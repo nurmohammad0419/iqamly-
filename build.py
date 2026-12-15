@@ -303,7 +303,7 @@ RELATED = {   # hand-picked links; the rest comes from the same category
     "check-professional-verification": ["tool:svp-test"],
     "remittance-incentive": ["tool:riyal-rate", "hisab", "bmet-card-check"],
     "pay-dependent-fee": ["tool:dependent-fee"],
-    "get-sim-card": ["internet-apn-settings"],
+    "get-sim-card": ["sim-balance-recharge-codes", "internet-apn-settings"],
     "remittance-incentive": ["tool:riyal-rate", "remittance-apps-comparison", "hisab"],
     "check-final-exit": ["tool:end-of-service"],
 }

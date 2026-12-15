@@ -186,7 +186,7 @@ P["internet-apn-settings"] = {
                                   "Airplane mode একবার চালু করে বন্ধ করুন", "সিম আপনার ইকামা দিয়ে রেজিস্টার করা আছে কিনা দেখুন — নিবন্ধন না থাকলে সেবা বন্ধ থাকে",
                                   "Settings → Reset network settings (Wi-Fi পাসওয়ার্ড মুছে যাবে)", "অপারেটরের অ্যাপ বা কাস্টমার কেয়ারে যোগাযোগ করুন"])],
         "note": "APN অপারেটর বদলাতে পারে — না চললে অপারেটরের অ্যাপ বা ওয়েবসাইটে সর্বশেষ সেটিং দেখুন। সেটিং বসাতে কাউকে টাকা বা পাসওয়ার্ড দেওয়ার দরকার নেই।",
-        "links": [("guide:get-sim-card", "📱 ইকামা দিয়ে সিম কার্ড নিন")]},
+        "links": [("guide:get-sim-card", "📱 ইকামা দিয়ে সিম কার্ড নিন"), ("guide:sim-balance-recharge-codes", "📱 ব্যালেন্স, রিচার্জ আর নম্বর দেখার কোড")]},
  "en": {"title": "Saudi mobile internet settings (APN): STC, Mobily, Zain, Virgin, Lebara, Salam",
         "summary": "Mobile data not working on a new SIM or phone? The APN for every operator and how to set it on Android and iPhone.",
         "intro": "After a new SIM, eSIM or a phone reset, data can be switched on but the internet still won't work. Add the APN below and restart your phone. Fill in only the APN field — leave Username, Password, Proxy and Port empty.",
@@ -204,7 +204,55 @@ P["internet-apn-settings"] = {
                                     "Make sure the SIM is registered to your iqama — unregistered SIMs are blocked", "Settings → Reset network settings (this deletes Wi-Fi passwords)",
                                     "Contact your operator's app or customer care"])],
         "note": "Operators can change their APN — if it doesn't work, check the latest setting in the operator's app or website. Nobody needs your money or password to set this up.",
-        "links": [("guide:get-sim-card", "📱 Get a SIM card with your iqama")]},
+        "links": [("guide:get-sim-card", "📱 Get a SIM card with your iqama"), ("guide:sim-balance-recharge-codes", "📱 Balance, recharge & own-number codes")]},
+}
+
+P["sim-balance-recharge-codes"] = {
+ "icon": "📱",
+ "bn": {"title": "STC, Mobily, Zain সিমের ব্যালেন্স, নিজের নম্বর, রিচার্জ আর মেয়াদ দেখার কোড",
+        "summary": "ব্যালেন্স আর মেয়াদ দেখা, ইন্টারনেট প্যাকেজ কত বাকি, কার্ড দিয়ে রিচার্জ, নিজের নম্বর বের করা — অপারেটর অনুযায়ী কোড।",
+        "intro": "কোড ডায়াল করে কল বাটন চাপুন — স্ক্রিনে উত্তর আসবে। কোড কাজ না করলে অপারেটরের অ্যাপে (mystc, Mobily, Zain) সব তথ্য পাবেন।",
+        "search": "খুঁজুন: ব্যালেন্স, রিচার্জ, নম্বর…",
+        "cards": True,
+        "head": ["কাজ", "STC (Sawa)", "Mobily", "Zain"],
+        "rows": [["ব্যালেন্স আর নম্বরের মেয়াদ", "*166#", "*1411#", "*142#"],
+                 ["ইন্টারনেট / প্যাকেজ কত বাকি", "900-তে SMS: 2220", "*1411#", "Zain অ্যাপ বা *405#"],
+                 ["কার্ড দিয়ে রিচার্জ", "*155*কার্ডের নম্বর#", "*1400*কার্ডের নম্বর#", "*141*কার্ডের নম্বর#"],
+                 ["নিজের নম্বর দেখা", "mystc অ্যাপ", "*222#", "*144#"],
+                 ["কাস্টমার কেয়ার", "900", "1100", "959"],
+                 ["অ্যাপ (প্যাকেজ কেনা, রিচার্জ)", "mystc", "Mobily", "Zain KSA"]],
+        "groups": [
+          ("💳 রিচার্জের অন্য উপায়", ["দোকান থেকে রিচার্জ কার্ড কিনে ওপরের কোডে ভরুন", "অপারেটরের অ্যাপ থেকে মাদা কার্ড দিয়ে",
+                                     "ব্যাংক অ্যাপ (Al Rajhi ইত্যাদি) → SADAD / বিল পেমেন্ট → অপারেটর বেছে নম্বর আর টাকা দিন", "STC Bank, urpay-এর মতো ওয়ালেট থেকেও রিচার্জ করা যায়"]),
+          ("📦 ইন্টারনেট প্যাকেজ নেওয়া", ["সবচেয়ে সহজ: অপারেটরের অ্যাপে ঢুকে Packages / Bundles থেকে বেছে নিন — দাম আর মেয়াদ সেখানেই দেখায়",
+                                       "প্যাকেজ নেওয়ার আগে ব্যালেন্সে যথেষ্ট টাকা আছে কিনা দেখুন", "অটো-রিনিউ চালু থাকলে মেয়াদ শেষে টাকা কেটে নেয় — না চাইলে অ্যাপে বন্ধ করুন"]),
+          ("⚠️ সাবধান", ["রিচার্জ কার্ডের নম্বর বা OTP কাউকে পাঠাবেন না — \"ভুল করে রিচার্জ হয়ে গেছে, ফেরত দিন\" বলে প্রতারণা হয়",
+                         "নম্বরের মেয়াদ শেষ হয়ে অনেক দিন রিচার্জ না করলে নম্বর বাতিল হতে পারে — মাঝে মাঝে রিচার্জ করুন",
+                         "Virgin, Lebara, FRiENDi, Salam-এর কোড আলাদা — তাদের অ্যাপে সব তথ্য পাবেন"])],
+        "note": "কোড অপারেটর বদলাতে পারে, আর পোস্টপেইড লাইনে কিছু কোড কাজ করে না। কোড না চললে অপারেটরের অ্যাপ বা কাস্টমার কেয়ারই নির্ভরযোগ্য।",
+        "links": [("guide:get-sim-card", "📱 ইকামা দিয়ে সিম কার্ড নিন"), ("guide:internet-apn-settings", "📶 ইন্টারনেট সেটিং (APN)")]},
+ "en": {"title": "STC, Mobily, Zain codes: check balance, own number, recharge and validity",
+        "summary": "Check balance and validity, remaining data, recharge with a card, find your own number — codes for each operator.",
+        "intro": "Dial the code and press call — the answer appears on screen. If a code doesn't work, the operator's app (mystc, Mobily, Zain) shows everything.",
+        "search": "Search: balance, recharge, number…",
+        "cards": True,
+        "head": ["Task", "STC (Sawa)", "Mobily", "Zain"],
+        "rows": [["Balance and number validity", "*166#", "*1411#", "*142#"],
+                 ["Remaining internet / package", "SMS 2220 to 900", "*1411#", "Zain app or *405#"],
+                 ["Recharge with a card", "*155*card number#", "*1400*card number#", "*141*card number#"],
+                 ["Show your own number", "mystc app", "*222#", "*144#"],
+                 ["Customer care", "900", "1100", "959"],
+                 ["App (buy packages, recharge)", "mystc", "Mobily", "Zain KSA"]],
+        "groups": [
+          ("💳 Other ways to recharge", ["Buy a recharge card at a shop and use the code above", "In the operator's app with a mada card",
+                                         "Bank app (Al Rajhi etc.) → SADAD / bill payment → choose the operator, enter number and amount", "Wallets like STC Bank and urpay can also recharge"]),
+          ("📦 Buying an internet package", ["Easiest: open the operator's app → Packages / Bundles — price and validity are shown there",
+                                              "Make sure you have enough balance before subscribing", "Auto-renew charges you again when it ends — turn it off in the app if you don't want it"]),
+          ("⚠️ Be careful", ["Never send a recharge card number or OTP to anyone — \"I recharged you by mistake, send it back\" is a common scam",
+                              "If your number stays expired without recharge for a long time it can be cancelled — recharge now and then",
+                              "Virgin, Lebara, FRiENDi and Salam use different codes — their apps show everything"])],
+        "note": "Operators can change codes, and some codes don't work on postpaid lines. If a code fails, the operator's app or customer care is the reliable way.",
+        "links": [("guide:get-sim-card", "📱 Get a SIM card with your iqama"), ("guide:internet-apn-settings", "📶 Internet settings (APN)")]},
 }
 
 
@@ -212,7 +260,14 @@ def build_refpages(t, lang, base, pages, layout, e, write, DOMAIN, by, tool_name
     out = []
     for slug, d in P.items():
         L = d[lang]; icon = d["icon"]; url = f"{DOMAIN}/{lang}/guides/{slug}/"; parts = []
-        if "rows" in L:
+        if L.get("cards"):   # one card per operator (columns) — easier to read on a phone than a wide table
+            srch = f'<input class="phq rsearch" type="search" placeholder="{e(L["search"])}" aria-label="{e(L["search"])}">' if "search" in L else ""
+            cards = []
+            for j in range(1, len(L["head"])):
+                items = "".join(f'<div class="oprow"><span>{e(r[0])}</span><b dir="ltr">{e(r[j])}</b></div>' for r in L["rows"])
+                cards.append(f'<div class="opcard"><h3>{e(L["head"][j])}</h3>{items}</div>')
+            parts.append(srch + f'<div class="opcards">{"".join(cards)}</div>')
+        elif "rows" in L:
             srch = f'<input class="phq rsearch" type="search" placeholder="{e(L["search"])}" aria-label="{e(L["search"])}">' if "search" in L else ""
             parts.append(srch + f'<div class="ntable{" wide" if len(L["head"]) > 3 else ""}"><table><thead><tr>' + "".join(f"<th>{e(h)}</th>" for h in L["head"]) + "</tr></thead><tbody>"
                          + "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in L["rows"]) + "</tbody></table></div>")
@@ -241,7 +296,7 @@ def build_refpages(t, lang, base, pages, layout, e, write, DOMAIN, by, tool_name
         rel = f'<section class="related"><h2>🔗 {e(t["related_title"])}</h2><div class="pop">{"".join(links)}</div></section>' if links else ""
         script = ""
         if "search" in L:
-            script = """<script>(function(){var q=document.querySelector('.rsearch'),R=[].slice.call(document.querySelectorAll('.ntable tbody tr'));
+            script = """<script>(function(){var q=document.querySelector('.rsearch'),R=[].slice.call(document.querySelectorAll('.ntable tbody tr, .oprow'));
 q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();R.forEach(function(r){r.hidden=v&&r.textContent.toLowerCase().indexOf(v)<0;});});})();</script>"""
         if slug == "airport-travel-checklist":
             script = """<script>(function(){var K='iq-travel-ck',s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')}catch(_){}
