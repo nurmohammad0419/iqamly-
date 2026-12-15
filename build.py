@@ -199,7 +199,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 <footer><div class="fcrenel"></div><div class="wrap fgrid">
 <div><a class="logo flogo" href="/{lang}/"><img src="/assets/logo.svg" alt="">{e(t['site_name'])}</a>
 <p class="ftag">{e(t['tagline'])}</p><p class="fdis">{e(t['footer_disclaimer'])}</p>{community(t, "footer")}</div>
-<div><b>{e(t['nav_guides'])}</b><a href="/{lang}/guides/">{e(t['all_guides'])}</a><a href="/{lang}/tools/">{e(t['nav_tools'])}</a><a href="/{lang}/news/">{e(t['nav_news'])}</a><a href="{YT_CHANNEL}" target="_blank" rel="noopener">▶ YouTube</a></div>
+<div><b>{e(t['nav_guides'])}</b><a href="/{lang}/guides/">{e(t['all_guides'])}</a><a href="/{lang}/tools/">{e(t['nav_tools'])}</a><a href="/{lang}/news/">{e(t['nav_news'])}</a><a href="{YT_CHANNEL}" target="_blank" rel="noopener">▶ YouTube</a><a href="{TRAVEL_URL}" target="_blank" rel="noopener">🕌 {e(t['travel_short'])}</a></div>
 <div><b>Iqamly</b><a href="/{lang}/about/">{e(t['footer_about'])}</a><a href="/{lang}/privacy/">{e(t['footer_privacy'])}</a>{switch}</div>
 </div><div class="wrap fbottom">© 2026 Iqamly · 🔒 {e(t['trust_password'])}</div></footer>
 <script src="/assets/app.js?v={ASSET_V}" defer></script>
@@ -250,6 +250,7 @@ def yt_id(v):
 
 
 YT_CHANNEL = "https://www.youtube.com/@iqamly?sub_confirmation=1"
+TRAVEL_URL = "https://gospotguide.com/"   # sister site: travel guide to historical and tourist spots
 
 
 SITE = json.loads((Path(__file__).parent / "src" / "site.json").read_text(encoding="utf-8"))
@@ -365,8 +366,10 @@ TOOLS = [("driving-test", "🚦", "tool_dt_title", "tool_dt_desc"),
 def tool_cards(t, lang):
     hisab = (f'<a class="card hisabcard" href="/hisab/#{lang}"><span class="ic">💰</span>'
              f'<span class="cbody"><h3>{e(t["hisab_title"])}</h3><p>{e(t["hisab_desc"])}</p></span></a>')
+    travel = (f'<a class="card" href="{TRAVEL_URL}" target="_blank" rel="noopener"><span class="ic">🕌</span>'
+              f'<span class="cbody"><h3>{e(t["travel_title"])} ↗</h3><p>{e(t["travel_desc"])}</p></span></a>')
     return hisab + "".join(f'<a class="card" href="/{lang}/tools/{slug}/"><span class="ic">{ic}</span>'
-                   f'<span class="cbody"><h3>{e(t[tk])}</h3><p>{e(t[dk])}</p></span></a>' for slug, ic, tk, dk in TOOLS)
+                   f'<span class="cbody"><h3>{e(t[tk])}</h3><p>{e(t[dk])}</p></span></a>' for slug, ic, tk, dk in TOOLS) + travel
 
 
 def lang_chips(lang):
