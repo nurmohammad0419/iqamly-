@@ -167,6 +167,46 @@ P["saudi-job-search-guide"] = {
         "links": [("guide:check-huroob", "⚠️ Check huroob"), ("guide:helplines-directory", "☎️ Embassy & emergency numbers")]},
 }
 
+P["internet-apn-settings"] = {
+ "icon": "📶",
+ "bn": {"title": "সৌদি আরবে মোবাইল ইন্টারনেট সেটিং (APN): STC, Mobily, Zain, Virgin, Lebara, Salam",
+        "summary": "নতুন সিম বা ফোনে ইন্টারনেট চলছে না? প্রতিটা অপারেটরের APN আর Android ও iPhone-এ বসানোর নিয়ম।",
+        "intro": "নতুন সিম, eSIM বা ফোন রিসেটের পর অনেক সময় ডাটা চালু থাকলেও ইন্টারনেট চলে না। তখন ফোনে নিচের APN বসিয়ে ফোন রিস্টার্ট দিন। শুধু APN ঘরটা পূরণ করুন — Username, Password, Proxy, Port খালি রাখুন।",
+        "search": "অপারেটর খুঁজুন: STC, Mobily…",
+        "head": ["অপারেটর", "APN"],
+        "rows": [["STC (Jawwy-ও)", "jawalnet.com.sa"], ["Mobily", "web2"], ["Zain", "zain"], ["Virgin Mobile", "internet"],
+                 ["Lebara", "lebara"], ["FRiENDi mobile", "internet"], ["Salam Mobile", "salam"], ["Red Bull MOBILE", "internet"]],
+        "groups": [
+          ("🤖 Android-এ বসানোর নিয়ম", ["Settings খুলুন → Connections / Network & internet → Mobile networks / SIM", "Access Point Names (APN) চাপুন → উপরে + বা Add",
+                                       "Name: যেকোনো নাম (যেমন STC Internet), APN: ওপরের টেবিল থেকে আপনার অপারেটরের APN", "⋮ → Save, তারপর নতুন APN-টা বেছে নিন",
+                                       "ফোন একবার বন্ধ করে চালু করুন, মোবাইল ডাটা অন করুন"]),
+          ("🍎 iPhone-এ বসানোর নিয়ম", ["Settings → Cellular (Mobile Data) → Cellular Data Network", "Cellular Data অংশে APN ঘরে আপনার অপারেটরের APN লিখুন (বাকি ঘর খালি)",
+                                      "পেছনে এসে ফোন রিস্টার্ট দিন", "এই অপশন না দেখালে iPhone নিজে থেকেই সেটিং নেয় — iOS আপডেট দিন, তারপর রিস্টার্ট"]),
+          ("🛠️ তারপরও না চললে", ["মোবাইল ডাটা আর রোমিং ঠিক আছে কিনা দেখুন; প্যাকেজ বা ব্যালেন্স শেষ কিনা চেক করুন",
+                                  "Airplane mode একবার চালু করে বন্ধ করুন", "সিম আপনার ইকামা দিয়ে রেজিস্টার করা আছে কিনা দেখুন — নিবন্ধন না থাকলে সেবা বন্ধ থাকে",
+                                  "Settings → Reset network settings (Wi-Fi পাসওয়ার্ড মুছে যাবে)", "অপারেটরের অ্যাপ বা কাস্টমার কেয়ারে যোগাযোগ করুন"])],
+        "note": "APN অপারেটর বদলাতে পারে — না চললে অপারেটরের অ্যাপ বা ওয়েবসাইটে সর্বশেষ সেটিং দেখুন। সেটিং বসাতে কাউকে টাকা বা পাসওয়ার্ড দেওয়ার দরকার নেই।",
+        "links": [("guide:get-sim-card", "📱 ইকামা দিয়ে সিম কার্ড নিন")]},
+ "en": {"title": "Saudi mobile internet settings (APN): STC, Mobily, Zain, Virgin, Lebara, Salam",
+        "summary": "Mobile data not working on a new SIM or phone? The APN for every operator and how to set it on Android and iPhone.",
+        "intro": "After a new SIM, eSIM or a phone reset, data can be switched on but the internet still won't work. Add the APN below and restart your phone. Fill in only the APN field — leave Username, Password, Proxy and Port empty.",
+        "search": "Find operator: STC, Mobily…",
+        "head": ["Operator", "APN"],
+        "rows": [["STC (also Jawwy)", "jawalnet.com.sa"], ["Mobily", "web2"], ["Zain", "zain"], ["Virgin Mobile", "internet"],
+                 ["Lebara", "lebara"], ["FRiENDi mobile", "internet"], ["Salam Mobile", "salam"], ["Red Bull MOBILE", "internet"]],
+        "groups": [
+          ("🤖 On Android", ["Open Settings → Connections / Network & internet → Mobile networks / SIM", "Tap Access Point Names (APN) → + or Add",
+                            "Name: anything (e.g. STC Internet), APN: your operator's APN from the table", "⋮ → Save, then select the new APN",
+                            "Restart the phone and switch mobile data on"]),
+          ("🍎 On iPhone", ["Settings → Cellular (Mobile Data) → Cellular Data Network", "Under Cellular Data, type your operator's APN (leave the other fields empty)",
+                           "Go back and restart the phone", "If you don't see this option, the iPhone sets it automatically — update iOS, then restart"]),
+          ("🛠️ Still not working?", ["Check mobile data and roaming are on, and that your package or balance hasn't run out", "Turn Airplane mode on and off once",
+                                    "Make sure the SIM is registered to your iqama — unregistered SIMs are blocked", "Settings → Reset network settings (this deletes Wi-Fi passwords)",
+                                    "Contact your operator's app or customer care"])],
+        "note": "Operators can change their APN — if it doesn't work, check the latest setting in the operator's app or website. Nobody needs your money or password to set this up.",
+        "links": [("guide:get-sim-card", "📱 Get a SIM card with your iqama")]},
+}
+
 
 def build_refpages(t, lang, base, pages, layout, e, write, DOMAIN, by, tool_names):
     out = []
@@ -200,7 +240,7 @@ def build_refpages(t, lang, base, pages, layout, e, write, DOMAIN, by, tool_name
             elif s in by or s in P: links.append(f'<a href="/{lang}/guides/{s}/">{e(lab)}</a>')
         rel = f'<section class="related"><h2>🔗 {e(t["related_title"])}</h2><div class="pop">{"".join(links)}</div></section>' if links else ""
         script = ""
-        if slug == "traffic-fines-chart":
+        if "search" in L:
             script = """<script>(function(){var q=document.querySelector('.rsearch'),R=[].slice.call(document.querySelectorAll('.ntable tbody tr'));
 q.addEventListener('input',function(){var v=q.value.trim().toLowerCase();R.forEach(function(r){r.hidden=v&&r.textContent.toLowerCase().indexOf(v)<0;});});})();</script>"""
         if slug == "airport-travel-checklist":

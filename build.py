@@ -303,6 +303,8 @@ RELATED = {   # hand-picked links; the rest comes from the same category
     "check-professional-verification": ["tool:svp-test"],
     "remittance-incentive": ["tool:riyal-rate", "hisab", "bmet-card-check"],
     "pay-dependent-fee": ["tool:dependent-fee"],
+    "get-sim-card": ["internet-apn-settings"],
+    "remittance-incentive": ["tool:riyal-rate", "remittance-apps-comparison", "hisab"],
     "check-final-exit": ["tool:end-of-service"],
 }
 TOOL_HINTS = [("driving", "tool:driving-test"), ("balady", "tool:health-test"), ("health-cert", "tool:health-test"),
@@ -328,6 +330,7 @@ def related_html(g, by, t, lang):
         elif it.startswith("tool:") and it[5:] in tools:
             ic, tk = tools[it[5:]]; out.append(f'<a href="/{lang}/tools/{it[5:]}/">{ic} {e(t[tk])}</a>')
         elif it in by: out.append(f'<a href="/{lang}/guides/{it}/">{by[it]["icon"]} {e(by[it]["title"])}</a>')
+        elif it in REFP: out.append(f'<a href="/{lang}/guides/{it}/">{REFP[it]["icon"]} {e(REFP[it][lang]["title"])}</a>')
     return f'<section class="related"><h2>🔗 {e(t["related_title"])}</h2><div class="pop">{"".join(out)}</div></section>' if out else ""
 
 
@@ -377,7 +380,7 @@ HT_CFG = json.dumps('{"bank": "BHQ", "n": 30, "min": 30, "pass1": 21, "pass2": 2
 SV_CFG = json.dumps(json.loads('{"bank": "SVQ", "n": 30, "min": 30, "pass1": 15, "pass2": 21, "common": "safety", "cats": [["plumber", {"bn": "🔧 প্লাম্বার", "en": "🔧 Plumber"}], ["electric", {"bn": "⚡ ইলেকট্রিশিয়ান", "en": "⚡ Electrician"}], ["hvac", {"bn": "❄️ এসি টেকনিশিয়ান", "en": "❄️ AC technician"}], ["safety", {"bn": "🦺 সেফটি (সব ট্রেড)", "en": "🦺 Safety (all trades)"}]], "ui": {"bn": {"all": "সব ট্রেড", "examD": "৩০টা প্রশ্ন · ৩০ মিনিট — আগে ওপরে আপনার ট্রেড বেছে নিন", "choose": "পরীক্ষার ভাষা বেছে নিন", "passNote": "রিপোর্ট অনুযায়ী থিওরি পরীক্ষায় পাস মার্ক প্রায় ৫০%, তবে বদলাতে পারে। নিরাপদ থাকতে এখানে ৭০% (৩০-এ ২১+) লক্ষ্য রাখুন। প্র্যাকটিক্যাল পরীক্ষাও আলাদা পাস করতে হয়।", "note": "এই প্রশ্নগুলো ট্রেডের সাধারণ জ্ঞান দেখে Iqamly নিজে লিখেছে — এগুলো তাকামুলের অফিসিয়াল প্রশ্ন নয়। ভুল পেলে জানাবেন।"}, "en": {"all": "All trades", "examD": "30 questions · 30 minutes — pick your trade above first", "passNote": "The theory pass mark is reported to be about 50%, but it can change. Aim for 70% (21+ of 30) here to be safe. The practical test must be passed too.", "note": "These questions were written by Iqamly from general trade knowledge — they are not Takamol\'s official questions. Tell us if you find a mistake."}}}'), ensure_ascii=False).replace("</", "<\\/")
 
 from tools_daily import build_daily_tools, DAILY_TOOLS, TX as DAILY_TX
-from refpages import build_refpages
+from refpages import build_refpages, P as REFP
 TOOLS = [("driving-test", "🚦", "tool_dt_title", "tool_dt_desc"),
          ("health-test", "🧑‍🍳", "tool_ht_title", "tool_ht_desc"),
          ("svp-test", "🔧", "tool_sv_title", "tool_sv_desc"),
