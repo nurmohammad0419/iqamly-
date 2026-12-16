@@ -25,3 +25,13 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4.171.0"
           command: deploy
+      # after deploying: show whether the live site serves the new pages (does not fail the run)
+      - name: Check live site
+        continue-on-error: true
+        run: |
+          sleep 20
+          for u in /studio /bn/tools/remit-rates/ /api/rates; do
+            code=$(curl -s -o /tmp/p -w "%{http_code}" "https://iqamly.com$u?check=$GITHUB_SHA")
+            echo "$u -> HTTP $code, $(wc -c < /tmp/p) bytes"
+          done
+          curl -s "https://iqamly.com/studio?check=$GITHUB_SHA" | grep -o 'href="/studio/rates"[^<]*' || echo "studio: rates button NOT found"

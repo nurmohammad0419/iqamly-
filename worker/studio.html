@@ -395,7 +395,13 @@ async function route() {
   }
   window.scrollTo(0, 0);
 }
-$("#refresh").onclick = route;
+// ↻ loads the newest Studio from the server (on iPhone the home-screen app can keep an old copy open for hours)
+$("#refresh").onclick = () => location.reload();
+// coming back to the app after 10+ minutes on the list page: load the newest Studio too
+const LOADED = Date.now();
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && Date.now() - LOADED > 600000 && (location.hash === "" || location.hash === "#/")) location.reload();
+});
 addEventListener("hashchange", route);
 route();
 </script>
