@@ -9,7 +9,10 @@
 import { loggedIn } from "./studio.js";
 import PAGE from "./rates.html";
 
-export const PROVIDERS = ["STC Bank", "urpay", "Al Rajhi Tahweel", "Enjaz", "Barq", "Mobily Pay", "Friendi Pay", "Western Union"];
+// apps and banks that send money abroad online from Saudi Arabia (each checked on its own site or app listing, Dec 2026);
+// more can be added from the entry page at any time
+export const PROVIDERS = ["STC Bank", "urpay", "Al Rajhi Tahweel", "Enjaz", "Barq", "Mobily Pay", "Friendi Pay", "tiqmo",
+  "SNB QuickPay", "Telemoney (ANB)", "Fawri (AlJazira)", "SAB", "Alinma Express", "Riyad Bank", "D360", "Western Union"];
 export const CURRENCIES = ["BDT", "INR", "PKR", "NPR"];
 
 const SCHEMA = `CREATE TABLE IF NOT EXISTS remit_rates (

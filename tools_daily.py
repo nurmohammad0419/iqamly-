@@ -4,7 +4,7 @@ import json
 
 TX = {
  "bn": {
-  "rr_title": "আজকের রেমিট্যান্স রেট: সৌদি অ্যাপগুলোর তুলনা", "rr_desc": "STC Bank, urpay, Al Rajhi, Enjaz সহ সৌদি অ্যাপে আজ ১ রিয়ালে কত টাকা, রুপি পাওয়া যাচ্ছে: বাংলাদেশ, ভারত, পাকিস্তান, নেপাল।",
+  "rr_title": "আজকের রেমিট্যান্স রেট: সৌদি অ্যাপগুলোর তুলনা", "rr_desc": "STC Bank, urpay, Al Rajhi, Enjaz, QuickPay, Telemoney সহ সৌদি অ্যাপ ও ব্যাংকে আজ ১ রিয়ালে কত টাকা, রুপি পাওয়া যাচ্ছে: বাংলাদেশ, ভারত, পাকিস্তান, নেপাল।",
   "rr_intro": "দেশ বেছে নিন। ওপরে আজকের বাজার রেট, নিচে সৌদি অ্যাপগুলোর রেট, যেগুলো Iqamly অ্যাপ খুলে দেখে বসিয়েছে।",
   "rr_tabs": {"BDT": "🇧🇩 বাংলাদেশ", "INR": "🇮🇳 ভারত", "PKR": "🇵🇰 পাকিস্তান", "NPR": "🇳🇵 নেপাল"},
   "rr_market": "আজকের বাজার রেট", "rr_market_help": "ব্যাংকগুলোর মধ্যে লেনদেনের রেট। অ্যাপের রেট সাধারণত এর চেয়ে একটু কম হয়।",
@@ -46,7 +46,7 @@ TX = {
   "ar_cats": {"basic": "প্রতিদিন", "work": "কাজ ও কফিল", "hosp": "হাসপাতাল", "shop": "দোকান", "traffic": "ট্রাফিক ও পুলিশ"},
  },
  "en": {
-  "rr_title": "Today's remittance rates: Saudi apps compared", "rr_desc": "How much 1 riyal gets today in Saudi apps like STC Bank, urpay, Al Rajhi and Enjaz: Bangladesh, India, Pakistan, Nepal.",
+  "rr_title": "Today's remittance rates: Saudi apps compared", "rr_desc": "How much 1 riyal gets today in Saudi apps and banks like STC Bank, urpay, Al Rajhi, Enjaz, QuickPay and Telemoney: Bangladesh, India, Pakistan, Nepal.",
   "rr_intro": "Pick a country. At the top is today's market rate; below are the Saudi apps' rates, which Iqamly checked in each app.",
   "rr_tabs": {"BDT": "🇧🇩 Bangladesh", "INR": "🇮🇳 India", "PKR": "🇵🇰 Pakistan", "NPR": "🇳🇵 Nepal"},
   "rr_market": "Today's market rate", "rr_market_help": "The rate banks trade at. App rates are usually a little lower.",
