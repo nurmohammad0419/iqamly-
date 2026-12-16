@@ -130,7 +130,7 @@ async function home() {
     <div class="fabs"><a class="fab2 light" href="#/news">＋ খবর</a><a class="fab2" href="#/new">＋ ভিডিও</a></div>`;
   const { jobs } = await api("jobs");
   $("#list").innerHTML = jobs.length ? jobs.map((j) => `<a class="job" href="#/job/${j.n}">
-      <div class="t">${j.kind === "news" ? "📰 " : "🎬 "}${esc(j.title)}<div class="d">#${bn(j.n)} · ${ago(j.created)}</div></div>
+      <div class="t">${j.kind === "news" ? "📰 " : j.kind === "rate" ? "💱 " : "🎬 "}${esc(j.title)}<div class="d">#${bn(j.n)} · ${ago(j.created)}</div></div>
       <span class="chip ${j.status}">${STATUS[j.status]}</span></a>`).join("")
     : `<div class="empty">এখনো কিছু নেই।<br>নিচের “＋ ভিডিও” বা “＋ খবর” চাপুন।</div>`;
   if (jobs.some((j) => j.status === "running" || j.status === "starting")) timer = setInterval(() => location.hash === "#/" || location.hash === "" ? home() : 0, 30000);
@@ -308,12 +308,43 @@ function newsView(n, j, f, busy) {
 
 const fileUrl = (f, name) => f ? `/api/studio/file/${f.id}?t=${f.t}` + (name ? `&name=${name}` : "") : "";
 
+// the two daily rate videos: watch, download, copy the post text, make again
+function rateView(n, j, f, busy) {
+  const posts = {}; let cur = null;
+  for (const l of (j.post || "").split("\n")) { const m = l.match(/^## (\w+)/); if (m) { cur = m[1]; posts[cur] = []; } else if (cur) posts[cur].push(l); }
+  let h = `<div class="card"><h2>💱 ${esc(j.title)}</h2><div class="status"><span class="chip ${j.status}">${STATUS[j.status]}</span>
+    ${busy ? `<span class="spin"></span><span class="hint">৫–১০ মিনিট লাগে। পেজ খোলা না রাখলেও চলবে।</span>` : ""}</div>
+    ${j.status === "failed" ? `<p>আজকের রেট পড়া যায়নি বা অন্য সমস্যা হয়েছে। একটু পরে “আবার বানান” চাপুন।</p>${j.failLink ? `<a class="small" href="${esc(j.failLink)}" target="_blank" rel="noopener">বিস্তারিত (GitHub)</a>` : ""}` : ""}
+    ${j.noVoice ? `<p class="err">⚠️ এবার ভয়েস তৈরি হয়নি (ফ্রি ভয়েসের দিনের সীমা শেষ হতে পারে) — পরে “আবার বানান” চাপুন।</p>` : ""}
+    ${busy && j.made ? `<p class="hint">নিচে আগের ভার্সন দেখাচ্ছে — নতুনটা তৈরি হলে বদলে যাবে।</p>` : ""}</div>`;
+  for (const [key, label] of [["remit", "💸 রিয়াল রেটের ভিডিও"], ["gold", "🪙 স্বর্ণের দামের ভিডিও"]]) {
+    const v = f[`rate-${key}.mp4`]; if (!v) continue;
+    const day = (j.made || "").slice(0, 10);
+    h += `<div class="card"><h2>${label}</h2><video controls playsinline preload="metadata" src="${fileUrl(v)}"></video>
+      <a class="btn" href="${fileUrl(v, `iqamly-${key}-${day}.mp4`)}">⬇ ভিডিও ডাউনলোড</a>
+      ${f[`rate-${key}.jpg`] ? `<a class="btn light" href="${fileUrl(f[`rate-${key}.jpg`], `iqamly-${key}-${day}.jpg`)}">🖼️ কভার ছবি</a>` : ""}
+      ${posts[key] ? `<div class="ytf"><b>পোস্টের লেখা</b><pre id="pt-${key}">${esc(posts[key].join("\n").trim())}</pre><button class="btn light ptcp" data-k="${key}">কপি</button></div>` : ""}</div>`;
+  }
+  h += `<div class="card"><h2>আরও</h2><button class="btn light" id="again">↻ নতুন রেট দিয়ে আবার বানান</button>
+    <div class="hint">ভিডিও কোথাও নিজে থেকে পোস্ট হয় না — ডাউনলোড করে Facebook, TikTok, YouTube Shorts-এ দিন।</div></div>
+    <a class="btn light" href="#/">← সব ভিডিও</a>`;
+  app.innerHTML = h;
+  document.querySelectorAll(".ptcp").forEach((b) => (b.onclick = () => navigator.clipboard.writeText($("#pt-" + b.dataset.k).textContent).then(() => toast("কপি হয়েছে"))));
+  $("#again").onclick = async (e) => {
+    e.target.disabled = true;
+    try { await api(`job/${n}/update`, { method: "POST", body: "{}" }); toast("আবার বানানো শুরু হচ্ছে।"); setTimeout(() => jobView(n), 1500); }
+    catch (err) { if (err.message !== "login") toast("পাঠানো যায়নি, আবার চেষ্টা করুন।"); e.target.disabled = false; }
+  };
+  if (busy) timer = setInterval(() => location.hash === "#/job/" + n && !document.hidden ? jobView(n) : 0, 20000);
+}
+
 async function jobView(n) {
   app.innerHTML = `<div class="card"><div class="empty"><span class="spin"></span></div></div>`;
   const { job: j } = await api("job/" + n);
   const f = j.files; for (const k in f) f[k].t = k.split(".").pop();
   const busy = j.status === "running" || j.status === "starting";
   if (j.kind === "news") return newsView(n, j, f, busy);
+  if (j.kind === "rate") return rateView(n, j, f, busy);
   let h = `<div class="card"><h2>${esc(j.title)}</h2><div class="status"><span class="chip ${j.status}">${STATUS[j.status]}</span>
     ${busy ? `<span class="spin"></span><span class="hint">স্ক্রিনশট হলে ৫–১০, ভিডিও হলে ৩০–৬০ মিনিট লাগে। পেজ খোলা না রাখলেও চলবে।</span>` : ""}</div>
     ${j.status === "failed" ? `<p>ভিডিও লিংক খোলা যাচ্ছে কিনা দেখুন (Drive → Share → Anyone with the link), তারপর নিচের “আবার চালান” চাপুন।</p>${j.failLink ? `<a class="small" href="${esc(j.failLink)}" target="_blank" rel="noopener">বিস্তারিত (GitHub)</a>` : ""}` : ""}

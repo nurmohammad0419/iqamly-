@@ -35,3 +35,4 @@ jobs:
             echo "$u -> HTTP $code, $(wc -c < /tmp/p) bytes"
           done
           curl -s "https://iqamly.com/studio?check=$GITHUB_SHA" | grep -o 'href="/studio/rates"[^<]*' || echo "studio: rates button NOT found"
+          curl -s "https://iqamly.com/studio?check=$GITHUB_SHA" | grep -c "function rateView" | sed "s/^/studio: rate video page found x/"

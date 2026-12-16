@@ -90,8 +90,9 @@ async function ghJson(env, path, opts) {
 }
 // the title the user typed (the issue body has "title: …"); the issue title is the fallback
 const titleOf = (i) => ((i.body || "").match(/^[ \t]*(?:title|টাইটেল|শিরোনাম)[ \t]*[:：][ \t]*(\S.*)$/im) || [])[1]?.trim()
-  || i.title.replace(/^(ভিডিও|খবর):\s*/, "") || `ভিডিও #${i.number}`;
+  || i.title.replace(/^(ভিডিও|খবর|রেট):\s*/, "") || `ভিডিও #${i.number}`;
 const isNews = (i) => /^খবর:/.test(i.title || "");
+const isRate = (i) => /^রেট:/.test(i.title || "");   // daily rate videos (riyal rate + gold), made by the bot's rates.yml
 const isNote = (c) => /^📢/.test((c.body || "").trim()); // "published" notes written by Studio itself
 const isBot = (c) => c.user && c.user.type === "Bot";
 
@@ -126,7 +127,7 @@ async function jobs(env) {
     title: titleOf(i),
     created: i.created_at,
     status: status(i, byIssue[i.number] || []),
-    kind: isNews(i) ? "news" : "video",
+    kind: isNews(i) ? "news" : isRate(i) ? "rate" : "video",
   }));
 }
 
@@ -148,12 +149,13 @@ async function job(env, n) {
     .filter((r) => r.tag_name.startsWith(`${news ? "news" : "video"}-${n}-`))
     .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0];
   const files = {};
-  let captions = "", script = "", yt = null, post = null;
+  let captions = "", script = "", yt = null, post = null, postText = "";
   if (rel) {
     for (const a of rel.assets) files[a.name] = { id: a.id, size: a.size };
     const tasks = [];
     if (files["captions.txt"]) tasks.push(assetText(env, files["captions.txt"].id).then((t) => (captions = t)));
     if (files["voice-script.txt"]) tasks.push(assetText(env, files["voice-script.txt"].id).then((t) => (script = t)));
+    if (files["post.txt"]) tasks.push(assetText(env, files["post.txt"].id).then((t) => (postText = t)));
     if (files["news.json"]) tasks.push(assetText(env, files["news.json"].id).then((t) => { try { post = JSON.parse(t); } catch {} }));
     if (files["youtube.json"]) tasks.push(assetText(env, files["youtube.json"].id).then((t) => { try { yt = JSON.parse(t); } catch {} }));
     await Promise.all(tasks);
@@ -163,8 +165,10 @@ async function job(env, n) {
   const pubUrl = pub && /প্রকাশিত/.test(pub.body) ? (pub.body.match(/https:\/\/iqamly\.com\S+/) || [""])[0] : "";
   return {
     n,
-    kind: news ? "news" : "video",
+    kind: news ? "news" : isRate(issue) ? "rate" : "video",
     news: post,
+    post: postText.slice(0, 4000),
+    noVoice: comments.some((c) => isBot(c) && Date.parse(c.created_at) >= Date.parse(rel ? rel.created_at : 0) - 600000 && /ভয়েস তৈরি হয়নি/.test(c.body)),
     published: pubUrl,
     title: titleOf(issue),
     status: status(issue, comments),
@@ -187,6 +191,21 @@ async function newJob(env, body) {
   const mode = ["wide", "short", "both"].includes(body.mode) ? body.mode : "both";
   const text = (images.length ? `title: ${title}\nimages: ${images.join(" ")}\n` : `title: ${title}\nvideo: ${video}\ncut: ${cut}\n`) + `mode: ${mode}\n`;
   const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title: `ভিডিও: ${title}`, body: text }) });
+  return json({ ok: true, n: i.number });
+}
+
+const BN_M = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+const bnNum = (x) => String(x).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
+async function newRateVideo(env) {
+  const t = new Date(Date.now() + 3 * 3600e3);   // Riyadh date
+  const title = `রেট: ${bnNum(t.getUTCDate())} ${BN_M[t.getUTCMonth()]} ${bnNum(t.getUTCFullYear())}`;
+  const open = await ghJson(env, "/issues?state=all&per_page=40&sort=created&direction=desc");
+  const today = open.find((i) => !i.pull_request && i.title === title);
+  if (today) {
+    await ghJson(env, `/issues/${today.number}/comments`, { method: "POST", body: JSON.stringify({ body: "আবার (again)" }) });
+    return json({ ok: true, n: today.number });
+  }
+  const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title, body: "আজকের রিয়াল রেট আর স্বর্ণের দামের ভিডিও (Iqamly Studio)" }) });
   return json({ ok: true, n: i.number });
 }
 
@@ -374,6 +393,7 @@ export async function handleStudio(request, env, url) {
     if (route === "new" && request.method === "POST") return await newJob(env, await request.json());
     if (route === "upload" && request.method === "POST") return await upload(request, env, url);
     if (route === "news/new" && request.method === "POST") return await newNews(env, await request.json());
+    if (route === "rates-video/new" && request.method === "POST") return await newRateVideo(env);
     let m;
     if ((m = route.match(/^job\/(\d{1,6})$/)) && request.method === "GET") return json({ ok: true, job: await job(env, m[1]) });
     if ((m = route.match(/^job\/(\d{1,6})\/update$/)) && request.method === "POST") return await update(env, m[1], await request.json());
