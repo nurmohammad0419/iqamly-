@@ -125,7 +125,8 @@ function showLogin() {
 }
 
 async function home() {
-  app.innerHTML = `<div class="card"><h2>আমার ভিডিও ও খবর</h2><div id="list"><div class="empty"><span class="spin"></span></div></div></div>
+  app.innerHTML = `<div class="card"><h2>💸 আজকের রেট</h2><div class="hint">সৌদি অ্যাপগুলোর টাকা পাঠানোর রেট এখানে বসান, সাথে সাথে সাইটে দেখাবে।</div><a class="btn" href="/studio/rates">💸 অ্যাপের রেট বসান</a></div>
+    <div class="card"><h2>আমার ভিডিও ও খবর</h2><div id="list"><div class="empty"><span class="spin"></span></div></div></div>
     <div class="fabs"><a class="fab2 light" href="#/news">＋ খবর</a><a class="fab2" href="#/new">＋ ভিডিও</a></div>`;
   const { jobs } = await api("jobs");
   $("#list").innerHTML = jobs.length ? jobs.map((j) => `<a class="job" href="#/job/${j.n}">
