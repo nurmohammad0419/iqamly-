@@ -4,6 +4,15 @@ import json
 
 TX = {
  "bn": {
+  "rr_title": "আজকের রেমিট্যান্স রেট: সৌদি অ্যাপগুলোর তুলনা", "rr_desc": "STC Bank, urpay, Al Rajhi, Enjaz সহ সৌদি অ্যাপে আজ ১ রিয়ালে কত টাকা, রুপি পাওয়া যাচ্ছে: বাংলাদেশ, ভারত, পাকিস্তান, নেপাল।",
+  "rr_intro": "দেশ বেছে নিন। ওপরে আজকের বাজার রেট, নিচে সৌদি অ্যাপগুলোর রেট, যেগুলো Iqamly অ্যাপ খুলে দেখে বসিয়েছে।",
+  "rr_tabs": {"BDT": "🇧🇩 বাংলাদেশ", "INR": "🇮🇳 ভারত", "PKR": "🇵🇰 পাকিস্তান", "NPR": "🇳🇵 নেপাল"},
+  "rr_market": "আজকের বাজার রেট", "rr_market_help": "ব্যাংকগুলোর মধ্যে লেনদেনের রেট। অ্যাপের রেট সাধারণত এর চেয়ে একটু কম হয়।",
+  "rr_apps": "অ্যাপের রেট", "rr_app": "অ্যাপ", "rr_rate": "১ রিয়াল =", "rr_fee": "ফি", "rr_get": "পাবেন", "rr_best": "সেরা",
+  "rr_amount": "কত রিয়াল পাঠাবেন (SAR)", "rr_checked": "দেখা হয়েছে", "rr_none": "এই দেশের অ্যাপ রেট আজ এখনো বসানো হয়নি। বাজার রেট দেখে নিন, আর পাঠানোর আগে অ্যাপে মিলিয়ে নিন।",
+  "rr_offline": "লাইভ রেট আনা যায়নি, শেষবার দেখা রেট দেখানো হচ্ছে।", "rr_updated": "আপডেট", "rr_free": "ফ্রি",
+  "rr_note": "অ্যাপের রেট দিনে কয়েকবার বদলায়। এখানের রেট শুধু ধারণার জন্য, যে সময়ে দেখা হয়েছে সেটা পাশে লেখা। পাঠানোর আগে অ্যাপে যে রেট আর ফি দেখায় সেটাই চূড়ান্ত। Iqamly কোনো অ্যাপের অংশ নয়।",
+  "rr_calc": "টাকা পৌঁছানোর হিসাব (২.৫% প্রণোদনাসহ)", "rr_cmp": "কোন অ্যাপে কী সুবিধা: তুলনা দেখুন",
   "rate_title": "রিয়াল থেকে টাকা রেট ও রেমিট্যান্স হিসাব", "rate_desc": "আজকের SAR→BDT রেট দেখে দেশে কত টাকা পৌঁছাবে হিসাব করুন — ২.৫% সরকারি প্রণোদনাসহ।",
   "rate_intro": "কত রিয়াল পাঠাবেন লিখুন। আজকের বাজার রেট আর ২.৫% সরকারি প্রণোদনা (বৈধ পথে পাঠালে) যোগ করে মোট টাকা দেখাবে।",
   "rate_amount": "কত রিয়াল পাঠাবেন (SAR)", "rate_rate": "রেট: ১ রিয়াল = কত টাকা", "rate_rate_help": "আপনার অ্যাপ/ব্যাংকের রেট আলাদা হলে এখানে বদলে দিন।",
@@ -37,6 +46,15 @@ TX = {
   "ar_cats": {"basic": "প্রতিদিন", "work": "কাজ ও কফিল", "hosp": "হাসপাতাল", "shop": "দোকান", "traffic": "ট্রাফিক ও পুলিশ"},
  },
  "en": {
+  "rr_title": "Today's remittance rates: Saudi apps compared", "rr_desc": "How much 1 riyal gets today in Saudi apps like STC Bank, urpay, Al Rajhi and Enjaz: Bangladesh, India, Pakistan, Nepal.",
+  "rr_intro": "Pick a country. At the top is today's market rate; below are the Saudi apps' rates, which Iqamly checked in each app.",
+  "rr_tabs": {"BDT": "🇧🇩 Bangladesh", "INR": "🇮🇳 India", "PKR": "🇵🇰 Pakistan", "NPR": "🇳🇵 Nepal"},
+  "rr_market": "Today's market rate", "rr_market_help": "The rate banks trade at. App rates are usually a little lower.",
+  "rr_apps": "App rates", "rr_app": "App", "rr_rate": "1 SAR =", "rr_fee": "Fee", "rr_get": "You get", "rr_best": "Best",
+  "rr_amount": "How many riyals you send (SAR)", "rr_checked": "Checked", "rr_none": "No app rates for this country yet today. See the market rate, and check in your app before you send.",
+  "rr_offline": "Couldn't load live rates; showing the last ones seen.", "rr_updated": "Updated", "rr_free": "free",
+  "rr_note": "App rates change several times a day. These are a guide only, with the time each was checked. The rate and fee your app shows before you send are final. Iqamly is not part of any app.",
+  "rr_calc": "How much reaches home (with the 2.5% incentive)", "rr_cmp": "What each app offers: comparison",
   "rate_title": "SAR to BDT rate & remittance calculator", "rate_desc": "Today's riyal-to-taka rate and how much reaches home — with the 2.5% Bangladesh incentive.",
   "rate_intro": "Enter how many riyals you send. It adds today's market rate and the 2.5% government incentive (for legal channels) and shows the total in taka.",
   "rate_amount": "Amount to send (SAR)", "rate_rate": "Rate: 1 SAR = how many BDT", "rate_rate_help": "Change it if your app or bank gives a different rate.",
@@ -138,6 +156,36 @@ def build_daily_tools(t, lang, base, pages, layout, e, write):
 
     fmt_js = "var NF=new Intl.NumberFormat('" + ("bn-BD" if lang == "bn" else "en-US") + "',{maximumFractionDigits:2});"
 
+    # 0) remittance rates, all four countries: market rate (free API) + app rates typed in daily (/api/rates)
+    on = ' class="on"'
+    tabs = "".join(f'<button type="button" data-c="{c}"{on if c == "BDT" else ""}>{e(n)}</button>' for c, n in X["rr_tabs"].items())
+    page("remit-rates", "💸", X["rr_title"], X["rr_desc"], f"""<p class="lead">{e(X['rr_intro'])}</p>
+<div class="phchips rrtabs" id="tabs">{tabs}</div>
+<div class="result rrmk" id="mk" style="display:block">…</div>
+<form class="form" onsubmit="return false"><label>{e(X['rr_amount'])}<input id="amt" type="number" min="1" step="any" inputmode="decimal" value="1000"></label></form>
+<h2>{e(X['rr_apps'])}</h2><div id="apps" class="rrapps"></div>
+<p class="meta">{e(X['rr_note'])}</p>
+<p><a href="/{lang}/tools/riyal-rate/">💱 {e(X['rr_calc'])} →</a><br><a href="/{lang}/guides/remittance-apps-comparison/">📊 {e(X['rr_cmp'])} →</a></p>""",
+         fmt_js + f"""var T={J({k: X[k] for k in X if k.startswith('rr_')})},$=function(i){{return document.getElementById(i)}},cur='BDT',MK=null,MKW='',AP=[],stale=false,bn={J(lang == 'bn')};
+var SYM={{BDT:'৳',INR:'₹',PKR:'Rs',NPR:'Rs'}},K='iq-remit';
+function esc(s){{return String(s).replace(/[&<>"']/g,function(c){{return '&#'+c.charCodeAt(0)+';'}})}}
+function when(s){{var d=new Date(String(s).replace(' ','T')+'Z');if(isNaN(d))return '';return new Intl.DateTimeFormat(bn?'bn-BD':'en-GB',{{timeZone:'Asia/Riyadh',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}}).format(d);}}
+function draw(){{var a=+$('amt').value||0,s=SYM[cur];
+ $('mk').innerHTML=MK&&MK[cur]?((stale?'⚠️ '+T.rr_offline+'<br>':'')+T.rr_market+'<div class="big">1 SAR = '+NF.format(MK[cur])+' '+s+'</div><div class="meta">'+T.rr_market_help+(MKW?' · '+T.rr_updated+': '+esc(MKW):'')+'</div>'):'⚠️ '+T.rr_offline;
+ var L=AP.filter(function(r){{return r.currency===cur}}).sort(function(x,y){{return y.rate-x.rate}});
+ if(!L.length){{$('apps').innerHTML='<p class="meta">'+T.rr_none+'</p>';return;}}
+ $('apps').innerHTML='<table class="rrt"><tr><th>'+T.rr_app+'</th><th>'+T.rr_rate+'</th><th>'+T.rr_fee+'</th><th>'+T.rr_get+'</th></tr>'+L.map(function(r,i){{
+  return '<tr'+(i===0?' class="rrbest"':'')+'><td><b>'+esc(r.provider)+'</b>'+(i===0?' <span class="rrbadge">'+T.rr_best+'</span>':'')+'<small>'+T.rr_checked+': '+when(r.checked_at)+'</small></td><td>'+NF.format(r.rate)+'</td><td>'+(r.fee==null?'–':(+r.fee===0?T.rr_free:NF.format(r.fee)+' SAR'))+'</td><td><b>'+NF.format(a*r.rate)+' '+s+'</b></td></tr>'}}).join('')+'</table>';}}
+[].forEach.call(document.querySelectorAll('#tabs button'),function(b){{b.onclick=function(){{cur=b.dataset.c;[].forEach.call(document.querySelectorAll('#tabs button'),function(x){{x.classList.toggle('on',x===b)}});draw();}}}});
+$('amt').addEventListener('input',draw);
+var c=null;try{{c=JSON.parse(localStorage.getItem(K)||'null')}}catch(_){{}}if(c){{MK=c.m;MKW=c.w;AP=c.a||[];draw();}}
+function keep(){{try{{localStorage.setItem(K,JSON.stringify({{m:MK,w:MKW,a:AP}}))}}catch(_){{}}}}
+function pick(r){{return {{BDT:r.BDT||r.bdt,INR:r.INR||r.inr,PKR:r.PKR||r.pkr,NPR:r.NPR||r.npr}}}}
+fetch('https://open.er-api.com/v6/latest/SAR').then(function(x){{return x.json()}}).then(function(d){{if(!d||!d.rates||!d.rates.BDT)throw 0;MK=pick(d.rates);MKW=(d.time_last_update_utc||'').slice(5,16);}})
+ .catch(function(){{return fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json').then(function(x){{return x.json()}}).then(function(d){{if(!d||!d.sar)throw 0;MK=pick(d.sar);MKW=d.date||'';}})}})
+ .then(function(){{stale=false;keep();draw();}}).catch(function(){{stale=true;draw();}});
+fetch('/api/rates').then(function(x){{return x.json()}}).then(function(d){{if(d&&d.ok){{AP=d.rates||[];keep();draw();}}}}).catch(function(){{}});""")
+
     # 1) SAR → BDT
     page("riyal-rate", "💱", X["rate_title"], X["rate_desc"], f"""<p class="lead">{e(X['rate_intro'])}</p>
 <p class="rlive" id="rlive">…</p>
@@ -148,7 +196,7 @@ def build_daily_tools(t, lang, base, pages, layout, e, write):
 <label class="chk"><input id="inc" type="checkbox" checked> {e(X['rate_inc'])}</label>
 <button class="btn btn-main" type="submit">{e(X['rate_calc'])}</button></form>
 <div class="result" id="out"></div>
-<p class="meta">{e(X['rate_note'])}</p><p><a href="/{lang}/guides/remittance-incentive/">🎁 {e(X['rate_guide'])} →</a></p>""",
+<p class="meta">{e(X['rate_note'])}</p><p><a href="/{lang}/tools/remit-rates/">💸 {e(X['rr_title'])} →</a><br><a href="/{lang}/guides/remittance-incentive/">🎁 {e(X['rate_guide'])} →</a></p>""",
          fmt_js + f"""var T={J({k: X[k] for k in X if k.startswith('rate_')})};
 var $=function(i){{return document.getElementById(i)}},K='iq-sarbdt';
 function show(r,when,stale){{$('rate').value=(+r).toFixed(2);$('rlive').innerHTML=(stale?'⚠️ '+T.rate_offline+'<br>':'')+'💱 '+T.rate_live+': <b>1 SAR = '+NF.format(r)+' BDT</b>'+(when?' · '+T.rate_updated+': '+when:'');calc();}}
@@ -235,6 +283,6 @@ function voice(){{var v=(window.speechSynthesis&&speechSynthesis.getVoices())||[
  var u=new SpeechSynthesisUtterance(b.dataset.ar),v=voice();u.lang='ar-SA';u.rate=0.85;if(v)u.voice=v;else $('nov').hidden=false;speechSynthesis.cancel();speechSynthesis.speak(u);}}}});""")
 
 
-DAILY_TOOLS = [("riyal-rate", "💱", "rate_title", "rate_desc"), ("prayer-times", "🕌", "pr_title", "pr_desc"),
+DAILY_TOOLS = [("remit-rates", "💸", "rr_title", "rr_desc"), ("riyal-rate", "💱", "rate_title", "rate_desc"), ("prayer-times", "🕌", "pr_title", "pr_desc"),
                ("dependent-fee", "👨‍👩‍👧", "df_title", "df_desc"), ("leave-salary", "🏖️", "lv_title", "lv_desc"),
                ("arabic-phrases", "🗣️", "ar_title", "ar_desc")]

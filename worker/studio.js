@@ -37,7 +37,7 @@ async function makeCookie(env) {
   const sig = await hmac(env.STUDIO_PASSWORD, "studio:" + exp);
   return `st=${exp}.${sig}; Path=/; Max-Age=${30 * DAY}; HttpOnly; Secure; SameSite=Strict`;
 }
-async function loggedIn(request, env) {
+export async function loggedIn(request, env) {
   const m = (request.headers.get("cookie") || "").match(/(?:^|;\s*)st=(\d+)\.([0-9a-f]{64})/);
   if (!m || Number(m[1]) < Date.now() / 1000) return false;
   return same(m[2], await hmac(env.STUDIO_PASSWORD, "studio:" + m[1]), env.STUDIO_PASSWORD);

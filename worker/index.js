@@ -4,11 +4,13 @@
 //   GET  /api/stats?key=YOUR_ADMIN_KEY   shows the answers per guide (only for you)
 //
 //   /studio and /api/studio/...   the private video-bot page (see studio.js)
+//   /api/rates, /studio/rates      daily money-transfer rates typed in by hand (see rates.js)
 //
 // Everything else is the normal website (site/).
 // No names, iqama numbers, phone numbers or IP addresses are stored.
 
 import { handleStudio } from "./studio.js";
+import { handleRates } from "./rates.js";
 
 const SLUG = /^[a-z0-9-]{1,80}$/;
 const LANG = /^[a-z]{2}$/;
@@ -99,6 +101,10 @@ export default {
     }
     if (url.pathname === "/api/stats" && request.method === "GET") {
       return stats(request, env);
+    }
+    if (url.pathname === "/api/rates" || url.pathname.startsWith("/studio/rates") || url.pathname === "/api/studio/rates") {
+      const r = await handleRates(request, env, url);
+      if (r) return r;
     }
     if (url.pathname.startsWith("/studio") || url.pathname.startsWith("/api/studio/")) {
       const r = await handleStudio(request, env, url);

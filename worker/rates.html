@@ -1,0 +1,55 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>আজকের রেট বসান · Iqamly</title>
+<style>
+body{font-family:system-ui,"Noto Sans Bengali",sans-serif;margin:0;background:#eef7f5;color:#0b1220}
+.w{max-width:640px;margin:0 auto;padding:16px}h1{font-size:22px;margin:8px 0 4px}p.s{color:#475569;margin:0 0 14px;font-size:14px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px #0001}
+label{display:block;font-size:14px;margin:8px 0 4px;color:#334155}
+input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tabs button{flex:1;padding:10px;border:1px solid #0f766e;background:#fff;color:#0f766e;border-radius:10px;font-size:15px}
+.tabs button.on{background:#0f766e;color:#fff}
+.row{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid #f1f5f9}
+.row b{font-size:15px}.row small{display:block;color:#64748b;font-size:12px}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-size:17px;margin-top:10px}
+.msg{margin-top:10px;font-size:15px}.ok{color:#047857}.bad{color:#b91c1c}[hidden]{display:none}
+</style></head><body><div class="w">
+<h1>💸 আজকের রেট বসান</h1><p class="s">অ্যাপ খুলে ১ রিয়ালে কত পাওয়া যাচ্ছে সেটা লিখুন। খালি রাখলে সেই অ্যাপ বাদ যাবে। সাইটে ৩ দিনের পুরনো রেট আর দেখায় না।</p>
+
+<div class="card" id="login" hidden><label>Studio পাসওয়ার্ড</label><input id="pw" type="password" autocomplete="current-password">
+<button class="btn" id="lg">ঢুকুন</button><div class="msg bad" id="lgm"></div></div>
+
+<div id="main" hidden>
+<div class="card"><label>কখন দেখেছেন (সৌদি সময়)</label><input id="when" type="datetime-local"></div>
+<div class="card"><div class="tabs" id="tabs"></div><div id="rows"></div>
+<label>অন্য অ্যাপ যোগ করুন (নাম)</label><input id="newp" placeholder="যেমন: Fawri"></div>
+<button class="btn" id="save">সেভ করুন</button><div class="msg" id="sm"></div>
+<p class="s" style="margin-top:14px"><a href="/bn/tools/remit-rates/">সাইটে কেমন দেখায় →</a> · <a href="/studio">Studio</a></p>
+</div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},P=[],C=[],cur='BDT',vals={},last={};
+var NAMES={BDT:'🇧🇩 টাকা',INR:'🇮🇳 রুপি',PKR:'🇵🇰 রুপি',NPR:'🇳🇵 রুপি'};
+function nowLocal(){var d=new Date(Date.now()+(3*60+new Date().getTimezoneOffset())*60000);d.setSeconds(0,0);
+ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function keep(){[].forEach.call(document.querySelectorAll('#rows input'),function(i){vals[i.dataset.k]=i.value;});}
+function draw(){keep();$('tabs').innerHTML=C.map(function(c){return '<button type="button" data-c="'+c+'" class="'+(c===cur?'on':'')+'">'+NAMES[c]+'</button>'}).join('');
+ [].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){cur=b.dataset.c;draw();}});
+ $('rows').innerHTML=P.map(function(p){var k=p+'|'+cur,l=last[k];
+  return '<div class="row"><div><b>'+p.replace(/</g,'')+'</b>'+(l?'<small>আগের: '+l.rate+(l.fee!=null?' · ফি '+l.fee:'')+'</small>':'')+'</div>'+
+  '<div><label>১ রিয়াল =</label><input inputmode="decimal" type="number" step="any" min="0" data-k="'+k+'|r" value="'+(vals[k+'|r']||'')+'"></div>'+
+  '<div><label>ফি (SAR)</label><input inputmode="decimal" type="number" step="any" min="0" data-k="'+k+'|f" value="'+(vals[k+'|f']||'')+'"></div></div>'}).join('');}
+function load(){fetch('/api/studio/rates',{credentials:'same-origin'}).then(function(r){if(r.status===401){$('login').hidden=false;$('main').hidden=true;throw 0;}return r.json()}).then(function(d){
+ P=d.providers.slice();C=d.currencies;last={};d.rates.forEach(function(r){last[r.provider+'|'+r.currency]=r;if(P.indexOf(r.provider)<0)P.push(r.provider);});
+ $('login').hidden=true;$('main').hidden=false;$('when').value=nowLocal();draw();}).catch(function(){});}
+$('lg').onclick=function(){fetch('/api/studio/login',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({password:$('pw').value})})
+ .then(function(r){if(r.ok)load();else $('lgm').textContent=r.status===429?'অনেকবার ভুল হয়েছে, ১৫ মিনিট পরে চেষ্টা করুন।':'পাসওয়ার্ড মেলেনি।';});};
+$('newp').onchange=function(){var n=$('newp').value.trim();if(n&&P.indexOf(n)<0){P.push(n);draw();}$('newp').value='';};
+$('save').onclick=function(){keep();var rows=[];P.forEach(function(p){C.forEach(function(c){var k=p+'|'+c,r=vals[k+'|r'];if(r&&+r>0)rows.push({provider:p,currency:c,rate:+r,fee:vals[k+'|f']||''});});});
+ if(!rows.length){$('sm').className='msg bad';$('sm').textContent='কোনো রেট লেখা হয়নি।';return;}
+ var w=$('when').value?new Date($('when').value+':00+03:00').toISOString():'';
+ fetch('/api/studio/rates',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({rows:rows,checked_at:w})})
+ .then(function(r){return r.json()}).then(function(d){if(d.ok){$('sm').className='msg ok';$('sm').textContent='✅ '+d.saved+'টা রেট সেভ হয়েছে। সাইটে ৫ মিনিটের মধ্যে দেখাবে।';vals={};load();}
+  else{$('sm').className='msg bad';$('sm').textContent='সেভ হয়নি ('+(d.error||'')+')। আবার লগইন করে চেষ্টা করুন।';}}).catch(function(){$('sm').className='msg bad';$('sm').textContent='ইন্টারনেট সমস্যা, আবার চেষ্টা করুন।';});};
+load();
+})();
+</script></body></html>
