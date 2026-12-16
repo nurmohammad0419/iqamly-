@@ -309,6 +309,8 @@ RELATED = {   # hand-picked links; the rest comes from the same category
     "qiwa-accept-transfer": ["apply-jobs-online-cv", "saudi-job-search-guide"],
     "qiwa-contract": ["apply-jobs-online-cv"],
     "bmet-card-check": ["visa-check-fake-visa"],
+    "najm-accident-report": ["emergency-what-to-do"],
+    "report-lost-iqama": ["emergency-what-to-do"],
     "family-visit-visa": ["visa-check-fake-visa"],
 }
 TOOL_HINTS = [("driving", "tool:driving-test"), ("balady", "tool:health-test"), ("health-cert", "tool:health-test"),
