@@ -450,3 +450,5 @@ html:not([data-theme=light]) .dt-timer.low{background:#3a1515;color:#f87171}
 .hrc small{font-size:12px;color:var(--muted,#64748b)}
 .rrfaq details{border-bottom:1px solid var(--line2);padding:10px 0}
 .rrfaq summary{font-weight:700;cursor:pointer}
+.rowcard{display:block}.rowcard p{margin:6px 0;font-size:15px;line-height:1.5}.rowcard p span{color:var(--muted);font-size:13px;display:block}
+.rowcard a{word-break:break-all;font-weight:600}.rowcard[hidden]{display:none}

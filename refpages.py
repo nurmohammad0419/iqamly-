@@ -1,3 +1,4 @@
+import re
 """Batch 3 reference pages (tables, directories, checklists) under /{lang}/guides/<slug>/.
 build_refpages(t, lang, base, pages, layout, e, write, DOMAIN) → list of (slug, icon, title, summary) for the guides index."""
 import json
@@ -150,7 +151,7 @@ P["saudi-job-search-guide"] = {
           ("🔎 যাচাই করুন", ["ভিসা নম্বর সৌদি পররাষ্ট্র মন্ত্রণালয়ের ভিসা যাচাই সাইটে (visa.mofa.gov.sa) মিলিয়ে নিন", "এজেন্সির লাইসেন্স BMET-এর ওয়েবসাইটে দেখুন",
                              "সৌদিতে থাকলে চাকরির অফার আর চুক্তি Qiwa-তে আসে কিনা দেখুন", "পাসপোর্ট কাউকে জমা রাখবেন না, শুধু অফিসিয়াল প্রক্রিয়ায় দিন"])],
         "note": "প্রতারণার শিকার হলে দেরি না করে দূতাবাসের শ্রম শাখা (৮০০১০০০১২৫) বা দেশে BMET-এ অভিযোগ করুন।",
-        "links": [("guide:apply-jobs-online-cv", "📝 দালাল ছাড়া সিভি বানিয়ে অনলাইনে আবেদন"), ("guide:check-huroob", "⚠️ হুরুব চেক করুন"), ("guide:helplines-directory", "☎️ দূতাবাস ও জরুরি নম্বর")]},
+        "links": [("guide:visa-check-fake-visa", "🛂 ভিসা আসল না ভুয়া — অনলাইনে চেক"), ("guide:apply-jobs-online-cv", "📝 দালাল ছাড়া সিভি বানিয়ে অনলাইনে আবেদন"), ("guide:check-huroob", "⚠️ হুরুব চেক করুন"), ("guide:helplines-directory", "☎️ দূতাবাস ও জরুরি নম্বর")]},
  "en": {"title": "Safe job search in Saudi Arabia and how to spot visa scams",
         "summary": "Where real jobs are (Qiwa, LinkedIn, Bayt, company sites, BOESL) and how to spot fake job and visa offers.",
         "intro": "Scammers target both workers changing jobs inside Saudi Arabia and people getting a new visa from home. Use official channels only.",
@@ -164,7 +165,7 @@ P["saudi-job-search-guide"] = {
           ("🔎 Verify", ["Check the visa number on the Saudi Foreign Ministry visa site (visa.mofa.gov.sa)", "Check the agency's licence on the BMET website",
                          "In Saudi Arabia, check that the job offer and contract appear in Qiwa", "Never leave your passport with anyone outside the official process"])],
         "note": "If you are scammed, report it quickly to the Embassy labour wing (8001000125) or to BMET in Bangladesh.",
-        "links": [("guide:apply-jobs-online-cv", "📝 Apply online with your CV, no agent"), ("guide:check-huroob", "⚠️ Check huroob"), ("guide:helplines-directory", "☎️ Embassy & emergency numbers")]},
+        "links": [("guide:visa-check-fake-visa", "🛂 Real or fake visa — check online"), ("guide:apply-jobs-online-cv", "📝 Apply online with your CV, no agent"), ("guide:check-huroob", "⚠️ Check huroob"), ("guide:helplines-directory", "☎️ Embassy & emergency numbers")]},
 }
 
 P["internet-apn-settings"] = {
@@ -316,12 +317,85 @@ P["apply-jobs-online-cv"] = {
         "links": [("url:https://dailypdflife.com/cv-maker", "📄 Make a free CV (DailyPdfLife CV Maker)"), ("guide:saudi-job-search-guide", "💼 Safe job search and spotting scams")]},
 }
 
+P["visa-check-fake-visa"] = {
+ "icon": "🛂",
+ "bn": {"title": "ভিসা আসল না ভুয়া? সৌদি, কাতার, দুবাই, ওমান, কুয়েত, মালয়েশিয়া, সিঙ্গাপুর ও ইউরোপের ভিসা অনলাইনে চেক",
+        "summary": "দালালকে টাকা দেওয়ার আগে নিজেই সরকারি ওয়েবসাইটে ভিসা যাচাই করুন — দেশ অনুযায়ী লিংক, কী লাগবে আর ভুয়া ভিসা চেনার উপায়।",
+        "intro": "দালালের দেওয়া ভিসার কাগজ দেখতে আসল মনে হলেও ভুয়া হতে পারে। টাকা দেওয়ার আগে নিচের সরকারি সাইটে পাসপোর্ট নম্বর আর ভিসা নম্বর দিয়ে নিজে চেক করুন। সাইটে যদি \"No record\" বা কিছু না আসে — সেই ভিসায় টাকা দেবেন না।",
+        "rowcards": True,
+        "search": "দেশ খুঁজুন: সৌদি, কাতার…",
+        "head": ["দেশ", "কোথায় চেক করবেন", "কী লাগবে"],
+        "rows": [["🇸🇦 সৌদি আরব", "visa.mofa.gov.sa (Enjaz/MOFA) — ই-ভিসার QR কোডও স্ক্যান করুন", "ভিসা নম্বর + পাসপোর্ট নম্বর + জাতীয়তা"],
+                 ["🇶🇦 কাতার", "portal.moi.gov.qa → Visa Services → Visa Inquiry and Printing", "ভিসা নম্বর বা পাসপোর্ট নম্বর + জাতীয়তা"],
+                 ["🇦🇪 দুবাই", "gdrfad.gov.ae → ভিসা স্ট্যাটাস / ফাইল ভ্যালিডিটি", "পাসপোর্ট নম্বর বা আবেদন/ফাইল নম্বর"],
+                 ["🇦🇪 আবুধাবি, শারজাহ ও বাকি আমিরাত", "smartservices.icp.gov.ae → File Validity", "পাসপোর্ট নম্বর, মেয়াদ, জাতীয়তা"],
+                 ["🇴🇲 ওমান", "evisa.rop.gov.om (Royal Oman Police)", "আবেদন নম্বর + পাসপোর্ট নম্বর + জাতীয়তা"],
+                 ["🇰🇼 কুয়েত", "rnt.moi.gov.kw (ভিসা স্ট্যাটাস) / kuwaitvisa.moi.gov.kw (ই-ভিসা)", "ভিসা বা রেফারেন্স নম্বর + পাসপোর্ট নম্বর"],
+                 ["🇲🇾 মালয়েশিয়া", "imi.gov.my → Online Inquiry (বিদেশি কর্মীর আবেদন / ই-ভিসা)", "পাসপোর্ট নম্বর + ভিসা বা আবেদন নম্বর"],
+                 ["🇸🇬 সিঙ্গাপুর", "mom.gov.sg/check-wp (Check work pass and application status)", "জন্মতারিখ + পাসপোর্ট নম্বর"],
+                 ["🇪🇺 ইউরোপ (রোমানিয়া, ক্রোয়েশিয়া ইত্যাদি)", "সেই দেশের দূতাবাস বা অফিসিয়াল ভিসা সেন্টার (যেমন VFS)-এর সাইট", "নিজের নামে আবেদন ও রসিদ নম্বর"]],
+        "groups": [
+          ("📞 বাংলাদেশ থেকে সহজ উপায়: আমি প্রবাসী ১৬৭৬৮", ["ওমান, কাতার ও সৌদিগামী কর্মীরা ১৬৭৬৮ নম্বরে কল করে ভিসার তথ্য দিলে যাচাই করে SMS-এ জানায় ভিসা বৈধ কিনা (সামান্য সার্ভিস চার্জ)",
+                                     "ভিসা খুঁজে না পেলে সেই দেশের দূতাবাসে যোগাযোগ করতে বলা হয় — তখন টাকা দেবেন না"]),
+          ("🚩 ভুয়া ভিসার লক্ষণ", ["সরকারি সাইটে ভিসা পাওয়া যায় না, বা নাম, পাসপোর্ট নম্বর, জন্মতারিখ মেলে না",
+                                  "ভিসায় পেশা বা কোম্পানির নাম দালালের বলা কাজের সাথে মেলে না (যেমন বলেছে ড্রাইভার, ভিসায় লেখা অন্য কিছু)",
+                                  "শুধু WhatsApp-এ ছবি বা PDF পাঠায়, আসল কপি বা অফিস দেখায় না", "\"আজই টাকা দিন, নইলে ভিসা বাতিল\" — তাড়াহুড়া করায়",
+                                  "ইউরোপের ভিসা \"দূতাবাসে চেনা লোক আছে\" বলে বেশি টাকা চায় — দূতাবাস কোনো দালালের মাধ্যমে ভিসা দেয় না"]),
+          ("✅ টাকা দেওয়ার আগে যা করবেন", ["নিজের পাসপোর্ট নম্বর দিয়ে ওপরের সরকারি সাইটে নিজে চেক করুন — দালালের দেওয়া লিংক বা স্ক্রিনশটে ভরসা করবেন না",
+                                         "গুগলে \"visa check\" লিখে আসা অচেনা বাণিজ্যিক সাইটে পাসপোর্ট নম্বর দেবেন না — শুধু সরকারি (.gov) সাইট",
+                                         "এজেন্সির BMET লাইসেন্স আছে কিনা bmet.gov.bd-তে দেখুন", "চাকরির চুক্তি লিখিত নিন — বেতন, কাজ, কোম্পানির নাম",
+                                         "বিদেশে কাজে যেতে BMET-এর বহির্গমন ছাড়পত্র (স্মার্ট কার্ড) লাগে — এটা ছাড়া গেলে বিপদে পড়তে পারেন",
+                                         "যত টাকা দেবেন, সব রসিদ নিন আর ব্যাংকে দিন, হাতে নগদ নয়"]),
+          ("⚠️ প্রতারণার শিকার হলে", ["দেরি না করে BMET বা প্রবাসী কল্যাণ মন্ত্রণালয়ে অভিযোগ করুন, আর থানায় মামলা করুন",
+                                    "দালালের নাম, নম্বর, টাকা দেওয়ার রসিদ, মেসেজের স্ক্রিনশট সব রেখে দিন"])],
+        "note": "সাইটগুলোর ঠিকানা ও নিয়ম বদলাতে পারে। সন্দেহ হলে সেই দেশের ঢাকার দূতাবাসে সরাসরি জিজ্ঞেস করুন। ভিসা চেক করতে কোনো টাকা বা পাসওয়ার্ড লাগে না।",
+        "links": [("guide:saudi-job-search-guide", "💼 নিরাপদে চাকরি খোঁজা ও প্রতারণা চেনা"), ("guide:apply-jobs-online-cv", "📝 দালাল ছাড়া অনলাইনে চাকরির আবেদন"), ("guide:bmet-card-check", "🪪 BMET কার্ড চেক")]},
+ "en": {"title": "Is your visa real or fake? Check Saudi, Qatar, UAE, Oman, Kuwait, Malaysia, Singapore and Europe visas online",
+        "summary": "Before paying an agent, check the visa yourself on the official government site — links per country, what you need, and signs of a fake visa.",
+        "intro": "A visa paper from an agent can look real and still be fake. Before paying, check it yourself on the official site below with your passport and visa number. If the site shows \"No record\" or nothing at all — do not pay for that visa.",
+        "rowcards": True,
+        "search": "Find country: Saudi, Qatar…",
+        "head": ["Country", "Where to check", "What you need"],
+        "rows": [["🇸🇦 Saudi Arabia", "visa.mofa.gov.sa (Enjaz/MOFA) — also scan the QR code on the e-visa", "Visa number + passport number + nationality"],
+                 ["🇶🇦 Qatar", "portal.moi.gov.qa → Visa Services → Visa Inquiry and Printing", "Visa number or passport number + nationality"],
+                 ["🇦🇪 Dubai", "gdrfad.gov.ae → visa status / file validity", "Passport number or application/file number"],
+                 ["🇦🇪 Abu Dhabi, Sharjah and other emirates", "smartservices.icp.gov.ae → File Validity", "Passport number, expiry, nationality"],
+                 ["🇴🇲 Oman", "evisa.rop.gov.om (Royal Oman Police)", "Application number + passport number + nationality"],
+                 ["🇰🇼 Kuwait", "rnt.moi.gov.kw (visa status) / kuwaitvisa.moi.gov.kw (e-visa)", "Visa or reference number + passport number"],
+                 ["🇲🇾 Malaysia", "imi.gov.my → Online Inquiry (foreign worker application / e-visa)", "Passport number + visa or application number"],
+                 ["🇸🇬 Singapore", "mom.gov.sg/check-wp (Check work pass and application status)", "Date of birth + passport number"],
+                 ["🇪🇺 Europe (Romania, Croatia etc.)", "That country's embassy or official visa centre (e.g. VFS) website", "Your own application and receipt number"]],
+        "groups": [
+          ("📞 Easy way from Bangladesh: Ami Probashi 16768", ["Workers going to Oman, Qatar and Saudi Arabia can call 16768 with their visa details and get an SMS saying whether the visa is valid (small service fee)",
+                                                               "If the visa isn't found you are told to contact that country's embassy — don't pay"]),
+          ("🚩 Signs of a fake visa", ["The visa isn't on the official site, or the name, passport number or date of birth don't match",
+                                      "The job title or company on the visa doesn't match the job the agent promised",
+                                      "Only a photo or PDF on WhatsApp, no original and no office", "\"Pay today or the visa is cancelled\" — pressure to hurry",
+                                      "For Europe, \"I know someone at the embassy\" for extra money — embassies don't issue visas through agents"]),
+          ("✅ Before you pay", ["Check it yourself with your own passport number on the official site above — don't trust a link or screenshot from the agent",
+                                 "Don't enter your passport number on unknown commercial \"visa check\" sites from Google — official (.gov) sites only",
+                                 "Check the agency's BMET licence on bmet.gov.bd", "Get a written job contract — salary, job, company name",
+                                 "Working abroad needs BMET emigration clearance (smart card) — going without it can get you into trouble",
+                                 "Get a receipt for every payment and pay through a bank, not cash"]),
+          ("⚠️ If you were scammed", ["Complain quickly to BMET or the Ministry of Expatriates' Welfare, and file a case with the police",
+                                      "Keep the agent's name, number, payment receipts and message screenshots"])],
+        "note": "Site addresses and rules can change. If in doubt, ask that country's embassy in Dhaka directly. Checking a visa never needs money or a password.",
+        "links": [("guide:saudi-job-search-guide", "💼 Safe job search and spotting scams"), ("guide:apply-jobs-online-cv", "📝 Apply for jobs online, no agent"), ("guide:bmet-card-check", "🪪 BMET card check")]},
+}
+
 
 def build_refpages(t, lang, base, pages, layout, e, write, DOMAIN, by, tool_names):
     out = []
     for slug, d in P.items():
         L = d[lang]; icon = d["icon"]; url = f"{DOMAIN}/{lang}/guides/{slug}/"; parts = []
-        if L.get("cards"):   # one card per operator (columns) — easier to read on a phone than a wide table
+        if L.get("rowcards"):   # one card per row; official domains become links
+            def linkify(txt):
+                return re.sub(r'\b((?:[a-z0-9-]+\.)+(?:gov\.sa|gov\.qa|gov\.ae|gov\.om|gov\.kw|gov\.my|gov\.sg)(?:/[A-Za-z0-9/_-]*)?)',
+                              lambda m: f'<a href="https://{m.group(1)}" target="_blank" rel="noopener nofollow">{m.group(1)} ↗</a>', e(txt))
+            srch = f'<input class="phq rsearch" type="search" placeholder="{e(L["search"])}" aria-label="{e(L["search"])}">' if "search" in L else ""
+            cards = "".join(f'<div class="opcard oprow rowcard"><h3>{e(r[0])}</h3>' + "".join(f'<p><span>{e(L["head"][j])}:</span> {linkify(r[j])}</p>' for j in range(1, len(r))) + '</div>' for r in L["rows"])
+            parts.append(srch + f'<div class="opcards">{cards}</div>')
+        elif L.get("cards"):   # one card per operator (columns) — easier to read on a phone than a wide table
             srch = f'<input class="phq rsearch" type="search" placeholder="{e(L["search"])}" aria-label="{e(L["search"])}">' if "search" in L else ""
             cards = []
             for j in range(1, len(L["head"])):

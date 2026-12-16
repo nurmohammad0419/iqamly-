@@ -308,6 +308,8 @@ RELATED = {   # hand-picked links; the rest comes from the same category
     "check-final-exit": ["tool:end-of-service"],
     "qiwa-accept-transfer": ["apply-jobs-online-cv", "saudi-job-search-guide"],
     "qiwa-contract": ["apply-jobs-online-cv"],
+    "bmet-card-check": ["visa-check-fake-visa"],
+    "family-visit-visa": ["visa-check-fake-visa"],
 }
 TOOL_HINTS = [("driving", "tool:driving-test"), ("balady", "tool:health-test"), ("health-cert", "tool:health-test"),
               ("professional", "tool:svp-test"), ("svp", "tool:svp-test"), ("final-exit", "tool:end-of-service"), ("dependent", "tool:dependent-fee"), ("remittance", "tool:riyal-rate"),
