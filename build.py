@@ -208,7 +208,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/{lang}/"><img src="/assets/logo.svg" alt="">{e(t['site_name'])}</a>
-<nav class="nav"><a class="navhisab{" on" if active == "hisab" else ""}" href="/hisab/#{fl}">💰 <span class="hl">{e(t['nav_hisab'])}</span><span class="hs">{e(t['nav_hisab_short'])}</span></a>{nav}{switch}<button class="themebtn" type="button" aria-label="{e(t['theme_toggle'])}" title="{e(t['theme_toggle'])}"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
+<nav class="nav"><a class="navhisab{" on" if active == "hisab" else ""}" href="/hisab/#{lang}">💰 <span class="hl">{e(t['nav_hisab'])}</span><span class="hs">{e(t['nav_hisab_short'])}</span></a>{nav}{switch}<button class="themebtn" type="button" aria-label="{e(t['theme_toggle'])}" title="{e(t['theme_toggle'])}"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
 </div></header>
 <main>
 {body}
@@ -216,7 +216,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 <nav class="tabbar" aria-label="menu">
 <a href="/{lang}/" class="{"on" if active == "" and path == "" else ""}"><span>🏠</span>{e(t['nav_home'])}</a>
 <a href="/{lang}/guides/" class="{"on" if active == "guides" else ""}"><span>📘</span>{e(t['nav_guides'])}</a>
-<a href="/hisab/#{fl}"><span>💰</span>{e(t['nav_hisab'])}</a>
+<a href="/hisab/#{lang}"><span>💰</span>{e(t['nav_hisab'])}</a>
 <a href="/{fl}/tools/" class="{"on" if active == "tools" else ""}"><span>🧮</span>{e(t['nav_tools'])}</a>
 <a href="/{fl}/news/" class="{"on" if active == "news" else ""}"><span>📰</span>{e(t['nav_news'])}</a>
 </nav>
@@ -387,7 +387,7 @@ def related_html(g, by, t, lang):
     out = []
     for it in items[:6]:
         fl = full_lang(lang)
-        if it == "hisab": out.append(f'<a href="/hisab/#{fl}">💰 {e(t["hisab_title"])}</a>')
+        if it == "hisab": out.append(f'<a href="/hisab/#{lang}">💰 {e(t["hisab_title"])}</a>')
         elif it.startswith("tool:") and it[5:] in tools:
             ic, tk = tools[it[5:]]; out.append(f'<a href="/{fl}/tools/{it[5:]}/">{ic} {e(t[tk])}</a>')
         elif it in by: out.append(f'<a href="/{lang}/guides/{it}/">{by[it]["icon"]} {e(by[it]["title"])}</a>')
