@@ -260,9 +260,9 @@ CATS = [
     ("start", "🚀", ["get-sim-card", "open-absher-account", "setup-nafath", "login-absher", "reset-absher-password", "change-absher-mobile-number", "tawakkalna-app", "national-address", "check-sims-on-iqama"]),
     ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "update-passport-info", "check-exit-reentry-visa", "check-final-exit", "digital-documents",
                      "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "pay-iqama-renewal-fee", "pay-dependent-fee", "family-exit-reentry-visa", "extend-exit-reentry-visa", "newborn-birth-registration-iqama"]),
-    ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "check-professional-verification", "balady-health-certificate", "musaned-domestic-worker", "check-salary-wage-protection"]),
+    ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "check-professional-verification", "balady-health-certificate", "musaned-domestic-worker", "check-salary-wage-protection", "claim-end-of-service"]),
     ("vehicle", "🚗", ["get-driving-license", "book-driving-school-appointment", "prepare-driving-computer-test", "check-driving-license", "renew-driving-license", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "najm-accident-report", "vehicle-ownership", "vehicle-driving-authorization", "book-fahas", "renew-istimara"]),
-    ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive", "bangladesh-nid-from-abroad"]),
+    ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive", "bangladesh-nid-from-abroad", "bangladesh-birth-registration-abroad", "embassy-power-of-attorney", "probashi-kallyan-bank-loan"]),
     ("life", "🏠", ["family-visit-visa", "extend-family-visit-visa", "open-bank-wallet-account", "nusuk-umrah-permit", "hajj-for-residents", "ejar-rent-contract", "sehhaty-appointment", "report-scam-kollona-amn", "pay-electricity-bill", "pay-mobile-internet-bill"]),
 ]
 HOME_SITS = [("help_salary", "💰"), ("help_huroob", "⚠️"), ("help_gohome", "✈️"), ("help_jobchange", "🔁"), ("help_vacation", "🧳"), ("help_lost", "🔎")]
@@ -337,7 +337,8 @@ PDF_FOR = {"update-resident-photo": ["photo", "kb"], "bangladesh-epassport-apply
            "bangladesh-special-exit": ["jpg2pdf", "kb"], "qiwa-employment-certificate": ["pdf2jpg", "compress"],
            "check-gosi": ["pdf2jpg", "compress"], "ejar-rent-contract": ["pdf2jpg", "compress", "merge"], "bmet-card-check": ["pdf2jpg"],
            "book-fahas": ["pdf2jpg"], "bangladesh-nid-from-abroad": ["bdphoto", "jpg2pdf", "kb"],
-           "newborn-birth-registration-iqama": ["photo", "jpg2pdf"], "extend-family-visit-visa": ["jpg2pdf"]}
+           "newborn-birth-registration-iqama": ["photo", "jpg2pdf"], "extend-family-visit-visa": ["jpg2pdf"],
+           "bangladesh-birth-registration-abroad": ["bdphoto", "jpg2pdf", "kb"], "embassy-power-of-attorney": ["photo", "jpg2pdf", "merge"]}
 
 
 def pdf_tools_html(g, t, lang):
@@ -356,7 +357,13 @@ RELATED = {   # hand-picked links; the rest comes from the same category
     "pay-dependent-fee": ["tool:dependent-fee"],
     "get-sim-card": ["sim-balance-recharge-codes", "internet-apn-settings"],
     "remittance-incentive": ["tool:riyal-rate", "remittance-apps-comparison", "hisab"],
-    "check-final-exit": ["tool:end-of-service"],
+    "check-final-exit": ["tool:end-of-service", "claim-end-of-service"],
+    "claim-end-of-service": ["tool:end-of-service", "tool:leave-salary", "labor-complaint", "worker-rights"],
+    "labor-complaint": ["claim-end-of-service", "worker-rights"],
+    "probashi-kallyan-bank-loan": ["welfare-board-benefits", "bmet-card-check"],
+    "bangladesh-birth-registration-abroad": ["newborn-birth-registration-iqama", "bangladesh-epassport-apply", "bangladesh-embassy-appointment"],
+    "newborn-birth-registration-iqama": ["bangladesh-birth-registration-abroad"],
+    "embassy-power-of-attorney": ["bangladesh-embassy-appointment"],
     "qiwa-accept-transfer": ["apply-jobs-online-cv", "saudi-job-search-guide"],
     "qiwa-contract": ["apply-jobs-online-cv"],
     "bmet-card-check": ["visa-check-fake-visa"],

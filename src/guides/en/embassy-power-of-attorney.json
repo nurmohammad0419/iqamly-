@@ -1,0 +1,49 @@
+{
+  "slug": "embassy-power-of-attorney",
+  "order": 70,
+  "icon": "✍️",
+  "channels": [
+    "web"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "title": "How to give someone in Bangladesh a power of attorney from Saudi Arabia",
+  "summary": "To let someone handle land sales, bank or paperwork at home, sign the power of attorney in front of a consular officer at the embassy. It must then be stamped within 3 months of reaching Bangladesh.",
+  "where": "Bangladesh Embassy in Riyadh or Consulate in Jeddah (signing) · Deputy Commissioner's office in Bangladesh (stamp)",
+  "time": 30,
+  "fee": "The embassy fee depends on the number of pages; ask the embassy. Stamp duty and registration in Bangladesh are extra",
+  "needs": [
+    "Your Bangladeshi passport or NID (original and copy)",
+    "A copy of the passport or NID of the person you give the power to",
+    "2 colour passport-size photos of each of you",
+    "The power of attorney, printed and unsigned (2 sets)",
+    "For land: an up-to-date land tax receipt (dakhila), khatian or porcha, and the mutation copy"
+  ],
+  "steps": [
+    "Decide exactly what the power is for, such as selling one piece of land or one bank task. A power for that one job only (a special power of attorney) is the safest. Give it only to someone you trust.",
+    "The embassy does not write the document. Have a lawyer in Bangladesh draft it in the form set by the Power of Attorney Rules 2015. Write both people's names, parents' names, dates of birth, addresses, passport or NID numbers and the land plot details exactly. Do not sign it yet.",
+    "Book a \"Consular & Welfare\" appointment at the embassy. See the [embassy appointment guide](/en/guides/bangladesh-embassy-appointment/). If you live near Jeddah, Makkah or Madinah, ask the Jeddah Consulate.",
+    "On the day, go in person with all originals and copies. Sign in front of the consular officer. For things like selling land, you also sign to identify the photo of the person you give the power to. Pay the fee at the counter.",
+    "Take the attested document and send it home. Within 3 months of it reaching Bangladesh, it must be stamped at the Deputy Commissioner's (Collector's) office (Stamp Act, section 18).",
+    "A power to sell, agree to sell or mortgage land is an irrevocable power of attorney. By law it must be authenticated by the Ministry of Foreign Affairs after it reaches Bangladesh, then stamped and registered. Ask a lawyer or the sub-registry office at home about the remaining steps."
+  ],
+  "problems": [
+    {
+      "q": "What does irrevocable mean?",
+      "a": "You usually cannot take this power back later just because you want to. So think carefully and read the document before giving a power to sell land."
+    },
+    {
+      "q": "Can I give a power of attorney for a divorce?",
+      "a": "Some Bangladesh missions, such as the Dubai consulate, say they do not accept powers of attorney for divorce. Ask the Riyadh embassy."
+    },
+    {
+      "q": "The land owner has died and we are the heirs",
+      "a": "You usually also need copies of the death certificate and the heirship (warish) certificate. Write every heir's name correctly."
+    },
+    {
+      "q": "Someone sent me a blank paper to sign",
+      "a": "Never sign a blank or unread paper. Read and understand the full text, and sign it at the embassy in front of the officer."
+    }
+  ],
+  "source": "https://bdlaws.minlaw.gov.bd/act-details-1104.html"
+}

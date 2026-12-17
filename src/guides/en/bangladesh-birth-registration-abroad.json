@@ -1,0 +1,49 @@
+{
+  "slug": "bangladesh-birth-registration-abroad",
+  "order": 69,
+  "icon": "📜",
+  "channels": [
+    "web"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "title": "Bangladesh birth registration for a child born in Saudi Arabia (through the embassy)",
+  "summary": "Before your child can get a Bangladeshi passport, they need an online Bangladesh birth registration. Apply on bdris.gov.bd and submit it at the embassy with the Saudi birth certificate.",
+  "where": "bdris.gov.bd (online form) · Bangladesh Embassy in Riyadh or Consulate in Jeddah",
+  "time": 20,
+  "fee": "The embassy charges a small fee. Ask the embassy for the current fee",
+  "needs": [
+    "The child's Saudi birth certificate and a copy (translated if not in English)",
+    "Copies of the parents' Bangladeshi passports, and their NID or birth registration numbers",
+    "A copy of the parents' marriage certificate (kabinnama)",
+    "2 colour photos of the child, white background"
+  ],
+  "steps": [
+    "First finish the Saudi side: register the birth on Absher and get the Saudi birth certificate. See [birth registration and iqama in Saudi Arabia](/en/guides/newborn-birth-registration-iqama/).",
+    "On [bdris.gov.bd](https://bdris.gov.bd), start a new birth registration. As the place to submit, choose the Bangladesh Embassy in Riyadh (or the Jeddah Consulate if you live near Jeddah, Makkah or Madinah).",
+    "Write the name in both Bangla and English, spelled as on the Saudi certificate. Give a permanent address in Bangladesh. Match the parents' details exactly to their passports and NIDs.",
+    "Scan and upload all the papers it asks for. Missions say applications without uploaded papers can be rejected. After submitting, print the application and sign it.",
+    "Book a \"Consular & Welfare\" appointment at the embassy. See the [embassy appointment guide](/en/guides/bangladesh-embassy-appointment/). On the day, bring the originals, copies, photos and the printed form, and pay the fee at the counter.",
+    "Collect the certificate on the day the embassy gives you. Check that it is online at [everify.bdris.gov.bd](https://everify.bdris.gov.bd).",
+    "Once registered, apply for the child's e-passport. See the [e-passport guide](/en/guides/bangladesh-epassport-apply/). With the passport, get the child's iqama in Saudi Arabia."
+  ],
+  "problems": [
+    {
+      "q": "Someone already registered the birth in Bangladesh",
+      "a": "Two registrations for one child cause problems later. Check on everify.bdris.gov.bd whether the earlier certificate is online. If it is, use it and do not apply again."
+    },
+    {
+      "q": "The certificate has a spelling mistake",
+      "a": "Apply for a correction on bdris.gov.bd and submit it again at the embassy with proof."
+    },
+    {
+      "q": "The embassy asks for the Saudi certificate to be attested",
+      "a": "Some missions want a foreign certificate attested by that country's foreign ministry. Ask the Riyadh embassy what it needs before your appointment."
+    },
+    {
+      "q": "The parents have no online birth registration or NID",
+      "a": "The form often asks for the parents' NID or birth registration numbers. If you have no NID, see [how to get an NID from abroad](/en/guides/bangladesh-nid-from-abroad/)."
+    }
+  ],
+  "source": "https://bdris.gov.bd"
+}

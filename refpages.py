@@ -465,7 +465,7 @@ P["worker-rights"] = {
             ("বেতন বা পাওনা না পেলে কী করব?", "প্রথমে Qiwa-র Wady সেবায় আপস-মীমাংসার জন্য অভিযোগ করুন। সমাধান না হলে মামলা শ্রম আদালতে যায়, যা Najiz-এ দেখা যায়। মন্ত্রণালয়ের হেল্পলাইন ১৯৯১১।"),
             ("দূতাবাস কি সাহায্য করে?", "হ্যাঁ, বাংলাদেশ দূতাবাসের শ্রম উইং শ্রমিকদের সমস্যায় পরামর্শ ও সাহায্য করে। টোল-ফ্রি নম্বর ৮০০১০০০১২৫।")])],
         "note": "সূত্র: সৌদি মানবসম্পদ মন্ত্রণালয়ের (HRSD) শ্রমিক সচেতনতা গাইড, ডিসেম্বর ২০২৫। আইন বদলাতে পারে, তাই বড় সিদ্ধান্তের আগে hrsd.gov.sa বা Qiwa-তে মিলিয়ে নিন। এটা আইনি পরামর্শ নয়।",
-        "links": [("guide:labor-complaint", "📢 শ্রম অভিযোগ কীভাবে করবেন"), ("tool:end-of-service", "🧮 সার্ভিস বেনিফিট হিসাব"), ("tool:overtime", "⏱️ ওভারটাইম হিসাব"),
+        "links": [("guide:labor-complaint", "📢 শ্রম অভিযোগ কীভাবে করবেন"), ("guide:claim-end-of-service", "🧾 চাকরি শেষের পাওনা কীভাবে বুঝে নেবেন"), ("tool:end-of-service", "🧮 সার্ভিস বেনিফিট হিসাব"), ("tool:overtime", "⏱️ ওভারটাইম হিসাব"),
                   ("tool:visa-iqama-cost", "🧾 ইকামা ও লেভি খরচ হিসাব"), ("guide:check-huroob", "🚫 হুরুব আছে কিনা দেখুন"), ("url:https://www.hrsd.gov.sa", "🏛️ মানবসম্পদ মন্ত্রণালয় (HRSD)")]},
  "en": {"title": "Worker rights in Saudi Arabia: questions and answers (hours, leave, salary, passport)",
         "summary": "Working hours, overtime, Eid and sick leave, who keeps your passport, who pays iqama costs, and what you get when a job ends, in plain words.",
@@ -492,7 +492,7 @@ P["worker-rights"] = {
             ("What do I do if my salary or dues are not paid?", "First file a complaint through Qiwa's Wady service for amicable settlement. If it is not settled, the case goes to the labour court, which you can follow on Najiz. The ministry helpline is 19911."),
             ("Can the embassy help?", "Yes. The Bangladesh Embassy's labour wing advises and helps workers. Toll-free number 8001000125.")])],
         "note": "Source: HRSD worker awareness guide, December 2025. Laws can change, so check hrsd.gov.sa or Qiwa before a big decision. This is not legal advice.",
-        "links": [("guide:labor-complaint", "📢 How to file a labour complaint"), ("tool:end-of-service", "🧮 End-of-service calculator"), ("tool:overtime", "⏱️ Overtime calculator"),
+        "links": [("guide:labor-complaint", "📢 How to file a labour complaint"), ("guide:claim-end-of-service", "🧾 How to collect your end-of-service pay"), ("tool:end-of-service", "🧮 End-of-service calculator"), ("tool:overtime", "⏱️ Overtime calculator"),
                   ("tool:visa-iqama-cost", "🧾 Iqama and levy cost calculator"), ("guide:check-huroob", "🚫 Check for huroob"), ("url:https://www.hrsd.gov.sa", "🏛️ Ministry of Human Resources (HRSD)")]},
 }
 
@@ -517,7 +517,7 @@ P["welfare-board-benefits"] = {
                  "এই অনুদান পেতে কাউকে টাকা দেবেন না। আবেদনের নিয়ম জানতে জেলা কর্মসংস্থান ও জনশক্তি অফিস (DEMO) বা wewb.gov.bd দেখুন।",
                  "সৌদিতে কেউ মারা গেলে লাশ দেশে পাঠানোর জন্য দূতাবাসের মৃত্যু-সংক্রান্ত হটলাইনে যোগাযোগ করুন: +966570212180।"],
         "note": "সূত্র: ওয়েজ আর্নার্স কল্যাণ বোর্ডের ঘোষণা নিয়ে ফাইন্যান্সিয়াল এক্সপ্রেসের খবর (২২ সেপ্টেম্বর ২০২৬) আর কল্যাণ বোর্ডের অনুদান নির্দেশিকা। চিকিৎসা সহায়তা আর বৃত্তির পরিমাণ সময়ে সময়ে বদলায়, তাই wewb.gov.bd-তে মিলিয়ে নিন।",
-        "links": [("url:https://www.wewb.gov.bd", "🏛️ ওয়েজ আর্নার্স কল্যাণ বোর্ড"), ("url:https://www.pkb.gov.bd", "🏦 প্রবাসী কল্যাণ ব্যাংক"), ("guide:bmet-card-check", "🪪 BMET কার্ড চেক"),
+        "links": [("url:https://www.wewb.gov.bd", "🏛️ ওয়েজ আর্নার্স কল্যাণ বোর্ড"), ("guide:probashi-kallyan-bank-loan", "🏦 প্রবাসী কল্যাণ ব্যাংকের লোন কীভাবে নেবেন"), ("url:https://www.pkb.gov.bd", "🏦 প্রবাসী কল্যাণ ব্যাংক"), ("guide:bmet-card-check", "🪪 BMET কার্ড চেক"),
                   ("guide:helplines-directory", "☎️ দূতাবাসের নম্বর"), ("guide:worker-rights", "⚖️ শ্রমিকের অধিকার")]},
  "en": {"title": "Wage Earners' Welfare Board benefits: Tk 3 lakh death grant, body transport, scholarships, loans",
         "summary": "What you and your family get as a member of the Wage Earners' Welfare Board, which papers are needed, and the new fees from October 2026.",
@@ -538,7 +538,7 @@ P["welfare-board-benefits"] = {
                  "Do not pay anyone to get this grant. To learn how to apply, check the District Employment and Manpower Office (DEMO) or wewb.gov.bd.",
                  "If someone dies in Saudi Arabia, contact the embassy's death-related hotline to send the body home: +966570212180."],
         "note": "Sources: Financial Express report on the Wage Earners' Welfare Board announcement (22 September 2026) and the board's grant guidelines. Medical help and scholarship amounts change from time to time, so check wewb.gov.bd.",
-        "links": [("url:https://www.wewb.gov.bd", "🏛️ Wage Earners' Welfare Board"), ("url:https://www.pkb.gov.bd", "🏦 Probashi Kallyan Bank"), ("guide:bmet-card-check", "🪪 BMET card check"),
+        "links": [("url:https://www.wewb.gov.bd", "🏛️ Wage Earners' Welfare Board"), ("guide:probashi-kallyan-bank-loan", "🏦 How to get a Probashi Kallyan Bank loan"), ("url:https://www.pkb.gov.bd", "🏦 Probashi Kallyan Bank"), ("guide:bmet-card-check", "🪪 BMET card check"),
                   ("guide:helplines-directory", "☎️ Embassy numbers"), ("guide:worker-rights", "⚖️ Worker rights")]},
 }
 

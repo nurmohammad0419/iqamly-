@@ -1,0 +1,49 @@
+{
+  "slug": "claim-end-of-service",
+  "order": 67,
+  "icon": "🧾",
+  "channels": [
+    "web"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "title": "End of service pay: how much you get, when, and how to collect it",
+  "summary": "When a job ends, the employer must pay an end-of-service award: half a month's wage for each of the first 5 years, then a full month's wage for each year after. How much, by when, and what to do if it is not paid.",
+  "where": "Your employer's HR · Qiwa (complaint if unpaid)",
+  "time": 15,
+  "fee": "Free",
+  "needs": [
+    "A copy of your work contract (you can see it on Qiwa)",
+    "Your last payslip or bank statement",
+    "Your start and end dates",
+    "A copy of your resignation or termination letter"
+  ],
+  "steps": [
+    "First work it out yourself: enter your last monthly wage and work dates in the [end-of-service calculator](/en/tools/end-of-service/). The rule is half a month's wage for each of the first 5 years, then a full month's wage for each year after. Part of a year counts too.",
+    "It is calculated on your last wage. The Ministry of Human Resources (HRSD) says the wage means the basic wage plus regular increases due under the contract or the law. Changing amounts like commissions or percentages can be left out by the contract. Check what your contract says.",
+    "If the employer ends the job or a fixed contract runs out, you get the full award. If you resign you get less: nothing under 2 years, one third for 2 to 5 years, two thirds for 5 to 10 years, and the full award after 10 years or more.",
+    "On top of the award, you are owed your wage up to the last day and pay for annual leave you did not take. To work out the leave pay, use the [leave salary calculator](/en/tools/leave-salary/).",
+    "Under Article 88 of the Labor Law, if the employer ends the job or the contract runs out, all dues should be paid within 1 week at most. If you resign, within 2 weeks at most.",
+    "Ask HR for a written final settlement that lists wages, leave pay, the award and any deductions separately. Compare it with your own figure. Do not sign a paper saying \"I received all my dues\" before you are sure.",
+    "If it is late or short, complain on Qiwa without waiting, because claims have time limits. See [how to file a labor complaint](/en/guides/labor-complaint/). Collecting money is hard once you have left the country, so settle your dues before your [final exit](/en/guides/check-final-exit/)."
+  ],
+  "problems": [
+    {
+      "q": "My employer says I was dismissed under Article 80, so I get nothing",
+      "a": "If serious misconduct is proven and you were given a chance to explain, a dismissal under Article 80 means no end-of-service award. Your wage up to the last day and your leave pay are still owed. If the article is used unfairly, file a complaint."
+    },
+    {
+      "q": "My employer wants to deduct iqama or levy costs from my dues",
+      "a": "Iqama, work permit, levy and exit re-entry costs are the employer's to pay. Only things like work advances or loans can be deducted. See [worker rights](/en/guides/worker-rights/)."
+    },
+    {
+      "q": "I am a woman leaving after marriage or childbirth",
+      "a": "If you leave within 6 months of marriage or within 3 months of giving birth, you get the full award even though you resigned. The same applies if you leave because of force majeure (a cause outside your control)."
+    },
+    {
+      "q": "I was dismissed without a valid reason",
+      "a": "You may be owed separate compensation on top of the award. See [worker rights](/en/guides/worker-rights/) and file a complaint."
+    }
+  ],
+  "source": "https://www.hrsd.gov.sa"
+}
