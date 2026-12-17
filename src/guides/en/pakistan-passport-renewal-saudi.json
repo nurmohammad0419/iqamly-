@@ -20,9 +20,9 @@
     "For a child: B-Form or child's NICOP, parents' CNIC, passport and iqama, and one parent present"
   ],
   "steps": [
-    "Choose your way: online on the [DGIP online passport portal](https://onlinemrp.dgip.gov.pk) without visiting, or in person at the Pakistan Embassy in Riyadh or Consulate in Jeddah.",
+    "Choose your way: online through the [DGIP website](https://dgip.gov.pk) without visiting (follow its link to online passport renewal), or in person at the Pakistan Embassy in Riyadh or Consulate in Jeddah.",
     "In person you need an appointment first. Jeddah: [appointment.parepjeddah.org](https://appointment.parepjeddah.org). Riyadh: book only on the Embassy's official site. See [Pakistan Embassy appointment](/en/guides/pakistan-embassy-appointment/).",
-    "Fees at the Jeddah Consulate (SAR, normal / urgent): 36 pages 5 years 150 / 250; 36 pages 10 years 275 / 445; 72 pages 5 years 225 / 370; 72 pages 10 years 410 / 665. Children under 15 get only a 5-year passport. Online fees can differ.",
+    "Fees at the Jeddah Consulate for an e-passport (SAR, normal / urgent): 36 pages 5 years 150 / 250; 36 pages 10 years 275 / 445; 72 pages 5 years 225 / 370; 72 pages 10 years 410 / 665. Online fees can differ. Check the consulate's [passport page](https://parepjeddah.org/passport/) before you go.",
     "On the day, show your appointment confirmation (SMS, email or PDF) at reception and take a token.",
     "At the counter pay the fee and give your photo and fingerprints. Check the data form carefully, sign it and hand it in.",
     "Normal takes about 4 weeks and urgent about 2 weeks. You can ask for home delivery at the delivery counter with your receipt.",
@@ -40,7 +40,11 @@
     {
       "q": "I want to change my name or date of birth",
       "a": "Bring documentary proof of the change. Usually your NICOP must show the new details first."
+    },
+    {
+      "q": "Is my old machine-readable passport still valid?",
+      "a": "⚠️ Reported (not yet confirmed on an official page): since October 2026 Pakistan issues only e-passports, and an old machine-readable passport stays valid until its expiry date. Check on the DGIP or consulate official site."
     }
   ],
-  "source": "https://parepjeddah.org/?p=325"
+  "source": "https://parepjeddah.org/passport/"
 }

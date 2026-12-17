@@ -7,18 +7,18 @@
     "app"
   ],
   "verified": false,
-  "last_checked": "2026-11-30",
+  "last_checked": "2026-12-17",
   "title": "How to check which SIM numbers are on your iqama",
   "summary": "See every mobile number and data SIM registered to your iqama with the official CST \"My Numbers\" service — free. If you see a number you don't know, cancel it fast.",
-  "where": "CST Mutasil website or CST app",
+  "where": "CST website or CST app",
   "time": 3,
   "fee": "Free",
   "needs": [
-    "Your iqama number and date of birth",
+    "Your iqama number",
     "One of your mobile numbers (to see the full numbers) — or Nafath for the CST app"
   ],
   "steps": [
-    "Open the official CST Mutasil site [mutasil.cst.gov.sa](https://mutasil.cst.gov.sa/individuals) and choose English, or install the official CST app and log in with Nafath.",
+    "Open the official CST service page [Inquire about my numbers](https://www.cst.gov.sa/en/services/inquire-about-my-numbers), or the official CST app (log in with Nafath).",
     {
       "text": "Open \"Inquire about my numbers\" (أرقامي / Arqami).",
       "art": {
@@ -34,15 +34,13 @@
       }
     },
     {
-      "text": "Enter your iqama number and your date of birth.",
+      "text": "Enter your iqama number (and any other details the page asks for).",
       "art": {
         "kind": "register",
-        "app": "CST — Mutasil",
+        "app": "CST",
         "title": "Inquire about my numbers",
         "fields": [
-          "Iqama number",
-          "Date of birth",
-          "Mobile number (optional)"
+          "Iqama number"
         ],
         "button": "Inquire"
       }
@@ -71,7 +69,7 @@
         "pick": 1
       }
     },
-    "If a number is not yours, go to that company's official store or app with your iqama and ask them to cancel it."
+    "If a number is not yours, complain to that company (its official store, app or customer care) with your iqama and ask them to cancel it."
   ],
   "problems": [
     {
@@ -85,7 +83,11 @@
     {
       "q": "Is there a fee?",
       "a": "No. CST lists the service as free and the result comes immediately."
+    },
+    {
+      "q": "The company did not cancel the number",
+      "a": "⚠️ Reported (not yet confirmed on an official page): if the company does not solve your complaint within 5 working days, you can complain to CST. Check this on the official CST website or app."
     }
   ],
-  "source": "https://www.cst.gov.sa/en/services/nquire-about-my-numbers"
+  "source": "https://www.cst.gov.sa/en/services/inquire-about-my-numbers"
 }

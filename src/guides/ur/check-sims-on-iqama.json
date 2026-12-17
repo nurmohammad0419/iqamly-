@@ -7,18 +7,18 @@
     "app"
   ],
   "verified": false,
-  "last_checked": "2026-11-30",
+  "last_checked": "2026-12-17",
   "title": "آپ کے اقامہ پر کون کون سے سم نمبر ہیں، کیسے دیکھیں",
   "summary": "CST کی سرکاری \"My Numbers\" سروس سے اپنے اقامہ پر رجسٹر ہر موبائل اور ڈیٹا سم مفت دیکھیں۔ کوئی انجان نمبر نظر آئے تو جلدی منسوخ کروائیں۔",
-  "where": "CST Mutasil ویب سائٹ یا CST ایپ",
+  "where": "CST ویب سائٹ یا CST ایپ",
   "time": 3,
   "fee": "مفت",
   "needs": [
-    "آپ کا اقامہ نمبر اور تاریخِ پیدائش",
+    "آپ کا اقامہ نمبر",
     "آپ کا کوئی ایک موبائل نمبر (پورے نمبر دیکھنے کے لیے) — یا CST ایپ کے لیے Nafath"
   ],
   "steps": [
-    "CST Mutasil کی سرکاری سائٹ [mutasil.cst.gov.sa](https://mutasil.cst.gov.sa/individuals) کھولیں اور English منتخب کریں، یا سرکاری CST ایپ انسٹال کر کے Nafath سے لاگ اِن کریں۔",
+    "CST کا سرکاری سروس صفحہ [Inquire about my numbers](https://www.cst.gov.sa/en/services/inquire-about-my-numbers) کھولیں، یا سرکاری CST ایپ (Nafath سے لاگ اِن کریں)۔",
     {
       "text": "\"Inquire about my numbers\" (أرقامي / Arqami) کھولیں۔",
       "art": {
@@ -34,15 +34,13 @@
       }
     },
     {
-      "text": "اپنا اقامہ نمبر اور تاریخِ پیدائش ڈالیں۔",
+      "text": "اپنا اقامہ نمبر ڈالیں (اور صفحہ جو بھی معلومات مانگے، وہ بھی)۔",
       "art": {
         "kind": "register",
-        "app": "CST — Mutasil",
+        "app": "CST",
         "title": "Inquire about my numbers",
         "fields": [
-          "Iqama number",
-          "Date of birth",
-          "Mobile number (optional)"
+          "Iqama number"
         ],
         "button": "Inquire"
       }
@@ -71,7 +69,7 @@
         "pick": 1
       }
     },
-    "کوئی نمبر آپ کا نہیں ہے تو اقامہ لے کر اس کمپنی کے سرکاری اسٹور یا ایپ پر جائیں اور منسوخ کرنے کو کہیں۔"
+    "کوئی نمبر آپ کا نہیں ہے تو اقامہ لے کر اس کمپنی سے شکایت کریں (سرکاری اسٹور، ایپ یا کسٹمر کیئر) اور نمبر منسوخ کرنے کو کہیں۔"
   ],
   "problems": [
     {
@@ -85,7 +83,11 @@
     {
       "q": "کیا کوئی فیس ہے؟",
       "a": "نہیں۔ CST اسے مفت سروس بتاتا ہے اور نتیجہ فوراً آتا ہے۔"
+    },
+    {
+      "q": "کمپنی نے نمبر منسوخ نہیں کیا",
+      "a": "⚠️ خبروں کے مطابق (سرکاری صفحے پر ابھی تصدیق نہیں): اگر کمپنی 5 کاروباری دنوں میں شکایت حل نہ کرے تو آپ CST سے شکایت کر سکتے ہیں۔ سرکاری CST ویب سائٹ یا ایپ میں چیک کر لیں۔"
     }
   ],
-  "source": "https://www.cst.gov.sa/en/services/nquire-about-my-numbers"
+  "source": "https://www.cst.gov.sa/en/services/inquire-about-my-numbers"
 }

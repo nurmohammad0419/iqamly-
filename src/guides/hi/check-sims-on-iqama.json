@@ -7,18 +7,18 @@
     "app"
   ],
   "verified": false,
-  "last_checked": "2026-11-30",
+  "last_checked": "2026-12-17",
   "title": "आपकी इक़ामा पर कौन-कौन से सिम नंबर हैं, कैसे देखें",
   "summary": "CST की आधिकारिक \"My Numbers\" सेवा से अपनी इक़ामा पर रजिस्टर हर मोबाइल और डेटा सिम मुफ़्त देखें। कोई अनजान नंबर दिखे तो जल्दी रद्द करवाएँ।",
-  "where": "CST Mutasil वेबसाइट या CST ऐप",
+  "where": "CST वेबसाइट या CST ऐप",
   "time": 3,
   "fee": "मुफ़्त",
   "needs": [
-    "आपका इक़ामा नंबर और जन्म तिथि",
+    "आपका इक़ामा नंबर",
     "आपका कोई एक मोबाइल नंबर (पूरे नंबर देखने के लिए) — या CST ऐप के लिए Nafath"
   ],
   "steps": [
-    "CST Mutasil की आधिकारिक साइट [mutasil.cst.gov.sa](https://mutasil.cst.gov.sa/individuals) खोलें और English चुनें, या आधिकारिक CST ऐप इंस्टॉल करके Nafath से लॉगिन करें।",
+    "CST का आधिकारिक सेवा पेज [Inquire about my numbers](https://www.cst.gov.sa/en/services/inquire-about-my-numbers) खोलें, या आधिकारिक CST ऐप (Nafath से लॉगिन करें)।",
     {
       "text": "\"Inquire about my numbers\" (أرقامي / Arqami) खोलें।",
       "art": {
@@ -34,15 +34,13 @@
       }
     },
     {
-      "text": "अपना इक़ामा नंबर और जन्म तिथि डालें।",
+      "text": "अपना इक़ामा नंबर डालें (और पेज जो भी जानकारी माँगे, वह भी)।",
       "art": {
         "kind": "register",
-        "app": "CST — Mutasil",
+        "app": "CST",
         "title": "Inquire about my numbers",
         "fields": [
-          "Iqama number",
-          "Date of birth",
-          "Mobile number (optional)"
+          "Iqama number"
         ],
         "button": "Inquire"
       }
@@ -71,7 +69,7 @@
         "pick": 1
       }
     },
-    "कोई नंबर आपका नहीं है, तो इक़ामा लेकर उस कंपनी के आधिकारिक स्टोर या ऐप पर जाएँ और रद्द करने को कहें।"
+    "कोई नंबर आपका नहीं है, तो इक़ामा लेकर उस कंपनी से शिकायत करें (आधिकारिक स्टोर, ऐप या कस्टमर केयर) और नंबर रद्द करने को कहें।"
   ],
   "problems": [
     {
@@ -85,7 +83,11 @@
     {
       "q": "क्या कोई फ़ीस है?",
       "a": "नहीं। CST इसे मुफ़्त सेवा बताता है और नतीजा तुरंत आता है।"
+    },
+    {
+      "q": "कंपनी ने नंबर रद्द नहीं किया",
+      "a": "⚠️ ख़बरों के अनुसार (आधिकारिक पेज पर अभी पक्का नहीं): अगर कंपनी 5 कामकाजी दिनों में शिकायत हल न करे, तो आप CST से शिकायत कर सकते हैं। आधिकारिक CST वेबसाइट या ऐप में जाँच लें।"
     }
   ],
-  "source": "https://www.cst.gov.sa/en/services/nquire-about-my-numbers"
+  "source": "https://www.cst.gov.sa/en/services/inquire-about-my-numbers"
 }

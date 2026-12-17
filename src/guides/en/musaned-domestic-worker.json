@@ -6,7 +6,7 @@
     "app"
   ],
   "verified": false,
-  "last_checked": "2026-12-03",
+  "last_checked": "2026-12-17",
   "title": "House drivers and domestic workers: check your contract and salary (Musaned)",
   "summary": "If you work for a family (house driver, cook, cleaner, guard), your contract is on Musaned. With the Musaned worker app you can see your contract, salary payments and file a complaint.",
   "where": "Musaned worker app",
@@ -18,7 +18,7 @@
   ],
   "steps": [
     {
-      "text": "Install the official \"Musaned – domestic labor\" worker app (from Tamkeen Technologies, for the Ministry of Human Resources) from the App Store or Google Play.",
+      "text": "Install the official \"Musaned – domestic labor\" worker app from the App Store or Google Play.",
       "art": {
         "kind": "store",
         "app": "App Store",
@@ -49,7 +49,7 @@
         "pick": 1
       }
     },
-    "Check your salary payments. Employers can pay domestic workers through approved digital wallets, so payments can be tracked.",
+    "Check your salary payments. Since 1 January 2026, every employer must pay a domestic worker's salary through Musaned into a bank account or an approved digital wallet, so each payment is recorded. If you are paid in cash only, that is against the rules: keep a note of dates and amounts.",
     {
       "text": "If your salary is late or the contract is broken, file a complaint in the app. You get a tracking number — keep it.",
       "art": {
@@ -78,6 +78,10 @@
     {
       "q": "I want to work for another family",
       "a": "Musaned has a domestic worker transfer service between employers. Ask in the app or at the labor office."
+    },
+    {
+      "q": "How do I get cash from my salary wallet?",
+      "a": "Your wallet comes with a mada card. Withdraw at any ATM."
     }
   ],
   "source": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%AA%D9%88%D8%AB%D9%8A%D9%82-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9"

@@ -3,8 +3,8 @@
   "order": 59,
   "icon": "💡",
   "title": "বিদ্যুৎ বিল কীভাবে দেখবেন ও দেবেন",
-  "summary": "ফোন থেকেই সৌদি ইলেকট্রিসিটির বিল দেখুন আর দিন।",
-  "where": "Saudi Electricity (SE) অ্যাপ + ব্যাংক অ্যাপ",
+  "summary": "Saudi Energy (SE, ২০২৬ পর্যন্ত নাম ছিল Saudi Electricity Company)-র বিদ্যুৎ বিল ফোন থেকেই দেখুন আর দিন।",
+  "where": "SE অ্যাপ (Saudi Energy) + ব্যাংক অ্যাপ",
   "time": 5,
   "fee": "আপনার বিলের টাকা",
   "needs": [
@@ -13,7 +13,7 @@
   ],
   "steps": [
     {
-      "text": "Google Play বা App Store থেকে অফিসিয়াল Saudi Electricity Company (SE) অ্যাপ নামান।",
+      "text": "Google Play বা App Store থেকে Saudi Energy-র অফিসিয়াল **SE** অ্যাপ নামান (২০২৬ পর্যন্ত কোম্পানির নাম ছিল Saudi Electricity Company)।",
       "art": {
         "kind": "store",
         "app": "App Store",
@@ -44,7 +44,7 @@
         "pick": 1
       }
     },
-    "টাকা দিতে ব্যাংক অ্যাপ খুলে SADAD bill payments-এ যান, আর অ্যাকাউন্ট নম্বর দিয়ে Saudi Electricity Company-কে biller হিসেবে যোগ করুন।",
+    "টাকা দিতে ব্যাংক অ্যাপ খুলে SADAD bill payments-এ যান, আর অ্যাকাউন্ট নম্বর দিয়ে **Saudi Energy**-কে biller হিসেবে যোগ করুন (এখনো Saudi Electricity Company নামে দেখাতে পারে)।",
     {
       "text": "টাকা দিয়ে রসিদ রাখুন।",
       "art": {
@@ -60,8 +60,13 @@
     {
       "q": "আমার অ্যাকাউন্ট নম্বর জানি না",
       "a": "এটা বিদ্যুৎ বিলে ছাপা থাকে। বাড়িওয়ালা বা বিল্ডিংয়ের মালিকও বলতে পারবেন।"
+    },
+    {
+      "q": "ব্যাংক অ্যাপে বিদ্যুৎ কোম্পানি খুঁজে পাচ্ছি না",
+      "a": "দুই নামেই খুঁজুন: Saudi Energy আর Saudi Electricity। ⚠️ খবর অনুযায়ী (অফিসিয়াল পেজে এখনো নিশ্চিত নয়): বিদ্যুতের SADAD biller কোড 002। টাকা দেওয়ার আগে ব্যাংক অ্যাপে নাম আর কোড মিলিয়ে নিন।"
     }
   ],
-  "source": "https://www.se.com.sa",
-  "verified": false
+  "source": "https://www.sama.gov.sa/en-US/payment/Pages/SADAD.aspx",
+  "verified": false,
+  "last_checked": "2026-12-17"
 }

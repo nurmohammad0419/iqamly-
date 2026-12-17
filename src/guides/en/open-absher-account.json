@@ -53,7 +53,7 @@
       }
     },
     {
-      "text": "Activate the account. Ways: an Absher self-service machine, your bank's app (many Saudi banks have \"Absher activation\"), or a Jawazat office.",
+      "text": "Activate the account: at an Absher self-service machine, through your bank's app or ATM (many Saudi banks have \"Absher activation\"), or at an Absher registration and activation office.",
       "art": {
         "kind": "scene",
         "title": "3 ways to activate",
@@ -68,7 +68,7 @@
           },
           {
             "icon": "office",
-            "label": "Jawazat"
+            "label": "Activation office"
           }
         ]
       }
@@ -81,15 +81,16 @@
   "problems": [
     {
       "q": "It says the mobile number is used by another account",
-      "a": "If your number was on someone else's Absher, registering moves it to your account. Never register a number that a friend or colleague uses for their Absher."
+      "a": "One mobile number can belong to only one Absher account. Use a SIM that is registered in your own name. If your number is on someone else's Absher, ask them to change it, or go to an activation office or Absher machine with your iqama. Never use a number that a friend or colleague uses for their Absher."
     },
     {
       "q": "I have no Saudi bank account",
-      "a": "Use an Absher self-service machine or a Jawazat office to activate."
+      "a": "Use an Absher self-service machine or an Absher registration and activation office to activate."
     }
   ],
   "source": "https://www.absher.sa",
   "verified": false,
+  "last_checked": "2026-12-17",
   "channels": [
     "app",
     "web"

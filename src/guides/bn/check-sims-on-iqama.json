@@ -7,18 +7,18 @@
     "app"
   ],
   "verified": false,
-  "last_checked": "2026-11-30",
+  "last_checked": "2026-12-17",
   "title": "আপনার ইকামায় কোন কোন সিম নম্বর আছে কীভাবে দেখবেন",
   "summary": "CST-র অফিসিয়াল \"My Numbers\" সেবা দিয়ে আপনার ইকামায় রেজিস্টার করা সব মোবাইল নম্বর আর ডেটা সিম দেখুন — ফ্রি। অচেনা নম্বর দেখলে দ্রুত বাতিল করুন।",
-  "where": "CST Mutasil ওয়েবসাইট বা CST অ্যাপ",
+  "where": "CST ওয়েবসাইট বা CST অ্যাপ",
   "time": 3,
   "fee": "ফ্রি",
   "needs": [
-    "আপনার ইকামা নম্বর আর জন্মতারিখ",
+    "আপনার ইকামা নম্বর",
     "আপনার একটা মোবাইল নম্বর (পুরো নম্বরগুলো দেখতে) — অথবা CST অ্যাপের জন্য Nafath"
   ],
   "steps": [
-    "CST-র অফিসিয়াল Mutasil সাইট [mutasil.cst.gov.sa](https://mutasil.cst.gov.sa/individuals) খুলে English বেছে নিন, অথবা অফিসিয়াল CST অ্যাপ নামিয়ে Nafath দিয়ে লগইন করুন।",
+    "CST-র অফিসিয়াল সেবার পেজ [Inquire about my numbers](https://www.cst.gov.sa/en/services/inquire-about-my-numbers) খুলুন, অথবা অফিসিয়াল CST অ্যাপ (Nafath দিয়ে লগইন করুন)।",
     {
       "text": "\"Inquire about my numbers\" (أرقامي / Arqami) খুলুন।",
       "art": {
@@ -34,15 +34,13 @@
       }
     },
     {
-      "text": "ইকামা নম্বর আর জন্মতারিখ দিন।",
+      "text": "ইকামা নম্বর দিন (আর পেজে অন্য যা চায় সেটাও দিন)।",
       "art": {
         "kind": "register",
-        "app": "CST — Mutasil",
+        "app": "CST",
         "title": "Inquire about my numbers",
         "fields": [
-          "Iqama number",
-          "Date of birth",
-          "Mobile number (optional)"
+          "Iqama number"
         ],
         "button": "Inquire"
       }
@@ -71,7 +69,7 @@
         "pick": 1
       }
     },
-    "কোনো নম্বর আপনার না হলে ইকামা নিয়ে ওই কোম্পানির অফিসিয়াল স্টোর বা অ্যাপে গিয়ে বাতিল করতে বলুন।"
+    "কোনো নম্বর আপনার না হলে ইকামা নিয়ে ওই কোম্পানির কাছে অভিযোগ করুন (অফিসিয়াল স্টোর, অ্যাপ বা কাস্টমার কেয়ার) আর নম্বরটা বাতিল করতে বলুন।"
   ],
   "problems": [
     {
@@ -85,7 +83,11 @@
     {
       "q": "কি টাকা লাগে?",
       "a": "না। CST বলে সেবাটা ফ্রি আর ফলাফল সাথে সাথে আসে।"
+    },
+    {
+      "q": "কোম্পানি নম্বরটা বাতিল করেনি",
+      "a": "⚠️ খবর অনুযায়ী (অফিসিয়াল পেজে এখনো নিশ্চিত নয়): কোম্পানি ৫ কর্মদিবসের মধ্যে সমাধান না করলে CST-র কাছে অভিযোগ করা যায়। অফিসিয়াল CST ওয়েবসাইট বা অ্যাপে মিলিয়ে নিন।"
     }
   ],
-  "source": "https://www.cst.gov.sa/en/services/nquire-about-my-numbers"
+  "source": "https://www.cst.gov.sa/en/services/inquire-about-my-numbers"
 }

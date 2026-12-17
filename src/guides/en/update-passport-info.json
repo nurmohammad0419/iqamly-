@@ -7,15 +7,14 @@
     "app"
   ],
   "verified": false,
-  "last_checked": "2026-11-30",
+  "last_checked": "2026-12-17",
   "title": "How to update your new passport on your iqama (Absher)",
-  "summary": "After you renew your passport, the new passport number must be added to your iqama record. This is now done online through your employer's Absher account for SAR 69.",
+  "summary": "After you renew your passport, the new passport number must be added to your iqama record. This is now done online through your employer's Absher account; the fee is shown in Absher before paying.",
   "where": "Employer's Absher account (Absher Business), not your personal account",
   "time": 10,
-  "fee": "SAR 69 (including VAT)",
+  "fee": "Shown in Absher before paying (reported in 2025 as SAR 69 including VAT)",
   "needs": [
     "Your new passport (clear photo of the data page)",
-    "You are 18 or older",
     "Old passport not reported lost",
     "No huroob (absent from work) report",
     "No unpaid traffic violations"
@@ -24,7 +23,7 @@
     "Get your new passport first — see [Bangladesh e-passport application](/en/guides/bangladesh-epassport-apply/).",
     "Check the conditions: old passport not lost, no huroob, and no unpaid traffic violations — see [How to check your traffic violations](/en/guides/check-traffic-violations/) and [How to check if you have huroob](/en/guides/check-huroob/).",
     {
-      "text": "Give your company's PRO/HR a clear photo of the new passport's data page. They log in to the employer's Absher account and open My Services → Passports → Resident Identity Services → Update passport information.",
+      "text": "Give your company's PRO/HR a clear photo of the new passport's data page. In Absher Business they open My Business Services → Update passport information for residents. (For a domestic worker or family member, the sponsor uses Absher: Workers or Family Members services → Update passport information.)",
       "art": {
         "kind": "menu",
         "app": "Absher",
@@ -37,7 +36,7 @@
         "pick": 0
       }
     },
-    "Absher reads the passport number and expiry date from the photo automatically. The employer confirms the pledge (old passport not lost, no huroob, no violations) and pays SAR 69.",
+    "Absher reads the passport number and expiry date from the photo automatically. The employer confirms the pledge (old passport not lost, no huroob, no violations) and pays the fee shown.",
     {
       "text": "After a short time, check your own Absher: the new passport number and expiry should show in your details — see [How to check your passport details](/en/guides/check-passport/).",
       "art": {
@@ -73,12 +72,16 @@
     },
     {
       "q": "Why must I update it?",
-      "a": "Exit/re-entry and final exit visas need a valid passport on your record (reported: at least 90 days for exit/re-entry, 60 days for final exit)."
+      "a": "Exit/re-entry and final exit visas need a valid passport on your record (Absher: at least 90 days for exit/re-entry, 60 days for final exit)."
     },
     {
       "q": "My passport has family members on it or I have two passports",
       "a": "These cases must be done in person at a Jawazat office."
+    },
+    {
+      "q": "Are there other conditions?",
+      "a": "⚠️ Reported (not yet confirmed on an official page): the online update is allowed only once every 5 years, only when your old passport has less than 12 months left, your iqama is valid and you are inside Saudi, and you are 18 or older. Check the conditions shown in the official Absher app."
     }
   ],
-  "source": "https://www.saudigazette.com.sa/article/650800"
+  "source": "https://www.absher.sa"
 }

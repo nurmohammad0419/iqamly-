@@ -23,10 +23,10 @@
   "steps": [
     "On [services.nidw.gov.bd](https://services.nidw.gov.bd) choose expatriate registration, make an account and fill in the online form (Form-2 Ka). Write your name and date of birth exactly as on your birth registration.",
     "Scan and upload all papers. The tools below help shrink photos or PDFs. Mistakes are hard to fix later, so check twice before submitting.",
-    "Get a date at the embassy to give photo and fingerprints. For the embassy's appointment rules, see the [embassy appointment guide](/en/guides/bangladesh-embassy-appointment/). Check first whether the Jeddah consulate offers this service yet.",
+    "Book a date at the Embassy in Riyadh to give your photo and fingerprints. The appointment is made through the NID website. See also the [embassy appointment guide](/en/guides/bangladesh-embassy-appointment/).",
     "On the day, go to the embassy with your original papers. Your photo and fingerprints are taken there.",
     "The Election Commission checks your details in your home area. If some papers can't be given from abroad, a representative can submit them at the local election office in Bangladesh.",
-    "When approved, check the status and download the NID on the same site."
+    "When approved, check the status and download the NID on the same site. The smart card is handed out later by the Embassy or Consulate where you gave your fingerprints."
   ],
   "problems": [
     {
@@ -40,6 +40,14 @@
     {
       "q": "I live in a special area of Chattogram",
       "a": "Some upazilas in Chattogram Division are special areas. Residents there must give an extra information form."
+    },
+    {
+      "q": "I live near Jeddah",
+      "a": "⚠️ Reported (not yet confirmed on an official page): since 2024 the Bangladesh Consulate in Jeddah also takes NID photo and fingerprints. Check on the consulate's official site or the NID website before you book."
+    },
+    {
+      "q": "I have no Bangladeshi passport",
+      "a": "⚠️ Reported (not yet confirmed on an official page): an attestation from three NID holders living in Saudi Arabia can be given instead of a passport copy. Check on the Election Commission's official site (services.nidw.gov.bd)."
     }
   ],
   "source": "https://services.nidw.gov.bd"

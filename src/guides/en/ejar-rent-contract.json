@@ -6,12 +6,12 @@
     "web"
   ],
   "verified": false,
-  "last_checked": "2026-12-03",
+  "last_checked": "2026-12-17",
   "title": "How to approve your rent contract in Ejar",
   "summary": "Every home rental in Saudi Arabia must be registered on Ejar. The landlord or agent creates the contract; you, the tenant, review and approve it online.",
   "where": "eservices.ejar.sa (or Absher)",
   "time": 10,
-  "fee": "Ejar fee is shown in the contract; agree with the landlord who pays it",
+  "fee": "The Ejar fee is shown in the contract. ⚠️ Reported (not yet confirmed on an official page): Ejar says the registration fee for a home contract is the landlord's to pay, not the tenant's. Check the contract in Ejar.",
   "needs": [
     "Nafath app set up (see: How to set up Nafath)",
     "Your iqama number and Saudi mobile number",
@@ -20,7 +20,7 @@
   "steps": [
     "Agree on rent, deposit and length with the landlord. Then give the landlord or licensed real estate agent your iqama number and mobile number — they create the contract on Ejar, not you.",
     {
-      "text": "You get an SMS from Ejar (and a notice in Absher) with a link to the contract.",
+      "text": "You get an SMS from Ejar with a link to the contract (you may also see a notice in Absher).",
       "art": {
         "kind": "result",
         "app": "SMS",
@@ -53,7 +53,7 @@
         "pick": 2
       }
     },
-    "If all is correct, approve. If something is wrong, reject and write the reason — the agent corrects it and sends it again. Both sides must approve within about 7 days, or the contract goes back to draft.",
+    "If all is correct, approve. If something is wrong, reject and write the reason — the agent corrects it and sends it again. Check the details soon: in Riyadh, the contract details count as accepted if nobody objects within 60 days of registration.",
     "When it is registered, open Contracts → View contract and download the PDF. Keep it: it proves your address and is needed for the [national address](/en/guides/national-address/) and a [family visit visa](/en/guides/family-visit-visa/)."
   ],
   "problems": [
@@ -67,8 +67,12 @@
     },
     {
       "q": "How do I pay rent?",
-      "a": "Ejar can show rent bills that you pay by mada or SADAD. Keep every receipt."
+      "a": "Pay rent only through Ejar: by mada, or by SADAD (biller 153) with the bill number Ejar gives. Since 15 January 2024, cash or a transfer outside Ejar is not accepted as proof that you paid."
+    },
+    {
+      "q": "I live in Riyadh. Can my landlord raise the rent?",
+      "a": "From 25 September 2025, rents inside Riyadh city are frozen for five years, for old and new contracts. The landlord also cannot refuse to renew except in a few cases (for example unpaid rent). Other cities may get the same rule later — check the latest rules on Ejar."
     }
   ],
-  "source": "https://www.ejar.sa"
+  "source": "https://rega.gov.sa/en/media-center/news-announcements/restricting-rent-payment-for-residential-contracts-through-digital-channels-starting-15-january/"
 }

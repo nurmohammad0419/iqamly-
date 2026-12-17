@@ -22,10 +22,10 @@
   "steps": [
     "After the birth, the hospital records it in the Ministry of Health system. If no SMS comes within 1–2 weeks, ask the hospital's birth registration desk.",
     "Log in to Absher (see [how to log in to Absher](/en/guides/login-absher/)). Open My Services → Civil Affairs → Newborn Registration.",
-    "Pick the baby, check the details and choose your national address (if you have none, see the [national address guide](/en/guides/national-address/)). Pay the delivery fee and submit. The certificate is delivered to your home.",
+    "Pick the baby, check the details and choose your national address (if you have none, see the [national address guide](/en/guides/national-address/)). Pay the delivery fee (and any Civil Affairs fines Absher shows) and submit. The certificate is delivered to your address.",
     "With the birth certificate, get the baby a passport at your country's embassy. Bangladeshis first do a Bangladesh birth registration at the embassy — see [Bangladesh birth registration through the embassy](/en/guides/bangladesh-birth-registration-abroad/). Some embassies want MOFA attestation.",
-    "Once the passport is ready, add the baby as a dependent in Absher and issue the iqama (the add-newborn service, under Family Members or through Tawasul). The fee must already be in your Passports account.",
-    "When approved, book a Jawazat appointment to collect the iqama — see the [Absher appointment guide](/en/guides/absher-appointment/). Plan for the monthly dependent fee — see the [dependent fee guide](/en/guides/pay-dependent-fee/)."
+    "Once the passport is ready, issue the baby's iqama in Absher (Family Members → Iqama Issuance, or the option Absher shows for a newborn). The iqama fee must be paid first (it must already be in your Passports account).",
+    "When approved, the iqama is usually sent by Saudi Post to your national address. If Absher asks you to visit, book a Jawazat appointment — see the [Absher appointment guide](/en/guides/absher-appointment/). Plan for the monthly dependent fee — see the [dependent fee guide](/en/guides/pay-dependent-fee/)."
   ],
   "problems": [
     {
@@ -38,8 +38,12 @@
     },
     {
       "q": "Health insurance for the baby?",
-      "a": "The first 30 days are usually under the mother's policy. After that the baby must be added. Give the birth certificate to your HR or insurer."
+      "a": "Ask your insurer or HR how long the baby is covered under the mother's policy, and add the baby to a policy quickly. Give the birth certificate to your HR or insurer."
+    },
+    {
+      "q": "Is insurance needed for the baby's iqama?",
+      "a": "⚠️ Reported (not yet confirmed on an official page): the baby needs valid health insurance before the iqama can be issued. Check in the official Absher app."
     }
   ],
-  "source": "https://www.absher.sa"
+  "source": "https://my.gov.sa/en/services/21554"
 }
