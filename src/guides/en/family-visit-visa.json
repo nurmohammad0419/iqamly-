@@ -35,7 +35,7 @@
     },
     "Log in with your iqama number and approve the request in the Nafath app — see [How to set up Nafath](/en/guides/setup-nafath/).",
     {
-      "text": "Enter your relative's details exactly as in the passport, choose the visit type and length, and attach the documents asked for. Since 2025, relatives from Bangladesh, India, Pakistan and some other countries can usually get only a **single-entry** visa; the platform shows what is allowed.",
+      "text": "Enter your relative's details exactly as in the passport, choose the visit type and length, and attach the documents asked for. ⚠️ **Caution:** since 2025, relatives from Bangladesh, India, Pakistan and some other countries are reported to get only a **single-entry** visa. This rule can change, so go by what the platform shows when you apply.",
       "art": {
         "kind": "register",
         "app": "MOFA visa platform",
