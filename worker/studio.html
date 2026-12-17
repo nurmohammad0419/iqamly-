@@ -125,9 +125,15 @@ function showLogin() {
 }
 
 async function home() {
-  app.innerHTML = `<div class="card"><h2>💸 আজকের রেট</h2><div class="hint">সৌদি অ্যাপগুলোর টাকা পাঠানোর রেট এখানে বসান, সাথে সাথে সাইটে দেখাবে।</div><a class="btn" href="/studio/rates">💸 অ্যাপের রেট বসান</a></div>
+  app.innerHTML = `<div class="card"><h2>💸 আজকের রেট</h2><div class="hint">সৌদি অ্যাপগুলোর টাকা পাঠানোর রেট এখানে বসান, সাথে সাথে সাইটে দেখাবে।</div><a class="btn" href="/studio/rates">💸 অ্যাপের রেট বসান</a>
+      <button class="btn light" id="ratevid">🎬 আজকের রেটের ভিডিও বানান</button><div class="hint">প্রতিদিন সকাল ১০টায় নিজে থেকে তৈরি হয়। ব্যাংক বা অ্যাপের রেট পরে বসালে এই বাটন চাপুন, নতুন রেটসহ আবার তৈরি হবে।</div></div>
     <div class="card"><h2>আমার ভিডিও ও খবর</h2><div id="list"><div class="empty"><span class="spin"></span></div></div></div>
     <div class="fabs"><a class="fab2 light" href="#/news">＋ খবর</a><a class="fab2" href="#/new">＋ ভিডিও</a></div>`;
+  $("#ratevid").onclick = async (e) => {
+    e.target.disabled = true;
+    try { const d = await api("rates-video/new", { method: "POST", body: "{}" }); toast("ভিডিও বানানো শুরু হচ্ছে — ৫–১০ মিনিট লাগবে।"); location.hash = "#/job/" + d.n; }
+    catch (err) { if (err.message !== "login") toast("শুরু করা যায়নি, আবার চেষ্টা করুন।"); e.target.disabled = false; }
+  };
   const { jobs } = await api("jobs");
   $("#list").innerHTML = jobs.length ? jobs.map((j) => `<a class="job" href="#/job/${j.n}">
       <div class="t">${j.kind === "news" ? "📰 " : j.kind === "rate" ? "💱 " : "🎬 "}${esc(j.title)}<div class="d">#${bn(j.n)} · ${ago(j.created)}</div></div>
