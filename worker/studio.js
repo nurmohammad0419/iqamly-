@@ -9,6 +9,7 @@
 // The token never reaches the browser. Optional: BOT_REPO, SITE_REPO (defaults below).
 
 import PAGE from "./studio.html";
+import { latest } from "./rates.js";
 
 const REPO_DEFAULT = "nurmohammad0419/iqamly-video-bot";
 const SITE_DEFAULT = "nurmohammad0419/iqamly-";
@@ -196,16 +197,24 @@ async function newJob(env, body) {
 
 const BN_M = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
 const bnNum = (x) => String(x).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
-async function newRateVideo(env) {
+// The bank and app rates typed in /studio/rates, handed to the bot inside the issue or comment.
+// GitHub's servers can't read iqamly.com itself (Cloudflare's bot protection stops them), so the rates travel with the job.
+async function ratesBlock(env) {
+  let rows = [];
+  try { rows = env.DB ? (await latest(env)).filter((r) => r.currency === "BDT") : []; } catch { rows = []; }
+  return "\n\n```iqamly-rates\n" + JSON.stringify(rows) + "\n```";
+}
+
+export async function newRateVideo(env) {
   const t = new Date(Date.now() + 3 * 3600e3);   // Riyadh date
   const title = `রেট: ${bnNum(t.getUTCDate())} ${BN_M[t.getUTCMonth()]} ${bnNum(t.getUTCFullYear())}`;
   const open = await ghJson(env, "/issues?state=all&per_page=40&sort=created&direction=desc");
   const today = open.find((i) => !i.pull_request && i.title === title);
   if (today) {
-    await ghJson(env, `/issues/${today.number}/comments`, { method: "POST", body: JSON.stringify({ body: "আবার (again)" }) });
+    await ghJson(env, `/issues/${today.number}/comments`, { method: "POST", body: JSON.stringify({ body: "আবার (again)" + (await ratesBlock(env)) }) });
     return json({ ok: true, n: today.number });
   }
-  const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title, body: "আজকের রিয়াল রেট আর স্বর্ণের দামের ভিডিও (Iqamly Studio)" }) });
+  const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title, body: "আজকের রিয়াল রেট আর স্বর্ণের দামের ভিডিও (Iqamly Studio)" + (await ratesBlock(env)) }) });
   return json({ ok: true, n: i.number });
 }
 
@@ -223,7 +232,9 @@ async function update(env, n, body) {
   if (note) lines.push("আবার (again)", `note: ${note.replace(/\r?\n/g, " ")}`);
   if (body.fresh) lines.push("আবার নতুন (again)");
   else if (!lines.length) lines.push("আবার (again)");
-  await ghJson(env, `/issues/${n}/comments`, { method: "POST", body: JSON.stringify({ body: lines.join("\n") }) });
+  let extra = "";
+  try { if (isRate(await ghJson(env, `/issues/${n}`))) extra = await ratesBlock(env); } catch { extra = ""; }
+  await ghJson(env, `/issues/${n}/comments`, { method: "POST", body: JSON.stringify({ body: lines.join("\n") + extra }) });
   return json({ ok: true });
 }
 

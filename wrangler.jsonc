@@ -15,6 +15,8 @@
   // The database for feedback. Cloudflare creates it on the first deploy.
   // If Cloudflare asks for an id instead: create a D1 database named "iqamly-db"
   // in the dashboard (Storage & Databases → D1) and add its id here as "database_id".
+  // 07:00 UTC = 10:00 Riyadh: start the daily rate videos (worker/index.js → scheduled)
+  "triggers": { "crons": ["0 7 * * *"] },
   "d1_databases": [
     { "binding": "DB", "database_name": "iqamly-db" }
   ]

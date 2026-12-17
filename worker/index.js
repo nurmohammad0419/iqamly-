@@ -10,7 +10,7 @@
 // Everything else is the normal website (site/).
 // No names, iqama numbers, phone numbers or IP addresses are stored.
 
-import { handleStudio } from "./studio.js";
+import { handleStudio, newRateVideo } from "./studio.js";
 import { handleRates } from "./rates.js";
 
 const SLUG = /^[a-z0-9-]{1,80}$/;
@@ -148,5 +148,9 @@ export default {
     }
     if (url.pathname.startsWith("/api/")) return json({ ok: false }, 404);
     return env.ASSETS.fetch(request);
+  },
+  // Every day at 10:00 Riyadh (07:00 UTC): start today's riyal-rate and gold-price videos, with the bank and app rates typed in Studio.
+  async scheduled(event, env, ctx) {
+    if (env.GITHUB_TOKEN) ctx.waitUntil(newRateVideo(env).catch((e) => console.log("rate videos:", e.message)));
   },
 };

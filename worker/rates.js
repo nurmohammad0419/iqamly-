@@ -32,7 +32,7 @@ function json(data, status = 200, extra = {}) {
   });
 }
 
-async function latest(env) {
+export async function latest(env) {
   await env.DB.prepare(SCHEMA).run();
   // newest row for each app + currency, only if checked in the last 3 days
   const r = await env.DB.prepare(
