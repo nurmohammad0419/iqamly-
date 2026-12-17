@@ -518,3 +518,6 @@ html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3,html[lang=ur] .lead,html[lang
 .nav .langmenu .langlist a{display:block;padding:10px 14px;border-radius:10px;color:var(--ink);font-size:16px}
 .nav .langmenu .langlist a.on{background:var(--brand-soft);color:var(--brand-dark)}
 @media (max-width:720px){.nav .langmenu .langlist a{display:block}}
+.langmenu,.langmenu[open]{border:0;padding:0;margin:0;margin-inline-start:6px;background:none;border-radius:0}
+.langmenu summary{display:inline-flex;align-items:center;gap:5px;justify-content:flex-start}
+.langmenu summary::after,.langmenu[open] summary::after{content:none}
