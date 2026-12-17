@@ -196,7 +196,8 @@ def build_new_tools(t, lang, base, pages, layout, e, write):
          CV_JS.replace("__T__", TT("cv_")).replace("document.querySelectorAll('#me [data-k]')", "document.querySelectorAll('#me [data-k],#me2 [data-k]')"), seo_title=X["cv_seo"])
 
     # 2) visa / iqama cost
-    mo = f'<option value="0">{e(X["vc_none"])}</option>' + "".join(f'<option value="{m}"{" selected" if m == 12 else ""}>{m} {e(X["vc_m"])}</option>' for m in (3, 6, 9, 12))
+    dg = (lambda n: str(n).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))) if lang == "bn" else str
+    mo = f'<option value="0">{e(X["vc_none"])}</option>' + "".join(f'<option value="{m}"{" selected" if m == 12 else ""}>{dg(m)} {e(X["vc_m"])}</option>' for m in (3, 6, 9, 12))
     page("visa-iqama-cost", "🧾", X["vc_title"], X["vc_desc"], f"""<p class="lead">{e(X['vc_intro'])}</p>
 <form class="form" onsubmit="return false">
 <label>{e(X['vc_months'])}<select id="mo">{mo}</select></label>
@@ -212,7 +213,8 @@ def build_new_tools(t, lang, base, pages, layout, e, write):
 
     # 3) zakat
     num = lambda i, lab: f'<label>{lab}<input id="{i}" type="number" min="0" step="any" inputmode="decimal"></label>'
-    golds = "".join(num(f"g{k}", f"{k} {e(X['zk_g'])}") for k in (24, 22, 21, 18))
+    dg = (lambda n: str(n).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))) if lang == "bn" else str
+    golds = "".join(num(f"g{k}", f"{dg(k)} {e(X['zk_g'])}") for k in (24, 22, 21, 18))
     page("zakat", "🤲", X["zk_title"], X["zk_desc"], f"""<p class="lead">{e(X['zk_intro'])}</p>
 <form class="form" onsubmit="return false">
 <h2>{e(X['zk_s_cash'])}</h2>{num('cash', e(X['zk_cash']))}{num('bank', e(X['zk_bank']))}{num('home', e(X['zk_home']))}{num('recv', e(X['zk_recv']))}{num('goods', e(X['zk_goods']))}

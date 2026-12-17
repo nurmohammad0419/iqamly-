@@ -477,3 +477,4 @@ html:not([data-theme=light]) .dt-timer.low{background:#3a1515;color:#f87171}
 #erbox{gap:14px}
 .rrfaq details p{margin:8px 0 2px}
 @media print{body *{visibility:hidden}#cvdoc,#cvdoc *{visibility:visible}#cvdoc{position:absolute;left:0;top:0;width:100%;max-width:none;border:0;padding:0}@page{margin:14mm}}
+.cvbox,.cv2>*,.cvbox label{min-width:0}.cvbox input,.cvbox textarea{width:100%;box-sizing:border-box;min-width:0}
