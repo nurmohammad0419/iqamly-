@@ -521,3 +521,23 @@ html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3,html[lang=ur] .lead,html[lang
 .langmenu,.langmenu[open]{border:0;padding:0;margin:0;margin-inline-start:6px;background:none;border-radius:0}
 .langmenu summary{display:inline-flex;align-items:center;gap:5px;justify-content:flex-start}
 .langmenu summary::after,.langmenu[open] summary::after{content:none}
+
+/* emergency: red button in the header and red strip on top of home and guides list */
+.nav a.navem{background:#dc2626;color:#fff;border-radius:999px;padding:7px 14px;font-weight:800;display:inline-block;white-space:nowrap;text-decoration:none}
+.nav a.navem:hover,.nav a.navem.on{background:#b91c1c;color:#fff}
+@media (max-width:720px){.nav a.navem{display:inline-block;font-size:14px;padding:6px 11px}}
+.nav a.navem .ems{display:none}
+@media (max-width:960px){.nav a.navem .eml{display:none}.nav a.navem .ems{display:inline}}
+@media (min-width:721px) and (max-width:860px){.nav a.navhisab .hl{display:none}.nav a.navhisab .hs{display:inline}.nav a[href$="/about/"]{display:none}}
+@media (max-width:420px){.top .logo{font-size:0;gap:0}.top .wrap{gap:8px}}
+.emstrip{background:#fef2f2;border-bottom:2px solid #fecaca;color:#7f1d1d}
+html[data-theme=dark] .emstrip{background:#3b0d0d;border-color:#7f1d1d;color:#fecaca}
+.emin{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-top:8px;padding-bottom:8px;font-size:15px}
+.emq{font-weight:800}
+.emnums{display:flex;flex-wrap:wrap;gap:6px}
+.emnums a{background:#dc2626;color:#fff;border-radius:999px;padding:4px 11px;text-decoration:none;font-size:14px;white-space:nowrap}
+.emnums a b{font-size:15px}
+.emnums a:hover{background:#b91c1c}
+.emfree{font-size:13px;opacity:.85}
+.emmore{font-weight:800;color:inherit;text-decoration:underline}
+.card.emcard{border:2px solid #fca5a5}

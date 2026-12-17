@@ -221,5 +221,15 @@
   "tg_pay": "Salary & end of service",
   "tg_test": "Test practice",
   "tg_daily": "Everyday help",
-  "steps_n": "Steps"
+  "steps_n": "Steps",
+  "em_btn": "Emergency",
+  "em_q": "In danger?",
+  "em_call": "Call",
+  "em_amb": "Ambulance",
+  "em_fire": "Fire",
+  "em_police": "Police",
+  "em_free": "all calls are free",
+  "em_more": "What to do in an emergency",
+  "em_nums": "All emergency numbers",
+  "em_btn_short": "SOS"
 }

@@ -36,7 +36,7 @@ def has_page(l, path):
     """Does language l have this page? Full languages have every page; light ones only home, guides list and their guides."""
     if l in LANGS: return True
     if l not in LIGHT: return False
-    return path in ("", "guides/") or any(path == f"guides/{s_}/" for s_ in LIGHT[l])
+    return path in ("", "guides/") or any(path == f"guides/{s_}/" for s_ in tuple(LIGHT[l]) + tuple(LIGHT_REF))
 
 
 def full_lang(lang):
@@ -208,7 +208,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/{lang}/"><img src="/assets/logo.svg" alt="">{e(t['site_name'])}</a>
-<nav class="nav"><a class="navhisab{" on" if active == "hisab" else ""}" href="/hisab/#{lang}">💰 <span class="hl">{e(t['nav_hisab'])}</span><span class="hs">{e(t['nav_hisab_short'])}</span></a>{nav}{switch}<button class="themebtn" type="button" aria-label="{e(t['theme_toggle'])}" title="{e(t['theme_toggle'])}"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
+<nav class="nav"><a class="navem{" on" if path == "guides/emergency-what-to-do/" else ""}" href="/{lang}/guides/emergency-what-to-do/" title="{e(t['em_more'])}">🚨 <span class="eml">{e(t['em_btn'])}</span><span class="ems">{e(t['em_btn_short'])}</span></a><a class="navhisab{" on" if active == "hisab" else ""}" href="/hisab/#{lang}">💰 <span class="hl">{e(t['nav_hisab'])}</span><span class="hs">{e(t['nav_hisab_short'])}</span></a>{nav}{switch}<button class="themebtn" type="button" aria-label="{e(t['theme_toggle'])}" title="{e(t['theme_toggle'])}"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
 </div></header>
 <main>
 {body}
@@ -445,7 +445,7 @@ HT_CFG = json.dumps('{"bank": "BHQ", "n": 30, "min": 30, "pass1": 21, "pass2": 2
 SV_CFG = json.dumps(json.loads('{"bank": "SVQ", "n": 30, "min": 30, "pass1": 15, "pass2": 21, "common": "safety", "cats": [["plumber", {"bn": "🔧 প্লাম্বার", "en": "🔧 Plumber"}], ["electric", {"bn": "⚡ ইলেকট্রিশিয়ান", "en": "⚡ Electrician"}], ["hvac", {"bn": "❄️ এসি টেকনিশিয়ান", "en": "❄️ AC technician"}], ["safety", {"bn": "🦺 সেফটি (সব ট্রেড)", "en": "🦺 Safety (all trades)"}]], "ui": {"bn": {"all": "সব ট্রেড", "examD": "৩০টা প্রশ্ন · ৩০ মিনিট — আগে ওপরে আপনার ট্রেড বেছে নিন", "choose": "পরীক্ষার ভাষা বেছে নিন", "passNote": "রিপোর্ট অনুযায়ী থিওরি পরীক্ষায় পাস মার্ক প্রায় ৫০%, তবে বদলাতে পারে। নিরাপদ থাকতে এখানে ৭০% (৩০-এ ২১+) লক্ষ্য রাখুন। প্র্যাকটিক্যাল পরীক্ষাও আলাদা পাস করতে হয়।", "note": "এই প্রশ্নগুলো ট্রেডের সাধারণ জ্ঞান দেখে Iqamly নিজে লিখেছে — এগুলো তাকামুলের অফিসিয়াল প্রশ্ন নয়। ভুল পেলে জানাবেন।"}, "en": {"all": "All trades", "examD": "30 questions · 30 minutes — pick your trade above first", "passNote": "The theory pass mark is reported to be about 50%, but it can change. Aim for 70% (21+ of 30) here to be safe. The practical test must be passed too.", "note": "These questions were written by Iqamly from general trade knowledge — they are not Takamol\'s official questions. Tell us if you find a mistake."}}}'), ensure_ascii=False).replace("</", "<\\/")
 
 from tools_daily import build_daily_tools, DAILY_TOOLS, TX as DAILY_TX, home_rates
-from refpages import build_refpages, P as REFP
+from refpages import build_refpages, P as REFP, LIGHT_REF
 from tools_new import build_new_tools, NEW_TOOLS, TX as NEW_TX
 TOOLS = [("driving-test", "🚦", "tool_dt_title", "tool_dt_desc"),
          ("health-test", "🧑‍🍳", "tool_ht_title", "tool_ht_desc"),
@@ -633,7 +633,7 @@ def build_lang(lang):
     by = {g["slug"]: g for g in guides}
     pop = "".join(f'<a href="/{lang}/guides/{x}/" title="{e(by[x]["title"])}">{by[x]["icon"]} {e(POP_SHORT.get(lang, {}).get(x) or by[x]["title"])}</a>' for x in POPULAR if x in by)
     sits = "".join(f'<a href="/{lang}/help/#{k}">{ic} {e(t[k])}</a>' for k, ic in HOME_SITS)
-    body = f"""
+    body = f"""{em_strip(t, lang)}
 <div class="hero"><div class="wrap hero-in">
 <div class="hero-text">
 <p class="hello">{e(t['hero_hello'])}</p>
@@ -660,7 +660,7 @@ def build_lang(lang):
     pages.append("")
 
     # guides list
-    body = f"""<div class="wrap"><div class="page"><h1>{e(t['guides_title'])}</h1><p class="lead">{e(t['guides_intro'])}</p>
+    body = f"""{em_strip(t, lang)}<div class="wrap"><div class="page"><h1>{e(t['guides_title'])}</h1><p class="lead">{e(t['guides_intro'])}</p>
 <form class="search pagesearch" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" data-req="{e(t['req_btn'])}" data-reqdone="{e(t['req_done'])}" aria-label="{e(t['search_placeholder'])}"><button type="submit" id="searchbtn">{e(t['search_btn'])}</button><ul id="results" class="results"></ul></form>
 {ref_sec}{cat_sections(guides, t, lang)}</div></div>"""
     write(base / "guides" / "index.html", layout(t, lang, t["guides_title"], body, "guides/", "guides"))
@@ -977,6 +977,16 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
     return t, pages
 
 
+def em_strip(t, lang):
+    """Red bar with the free emergency numbers, on top of the home page and the guides list."""
+    n = lambda num, lab: f'<a href="tel:{num}"><b dir="ltr">{num}</b>{" " + e(lab) if lab else ""}</a>'
+    return (f'<div class="emstrip" role="region" aria-label="{e(t["em_btn"])}"><div class="wrap emin">'
+            f'<span class="emq">🚨 {e(t["em_q"])} {e(t["em_call"])}</span>'
+            f'<span class="emnums">{n("911", "")}{n("997", t["em_amb"])}{n("998", t["em_fire"])}{n("999", t["em_police"])}</span>'
+            f'<span class="emfree">{e(t["em_free"])}</span>'
+            f'<a class="emmore" href="/{lang}/guides/emergency-what-to-do/">{e(t["em_more"])} →</a></div></div>')
+
+
 def build_light(lang):
     """A light language: home, guides list and the translated guides. Everything else links to English."""
     t = load(SRC / "i18n" / "en.json")
@@ -988,16 +998,20 @@ def build_light(lang):
     base = OUT / lang
     pages = []
     en_title = {s_: load(SRC / "guides" / "en" / f"{s_}.json")["title"] for s_ in LIGHT[lang]}
-    write(base / "guides.json", json.dumps(
-        [{"title": g["title"], "summary": g["summary"], "where": g["where"], "icon": g["icon"], "url": f"/{lang}/guides/{g['slug']}/",
-          "k": (g["slug"].replace("-", " ") + " " + en_title[g["slug"]]).lower()} for g in guides], ensure_ascii=False))
+    refs = build_refpages(t, lang, base, pages, layout, e, write, DOMAIN, by, None)
+    gj = [{"title": g["title"], "summary": g["summary"], "where": g["where"], "icon": g["icon"], "url": f"/{lang}/guides/{g['slug']}/",
+           "k": (g["slug"].replace("-", " ") + " " + en_title[g["slug"]]).lower()} for g in guides]
+    gj += [{"title": ti_, "summary": su_, "where": "", "icon": ic_, "url": f"/{lang}/guides/{s_}/",
+            "k": (s_.replace("-", " ") + " " + REFP[s_]["en"].get("title", "") + " emergency").lower()} for s_, ic_, ti_, su_ in refs]
+    write(base / "guides.json", json.dumps(gj, ensure_ascii=False))
     search = (f'<form class="search{{cls}}" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t["search_placeholder"])}" '
               f'data-empty="{e(t["search_empty"])}" data-req="{e(t["req_btn"])}" data-reqdone="{e(t["req_done"])}" aria-label="{e(t["search_placeholder"])}">'
               f'<button type="submit" id="searchbtn">{e(t["search_btn"])}</button><ul id="results" class="results"></ul></form>')
-    cards = "".join(card(g, lang, t) for g in guides)
+    cards = "".join(f'<a class="card emcard" href="/{lang}/guides/{s_}/"><span class="ic">{ic_}</span><span class="cbody"><h3>{e(ti_)}</h3><p>{e(su_)}</p></span></a>'
+                    for s_, ic_, ti_, su_ in refs) + "".join(card(g, lang, t) for g in guides)
     more = (f'<section class="lightmore"><h2><span class="cic">🌐</span>{e(t["light_more_title"])}</h2><p>{e(t["light_more_text"])}</p>'
             f'<p><a class="btn btn-main" href="/en/guides/">{e(t["light_more_btn"])} →</a> <a class="btn btn-soft" href="/bn/guides/" lang="bn">বাংলা →</a></p></section>')
-    body = f"""
+    body = f"""{em_strip(t, lang)}
 <div class="hero"><div class="wrap hero-in">
 <div class="hero-text">
 <p class="hello">{e(t['hero_hello'])}</p>
@@ -1017,7 +1031,7 @@ def build_light(lang):
 </div>"""
     write(base / "index.html", layout(t, lang, t["site_name"], body, ""))
     pages.append("")
-    body = f"""<div class="wrap"><div class="page"><h1>{e(t['guides_title'])}</h1><p class="lead">{e(t['guides_intro'])}</p>
+    body = f"""{em_strip(t, lang)}<div class="wrap"><div class="page"><h1>{e(t['guides_title'])}</h1><p class="lead">{e(t['guides_intro'])}</p>
 {search.replace("{cls}", " pagesearch")}
 <div class="grid">{cards}</div>{more}</div></div>"""
     write(base / "guides" / "index.html", layout(t, lang, t["guides_title"], body, "guides/", "guides", t["guides_intro"]))

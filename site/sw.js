@@ -2,7 +2,7 @@
 // - CSS, JS, pictures: shown at once from the phone's saved copy (their links change when the file changes).
 // - Pages: the newest version from the internet; if the internet is slow (over 2.5 s) the saved copy is shown
 //   at once and quietly refreshed for next time. With no internet the saved copy (or the offline page) is shown.
-var V = "iqamly-v5";
+var V = "iqamly-v6";
 var BASE = self.location.pathname.replace(/sw\.js$/, "");
 var CORE = ["", "en/", "bn/", "offline.html", "assets/logo.svg"].map(function (p) { return BASE + p; });
 var SLOW = 2500;
