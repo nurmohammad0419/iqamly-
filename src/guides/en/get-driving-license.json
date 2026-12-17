@@ -7,20 +7,21 @@
     "store"
   ],
   "verified": false,
-  "last_checked": "2026-12-03",
+  "last_checked": "2026-12-17",
   "title": "How to get a Saudi driving license (new or from your home license)",
   "summary": "Book a driving school through Absher, do the medical test, pass the tests and get your Saudi license. Some nationalities can exchange their home license.",
   "where": "Absher + a driving school (e.g. Dallah) + Muroor",
   "time": 60,
-  "fee": "License SAR 40 per year (e.g. 2 years SAR 80), plus medical and driving-school fees",
+  "fee": "License fee shown in Absher before you pay (renewals are SAR 40 a year), plus medical and driving-school fees",
   "needs": [
+    "Age 18 or older",
     "Valid iqama and Absher account",
     "Medical test (eye test and blood group) at an approved centre",
     "Photos as asked",
-    "For an exchange: your home license with an Arabic translation"
+    "For an exchange: your home license with an Arabic translation, iqama and passport copies, and a letter from your sponsor"
   ],
   "steps": [
-    "Check which way fits you: a new license through driving school, or an exchange of your home-country license (only for approved countries — check in Absher or at Muroor).",
+    "Check which way fits you: a new license through driving school, or an exchange of your home-country license (only for approved countries — check in Absher or at Muroor). Holders of a valid foreign or international license recognised in Saudi Arabia do not take the driving test.",
     {
       "text": "Book the driving school appointment on absher.sa — no login needed. Search Google for **absher driving license appointment** and open **Issue Driving License**.",
       "img": "book-driving-school-appointment/search.webp"
@@ -47,7 +48,7 @@
     },
     "Do the medical test (eye test and blood group) at an approved centre — many driving schools do it on the same day.",
     "Go to the school on your date with your iqama. You take an assessment drive; depending on your level you get a short or long course, then the theory and practical tests.",
-    "Pay the license fee by SADAD (SAR 40 per year — choose the number of years) — see [How to pay traffic fines (SADAD)](/en/guides/pay-traffic-fines/) for how SADAD works.",
+    "Pay the license fee by SADAD. Absher shows the exact amount for the number of years you choose — see [How to pay traffic fines (SADAD)](/en/guides/pay-traffic-fines/) for how SADAD works.",
     {
       "text": "After passing, the license is issued. You can see it in Absher and in Tawakkalna as a digital card.",
       "art": {
@@ -75,7 +76,7 @@
   "problems": [
     {
       "q": "Can I drive with my home license?",
-      "a": "New residents can usually drive for a short time on a foreign license, but you must get a Saudi license after that. Check the current rule in Absher."
+      "a": "Visitors can drive on a foreign or international license for a limited time. As a resident, get a Saudi license (or exchange yours) before you drive — ask Muroor about your case."
     },
     {
       "q": "How much does the driving school cost?",

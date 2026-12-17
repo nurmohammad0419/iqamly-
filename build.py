@@ -27,7 +27,8 @@ LANGS = ["en", "bn"]  # add "bn", "ur", "hi", "ne", "tl" ... when translated
 # "light" languages: only the most-needed guides are translated so far (home + guides list + these guides)
 LIGHT_GUIDES = ("check-huroob check-iqama-expiry check-exit-reentry-visa check-final-exit check-traffic-violations check-sims-on-iqama "
                 "login-absher open-absher-account setup-nafath qiwa-contract qiwa-accept-transfer check-gosi labor-complaint "
-                "pay-iqama-renewal-fee check-court-case claim-end-of-service").split()
+                "pay-iqama-renewal-fee check-court-case claim-end-of-service "
+                "pay-dependent-fee extend-exit-reentry-visa get-driving-license pay-traffic-fines family-visit-visa").split()
 # guides for one country's people: shown only in that language (and English), never on the other light sites
 INDIA_GUIDES = ["india-passport-renewal-saudi", "india-embassy-appointment", "india-emigrate-ecr", "aadhaar-for-nri"]
 PAK_GUIDES = ["pakistan-passport-renewal-saudi", "pakistan-embassy-appointment", "nicop-pak-id", "roshan-digital-account"]

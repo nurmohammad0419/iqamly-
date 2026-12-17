@@ -1,6 +1,6 @@
 {
   "verified": false,
-  "last_checked": "2026-12-09",
+  "last_checked": "2026-12-17",
   "order": 22,
   "slug": "pay-dependent-fee",
   "icon": "👨‍👩‍👧",
@@ -26,7 +26,7 @@
     "Choose the service **Dependent fees** (also called *Associate fees* / *Companions*).",
     "Enter **your Iqama number** as the sponsor and the **family member's Iqama or border number**, choose the months, and pay.",
     "Repeat for each family member. Wait a few minutes, then go back to Absher and finish the service (renew, visa…).",
-    "Paid too much, or the family left on final exit? The unused balance can be refunded through your bank's SADAD **refund** option."
+    "Before you pay many months ahead, check the period you really need. The official Passports (Jawazat) notice says these fees are **not refunded**. If you think you paid too much, ask Jawazat through Absher (Tawasul) before paying more."
   ],
   "problems": [
     {
@@ -39,7 +39,7 @@
     },
     {
       "q": "Can I pay for a few months only?",
-      "a": "Yes, you can pay in parts (for example every 3 months), but the months must cover the period of the Iqama or visa you want."
+      "a": "Absher shows how much is needed for the service you choose. Pay that amount for each person; the months must cover the iqama or visa period you need."
     }
   ]
 }

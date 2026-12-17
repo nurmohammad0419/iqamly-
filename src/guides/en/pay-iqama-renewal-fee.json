@@ -10,10 +10,10 @@
   "needs": [
     "Your iqama number",
     "A Saudi bank account with mobile banking",
-    "Check first: in most jobs your company pays this fee"
+    "Check first: by law your company pays this fee (Labor Law Article 40)"
   ],
   "steps": [
-    "Ask your company first. In most cases the employer pays the iqama fee, not the worker.",
+    "Ask your company first. By Saudi Labor Law (Article 40) your employer must pay the iqama and work permit fees, and any late fine. Pay this yourself only for a family member's iqama.",
     {
       "text": "Open your bank app and go to Payments, then SADAD or Government payments.",
       "art": {
@@ -59,8 +59,13 @@
     {
       "q": "The app says no amount is due",
       "a": "Your company may have already paid, or the renewal is not open yet. Ask your company."
+    },
+    {
+      "q": "My company asks me to pay the iqama fee",
+      "a": "By law (Labor Law Article 40) the employer pays the iqama and work permit fees and any late fine. If the company takes this money from you, keep proof and see the [labor complaint guide](/en/guides/labor-complaint/)."
     }
   ],
-  "source": "https://www.absher.sa",
-  "verified": false
+  "source": "https://www.hrsd.gov.sa/en/knowledge-centre/articles/64434",
+  "verified": false,
+  "last_checked": "2026-12-17"
 }

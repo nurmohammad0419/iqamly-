@@ -11,8 +11,9 @@
     "web"
   ],
   "needs": [
-    "Valid iqama and Nafath app (see: How to set up Nafath)",
+    "A valid **work** iqama (a dependent's iqama cannot invite) and the Nafath app (see: How to set up Nafath)",
     "Your relative's passport details",
+    "Your relative's passport valid for at least 6 months; a visitor under 18 comes with a guardian",
     "Proof of relationship (marriage or birth certificate, attested as required)",
     "Your relative's photo"
   ],
@@ -34,7 +35,7 @@
     },
     "Log in with your iqama number and approve the request in the Nafath app — see [How to set up Nafath](/en/guides/setup-nafath/).",
     {
-      "text": "Enter your relative's details exactly as in the passport, choose single or multiple entry and the visit length, and attach the documents asked for.",
+      "text": "Enter your relative's details exactly as in the passport, choose the visit type and length, and attach the documents asked for. Since 2025, relatives from Bangladesh, India, Pakistan and some other countries can usually get only a **single-entry** visa; the platform shows what is allowed.",
       "art": {
         "kind": "register",
         "app": "MOFA visa platform",
@@ -77,14 +78,14 @@
     },
     {
       "q": "How long does approval take?",
-      "a": "MOFA says about 3 working days, sometimes longer."
+      "a": "MOFA says about 1 working day, sometimes longer."
     },
     {
       "q": "An agent says he can get the visa for a big fee",
       "a": "You can apply yourself for free on the official platform. Never give your Nafath code or password to anyone."
     }
   ],
-  "source": "https://visa.mofa.gov.sa",
+  "source": "https://www.mofa.gov.sa/en/eservices/Pages/Family-Visit-Visa.aspx",
   "verified": false,
-  "last_checked": "2026-11-29"
+  "last_checked": "2026-12-17"
 }

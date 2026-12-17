@@ -1,6 +1,6 @@
 {
   "verified": false,
-  "last_checked": "2026-12-09",
+  "last_checked": "2026-12-17",
   "order": 52,
   "slug": "remittance-incentive",
   "icon": "💸",
@@ -25,7 +25,7 @@
     "Type the receiver's name exactly as on their NID / bank account to avoid delays.",
     "Send the money as usual. You do **not** apply for the bonus — the 2.5% is added **automatically** in Bangladesh.",
     "Your family receives the amount **plus 2.5%** (for example, Tk 50,000 sent → about Tk 1,250 extra).",
-    "Up to **Tk 5 lakh** per transfer needs no papers. Above that, the bank may ask your family for documents (for example a salary paper) within a few working days."
+    "There is no amount limit for the bonus. Since May 2022, Bangladesh Bank does not ask for documents even for transfers above **Tk 5 lakh**. A bank may still ask questions about very large or unusual transfers."
   ],
   "problems": [
     {

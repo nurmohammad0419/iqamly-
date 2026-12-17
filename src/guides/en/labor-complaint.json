@@ -49,7 +49,7 @@
       }
     },
     "Attend the friendly settlement session (online or in person) on the date you are given.",
-    "If there is no agreement, the case is sent to the Labor Court. Hearings are held online through the Najiz platform.",
+    "If there is no agreement, the case is sent to the Labor Court (Ministry of Justice). Many sessions can be attended online through Najiz; the court tells you if you must come in person.",
     "For help call the HRSD number 19911."
   ],
   "problems": [
@@ -67,10 +67,10 @@
     },
     {
       "q": "Someone offers to handle my case for a fee",
-      "a": "You can file yourself for free. If you need a lawyer, use a licensed one and never share your Nafath code."
+      "a": "You can file yourself for free. If you need a lawyer, use a licensed one and never share your Nafath code. If someone files for you, they need a power of attorney (wakala) from you."
     }
   ],
-  "source": "https://www.hrsd.gov.sa",
+  "source": "https://www.hrsd.gov.sa/en/ministry-services/services/269970",
   "verified": false,
-  "last_checked": "2026-11-29"
+  "last_checked": "2026-12-17"
 }

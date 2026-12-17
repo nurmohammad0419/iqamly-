@@ -12,18 +12,18 @@
   "summary": "If you are on vacation and need to come back later, the visa must be extended before it expires. Your sponsor or company applies, not you.",
   "where": "Company: Muqeem or Absher Business · Family and domestic workers: the head of family's Absher",
   "time": 10,
-  "fee": "Per month: single 200 SAR, multiple 400 SAR (when extended from outside Saudi)",
+  "fee": "Shown in Absher/Muqeem before you pay (reported: about SAR 200 a month for a single visa and SAR 400 for a multiple visa, when extended from outside Saudi)",
   "needs": [
     "The visa still valid (not yet expired)",
-    "Enough iqama validity: at least 90 days after the new return date",
+    "Enough iqama validity: the new return date must be at least 7 days before the iqama ends",
     "A way to reach your company (WhatsApp or phone)",
     "Money for the fee (paid through SADAD)"
   ],
   "steps": [
     "First check your visa's last date — see the [exit re-entry visa guide](/en/guides/check-exit-reentry-visa/). Tell your company well before it expires.",
     "**If you are a worker:** you cannot extend it yourself in Absher. Tell your company in writing how many months you need and why. The company extends it in Muqeem or Absher Business and pays the fee.",
-    "**For family members or a domestic worker:** the head of family logs in to Absher (see [how to log in to Absher](/en/guides/login-absher/)). Then go to My Services → Passports → the exit re-entry visa section and choose the extension option.",
-    "Pick the person, choose how many months to add. The fee must already be paid to Passports (Jawazat) through SADAD; then confirm.",
+    "**For family members or a domestic worker:** the head of family logs in to Absher (see [how to log in to Absher](/en/guides/login-absher/)). Go to **Family Members** (or **Workers** for a domestic worker) → **Visa Services**, pick the person and choose **Extend Exit Re-Entry Visa**.",
+    "Pick the person, choose how many months to add. The fee must already be paid to Passports (Jawazat) through SADAD; then confirm. The total extension cannot go past **180 days**.",
     "After the extension, check the new return date in Absher. The return date must be at least 7 days before the iqama expires.",
     "If the iqama is too short, it must be renewed first — see [pay the iqama renewal fee](/en/guides/pay-iqama-renewal-fee/)."
   ],
@@ -39,6 +39,10 @@
     {
       "q": "How much is the fee?",
       "a": "From outside Saudi it is reported as 200 SAR per month for a single visa and 400 SAR for a multiple visa. The exact fee shows on the Absher or Muqeem payment screen; go by that."
+    },
+    {
+      "q": "Can it be extended for someone with a huroob report?",
+      "a": "No. Absher does not extend the visa of a person reported absent from work (huroob). Each family member also needs a separate request."
     }
   ],
   "source": "https://www.absher.sa"
