@@ -148,7 +148,7 @@ CITIES = [("Riyadh", "Saudi Arabia"), ("Jeddah", "Saudi Arabia"), ("Makkah", "Sa
           ("Dammam", "Saudi Arabia"), ("Khamis Mushait", "Saudi Arabia")]
 
 
-def build_daily_tools(t, lang, base, pages, layout, e, write):
+def build_daily_tools(t, lang, base, pages, layout, e, write, asset_v=""):
     X = TX[lang]; J = lambda o: json.dumps(o, ensure_ascii=False)
 
     def page(slug, icon, title, desc, inner, script, after="", jsonld=None, seo_title=None):
@@ -268,11 +268,11 @@ $('df').addEventListener('submit',function(ev){{ev.preventDefault();calc();}});[
 <label>{e(X['lv_years'])}<input id="y" type="number" min="0" max="50" step="any" value="1" inputmode="decimal" required></label>
 <label>{e(X['lv_days'])}<input id="d" type="number" min="1" max="60" inputmode="numeric"><small>{e(X['lv_days_help'])}</small></label>
 <button class="btn btn-main" type="submit">{e(X['lv_calc'])}</button></form><div class="result" id="out"></div>
-<p class="meta">{e(X['lv_note'])}</p><p><a href="/{lang}/tools/end-of-service/">🧮 {e(X['lv_guide'])} →</a></p>""",
+<p class="meta">{e(X['lv_note'])}</p><p><a href="/{lang}/tools/end-of-service/">🧮 {e(X['lv_guide'])} →</a></p><script src="/assets/calc.js?v={asset_v}"></script>""",
          fmt_js + f"""var T={J({k: X[k] for k in X if k.startswith('lv_')})},$=function(i){{return document.getElementById(i)}};
-$('lv').addEventListener('submit',function(ev){{ev.preventDefault();var w=+$('w').value,y=+$('y').value,d=Math.floor(+$('d').value)||(y>=5?30:21),o=$('out');
- if(!(w>0))return;var day=w/30;o.style.display='block';
- o.innerHTML='<div>'+T.lv_pay+' ('+NF.format(d)+' '+T.lv_for+')</div><div class="big">'+NF.format(day*d)+' SAR</div><div>'+T.lv_daily+': '+NF.format(day)+' SAR</div>';}});""")
+$('lv').addEventListener('submit',function(ev){{ev.preventDefault();var c=IqCalc.leaveSalary({{wage:$('w').value,years:$('y').value,days:$('d').value}}),o=$('out');
+ if(!c)return;o.style.display='block';
+ o.innerHTML='<div>'+T.lv_pay+' ('+NF.format(c.days)+' '+T.lv_for+')</div><div class="big">'+NF.format(c.pay)+' SAR</div><div>'+T.lv_daily+': '+NF.format(c.daily)+' SAR</div>';}});""")
 
     # 5) Arabic phrases
     cats = X["ar_cats"]

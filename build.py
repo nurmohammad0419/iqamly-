@@ -467,7 +467,7 @@ def cat_sections(guides, t, lang, limit=None, tiles=False, first=(), refs_chip="
 
 import hashlib
 ASSET_V = hashlib.md5(b"".join(open(f"static/assets/{n}", "rb").read() for n in
-                               ("style.css", "app.js", "dtest-signs.js", "dtest-q.js", "dtest.js", "htest-q.js", "svp-q.js"))).hexdigest()[:8]
+                               ("style.css", "app.js", "calc.js", "dtest-signs.js", "dtest-q.js", "dtest.js", "htest-q.js", "svp-q.js"))).hexdigest()[:8]
 
 HT_CFG = json.dumps('{"bank": "BHQ", "n": 30, "min": 30, "pass1": 21, "pass2": 24, "cats": [["food", {"bn": "খাদ্য নিরাপত্তা", "en": "Food safety"}], ["personal", {"bn": "ব্যক্তিগত পরিচ্ছন্নতা", "en": "Personal hygiene"}], ["clean", {"bn": "পরিষ্কার ও পোকামাকড়", "en": "Cleaning & pests"}], ["salon", {"bn": "সেলুন ও লন্ড্রি", "en": "Salon & laundry"}]], "ui": {"bn": {"examD": "৩০টা প্রশ্ন · ৩০ মিনিট · শেষে ফলাফল", "passNote": "আসল পরীক্ষার প্রশ্নসংখ্যা আর পাস মার্ক শহর বা কোর্সভেদে আলাদা হতে পারে। এখানে ৩০টার মধ্যে ২৪+ পেলে প্রস্তুত ধরুন।", "note": "এই প্রশ্নগুলো খাদ্য নিরাপত্তা আর পরিচ্ছন্নতার সাধারণ নিয়ম দেখে Iqamly নিজে লিখেছে — এগুলো বলদিয়ার অফিসিয়াল পরীক্ষার প্রশ্ন নয়। অফিসিয়াল শিক্ষা উপকরণ Balady-র হেলথ সার্টিফিকেট সার্ভিসের পাতায় পাবেন।"}, "en": {"examD": "30 questions · 30 minutes · result at the end", "passNote": "The number of questions and pass mark of the real test can differ by city or course. Here, aim for 24+ out of 30.", "note": "These questions were written by Iqamly from general food-safety and hygiene rules — they are not Balady\'s official test questions. The official learning material is on Balady\'s health-certificate service page."}}}' and json.loads('{"bank": "BHQ", "n": 30, "min": 30, "pass1": 21, "pass2": 24, "cats": [["food", {"bn": "খাদ্য নিরাপত্তা", "en": "Food safety"}], ["personal", {"bn": "ব্যক্তিগত পরিচ্ছন্নতা", "en": "Personal hygiene"}], ["clean", {"bn": "পরিষ্কার ও পোকামাকড়", "en": "Cleaning & pests"}], ["salon", {"bn": "সেলুন ও লন্ড্রি", "en": "Salon & laundry"}]], "ui": {"bn": {"examD": "৩০টা প্রশ্ন · ৩০ মিনিট · শেষে ফলাফল", "passNote": "আসল পরীক্ষার প্রশ্নসংখ্যা আর পাস মার্ক শহর বা কোর্সভেদে আলাদা হতে পারে। এখানে ৩০টার মধ্যে ২৪+ পেলে প্রস্তুত ধরুন।", "note": "এই প্রশ্নগুলো খাদ্য নিরাপত্তা আর পরিচ্ছন্নতার সাধারণ নিয়ম দেখে Iqamly নিজে লিখেছে — এগুলো বলদিয়ার অফিসিয়াল পরীক্ষার প্রশ্ন নয়। অফিসিয়াল শিক্ষা উপকরণ Balady-র হেলথ সার্টিফিকেট সার্ভিসের পাতায় পাবেন।"}, "en": {"examD": "30 questions · 30 minutes · result at the end", "passNote": "The number of questions and pass mark of the real test can differ by city or course. Here, aim for 24+ out of 30.", "note": "These questions were written by Iqamly from general food-safety and hygiene rules — they are not Balady\'s official test questions. The official learning material is on Balady\'s health-certificate service page."}}}'), ensure_ascii=False).replace("</", "<\\/")
 
@@ -717,6 +717,7 @@ def build_lang(lang):
 <p class="meta">{e(t['eos_rule'])}</p>
 <p class="draft">{e(t['eos_warn'])} <a href="https://www.hrsd.gov.sa" target="_blank" rel="noopener">hrsd.gov.sa</a></p>
 </div></div>
+<script src="/assets/calc.js?v={ASSET_V}"></script>
 <script>
 (function(){{
 var T={json.dumps(strings, ensure_ascii=False)};
@@ -729,15 +730,9 @@ f.addEventListener('submit',function(ev){{
       r=document.getElementById('reason').value;
   out.style.display='block';
   if(!(w>0)||isNaN(s)||isNaN(d)||d<=s){{out.textContent=T.eos_invalid;return;}}
-  var years=(d-s)/86400000/365;
-  var full=w*(0.5*Math.min(years,5)+Math.max(years-5,0));
-  var pay=full,why='';
-  if(r==='resign'){{
-    if(years<2){{pay=0;why=T.eos_zero_resign;}}
-    else if(years<5){{pay=full/3;why=T.eos_third;}}
-    else if(years<10){{pay=full*2/3;why=T.eos_two_third;}}
-    else {{why=T.eos_full_resign;}}
-  }}
+  var c=IqCalc.endOfService({{wage:w,start:s,end:d,reason:r}});
+  var years=c.years,full=c.full,pay=c.pay,
+      why={{zero:T.eos_zero_resign,third:T.eos_third,twoThirds:T.eos_two_third,full:T.eos_full_resign}}[c.rule]||'';
   var fmt=function(n){{return Math.round(n).toLocaleString('en-US')+' SAR';}};
   out.innerHTML='<div>'+T.eos_result+'</div><div class="big">'+fmt(pay)+'</div>'+
     '<div>'+T.eos_service+': '+years.toFixed(2)+' '+T.eos_years+'</div>'+
@@ -763,6 +758,7 @@ f.addEventListener('submit',function(ev){{
 <div class="result" id="out"></div>
 <p class="meta">{e(t['ot_note'])}</p>
 </div></div>
+<script src="/assets/calc.js?v={ASSET_V}"></script>
 <script>
 (function(){{
 var T={json.dumps(ot, ensure_ascii=False)};
@@ -773,9 +769,9 @@ document.getElementById('ot').addEventListener('submit',function(ev){{
       hd=parseFloat(document.getElementById('hday').value),h=parseFloat(document.getElementById('hours').value);
   out.style.display='block';
   if(!(b>0)||!(w>0)||!(hd>0)||!(h>0)){{out.textContent=T.ot_invalid;return;}}
-  var monthHours=30*hd, perHour=w/monthHours+0.5*(b/monthHours);
+  var c=IqCalc.overtimePay({{basic:b,total:w,hoursPerDay:hd,hours:h}}),perHour=c.perHour;
   var fmt=function(n){{return n.toLocaleString('en-US',{{maximumFractionDigits:2}})+' SAR';}};
-  out.innerHTML='<div>'+T.ot_result+'</div><div class="big">'+fmt(perHour*h)+'</div><div>'+T.ot_per_hour+': '+fmt(perHour)+'</div>';
+  out.innerHTML='<div>'+T.ot_result+'</div><div class="big">'+fmt(c.pay)+'</div><div>'+T.ot_per_hour+': '+fmt(perHour)+'</div>';
 }});
 }})();
 </script>"""
@@ -942,7 +938,7 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
     write(base / "tools" / "svp-test" / "index.html",
           layout(t, lang, t["tool_sv_title"], body, "tools/svp-test/", "tools", t["tool_sv_desc"]))
     pages.append("tools/svp-test/")
-    build_daily_tools(t, lang, base, pages, layout, e, write)
+    build_daily_tools(t, lang, base, pages, layout, e, write, asset_v=ASSET_V)
     build_new_tools(t, lang, base, pages, layout, e, write)
 
     # news
