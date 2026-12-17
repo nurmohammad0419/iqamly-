@@ -510,3 +510,11 @@ html[lang=hi] .hero h1{letter-spacing:0}
 html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3,html[lang=ur] .lead,html[lang=ur] .trust div,html[lang=ur] .card p{line-height:1.8}
 .search .results .reqbtn{padding:12px 16px;font-size:15px;line-height:1.4;border-radius:12px;background:var(--brand-soft);color:var(--brand-dark);border:1.5px solid var(--brand)}
 .search .results .reqbtn:disabled{background:transparent;border-color:transparent}
+/* header language menu */
+.langmenu{position:relative;margin-inline-start:6px}
+.langmenu summary{list-style:none;cursor:pointer;border:1.5px solid var(--brand);color:var(--brand-dark);border-radius:999px;padding:6px 12px;font-weight:700;font-size:15px;white-space:nowrap;line-height:1.3}
+.langmenu summary::-webkit-details-marker{display:none}
+.langmenu .langlist{position:absolute;inset-inline-end:0;top:calc(100% + 8px);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(15,23,42,.14);padding:6px;min-width:170px;z-index:40;display:flex;flex-direction:column}
+.nav .langmenu .langlist a{display:block;padding:10px 14px;border-radius:10px;color:var(--ink);font-size:16px}
+.nav .langmenu .langlist a.on{background:var(--brand-soft);color:var(--brand-dark)}
+@media (max-width:720px){.nav .langmenu .langlist a{display:block}}

@@ -168,7 +168,12 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
     head_links = '<meta name="robots" content="noindex">' if path == "404" else f'<link rel="canonical" href="{DOMAIN}/{lang}/{path}">\n{alternates}'
     sw = lambda ls: "".join(f'<a class="langsw" href="/{l}/{sw_path}" hreflang="{l}" lang="{l}">{LANG_LABELS[l]}</a>' for l in ls)
     switch_all = sw([l for l in ALL_LANGS if l != lang and has_page(l, sw_path)])           # footer: every language that has this page
-    switch = sw([l for l in LANGS if l != lang] if lang in LANGS else ["en"])               # header: kept short for small phones
+    # header: one small "🌐 language ▾" button that opens a list of every language, so Hindi and Urdu are easy to find
+    menu_items = "".join(
+        f'<a href="/{l}/{sw_path if has_page(l, sw_path) else ""}" hreflang="{l}" lang="{l}"{" class=on aria-current=true" if l == lang else ""}>{LANG_LABELS[l]}</a>'
+        for l in ALL_LANGS)
+    switch = (f'<details class="langmenu"><summary aria-label="{e(t["languages_title"])}">🌐 <span>{LANG_LABELS[lang]}</span> ▾</summary>'
+              f'<div class="langlist">{menu_items}</div></details>')
     full_title = f"{t['tagline']} - {t['site_name']}" if title == t["site_name"] else f"{seo_title or title} - {t['site_name']}"
     return f"""<!doctype html>
 <html lang="{lang}" dir="{t['dir']}">

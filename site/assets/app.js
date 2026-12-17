@@ -103,6 +103,12 @@
     });
   }
 
+  // close the header language menu when tapping elsewhere
+  document.addEventListener("click", function (ev) {
+    var m = document.querySelector(".langmenu[open]");
+    if (m && !m.contains(ev.target)) m.removeAttribute("open");
+  });
+
   // Night / day mode
   var tb = document.querySelector(".themebtn");
   if (tb) tb.addEventListener("click", function () {
