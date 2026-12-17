@@ -425,34 +425,44 @@ def video_html(g, t):
 
 
 def card(g, lang, t=None):
-    meta = ""
-    if t:
-        d = nice_date(g.get("last_checked"), lang)
-        ok = (f' · <span class="ok">✓ {e(t["with_photos"])}</span>' if g.get("verified")
-              else (f' · {e(t["updated_on"])}: {e(d)}' if d else ""))
-        meta = f'<span class="meta2">⏱ {dg(g["time"], lang)} {e(t["minutes"])}{ok}</span>'
-    return (f'<a class="card" href="/{lang}/guides/{g["slug"]}/"><span class="ic">{g["icon"]}</span>'
-            f'<span class="cbody"><h3>{e(g["title"])}</h3><p>{e(g["summary"])}</p>{meta}</span></a>')
+    """One guide in a list: a short row (small icon + title), so a phone shows many guides at once."""
+    ok = f'<span class="gok" title="{e(t["with_photos"])}">✓</span>' if t and g.get("verified") else ""
+    return (f'<a class="gl" href="/{lang}/guides/{g["slug"]}/" title="{e(g["summary"])}"><span class="ic">{g["icon"]}</span>'
+            f'<span class="gt">{e(g["title"])}</span>{ok}</a>')
 
 
-def cat_sections(guides, t, lang, limit=None):
+def ref_row(slug, icon, title, summary, lang, cls=""):
+    return (f'<a class="gl{cls}" href="/{lang}/guides/{slug}/" title="{e(summary)}"><span class="ic">{icon}</span>'
+            f'<span class="gt">{e(title)}</span></a>')
+
+
+def cat_sections(guides, t, lang, limit=None, tiles=False, first=(), refs_chip=""):
+    """Guides grouped by topic. tiles=True (home): a grid of topics on top; else sticky chips to jump."""
     by = {g["slug"]: g for g in guides}
-    used, chips, secs = set(), [], []
-    for key, ic, slugs in CATS:
+    cats = sorted(CATS, key=lambda c: 0 if c[0] in first else 1)
+    used, chips, tl, secs = set(), [], [], []
+    for key, ic, slugs in cats:
         gs = [by[x] for x in slugs if x in by]
         used.update(x["slug"] for x in gs)
         if not gs:
             continue
-        chips.append(f'<a href="#c-{key}">{ic} {e(t["cat_" + key])}</a>')
+        name = t.get("cat_" + key) or t.get("country_title", "")
+        chips.append(f'<a href="#c-{key}">{ic} {e(name)}</a>')
+        tl.append(f'<a href="/{lang}/guides/#c-{key}"><span class="ti">{ic}</span><b>{e(name)} <small>({dg(len(gs), lang)})</small></b></a>')
         shown = gs[:limit] if limit else gs
         more = (f'<a class="seeall" href="/{lang}/guides/#c-{key}">{e(t["see_all"])} ({dg(len(gs), lang)}) →</a>'
                 if limit and len(gs) > limit else "")
-        secs.append(f'<section id="c-{key}" class="cat"><h2><span class="cic">{ic}</span>{e(t["cat_" + key])}'
-                    f'<small>{dg(len(gs), lang)}</small></h2><div class="grid">{"".join(card(x, lang, t) for x in shown)}</div>{more}</section>')
+        secs.append(f'<section id="c-{key}" class="cat"><h2><span class="cic">{ic}</span>{e(name)}'
+                    f'<small>{dg(len(gs), lang)}</small></h2><div class="glist">{"".join(card(x, lang, t) for x in shown)}</div>{more}</section>')
     rest = [g for g in guides if g["slug"] not in used]
     if rest:
-        secs.append(f'<section class="cat"><h2>{e(t["guides_title"])}</h2><div class="grid">{"".join(card(x, lang, t) for x in rest)}</div></section>')
-    return f'<div class="chips">{"".join(chips)}</div>' + "".join(secs)
+        secs.append(f'<section class="cat"><h2>{e(t["guides_title"])}</h2><div class="glist">{"".join(card(x, lang, t) for x in rest)}</div></section>')
+    if tiles:
+        top = (f'<section class="topicsec"><h2><span class="cic">📚</span>{e(t["topics_title"])}<small>{dg(len(guides), lang)}</small></h2>'
+               f'<div class="topics">{"".join(tl)}</div></section>')
+    else:
+        top = f'<div class="chips">{"".join(chips)}{refs_chip}</div>'
+    return top + "".join(secs)
 
 
 import hashlib
@@ -627,8 +637,7 @@ def build_lang(lang):
     refs = build_refpages(t, lang, base, pages, layout, e, write, DOMAIN, {g["slug"]: g for g in guides}, None)
     for slug_, ic_, ti_, su_ in refs:
         LASTMOD[f"{DOMAIN}/{lang}/guides/{slug_}/"] = gdate("refpages.py")
-    ref_cards = "".join(f'<a class="card" href="/{lang}/guides/{s_}/"><span class="ic">{ic_}</span><span class="cbody"><h3>{e(ti_)}</h3><p>{e(su_)}</p></span></a>'
-                        for s_, ic_, ti_, su_ in refs)
+    ref_cards = "".join(ref_row(s_, ic_, ti_, su_, lang) for s_, ic_, ti_, su_ in refs)
     gj = json.loads((base / "guides.json").read_text(encoding="utf-8"))
     gj += [{"title": ti_, "summary": su_, "where": "", "icon": ic_, "url": f"/{lang}/guides/{s_}/"} for s_, ic_, ti_, su_ in refs]
     # tools are searchable too, and every entry carries English keywords (slug + English title) so "iqama" finds Bangla pages
@@ -642,10 +651,10 @@ def build_lang(lang):
         path = g["url"].split(f"/{lang}", 1)[-1]
         g["k"] = (g.get("k", "") + " " + path.replace("/", " ").replace("-", " ") + " " + en_title.get(path, "")).strip().lower()
     write(base / "guides.json", json.dumps(gj, ensure_ascii=False))
-    ref_sec = f'<section id="refs"><h2><span class="cic">📌</span>{e(t["ref_title"])}</h2><div class="grid">{ref_cards}</div></section>'
-    ref_home = (f'<section><h2><span class="cic">📌</span>{e(t["ref_title"])}</h2><div class="grid">'
-                + "".join(f'<a class="card" href="/{lang}/guides/{s_}/"><span class="ic">{ic_}</span><span class="cbody"><h3>{e(ti_)}</h3><p>{e(su_)}</p></span></a>'
-                          for s_, ic_, ti_, su_ in refs[:4])
+    ref_sec = f'<section id="refs" class="cat"><h2><span class="cic">📌</span>{e(t["ref_title"])}<small>{dg(len(refs), lang)}</small></h2><div class="glist">{ref_cards}</div></section>'
+    ref_chip = f'<a href="#refs">📌 {e(t["ref_title"])}</a>'
+    ref_home = (f'<section><h2><span class="cic">📌</span>{e(t["ref_title"])}</h2><div class="glist">'
+                + "".join(ref_row(s_, ic_, ti_, su_, lang) for s_, ic_, ti_, su_ in refs[:4])
                 + f'</div><a class="seeall" href="/{lang}/guides/#refs">{e(t["see_all"])} ({dg(len(refs), lang)}) →</a></section>')
 
     # home
@@ -669,7 +678,7 @@ def build_lang(lang):
 <div class="wrap">
 {home_rates(lang, e)}
 <div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
-{cat_sections(guides, t, lang, limit=4)}
+{cat_sections(guides, t, lang, limit=4, tiles=True)}
 {ref_home}
 <section><h2><span class="cic">🧮</span>{e(t['tools_title'])}</h2><div class="grid">{tool_cards(t, lang, HOME_TOOLS)}</div><a class="seeall" href="/{lang}/tools/">{e(t['all_tools'])} →</a></section>
 <section class="pwa" hidden><div><h2><span class="cic">📲</span>{e(t['pwa_title'])}</h2><p>{e(t['pwa_text'])}</p><p class="pwa-ios" hidden>{e(t['pwa_ios'])}</p></div><button class="btn btn-main pwa-btn" type="button" data-done="{e(t['pwa_done'])}" hidden>{e(t['pwa_btn'])}</button></section>
@@ -681,7 +690,7 @@ def build_lang(lang):
     # guides list
     body = f"""{em_strip(t, lang)}<div class="wrap"><div class="page"><h1>{e(t['guides_title'])}</h1><p class="lead">{e(t['guides_intro'])}</p>
 <form class="search pagesearch" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" data-req="{e(t['req_btn'])}" data-reqdone="{e(t['req_done'])}" aria-label="{e(t['search_placeholder'])}"><button type="submit" id="searchbtn">{e(t['search_btn'])}</button><ul id="results" class="results"></ul></form>
-{ref_sec}{cat_sections(guides, t, lang)}</div></div>"""
+{cat_sections(guides, t, lang, refs_chip=ref_chip)}{ref_sec}</div></div>"""
     write(base / "guides" / "index.html", layout(t, lang, t["guides_title"], body, "guides/", "guides"))
     pages.append("guides/")
 
@@ -1028,10 +1037,10 @@ def build_light(lang):
               f'data-empty="{e(t["search_empty"])}" data-req="{e(t["req_btn"])}" data-reqdone="{e(t["req_done"])}" aria-label="{e(t["search_placeholder"])}">'
               f'<button type="submit" id="searchbtn">{e(t["search_btn"])}</button><ul id="results" class="results"></ul></form>')
     mine = COUNTRY_GUIDES.get(lang, [])
-    cards = "".join(f'<a class="card emcard" href="/{lang}/guides/{s_}/"><span class="ic">{ic_}</span><span class="cbody"><h3>{e(ti_)}</h3><p>{e(su_)}</p></span></a>'
-                    for s_, ic_, ti_, su_ in refs) + "".join(card(g, lang, t) for g in guides if g["slug"] not in mine)
-    country = (f'<section class="cat"><h2><span class="cic">{t["country_icon"]}</span>{e(t["country_title"])}</h2>'
-               f'<div class="grid">{"".join(card(by[s_], lang, t) for s_ in mine if s_ in by)}</div></section>') if mine else ""
+    first = [k for k, ic, sl in CATS if mine and sl is mine]
+    ref_rows = "".join(ref_row(s_, ic_, ti_, su_, lang, " em") for s_, ic_, ti_, su_ in refs)
+    ref_sec = (f'<section id="refs" class="cat"><h2><span class="cic">🚨</span>{e(t["ref_title"])}</h2><div class="glist">{ref_rows}</div></section>') if refs else ""
+    ref_chip = f'<a href="#refs">🚨 {e(t["ref_title"])}</a>' if refs else ""
     more = (f'<section class="lightmore"><h2><span class="cic">🌐</span>{e(t["light_more_title"])}</h2><p>{e(t["light_more_text"])}</p>'
             f'<p><a class="btn btn-main" href="/en/guides/">{e(t["light_more_btn"])} →</a></p></section>').replace("{n}", str(len(guides)))
     body = f"""{em_strip(t, lang)}
@@ -1047,8 +1056,8 @@ def build_light(lang):
 </div><div class="crenel"></div></div></div>
 <div class="wrap">
 <div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
-{country}
-<section><h2><span class="cic">📘</span>{e(t['guides_title'])}</h2><div class="grid">{cards}</div></section>
+{cat_sections(guides, t, lang, tiles=True, first=first)}
+{ref_sec}
 {more}
 {community(t)}
 <section><h2><span class="cic">🌐</span>{e(t['languages_title'])}</h2><p>{e(t['languages_text'])}</p>{lang_chips(lang)}</section>
@@ -1057,7 +1066,7 @@ def build_light(lang):
     pages.append("")
     body = f"""{em_strip(t, lang)}<div class="wrap"><div class="page"><h1>{e(t['guides_title'])}</h1><p class="lead">{e(t['guides_intro'])}</p>
 {search.replace("{cls}", " pagesearch")}
-{country}<div class="grid">{cards}</div>{more}</div></div>"""
+{cat_sections(guides, t, lang, first=first, refs_chip=ref_chip)}{ref_sec}{more}</div></div>"""
     write(base / "guides" / "index.html", layout(t, lang, t["guides_title"], body, "guides/", "guides", t["guides_intro"]))
     pages.append("guides/")
     guide_pages(guides, by, t, lang, base, pages)

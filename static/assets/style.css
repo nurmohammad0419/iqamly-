@@ -541,3 +541,31 @@ html[data-theme=dark] .emstrip{background:#3b0d0d;border-color:#7f1d1d;color:#fe
 .emfree{font-size:13px;opacity:.85}
 .emmore{font-weight:800;color:inherit;text-decoration:underline}
 .card.emcard{border:2px solid #fca5a5}
+
+/* compact guide lists: a short row per guide (small icon + title), so a phone shows many guides at once */
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.gl{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.05);transition:border-color .12s,background .12s}
+.gl:hover{border-color:var(--brand)}
+.gl:active{background:var(--brand-soft)}
+.gl .ic{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,var(--brand-soft),var(--ic2));display:grid;place-items:center;font-size:20px}
+.gl .gt{flex:1;min-width:0;font-weight:700;font-size:15.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gl::after{content:"›";flex:0 0 auto;color:var(--muted);font-size:24px;line-height:1;font-weight:400}
+[dir=rtl] .gl::after{content:"‹"}
+.gl .gok{flex:0 0 auto;color:#15803d;font-weight:800;font-size:14px}
+html[data-theme=dark] .gl .gok{color:#4ade80}
+.gl.em{border-color:#fca5a5}
+.page .gl{background:var(--bg)}
+html[lang=bn] .gl .gt,html[lang=hi] .gl .gt{line-height:1.45}
+html[lang=ur] .gl .gt{line-height:1.9;font-size:15px}
+.cat{scroll-margin-top:44px}
+.chips{box-shadow:0 8px 8px -10px rgba(15,23,42,.35)}
+/* home: all topics at a glance */
+.topicsec{margin:24px 0 10px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.topics a{display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:60px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.topics a:hover{border-color:var(--brand)}
+.topics .ti{flex:0 0 auto;font-size:22px;line-height:1}
+.topics b{flex:1;min-width:0;font-size:14.5px;line-height:1.35}
+.topics small{color:var(--muted);font-size:12.5px;font-weight:700;white-space:nowrap}
+html[lang=ur] .topics b{line-height:1.8;font-size:14px}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .gl .gok{color:#4ade80}}
