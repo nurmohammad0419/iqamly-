@@ -27,7 +27,7 @@ LANGS = ["en", "bn"]  # add "bn", "ur", "hi", "ne", "tl" ... when translated
 # "light" languages: only the most-needed guides are translated so far (home + guides list + these guides)
 LIGHT_GUIDES = ("check-huroob check-iqama-expiry check-exit-reentry-visa check-final-exit check-traffic-violations check-sims-on-iqama "
                 "login-absher open-absher-account setup-nafath qiwa-contract qiwa-accept-transfer check-gosi labor-complaint "
-                "pay-iqama-renewal-fee check-court-case").split()
+                "pay-iqama-renewal-fee check-court-case claim-end-of-service").split()
 LIGHT = {"hi": LIGHT_GUIDES, "ur": LIGHT_GUIDES}
 ALL_LANGS = LANGS + list(LIGHT)
 
