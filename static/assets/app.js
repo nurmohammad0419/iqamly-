@@ -10,13 +10,18 @@
   var list = document.getElementById("results");
   if (box && list) {
     var guides = [];
-    fetch(root + lang + "/guides.json").then(function (r) { return r.json(); }).then(function (d) { guides = d; });
+    fetch(root + lang + "/guides.json").then(function (r) { return r.json(); }).then(function (d) {
+      guides = d;
+      // ?q=... in the address (from Google's search box) fills the search and shows results
+      var q0 = new URLSearchParams(location.search).get("q");
+      if (q0) { box.value = q0; box.dispatchEvent(new Event("input")); }
+    });
     box.addEventListener("input", function () {
       var q = box.value.trim().toLowerCase();
       list.innerHTML = "";
       if (q.length < 2) return;
       var hits = guides.filter(function (g) {
-        return (g.title + " " + g.summary + " " + g.where).toLowerCase().indexOf(q) !== -1;
+        return (g.title + " " + g.summary + " " + g.where + " " + (g.k || "")).toLowerCase().indexOf(q) !== -1;
       }).slice(0, 6);
       if (!hits.length) {
         var li = document.createElement("li");
@@ -29,7 +34,8 @@
       hits.forEach(function (g) {
         var li = document.createElement("li");
         var a = document.createElement("a");
-        a.href = root + g.url.replace(/^\//, "") + (root === "/" ? "" : "index.html");
+        var u = g.url.replace(/^\//, "");
+        a.href = root + u + (root === "/" || u.indexOf("#") > -1 ? "" : "index.html");
         a.textContent = g.icon + "  " + g.title;
         li.appendChild(a);
         list.appendChild(li);

@@ -9,7 +9,7 @@
   "fee": "Free",
   "needs": [
     "Your iqama number",
-    "Your Absher login (Qiwa uses it to log in)"
+    "A Nafath account (Qiwa logs you in with Nafath)"
   ],
   "steps": [
     {
@@ -19,7 +19,7 @@
         "app": "Qiwa"
       }
     },
-    "Log in with your Absher details and the SMS code.",
+    "Tap Login and sign in with Nafath: enter your iqama number, then confirm the number shown in the Nafath app.",
     {
       "text": "Open the employment contracts section.",
       "art": {

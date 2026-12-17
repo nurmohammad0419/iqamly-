@@ -312,8 +312,9 @@ def home_rates(lang, e):
           "$=function(i){return document.getElementById(i)};"
           "function show(r){if(!r)return;['BDT','INR','PKR','NPR'].forEach(function(c){var v=r[c]||r[c.toLowerCase()];if(v>0)$('hr-'+c).textContent=NF.format(v)+' '+S[c];});"
           "var x=r.xau;if(x>0){var g=1/x/31.1034768;$('hr-g24').textContent=NF.format(Math.round(g*100)/100);$('hr-g22').textContent=NF.format(Math.round(g*22/24*100)/100);}}"
-          "fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json').then(function(x){return x.json()}).then(function(d){show(d&&d.sar)})"
-          ".catch(function(){fetch('https://open.er-api.com/v6/latest/SAR').then(function(x){return x.json()}).then(function(d){show(d&&d.rates)}).catch(function(){})});})();")
+          "function gold(){fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json').then(function(x){return x.json()}).then(function(d){var s=d&&d.sar;if(s)show({xau:s.xau})}).catch(function(){})}"
+          "fetch('https://open.er-api.com/v6/latest/SAR').then(function(x){return x.json()}).then(function(d){if(!d||!d.rates)throw 0;show(d.rates);gold()})"
+          ".catch(function(){fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json').then(function(x){return x.json()}).then(function(d){show(d&&d.sar)}).catch(function(){})});})();")
     return (f'<section class="hrates"><h2><span class="cic">💸</span><a href="/{lang}/tools/remit-rates/">{e(X["rr_home"])}</a></h2>'
             f'<div class="hrgrid">{cells}{gold}</div><p><a class="btn btn-main" href="/{lang}/tools/remit-rates/">{e(X["rr_home_more"])} →</a></p></section>'
             f'<script>{js}</script>')

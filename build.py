@@ -127,7 +127,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
     jsonld = list(jsonld or [])
     if path == "":      # home: the site and who runs it
         jsonld += [{"@context": "https://schema.org", "@type": "WebSite", "name": "Iqamly", "url": DOMAIN, "inLanguage": lang,
-                    "potentialAction": {"@type": "SearchAction", "target": f"{DOMAIN}/{lang}/guides/?q={{search_term_string}}",
+                    "potentialAction": {"@type": "SearchAction", "target": f"{DOMAIN}/{lang}/?q={{search_term_string}}",
                                         "query-input": "required name=search_term_string"}},
                    {"@context": "https://schema.org", "@type": "Organization", "name": "Iqamly", "url": DOMAIN,
                     "logo": f"{DOMAIN}/assets/apple-touch-icon.png", "sameAs": ["https://www.youtube.com/@iqamly"]}]
@@ -146,6 +146,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
         f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{l}/{path}">' for l in LANGS
     ) + f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}/en/{path}">'
     sw_path = "" if path == "404" else path
+    head_links = '<meta name="robots" content="noindex">' if path == "404" else f'<link rel="canonical" href="{DOMAIN}/{lang}/{path}">\n{alternates}'
     switch = "".join(f'<a class="langsw" href="/{l}/{sw_path}" hreflang="{l}" lang="{l}">{LANG_LABELS[l]}</a>'
                      for l in LANGS if l != lang)
     full_title = f"{t['tagline']} - {t['site_name']}" if title == t["site_name"] else f"{seo_title or title} - {t['site_name']}"
@@ -156,8 +157,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{DOMAIN}/{lang}/{path}">
-{alternates}
+{head_links}
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="{og_type}">
@@ -435,6 +435,16 @@ def build_lang(lang):
                         for s_, ic_, ti_, su_ in refs)
     gj = json.loads((base / "guides.json").read_text(encoding="utf-8"))
     gj += [{"title": ti_, "summary": su_, "where": "", "icon": ic_, "url": f"/{lang}/guides/{s_}/"} for s_, ic_, ti_, su_ in refs]
+    # tools are searchable too, and every entry carries English keywords (slug + English title) so "iqama" finds Bangla pages
+    gj += [{"title": t[tk], "summary": t[dk], "where": "", "icon": ic, "url": f"/{lang}/tools/{sl}/"} for sl, ic, tk, dk in TOOLS]
+    gj.append({"title": t["hisab_title"], "summary": t["hisab_desc"], "where": "", "icon": "💰", "url": f"/hisab/#{lang}", "k": "hisab money account"})
+    en_t = load(SRC / "i18n" / "en.json"); en_t.update({k: v for k, v in DAILY_TX["en"].items() if isinstance(v, str)})
+    en_title = {f"/guides/{g['slug']}/": g["title"] for g in (load(p) for p in (SRC / "guides" / "en").glob("*.json"))}
+    en_title.update({f"/guides/{s_}/": REFP[s_]["en"].get("title", "") for s_ in REFP if "en" in REFP[s_]})
+    en_title.update({f"/tools/{sl}/": en_t.get(tk, "") for sl, ic, tk, dk in TOOLS})
+    for g in gj:
+        path = g["url"].split(f"/{lang}", 1)[-1]
+        g["k"] = (g.get("k", "") + " " + path.replace("/", " ").replace("-", " ") + " " + en_title.get(path, "")).strip().lower()
     write(base / "guides.json", json.dumps(gj, ensure_ascii=False))
     ref_sec = f'<section><h2><span class="cic">📌</span>{e(t["ref_title"])}</h2><div class="grid">{ref_cards}</div></section>'
 
@@ -869,8 +879,11 @@ def main():
 <meta http-equiv="refresh" content="0; url=en/">
 <script>var l=(navigator.language||'en').slice(0,2),ok={json.dumps(LANGS)};location.replace((ok.indexOf(l)>-1?l:'en')+'/');</script>
 </head><body><a href="/en/">{e(t['site_name'])}</a></body></html>""")
-    write(OUT / "404.html", layout(t, "en", t["notfound_title"],
-          f'<div class="wrap"><div class="page"><h1>{e(t["notfound_title"])}</h1><p>{e(t["notfound_text"])}</p><a class="btn btn-main" href="/en/">{e(t["site_name"])}</a></div></div>', "404"))
+    tb = load(SRC / "i18n" / "bn.json")
+    nf_body = "".join(f'<div lang="{l}"><h1>{e(x["notfound_title"])}</h1><p>{e(x["notfound_text"])}</p>'
+                      f'<p><a class="btn btn-main" href="/{l}/">{e(x["nav_home"] if "nav_home" in x else x["site_name"])}</a> '
+                      f'<a class="btn" href="/{l}/guides/">{e(x["nav_guides"])}</a></p></div>' for l, x in (("bn", tb), ("en", t)))
+    write(OUT / "404.html", layout(t, "en", t["notfound_title"], f'<div class="wrap"><div class="page">{nf_body}</div></div>', "404"))
     TOOL_SRC = {"driving-test": ["static/assets/dtest-q.js", "static/assets/dtest.js"], "health-test": ["static/assets/htest-q.js"],
                 "svp-test": ["static/assets/svp-q.js"], **{d[0]: ["tools_daily.py"] for d in DAILY_TOOLS}}
     for u in urls:
