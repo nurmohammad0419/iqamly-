@@ -1,0 +1,70 @@
+{
+  "slug": "login-absher",
+  "order": 4,
+  "icon": "🔑",
+  "title": "Absher में लॉगिन कैसे करें (2 तरीक़े)",
+  "summary": "Nafath (चेहरा, बिना पासवर्ड) से या इक़ामा नंबर, पासवर्ड और SMS कोड से लॉगिन करें।",
+  "where": "Absher ऐप",
+  "time": 3,
+  "fee": "मुफ़्त",
+  "needs": [
+    "चालू Absher अकाउंट",
+    "तरीक़ा 1 के लिए: Nafath ऐप सेट किया हुआ",
+    "तरीक़ा 2 के लिए: आपका Absher पासवर्ड और रजिस्टर फ़ोन"
+  ],
+  "steps": [
+    {
+      "text": "तरीक़ा 1 — Nafath (सबसे तेज़): Absher की शुरुआती स्क्रीन पर \"Log In with Nafath\" दबाएँ।",
+      "img": "login-absher/home-nafath.webp"
+    },
+    {
+      "text": "अपना इक़ामा नंबर लिखें और Login दबाएँ।",
+      "img": "login-absher/nafath-id.webp"
+    },
+    {
+      "text": "स्क्रीन पर एक नंबर आएगा (जैसे 60)। उसे याद रखें। आपके पास लगभग 2 मिनट हैं।",
+      "img": "login-absher/nafath-number.webp"
+    },
+    {
+      "text": "Nafath ऐप खोलें। Absher प्लेटफ़ॉर्म का लॉगिन अनुरोध दिखेगा — Accept दबाएँ।",
+      "img": "login-absher/nafath-accept.webp"
+    },
+    {
+      "text": "वही नंबर चुनें जो Absher में दिखा था। Absher पर वापस जाएँ — आप लॉगिन हो गए।",
+      "img": "login-absher/nafath-choose.webp"
+    },
+    {
+      "text": "तरीक़ा 2 — पासवर्ड: Absher की शुरुआती स्क्रीन पर \"Log In\" दबाएँ।",
+      "img": "login-absher/home-login.webp"
+    },
+    {
+      "text": "अपना यूज़रनेम या इक़ामा नंबर और पासवर्ड डालें, फिर Log In दबाएँ।",
+      "img": "login-absher/password.webp"
+    },
+    {
+      "text": "रजिस्टर मोबाइल नंबर पर SMS से आया 4 अंकों का कोड लिखें।",
+      "img": "login-absher/sms-code.webp"
+    }
+  ],
+  "problems": [
+    {
+      "q": "मैं पासवर्ड भूल गया",
+      "a": "लॉगिन स्क्रीन पर \"Forgot Password\" दबाएँ, या Nafath वाला तरीक़ा 1 इस्तेमाल करें।"
+    },
+    {
+      "q": "नंबर का समय ख़त्म हो जाता है",
+      "a": "Nafath अनुरोध लगभग 2 मिनट चलता है। रद्द करके दोबारा शुरू करें।"
+    },
+    {
+      "q": "Nafath में ऐसा अनुरोध दिख रहा है जो मैंने शुरू नहीं किया",
+      "a": "Reject दबाएँ। हो सकता है कोई आपका इक़ामा नंबर इस्तेमाल करने की कोशिश कर रहा हो।"
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": true,
+  "last_checked": "2026-11-29",
+  "channels": [
+    "app",
+    "web"
+  ]
+}

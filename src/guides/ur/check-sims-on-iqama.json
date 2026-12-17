@@ -1,0 +1,91 @@
+{
+  "slug": "check-sims-on-iqama",
+  "order": 9,
+  "icon": "📶",
+  "channels": [
+    "web",
+    "app"
+  ],
+  "verified": false,
+  "last_checked": "2026-11-30",
+  "title": "آپ کے اقامہ پر کون کون سے سم نمبر ہیں، کیسے دیکھیں",
+  "summary": "CST کی سرکاری \"My Numbers\" سروس سے اپنے اقامہ پر رجسٹر ہر موبائل اور ڈیٹا سم مفت دیکھیں۔ کوئی انجان نمبر نظر آئے تو جلدی منسوخ کروائیں۔",
+  "where": "CST Mutasil ویب سائٹ یا CST ایپ",
+  "time": 3,
+  "fee": "مفت",
+  "needs": [
+    "آپ کا اقامہ نمبر اور تاریخِ پیدائش",
+    "آپ کا کوئی ایک موبائل نمبر (پورے نمبر دیکھنے کے لیے) — یا CST ایپ کے لیے Nafath"
+  ],
+  "steps": [
+    "CST Mutasil کی سرکاری سائٹ [mutasil.cst.gov.sa](https://mutasil.cst.gov.sa/individuals) کھولیں اور English منتخب کریں، یا سرکاری CST ایپ انسٹال کر کے Nafath سے لاگ اِن کریں۔",
+    {
+      "text": "\"Inquire about my numbers\" (أرقامي / Arqami) کھولیں۔",
+      "art": {
+        "kind": "menu",
+        "app": "CST — Mutasil",
+        "title": "Individual services",
+        "items": [
+          "Inquire about my numbers",
+          "Number portability",
+          "Complaints"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "اپنا اقامہ نمبر اور تاریخِ پیدائش ڈالیں۔",
+      "art": {
+        "kind": "register",
+        "app": "CST — Mutasil",
+        "title": "Inquire about my numbers",
+        "fields": [
+          "Iqama number",
+          "Date of birth",
+          "Mobile number (optional)"
+        ],
+        "button": "Inquire"
+      }
+    },
+    "اگر پوچھے \"Do you have a mobile number?\": Yes منتخب کریں اور اپنا کوئی ایک نمبر لکھیں تو سب نمبروں کی پوری فہرست نظر آئے گی (اس نمبر پر SMS کوڈ آئے گا)۔ No منتخب کرنے پر صرف یہ نظر آئے گا کہ ہر کمپنی کے کتنے سم آپ کے اقامہ پر ہیں۔",
+    {
+      "text": "\"Inquire\" دبائیں اور SMS کوڈ ڈالیں۔ ہر نمبر، اس کی کمپنی (STC، Mobily، Zain…) اور قسم (وائس یا ڈیٹا) نظر آئے گی۔",
+      "art": {
+        "kind": "result",
+        "app": "CST — Mutasil",
+        "title": "My numbers",
+        "rows": [
+          [
+            "STC · Voice",
+            "05• ••• ••••"
+          ],
+          [
+            "Mobily · Data",
+            "05• ••• ••••"
+          ],
+          [
+            "Zain · Voice",
+            "05• ••• ••••"
+          ]
+        ],
+        "pick": 1
+      }
+    },
+    "کوئی نمبر آپ کا نہیں ہے تو اقامہ لے کر اس کمپنی کے سرکاری اسٹور یا ایپ پر جائیں اور منسوخ کرنے کو کہیں۔"
+  ],
+  "problems": [
+    {
+      "q": "یہ کیوں ضروری ہے؟",
+      "a": "آپ کے اقامہ پر ہر نمبر آپ کی قانونی ذمہ داری ہے۔ دھوکے باز کبھی کبھی دوسروں کے اقامہ پر سم رجسٹر کر کے فراڈ کرتے ہیں۔"
+    },
+    {
+      "q": "میری کمپنی کے نمبر نظر نہیں آ رہے",
+      "a": "کمپنی (CR) کے نام رجسٹر نمبر آپ کی ذاتی فہرست میں نظر نہیں آتے — کمپنی سے پوچھیں۔"
+    },
+    {
+      "q": "کیا کوئی فیس ہے؟",
+      "a": "نہیں۔ CST اسے مفت سروس بتاتا ہے اور نتیجہ فوراً آتا ہے۔"
+    }
+  ],
+  "source": "https://www.cst.gov.sa/en/services/nquire-about-my-numbers"
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "check-iqama-expiry",
+  "order": 10,
+  "icon": "🪪",
+  "title": "इक़ामा की एक्सपायरी तारीख़ कैसे देखें",
+  "summary": "Absher ऐप में एक मिनट से कम में अपनी इक़ामा की एक्सपायरी तारीख़ देखें।",
+  "where": "Absher ऐप या absher.sa",
+  "time": 2,
+  "fee": "मुफ़्त",
+  "needs": [
+    "Absher अकाउंट और लॉगिन का तरीक़ा (देखें: Absher में लॉगिन कैसे करें)"
+  ],
+  "steps": [
+    "Absher ऐप में लॉगिन करें — देखें [Absher में लॉगिन कैसे करें](/hi/guides/login-absher/)। ऐप नहीं है? ब्राउज़र इस्तेमाल करें: [Absher लॉगिन पेज खोलें](https://www.absher.sa/wps/portal/individuals/) — वेबसाइट के मेन्यू ऐप से थोड़े अलग दिख सकते हैं।",
+    {
+      "text": "होम स्क्रीन पर सबसे ऊपर अपनी फ़ोटो, नाम और इक़ामा नंबर वाला कार्ड दबाएँ।",
+      "img": "check-iqama-expiry/home.webp"
+    },
+    {
+      "text": "My Profile में \"My Resident ID\" दबाएँ।",
+      "img": "check-iqama-expiry/profile.webp"
+    },
+    {
+      "text": "नीचे आपकी इक़ामा की Expiry Date (दिन/महीना/साल) दिखती है।",
+      "img": "check-iqama-expiry/resident-id.webp"
+    },
+    "अगर हिजरी तारीख़ दिखे, तो यहाँ बदलें: [हिजरी ↔ अंग्रेज़ी तारीख़ कन्वर्टर खोलें](/en/tools/hijri-date/)"
+  ],
+  "problems": [
+    {
+      "q": "मेरी इक़ामा जल्दी ख़त्म होने वाली है",
+      "a": "ज़्यादातर नौकरियों में इक़ामा कंपनी नवीनीकरण करती है। कंपनी को पहले से, कम से कम एक महीना पहले बताएँ।"
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": true,
+  "last_checked": "2026-11-29",
+  "channels": [
+    "app",
+    "web"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "bangladesh-nid-from-abroad",
+  "order": 66,
+  "icon": "🆔",
+  "channels": [
+    "web",
+    "store"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "title": "How to get a Bangladesh national ID (NID) from Saudi",
+  "summary": "Expatriates can fill in the form online and give photo and fingerprints at the embassy to apply for an NID, without going home.",
+  "where": "services.nidw.gov.bd (form) · Bangladesh Embassy in Riyadh (photo and fingerprints)",
+  "time": 10,
+  "fee": "Check the embassy's or Election Commission's notice",
+  "needs": [
+    "A copy of your Bangladeshi passport (an expired one is reported to be accepted)",
+    "A birth registration certificate that can be verified online",
+    "Parents' NIDs (or birth/death certificates)",
+    "Education certificates, marriage certificate and spouse's NID (whichever apply)",
+    "One passport-size colour photo"
+  ],
+  "steps": [
+    "On [services.nidw.gov.bd](https://services.nidw.gov.bd) choose expatriate registration, make an account and fill in the online form (Form-2 Ka). Write your name and date of birth exactly as on your birth registration.",
+    "Scan and upload all papers. The tools below help shrink photos or PDFs. Mistakes are hard to fix later, so check twice before submitting.",
+    "Get a date at the embassy to give photo and fingerprints. For the embassy's appointment rules, see the [embassy appointment guide](/en/guides/bangladesh-embassy-appointment/). Check first whether the Jeddah consulate offers this service yet.",
+    "On the day, go to the embassy with your original papers. Your photo and fingerprints are taken there.",
+    "The Election Commission checks your details in your home area. If some papers can't be given from abroad, a representative can submit them at the local election office in Bangladesh.",
+    "When approved, check the status and download the NID on the same site."
+  ],
+  "problems": [
+    {
+      "q": "I made a mistake in the form",
+      "a": "After submitting, it is hard to fix mistakes from abroad; often you must go home. So check everything before submitting."
+    },
+    {
+      "q": "My passport has expired",
+      "a": "The Election Commission has said a copy of an expired Bangladeshi passport is accepted. For a new passport, see the [e-passport guide](/en/guides/bangladesh-epassport-apply/)."
+    },
+    {
+      "q": "I live in a special area of Chattogram",
+      "a": "Some upazilas in Chattogram Division are special areas. Residents there must give an extra information form."
+    }
+  ],
+  "source": "https://services.nidw.gov.bd"
+}

@@ -1,0 +1,65 @@
+{
+  "slug": "setup-nafath",
+  "order": 3,
+  "icon": "🪪",
+  "title": "Nafath ऐप कैसे सेट करें",
+  "summary": "Nafath से आप Absher, Qiwa और बैंकों में अपने चेहरे से लॉगिन कर सकते हैं — पासवर्ड की ज़रूरत नहीं।",
+  "where": "Nafath ऐप",
+  "time": 10,
+  "fee": "मुफ़्त",
+  "needs": [
+    "चालू Absher अकाउंट",
+    "आपका इक़ामा नंबर और Absher पासवर्ड",
+    "रजिस्टर सिम वाला आपका फ़ोन"
+  ],
+  "steps": [
+    {
+      "text": "App Store या Google Play से आधिकारिक Nafath ऐप (نفاذ) डाउनलोड करें। iPhone पर \"Get\" या Android पर \"Install\" दबाएँ।",
+      "img": "setup-nafath/store-nafath.webp"
+    },
+    {
+      "text": "ऐप खोलें और इक़ामा नंबर व Absher पासवर्ड से लॉगिन करें।",
+      "art": {
+        "kind": "login",
+        "app": "Nafath",
+        "user": "Iqama number"
+      }
+    },
+    {
+      "text": "रजिस्टर नंबर पर SMS से आया कोड डालें।",
+      "art": {
+        "kind": "otp",
+        "app": "Nafath"
+      }
+    },
+    {
+      "text": "6 अंकों का PIN बनाएँ। किसी को न बताएँ।",
+      "art": {
+        "kind": "pin",
+        "app": "Nafath"
+      }
+    },
+    {
+      "text": "चेहरा स्कैन करें: अच्छी रोशनी में, बिना चश्मे या टोपी के, फ़ोन चेहरे के सामने रखें।",
+      "art": {
+        "kind": "face",
+        "app": "Nafath"
+      }
+    },
+    {
+      "text": "हो गया। अब जब कोई साइट Nafath माँगे, यह ऐप खोलें और अनुरोध स्वीकार करें।",
+      "img": "login-absher/nafath-accept.webp"
+    }
+  ],
+  "problems": [
+    {
+      "q": "चेहरा स्कैन नहीं हो रहा",
+      "a": "तेज़ रोशनी में कोशिश करें, चश्मा हटाएँ, फ़ोन आँखों की ऊँचाई पर रखें। फिर भी न हो तो Absher सेल्फ़-सर्विस मशीन और जवाज़ात ऑफ़िस मदद कर सकते हैं।"
+    }
+  ],
+  "source": "https://apps.apple.com/app/id1598909871",
+  "verified": false,
+  "channels": [
+    "app"
+  ]
+}

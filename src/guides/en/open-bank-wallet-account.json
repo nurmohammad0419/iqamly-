@@ -1,0 +1,46 @@
+{
+  "slug": "open-bank-wallet-account",
+  "order": 65,
+  "icon": "🏦",
+  "channels": [
+    "app",
+    "store"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "title": "How to open a bank or wallet account with your iqama",
+  "summary": "You need a bank or digital wallet account to get your salary, pay bills and send money home. Many banks now let you open one in their app.",
+  "where": "The bank's or wallet's app (or a branch)",
+  "time": 10,
+  "fee": "Usually free to open. Cards or other services may have fees depending on the bank",
+  "needs": [
+    "A valid iqama",
+    "A mobile number registered in your own name (the one in Absher)",
+    "The Nafath app (see: set up Nafath)",
+    "National address",
+    "Employer or salary details (some banks ask)"
+  ],
+  "steps": [
+    "Choose a bank or wallet licensed by SAMA. Download the app only from its official Google Play or App Store page. Ask your company which bank it pays salaries through.",
+    "First check that the mobile number is registered on your iqama — see [check which SIMs are on your iqama](/en/guides/check-sims-on-iqama/). If Absher has a different number, see [change your Absher mobile number](/en/guides/change-absher-mobile-number/).",
+    "In the app choose to open a new account, enter your iqama number and mobile number. Approve in the Nafath app by matching the number shown — see [set up Nafath](/en/guides/setup-nafath/).",
+    "Answer the job, salary and address questions correctly (if you have no national address, see the [national address guide](/en/guides/national-address/)). Some banks ask for a selfie or video check.",
+    "Once open, give your IBAN to your company so salary comes in. The card is delivered or collected at a branch.",
+    "If the app doesn't work, go to a branch with your iqama and passport. To compare apps for sending money home, see the [remittance apps comparison](/en/guides/remittance-apps-comparison/)."
+  ],
+  "problems": [
+    {
+      "q": "The app says the mobile number doesn't match",
+      "a": "The bank matches the number registered on your iqama with the one in Absher. Use a SIM in your own name and put that number in Absher."
+    },
+    {
+      "q": "Someone calls asking for an OTP or card number",
+      "a": "Never give an OTP, password or card number. Banks never ask for them. If you were scammed, see the [scam report guide](/en/guides/report-scam-kollona-amn/)."
+    },
+    {
+      "q": "Can I get salary into someone else's account?",
+      "a": "No. Get salary into an account in your own name. Using someone else's account, or letting others use yours, can get you into trouble."
+    }
+  ],
+  "source": "https://www.sama.gov.sa"
+}

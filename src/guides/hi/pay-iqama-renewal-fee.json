@@ -1,0 +1,66 @@
+{
+  "slug": "pay-iqama-renewal-fee",
+  "order": 21,
+  "icon": "💳",
+  "title": "बैंक ऐप से इक़ामा नवीनीकरण फ़ीस कैसे भरें",
+  "summary": "अपने बैंक ऐप में SADAD से इक़ामा नवीनीकरण की सरकारी फ़ीस भरें।",
+  "where": "आपका बैंक ऐप (SADAD सरकारी भुगतान)",
+  "time": 5,
+  "fee": "भुगतान से पहले ऐप में दिखती है",
+  "needs": [
+    "आपका इक़ामा नंबर",
+    "मोबाइल बैंकिंग वाला सऊदी बैंक अकाउंट",
+    "पहले देख लें: ज़्यादातर नौकरियों में यह फ़ीस कंपनी देती है"
+  ],
+  "steps": [
+    "पहले कंपनी से पूछें। ज़्यादातर मामलों में इक़ामा फ़ीस कंपनी देती है, कर्मचारी नहीं।",
+    {
+      "text": "बैंक ऐप खोलें और Payments, फिर SADAD या Government payments में जाएँ।",
+      "art": {
+        "kind": "menu",
+        "app": "Bank app",
+        "title": "Payments",
+        "items": [
+          "SADAD bills",
+          "Government payments",
+          "Transfers"
+        ],
+        "pick": 1
+      }
+    },
+    {
+      "text": "Passports (Jawazat / الجوازات) और फिर इक़ामा नवीनीकरण चुनें।",
+      "art": {
+        "kind": "menu",
+        "app": "Bank app",
+        "title": "Government payments",
+        "items": [
+          "Passports (Jawazat)",
+          "Traffic",
+          "Civil Affairs"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "इक़ामा नंबर डालें। ऐप बकाया रक़म दिखाएगा।",
+      "art": {
+        "kind": "pay",
+        "app": "Bank app",
+        "title": "Iqama renewal",
+        "label": "Amount due",
+        "button": "Pay"
+      }
+    },
+    "नाम और रक़म जाँचें, फिर भुगतान पक्का करें और रसीद सेव करें।",
+    "भुगतान के बाद नवीनीकरण कंपनी आधिकारिक सिस्टम से पूरा करती है। कुछ दिन बाद Absher में नई एक्सपायरी तारीख़ देखें।"
+  ],
+  "problems": [
+    {
+      "q": "ऐप कहता है कोई रक़म बकाया नहीं",
+      "a": "हो सकता है कंपनी पहले ही भर चुकी हो, या नवीनीकरण अभी खुला न हो। कंपनी से पूछें।"
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false
+}

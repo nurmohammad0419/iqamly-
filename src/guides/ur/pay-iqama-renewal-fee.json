@@ -1,0 +1,66 @@
+{
+  "slug": "pay-iqama-renewal-fee",
+  "order": 21,
+  "icon": "💳",
+  "title": "بینک ایپ سے اقامہ کی تجدید کی فیس کیسے ادا کریں",
+  "summary": "اپنی بینک ایپ میں SADAD سے اقامہ کی تجدید کی سرکاری فیس ادا کریں۔",
+  "where": "آپ کی بینک ایپ (SADAD سرکاری ادائیگیاں)",
+  "time": 5,
+  "fee": "ادائیگی سے پہلے ایپ میں نظر آتی ہے",
+  "needs": [
+    "آپ کا اقامہ نمبر",
+    "موبائل بینکنگ والا سعودی بینک اکاؤنٹ",
+    "پہلے دیکھ لیں: زیادہ تر نوکریوں میں یہ فیس کمپنی دیتی ہے"
+  ],
+  "steps": [
+    "پہلے کمپنی سے پوچھیں۔ زیادہ تر صورتوں میں اقامہ فیس کمپنی دیتی ہے، ملازم نہیں۔",
+    {
+      "text": "بینک ایپ کھولیں اور Payments، پھر SADAD یا Government payments میں جائیں۔",
+      "art": {
+        "kind": "menu",
+        "app": "Bank app",
+        "title": "Payments",
+        "items": [
+          "SADAD bills",
+          "Government payments",
+          "Transfers"
+        ],
+        "pick": 1
+      }
+    },
+    {
+      "text": "Passports (Jawazat / الجوازات) اور پھر اقامہ کی تجدید منتخب کریں۔",
+      "art": {
+        "kind": "menu",
+        "app": "Bank app",
+        "title": "Government payments",
+        "items": [
+          "Passports (Jawazat)",
+          "Traffic",
+          "Civil Affairs"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "اقامہ نمبر ڈالیں۔ ایپ واجب الادا رقم دکھائے گی۔",
+      "art": {
+        "kind": "pay",
+        "app": "Bank app",
+        "title": "Iqama renewal",
+        "label": "Amount due",
+        "button": "Pay"
+      }
+    },
+    "نام اور رقم چیک کریں، پھر ادائیگی کی تصدیق کریں اور رسید محفوظ کریں۔",
+    "ادائیگی کے بعد تجدید کمپنی سرکاری نظام سے مکمل کرتی ہے۔ کچھ دن بعد Absher میں میعاد کی نئی تاریخ دیکھیں۔"
+  ],
+  "problems": [
+    {
+      "q": "ایپ کہتی ہے کوئی رقم واجب نہیں",
+      "a": "ہو سکتا ہے کمپنی پہلے ہی ادا کر چکی ہو، یا تجدید ابھی کھلی نہ ہو۔ کمپنی سے پوچھیں۔"
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false
+}

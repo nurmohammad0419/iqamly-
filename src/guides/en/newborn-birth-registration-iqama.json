@@ -1,0 +1,45 @@
+{
+  "slug": "newborn-birth-registration-iqama",
+  "order": 63,
+  "icon": "👶",
+  "channels": [
+    "app",
+    "store"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "title": "How to register a baby born in Saudi and get the baby's iqama",
+  "summary": "After the hospital records the birth, register it in Absher within 30 days. Then get a passport from your embassy, and finally the baby's iqama.",
+  "where": "Absher (birth registration and iqama) · your embassy (passport)",
+  "time": 10,
+  "fee": "Registration within 30 days is free apart from delivery. A monthly dependent fee applies for the baby",
+  "needs": [
+    "The hospital's birth record in the system (usually an SMS comes)",
+    "Both parents' iqamas and passports",
+    "The father's Absher account and national address",
+    "Baby photos (for the passport)"
+  ],
+  "steps": [
+    "After the birth, the hospital records it in the Ministry of Health system. If no SMS comes within 1–2 weeks, ask the hospital's birth registration desk.",
+    "Log in to Absher (see [how to log in to Absher](/en/guides/login-absher/)). Open My Services → Civil Affairs → Newborn Registration.",
+    "Pick the baby, check the details and choose your national address (if you have none, see the [national address guide](/en/guides/national-address/)). Pay the delivery fee and submit. The certificate is delivered to your home.",
+    "With the birth certificate, get the baby a passport at your country's embassy. Bangladeshis first register the birth at the embassy — see the [embassy appointment guide](/en/guides/bangladesh-embassy-appointment/). Some embassies want MOFA attestation.",
+    "Once the passport is ready, add the baby as a dependent in Absher and issue the iqama (the add-newborn service, under Family Members or through Tawasul). The fee must already be in your Passports account.",
+    "When approved, book a Jawazat appointment to collect the iqama — see the [Absher appointment guide](/en/guides/absher-appointment/). Plan for the monthly dependent fee — see the [dependent fee guide](/en/guides/pay-dependent-fee/)."
+  ],
+  "problems": [
+    {
+      "q": "More than 30 days have passed",
+      "a": "Then it can't be done online. Book a Civil Affairs appointment in Absher, bring both parents' iqamas and passports, and a late fine may apply."
+    },
+    {
+      "q": "The baby doesn't show in Absher",
+      "a": "The hospital hasn't sent the birth record yet or there is an error. Contact the hospital's birth registration desk."
+    },
+    {
+      "q": "Health insurance for the baby?",
+      "a": "The first 30 days are usually under the mother's policy. After that the baby must be added. Give the birth certificate to your HR or insurer."
+    }
+  ],
+  "source": "https://www.absher.sa"
+}

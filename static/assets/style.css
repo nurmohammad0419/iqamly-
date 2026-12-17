@@ -493,3 +493,17 @@ html[data-theme=dark] .checked{color:#4ade80}
 @media (max-width:720px){.nav a.navhisab{display:none}.actbar .btn{padding:8px 12px;font-size:14px}}
 
 .checked.upd{color:var(--muted,#667)}
+.results li.reqli{padding:4px 18px 14px}
+.results .reqbtn{width:100%;justify-content:center;white-space:normal;text-align:center}
+.results .reqbtn:disabled{opacity:1;cursor:default;color:var(--brand,#0f766e)}
+
+/* Urdu (right to left) and Hindi */
+[dir=rtl] .search::before{left:auto;right:18px}
+[dir=rtl] .search::after{left:auto;right:31px;transform:rotate(-45deg)}
+[dir=rtl] .search input{padding:12px 44px 12px 10px}
+html[lang=ur] body{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic","Jameel Noori Nastaleeq",system-ui,sans-serif;line-height:1.95}
+html[lang=ur] body *{letter-spacing:0!important}
+html[lang=ur] .hero h1,html[lang=hi] .hero h1{line-height:1.45}
+html[lang=hi] body{font-family:"Noto Sans Devanagari","Inter",system-ui,sans-serif;line-height:1.75}
+html[lang=hi] .hero h1{letter-spacing:0}
+.lightmore p .btn{margin:4px 6px 4px 0}

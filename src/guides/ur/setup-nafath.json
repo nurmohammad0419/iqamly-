@@ -1,0 +1,65 @@
+{
+  "slug": "setup-nafath",
+  "order": 3,
+  "icon": "🪪",
+  "title": "Nafath ایپ کیسے سیٹ کریں",
+  "summary": "Nafath سے آپ Absher، Qiwa اور بینکوں میں اپنے چہرے سے لاگ اِن کر سکتے ہیں — پاس ورڈ کی ضرورت نہیں۔",
+  "where": "Nafath ایپ",
+  "time": 10,
+  "fee": "مفت",
+  "needs": [
+    "فعال Absher اکاؤنٹ",
+    "آپ کا اقامہ نمبر اور Absher پاس ورڈ",
+    "رجسٹر سم والا آپ کا فون"
+  ],
+  "steps": [
+    {
+      "text": "App Store یا Google Play سے سرکاری Nafath ایپ (نفاذ) ڈاؤن لوڈ کریں۔ iPhone پر \"Get\" یا Android پر \"Install\" دبائیں۔",
+      "img": "setup-nafath/store-nafath.webp"
+    },
+    {
+      "text": "ایپ کھولیں اور اقامہ نمبر اور Absher پاس ورڈ سے لاگ اِن کریں۔",
+      "art": {
+        "kind": "login",
+        "app": "Nafath",
+        "user": "Iqama number"
+      }
+    },
+    {
+      "text": "رجسٹر نمبر پر SMS سے آیا کوڈ ڈالیں۔",
+      "art": {
+        "kind": "otp",
+        "app": "Nafath"
+      }
+    },
+    {
+      "text": "6 ہندسوں کا PIN بنائیں۔ کسی کو نہ بتائیں۔",
+      "art": {
+        "kind": "pin",
+        "app": "Nafath"
+      }
+    },
+    {
+      "text": "چہرہ اسکین کریں: اچھی روشنی میں، بغیر عینک یا ٹوپی کے، فون چہرے کے سامنے رکھیں۔",
+      "art": {
+        "kind": "face",
+        "app": "Nafath"
+      }
+    },
+    {
+      "text": "ہو گیا۔ اب جب کوئی سائٹ Nafath مانگے، یہ ایپ کھولیں اور درخواست قبول کریں۔",
+      "img": "login-absher/nafath-accept.webp"
+    }
+  ],
+  "problems": [
+    {
+      "q": "چہرہ اسکین نہیں ہو رہا",
+      "a": "تیز روشنی میں کوشش کریں، عینک ہٹائیں، فون آنکھوں کی سطح پر رکھیں۔ پھر بھی نہ ہو تو Absher سیلف سروس مشین اور جوازات آفس مدد کر سکتے ہیں۔"
+    }
+  ],
+  "source": "https://apps.apple.com/app/id1598909871",
+  "verified": false,
+  "channels": [
+    "app"
+  ]
+}

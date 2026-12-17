@@ -1,0 +1,45 @@
+{
+  "slug": "extend-exit-reentry-visa",
+  "order": 61,
+  "icon": "⏳",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "title": "How to extend your exit re-entry visa while you are outside Saudi",
+  "summary": "If you are on vacation and need to come back later, the visa must be extended before it expires. Your sponsor or company applies, not you.",
+  "where": "Company: Muqeem or Absher Business · Family and domestic workers: the head of family's Absher",
+  "time": 10,
+  "fee": "Per month: single 200 SAR, multiple 400 SAR (when extended from outside Saudi)",
+  "needs": [
+    "The visa still valid (not yet expired)",
+    "Enough iqama validity: at least 90 days after the new return date",
+    "A way to reach your company (WhatsApp or phone)",
+    "Money for the fee (paid through SADAD)"
+  ],
+  "steps": [
+    "First check your visa's last date — see the [exit re-entry visa guide](/en/guides/check-exit-reentry-visa/). Tell your company well before it expires.",
+    "**If you are a worker:** you cannot extend it yourself in Absher. Tell your company in writing how many months you need and why. The company extends it in Muqeem or Absher Business and pays the fee.",
+    "**For family members or a domestic worker:** the head of family logs in to Absher (see [how to log in to Absher](/en/guides/login-absher/)). Then go to My Services → Passports → the exit re-entry visa section and choose the extension option.",
+    "Pick the person, choose how many months to add. The fee must already be paid to Passports (Jawazat) through SADAD; then confirm.",
+    "After the extension, check the new return date in Absher. The return date must be at least 7 days before the iqama expires.",
+    "If the iqama is too short, it must be renewed first — see [pay the iqama renewal fee](/en/guides/pay-iqama-renewal-fee/)."
+  ],
+  "problems": [
+    {
+      "q": "The visa has already expired. What now?",
+      "a": "An expired visa cannot be extended with the normal Absher service. Your sponsor has to try the Ministry of Foreign Affairs (MOFA) service for extending a return visa. Don't wait; talk to your company at once."
+    },
+    {
+      "q": "My company won't extend it",
+      "a": "Extending is the company's decision. Ask in writing. If salary or other dues are unpaid, see the [labour complaint guide](/en/guides/labor-complaint/)."
+    },
+    {
+      "q": "How much is the fee?",
+      "a": "From outside Saudi it is reported as 200 SAR per month for a single visa and 400 SAR for a multiple visa. The exact fee shows on the Absher or Muqeem payment screen; go by that."
+    }
+  ],
+  "source": "https://www.absher.sa"
+}

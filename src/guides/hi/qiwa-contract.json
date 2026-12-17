@@ -1,0 +1,75 @@
+{
+  "slug": "qiwa-contract",
+  "order": 27,
+  "icon": "📄",
+  "title": "Qiwa पर अपना नौकरी का कॉन्ट्रैक्ट कैसे देखें और मंज़ूर करें",
+  "summary": "अपना रोज़गार कॉन्ट्रैक्ट ऑनलाइन पढ़ें और मंज़ूर या अस्वीकार करें।",
+  "where": "qiwa.sa (Individuals)",
+  "time": 7,
+  "fee": "मुफ़्त",
+  "needs": [
+    "आपका इक़ामा नंबर",
+    "Nafath अकाउंट (Qiwa, Nafath से लॉगिन करवाता है)"
+  ],
+  "steps": [
+    {
+      "text": "qiwa.sa पर जाएँ और Individuals लॉगिन चुनें।",
+      "art": {
+        "kind": "login",
+        "app": "Qiwa"
+      }
+    },
+    "Login दबाएँ और Nafath से साइन इन करें: इक़ामा नंबर डालें, फिर Nafath ऐप में दिखा नंबर पुष्टि करें।",
+    {
+      "text": "रोज़गार कॉन्ट्रैक्ट (employment contracts) वाला हिस्सा खोलें।",
+      "art": {
+        "kind": "menu",
+        "app": "Qiwa",
+        "title": "My services",
+        "items": [
+          "Employment contracts",
+          "Work permit",
+          "Salary certificate"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "हर लाइन पढ़ें: पद, बेसिक तनख़्वाह, भत्ते, शुरू होने की तारीख़ और कॉन्ट्रैक्ट की अवधि।",
+      "art": {
+        "kind": "result",
+        "app": "Qiwa",
+        "title": "Employment contract",
+        "rows": [
+          [
+            "Job title",
+            "Your job"
+          ],
+          [
+            "Basic salary",
+            "•••• SAR"
+          ],
+          [
+            "Allowances",
+            "•••• SAR"
+          ],
+          [
+            "Start date",
+            "dd/mm/yyyy"
+          ]
+        ],
+        "pick": 1,
+        "button": "Approve"
+      }
+    },
+    "सब सही हो तो मंज़ूर करें। कुछ गलत हो तो मंज़ूर न करें — पहले कंपनी से बात करें।"
+  ],
+  "problems": [
+    {
+      "q": "Qiwa पर तनख़्वाह वादे से अलग है",
+      "a": "मंज़ूर न करें। कंपनी से ठीक करवाएँ। Qiwa का कॉन्ट्रैक्ट ही आधिकारिक रिकॉर्ड है।"
+    }
+  ],
+  "source": "https://www.qiwa.sa",
+  "verified": false
+}

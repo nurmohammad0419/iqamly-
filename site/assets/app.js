@@ -60,6 +60,23 @@
         s.textContent = box.dataset.empty;
         li.appendChild(s);
         list.appendChild(li);
+        // "I want a guide on this": sends only the search words, so we know which guide to write next
+        if (box.dataset.req) {
+          var li2 = document.createElement("li"), rb = document.createElement("button"), rq = box.value.trim().slice(0, 120);
+          var rkey = "iq-req-" + lang + "-" + rq.toLowerCase(), done = false;
+          try { done = !!localStorage.getItem(rkey); } catch (_) {}
+          rb.type = "button"; rb.className = "btn btn-soft reqbtn";
+          rb.textContent = done ? box.dataset.reqdone : "📝 " + box.dataset.req;
+          rb.disabled = done;
+          rb.addEventListener("click", function () {
+            rb.disabled = true;
+            fetch(root + "api/request", { method: "POST", headers: { "content-type": "application/json" },
+              body: JSON.stringify({ q: rq, lang: lang }) }).catch(function () {});
+            try { localStorage.setItem(rkey, "1"); } catch (_) {}
+            rb.textContent = box.dataset.reqdone;
+          });
+          li2.className = "reqli"; li2.appendChild(rb); list.appendChild(li2);
+        }
         return;
       }
       hits.forEach(function (g) {
@@ -107,7 +124,7 @@
   var bar = document.querySelector(".actbar");
   var synth = window.speechSynthesis;
   if (bar && synth && window.SpeechSynthesisUtterance) {
-    var want = bar.dataset.lang === "bn" ? "bn" : "en";
+    var want = ["bn", "hi", "ur"].indexOf(bar.dataset.lang) > -1 ? bar.dataset.lang : "en";
     var allBtn = bar.querySelector(".tts-all"), msg = document.querySelector(".ttsmsg");
     var steps = Array.prototype.slice.call(document.querySelectorAll("ol.steps > li"));
     var playing = false, active = null;
@@ -136,7 +153,7 @@
     function speakable(t) {
       t = t.replace(/https?:\/\/\S+/g, " ")                      // web addresses
            .replace(/\b[\w.-]+\.(sa|com|org|gov|bd|net)(\/\S*)?/gi, " ") // site names like najiz.sa
-           .replace(/[\u0600-\u06FF]+/g, " ")                        // Arabic words (shown on screen, not read)
+           .replace(want === "ur" ? /(?!)/g : /[\u0600-\u06FF]+/g, " ")   // Arabic words (shown on screen, not read); Urdu uses the same letters
            .replace(/[→›»]/g, ", ").replace(/[“”"«»]/g, " ").replace(/\(\s*\)/g, " ")
            .replace(/—|–/g, ", ").replace(/…/g, ". ");
       if (want === "bn") t = t.replace(/SAR\s*([\d.,]+)/g, "$1 রিয়াল");

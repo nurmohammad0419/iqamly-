@@ -1,0 +1,91 @@
+{
+  "slug": "qiwa-accept-transfer",
+  "order": 28,
+  "icon": "🔁",
+  "channels": [
+    "web",
+    "app"
+  ],
+  "verified": false,
+  "last_checked": "2026-11-30",
+  "title": "Qiwa میں نوکری کی منتقلی (نقل کفالہ) کیسے قبول کریں",
+  "summary": "جب نئی کمپنی آپ کو منتقل کرنا چاہتی ہے تو وہ Qiwa میں درخواست بھیجتی ہے۔ آپ کو نیا کنٹریکٹ پڑھ کر اپنے Qiwa individual اکاؤنٹ میں خود قبول کرنا ہوتا ہے۔",
+  "where": "Qiwa ایپ یا qiwa.sa (Individuals)",
+  "time": 10,
+  "fee": "ملازم کے لیے مفت",
+  "needs": [
+    "Nafath ایپ سیٹ کی ہوئی (دیکھیں: Nafath کیسے سیٹ کریں)",
+    "نئی کمپنی جس نے آپ کو منتقلی کی درخواست بھیجی ہو",
+    "آپ کا اقامہ نمبر"
+  ],
+  "steps": [
+    {
+      "text": "سرکاری Qiwa ایپ انسٹال کریں، یا براؤزر میں [qiwa.sa](https://qiwa.sa) کھولیں۔ English اور \"Individual account\" منتخب کریں۔",
+      "art": {
+        "kind": "store",
+        "app": "App Store",
+        "name": "Qiwa قوى"
+      }
+    },
+    "اقامہ نمبر سے لاگ اِن کریں اور Nafath ایپ میں درخواست منظور کریں — دیکھیں [Nafath کیسے سیٹ کریں](/ur/guides/setup-nafath/)۔",
+    {
+      "text": "\"Employee Transfer\" پھر \"Transfer Request\" کھولیں۔ نئی کمپنی کی درخواست نظر آئے گی۔",
+      "art": {
+        "kind": "menu",
+        "app": "Qiwa",
+        "title": "Employee Transfer",
+        "items": [
+          "Transfer Request",
+          "My contracts",
+          "Employment certificates"
+        ],
+        "pick": 0
+      }
+    },
+    "درخواست کھولیں اور نیا کنٹریکٹ غور سے پڑھیں: کمپنی کا نام، عہدہ، تنخواہ، الاؤنسز اور کنٹریکٹ کی مدت۔ جو طے ہوا تھا اس سے کچھ مختلف ہو تو قبول نہ کریں۔",
+    "سب درست ہو تو \"I have read the Contract and Terms of service and agree…\" پر ٹک کریں، \"Accept the Request\" دبائیں، اور پاپ اپ میں پھر \"Accept the Request\" سے تصدیق کریں۔",
+    {
+      "text": "حالت دیکھیں۔ قبول کرنے کے بعد یہ عام طور پر \"Pending Completing Transfer In Absher by New Employer\" ہو جاتی ہے — نئی کمپنی کو منتقلی مکمل کرنی ہوتی ہے۔ اگر موجودہ کنٹریکٹ ابھی چل رہا ہے تو پہلے موجودہ کمپنی کی منظوری یا نوٹس کی مدت کا انتظار ہو سکتا ہے۔",
+      "art": {
+        "kind": "result",
+        "app": "Qiwa",
+        "title": "Transfer request",
+        "rows": [
+          [
+            "New employer",
+            "Company name"
+          ],
+          [
+            "Your approval",
+            "Accepted"
+          ],
+          [
+            "Status",
+            "Pending — new employer"
+          ]
+        ],
+        "pick": 2
+      }
+    },
+    "منتقلی مکمل ہونے پر Absher اور Qiwa میں نئی کمپنی دیکھیں — دیکھیں [Qiwa کنٹریکٹ کیسے دیکھیں](/ur/guides/qiwa-contract/)۔"
+  ],
+  "problems": [
+    {
+      "q": "قبول کرنے کے لیے کتنا وقت ہے؟",
+      "a": "Qiwa میں دکھائے گئے وقت کے اندر قبول یا مسترد کریں (بتایا جاتا ہے تقریباً 10 دن)۔ وقت نکل جائے تو نئی کمپنی کو نئی درخواست بھیجنی ہو گی۔"
+    },
+    {
+      "q": "لکھا ہے \"Pending for current employer approval\"",
+      "a": "آپ کا موجودہ کنٹریکٹ ابھی چل رہا ہے، اس لیے موجودہ کمپنی کی منظوری یا نوٹس کی مدت پوری ہونی چاہیے۔ دونوں کمپنیوں سے بات کریں۔ منتقلی مکمل ہونے سے پہلے کام نہ چھوڑیں، ورنہ ہروب رپورٹ کا خطرہ ہے۔"
+    },
+    {
+      "q": "کوئی منتقلی قبول کرنے کے لیے پیسے مانگ رہا ہے",
+      "a": "Qiwa میں قبول کرنا آپ کے لیے مفت ہے۔ سعودی قانون کے مطابق منتقلی اور اقامہ فیس کمپنی کا خرچ ہے — نوکری کے لیے کسی ایجنٹ کو پیسے نہ دیں۔"
+    },
+    {
+      "q": "مجھے کوئی درخواست نظر نہیں آ رہی",
+      "a": "نئی کمپنی سے تصدیق کریں کہ انہوں نے درست اقامہ نمبر پر بھیجی ہے۔ لاگ آؤٹ کر کے پھر لاگ اِن کریں، اور ایپ میں نہ دکھے تو ویب سائٹ پر دیکھیں۔"
+    }
+  ],
+  "source": "https://www.hrsd.gov.sa/en/ministry-services/services/employee-transfer"
+}

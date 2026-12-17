@@ -1,0 +1,70 @@
+{
+  "slug": "login-absher",
+  "order": 4,
+  "icon": "🔑",
+  "title": "Absher میں لاگ اِن کیسے کریں (2 طریقے)",
+  "summary": "Nafath (چہرہ، بغیر پاس ورڈ) سے یا اقامہ نمبر، پاس ورڈ اور SMS کوڈ سے لاگ اِن کریں۔",
+  "where": "Absher ایپ",
+  "time": 3,
+  "fee": "مفت",
+  "needs": [
+    "فعال Absher اکاؤنٹ",
+    "طریقہ 1 کے لیے: Nafath ایپ سیٹ کی ہوئی",
+    "طریقہ 2 کے لیے: آپ کا Absher پاس ورڈ اور رجسٹر فون"
+  ],
+  "steps": [
+    {
+      "text": "طریقہ 1 — Nafath (سب سے تیز): Absher کی شروع والی اسکرین پر \"Log In with Nafath\" دبائیں۔",
+      "img": "login-absher/home-nafath.webp"
+    },
+    {
+      "text": "اپنا اقامہ نمبر لکھیں اور Login دبائیں۔",
+      "img": "login-absher/nafath-id.webp"
+    },
+    {
+      "text": "اسکرین پر ایک نمبر آئے گا (مثلاً 60)۔ اسے یاد رکھیں۔ آپ کے پاس تقریباً 2 منٹ ہیں۔",
+      "img": "login-absher/nafath-number.webp"
+    },
+    {
+      "text": "Nafath ایپ کھولیں۔ Absher پلیٹ فارم کی لاگ اِن درخواست نظر آئے گی — Accept دبائیں۔",
+      "img": "login-absher/nafath-accept.webp"
+    },
+    {
+      "text": "وہی نمبر منتخب کریں جو Absher میں نظر آیا تھا۔ Absher پر واپس جائیں — آپ لاگ اِن ہو گئے۔",
+      "img": "login-absher/nafath-choose.webp"
+    },
+    {
+      "text": "طریقہ 2 — پاس ورڈ: Absher کی شروع والی اسکرین پر \"Log In\" دبائیں۔",
+      "img": "login-absher/home-login.webp"
+    },
+    {
+      "text": "اپنا یوزرنیم یا اقامہ نمبر اور پاس ورڈ ڈالیں، پھر Log In دبائیں۔",
+      "img": "login-absher/password.webp"
+    },
+    {
+      "text": "رجسٹر موبائل نمبر پر SMS سے آیا 4 ہندسوں کا کوڈ لکھیں۔",
+      "img": "login-absher/sms-code.webp"
+    }
+  ],
+  "problems": [
+    {
+      "q": "میں پاس ورڈ بھول گیا",
+      "a": "لاگ اِن اسکرین پر \"Forgot Password\" دبائیں، یا Nafath والا طریقہ 1 استعمال کریں۔"
+    },
+    {
+      "q": "نمبر کا وقت ختم ہو جاتا ہے",
+      "a": "Nafath درخواست تقریباً 2 منٹ چلتی ہے۔ منسوخ کر کے دوبارہ شروع کریں۔"
+    },
+    {
+      "q": "Nafath میں ایسی درخواست نظر آ رہی ہے جو میں نے شروع نہیں کی",
+      "a": "Reject دبائیں۔ ہو سکتا ہے کوئی آپ کا اقامہ نمبر استعمال کرنے کی کوشش کر رہا ہو۔"
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": true,
+  "last_checked": "2026-11-29",
+  "channels": [
+    "app",
+    "web"
+  ]
+}

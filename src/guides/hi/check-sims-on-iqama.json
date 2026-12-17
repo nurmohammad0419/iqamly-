@@ -1,0 +1,91 @@
+{
+  "slug": "check-sims-on-iqama",
+  "order": 9,
+  "icon": "📶",
+  "channels": [
+    "web",
+    "app"
+  ],
+  "verified": false,
+  "last_checked": "2026-11-30",
+  "title": "आपकी इक़ामा पर कौन-कौन से सिम नंबर हैं, कैसे देखें",
+  "summary": "CST की आधिकारिक \"My Numbers\" सेवा से अपनी इक़ामा पर रजिस्टर हर मोबाइल और डेटा सिम मुफ़्त देखें। कोई अनजान नंबर दिखे तो जल्दी रद्द करवाएँ।",
+  "where": "CST Mutasil वेबसाइट या CST ऐप",
+  "time": 3,
+  "fee": "मुफ़्त",
+  "needs": [
+    "आपका इक़ामा नंबर और जन्म तिथि",
+    "आपका कोई एक मोबाइल नंबर (पूरे नंबर देखने के लिए) — या CST ऐप के लिए Nafath"
+  ],
+  "steps": [
+    "CST Mutasil की आधिकारिक साइट [mutasil.cst.gov.sa](https://mutasil.cst.gov.sa/individuals) खोलें और English चुनें, या आधिकारिक CST ऐप इंस्टॉल करके Nafath से लॉगिन करें।",
+    {
+      "text": "\"Inquire about my numbers\" (أرقامي / Arqami) खोलें।",
+      "art": {
+        "kind": "menu",
+        "app": "CST — Mutasil",
+        "title": "Individual services",
+        "items": [
+          "Inquire about my numbers",
+          "Number portability",
+          "Complaints"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "अपना इक़ामा नंबर और जन्म तिथि डालें।",
+      "art": {
+        "kind": "register",
+        "app": "CST — Mutasil",
+        "title": "Inquire about my numbers",
+        "fields": [
+          "Iqama number",
+          "Date of birth",
+          "Mobile number (optional)"
+        ],
+        "button": "Inquire"
+      }
+    },
+    "अगर पूछे \"Do you have a mobile number?\": Yes चुनें और अपना कोई एक नंबर लिखें, तो सभी नंबरों की पूरी सूची दिखेगी (उस नंबर पर SMS कोड आएगा)। No चुनने पर सिर्फ़ यह दिखेगा कि हर कंपनी के कितने सिम आपकी इक़ामा पर हैं।",
+    {
+      "text": "\"Inquire\" दबाएँ और SMS कोड डालें। हर नंबर, उसकी कंपनी (STC, Mobily, Zain…) और प्रकार (वॉइस या डेटा) दिखेगा।",
+      "art": {
+        "kind": "result",
+        "app": "CST — Mutasil",
+        "title": "My numbers",
+        "rows": [
+          [
+            "STC · Voice",
+            "05• ••• ••••"
+          ],
+          [
+            "Mobily · Data",
+            "05• ••• ••••"
+          ],
+          [
+            "Zain · Voice",
+            "05• ••• ••••"
+          ]
+        ],
+        "pick": 1
+      }
+    },
+    "कोई नंबर आपका नहीं है, तो इक़ामा लेकर उस कंपनी के आधिकारिक स्टोर या ऐप पर जाएँ और रद्द करने को कहें।"
+  ],
+  "problems": [
+    {
+      "q": "यह क्यों ज़रूरी है?",
+      "a": "आपकी इक़ामा पर हर नंबर आपकी क़ानूनी ज़िम्मेदारी है। धोखेबाज़ कभी-कभी दूसरों की इक़ामा पर सिम रजिस्टर करके धोखाधड़ी करते हैं।"
+    },
+    {
+      "q": "मेरी कंपनी के नंबर नहीं दिख रहे",
+      "a": "कंपनी (CR) के नाम रजिस्टर नंबर आपकी निजी सूची में नहीं दिखते — कंपनी से पूछें।"
+    },
+    {
+      "q": "क्या कोई फ़ीस है?",
+      "a": "नहीं। CST इसे मुफ़्त सेवा बताता है और नतीजा तुरंत आता है।"
+    }
+  ],
+  "source": "https://www.cst.gov.sa/en/services/nquire-about-my-numbers"
+}

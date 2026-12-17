@@ -1,0 +1,42 @@
+{
+  "slug": "check-iqama-expiry",
+  "order": 10,
+  "icon": "🪪",
+  "title": "اقامہ کی میعاد ختم ہونے کی تاریخ کیسے دیکھیں",
+  "summary": "Absher ایپ میں ایک منٹ سے کم میں اپنے اقامہ کی میعاد کی تاریخ دیکھیں۔",
+  "where": "Absher ایپ یا absher.sa",
+  "time": 2,
+  "fee": "مفت",
+  "needs": [
+    "Absher اکاؤنٹ اور لاگ اِن کا طریقہ (دیکھیں: Absher میں لاگ اِن کیسے کریں)"
+  ],
+  "steps": [
+    "Absher ایپ میں لاگ اِن کریں — دیکھیں [Absher میں لاگ اِن کیسے کریں](/ur/guides/login-absher/)۔ ایپ نہیں ہے؟ براؤزر استعمال کریں: [Absher لاگ اِن صفحہ کھولیں](https://www.absher.sa/wps/portal/individuals/) — ویب سائٹ کے مینو ایپ سے تھوڑے مختلف ہو سکتے ہیں۔",
+    {
+      "text": "ہوم اسکرین پر سب سے اوپر اپنی تصویر، نام اور اقامہ نمبر والا کارڈ دبائیں۔",
+      "img": "check-iqama-expiry/home.webp"
+    },
+    {
+      "text": "My Profile میں \"My Resident ID\" دبائیں۔",
+      "img": "check-iqama-expiry/profile.webp"
+    },
+    {
+      "text": "نیچے آپ کے اقامہ کی Expiry Date (دن/مہینہ/سال) نظر آتی ہے۔",
+      "img": "check-iqama-expiry/resident-id.webp"
+    },
+    "اگر ہجری تاریخ نظر آئے تو یہاں تبدیل کریں: [ہجری ↔ عیسوی تاریخ کنورٹر کھولیں](/en/tools/hijri-date/)"
+  ],
+  "problems": [
+    {
+      "q": "میرا اقامہ جلد ختم ہونے والا ہے",
+      "a": "زیادہ تر نوکریوں میں اقامہ کی تجدید کمپنی کرتی ہے۔ کمپنی کو پہلے سے، کم از کم ایک مہینہ پہلے بتائیں۔"
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": true,
+  "last_checked": "2026-11-29",
+  "channels": [
+    "app",
+    "web"
+  ]
+}

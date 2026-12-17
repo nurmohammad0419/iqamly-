@@ -1,0 +1,75 @@
+{
+  "slug": "qiwa-contract",
+  "order": 27,
+  "icon": "📄",
+  "title": "Qiwa پر اپنا نوکری کا کنٹریکٹ کیسے دیکھیں اور منظور کریں",
+  "summary": "اپنا ملازمت کا کنٹریکٹ آن لائن پڑھیں اور منظور یا مسترد کریں۔",
+  "where": "qiwa.sa (Individuals)",
+  "time": 7,
+  "fee": "مفت",
+  "needs": [
+    "آپ کا اقامہ نمبر",
+    "Nafath اکاؤنٹ (Qiwa، Nafath سے لاگ اِن کرواتا ہے)"
+  ],
+  "steps": [
+    {
+      "text": "qiwa.sa پر جائیں اور Individuals لاگ اِن منتخب کریں۔",
+      "art": {
+        "kind": "login",
+        "app": "Qiwa"
+      }
+    },
+    "Login دبائیں اور Nafath سے سائن اِن کریں: اقامہ نمبر ڈالیں، پھر Nafath ایپ میں نظر آنے والے نمبر کی تصدیق کریں۔",
+    {
+      "text": "ملازمت کے کنٹریکٹ (employment contracts) والا حصہ کھولیں۔",
+      "art": {
+        "kind": "menu",
+        "app": "Qiwa",
+        "title": "My services",
+        "items": [
+          "Employment contracts",
+          "Work permit",
+          "Salary certificate"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "ہر سطر پڑھیں: عہدہ، بنیادی تنخواہ، الاؤنسز، شروع ہونے کی تاریخ اور کنٹریکٹ کی مدت۔",
+      "art": {
+        "kind": "result",
+        "app": "Qiwa",
+        "title": "Employment contract",
+        "rows": [
+          [
+            "Job title",
+            "Your job"
+          ],
+          [
+            "Basic salary",
+            "•••• SAR"
+          ],
+          [
+            "Allowances",
+            "•••• SAR"
+          ],
+          [
+            "Start date",
+            "dd/mm/yyyy"
+          ]
+        ],
+        "pick": 1,
+        "button": "Approve"
+      }
+    },
+    "سب درست ہو تو منظور کریں۔ کچھ غلط ہو تو منظور نہ کریں — پہلے کمپنی سے بات کریں۔"
+  ],
+  "problems": [
+    {
+      "q": "Qiwa پر تنخواہ وعدے سے مختلف ہے",
+      "a": "منظور نہ کریں۔ کمپنی سے درست کروائیں۔ Qiwa کا کنٹریکٹ ہی سرکاری ریکارڈ ہے۔"
+    }
+  ],
+  "source": "https://www.qiwa.sa",
+  "verified": false
+}

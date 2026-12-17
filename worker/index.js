@@ -1,7 +1,8 @@
 // Iqamly server: serves the website from site/, and keeps the "Did this guide help you?" answers.
 //
 //   POST /api/feedback   saves one answer (guide, language, yes/no, optional short note)
-//   GET  /api/stats?key=YOUR_ADMIN_KEY   shows the answers per guide (only for you)
+//   POST /api/request    saves a search that found nothing, when the visitor presses "I want a guide on this"
+//   GET  /api/stats?key=YOUR_ADMIN_KEY   shows the answers per guide and the asked-for guides (only for you)
 //
 //   /studio and /api/studio/...   the private video-bot page (see studio.js)
 //   /api/rates, /studio/rates      daily money-transfer rates typed in by hand (see rates.js)
@@ -24,10 +25,18 @@ const SCHEMA = `CREATE TABLE IF NOT EXISTS feedback (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 )`;
 
+const SCHEMA_REQ = `CREATE TABLE IF NOT EXISTS guide_requests (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  q TEXT NOT NULL,
+  lang TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+)`;
+
 let ready = false;
 async function setup(db) {
   if (!ready) {
     await db.prepare(SCHEMA).run();
+    await db.prepare(SCHEMA_REQ).run();
     ready = true;
   }
 }
@@ -60,6 +69,24 @@ async function saveFeedback(request, env) {
   return json({ ok: true });
 }
 
+async function saveRequest(request, env) {
+  if (!env.DB) return json({ ok: false, error: "no database" }, 503);
+  const origin = request.headers.get("origin");
+  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ ok: false }, 403);
+  const text = await request.text();
+  if (text.length > 1000) return json({ ok: false }, 413);
+  let body;
+  try { body = JSON.parse(text); } catch { return json({ ok: false }, 400); }
+  const lang = String(body.lang || "");
+  // only the search words; long digit runs (iqama, phone, card numbers) are removed
+  let q = typeof body.q === "string" ? body.q.replace(/\s+/g, " ").trim().slice(0, 120) : "";
+  q = q.replace(/[\d০-৯٠-٩۰-۹०-९](?:[\s-]?[\d০-৯٠-٩۰-۹०-९]){5,}/g, "[number removed]").trim();
+  if (q.length < 2 || !LANG.test(lang)) return json({ ok: false }, 400);
+  await setup(env.DB);
+  await env.DB.prepare("INSERT INTO guide_requests (q, lang) VALUES (?, ?)").bind(q, lang).run();
+  return json({ ok: true });
+}
+
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
@@ -81,6 +108,11 @@ async function stats(request, env) {
   }).join("");
   const noteRows = notes.results.map((n) =>
     `<tr><td>${esc(n.created_at)}</td><td>${esc(n.guide)}</td><td>${esc(n.lang)}</td><td>${esc(n.note)}</td></tr>`).join("");
+  const asked = await env.DB.prepare(
+    `SELECT lower(q) AS q, lang, COUNT(*) AS n, MAX(created_at) AS last FROM guide_requests
+     GROUP BY lower(q), lang ORDER BY n DESC, last DESC LIMIT 200`).all();
+  const askRows = asked.results.map((r) =>
+    `<tr><td>${esc(r.q)}</td><td>${esc(r.lang)}</td><td>${r.n}</td><td>${esc(r.last)}</td></tr>`).join("");
   const all = totals.results.reduce((a, r) => a + r.total, 0);
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><title>Iqamly feedback</title>
@@ -88,6 +120,7 @@ async function stats(request, env) {
 td,th{border-bottom:1px solid #e3e8ef;padding:8px;text-align:left;font-size:14px}th{background:#f4f7f9}</style></head><body>
 <h1>Iqamly feedback</h1><p>${all} answers in total. "No" answers with a note show what to fix first.</p>
 <h2>Per guide</h2><table><tr><th>Guide</th><th>Lang</th><th>Yes</th><th>No</th><th>Total</th><th>Helpful</th></tr>${rows}</table>
+<h2>Guides people asked for (search found nothing)</h2><table><tr><th>Searched for</th><th>Lang</th><th>Times</th><th>Last (UTC)</th></tr>${askRows}</table>
 <h2>Latest notes</h2><table><tr><th>When (UTC)</th><th>Guide</th><th>Lang</th><th>Note</th></tr>${noteRows}</table>
 </body></html>`;
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
@@ -98,6 +131,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/feedback" && request.method === "POST") {
       try { return await saveFeedback(request, env); } catch { return json({ ok: false }, 500); }
+    }
+    if (url.pathname === "/api/request" && request.method === "POST") {
+      try { return await saveRequest(request, env); } catch { return json({ ok: false }, 500); }
     }
     if (url.pathname === "/api/stats" && request.method === "GET") {
       return stats(request, env);

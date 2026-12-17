@@ -1,0 +1,97 @@
+{
+  "slug": "open-absher-account",
+  "order": 2,
+  "icon": "🆕",
+  "title": "Absher अकाउंट कैसे खोलें",
+  "summary": "अपनी इक़ामा और मोबाइल नंबर से अपना Absher अकाउंट बनाएँ, फिर उसे चालू (एक्टिवेट) करें।",
+  "where": "Absher ऐप या absher.sa",
+  "time": 15,
+  "fee": "मुफ़्त",
+  "needs": [
+    "आपका इक़ामा नंबर और जन्म तिथि",
+    "आपकी इक़ामा पर रजिस्टर मोबाइल नंबर",
+    "एक ईमेल पता"
+  ],
+  "steps": [
+    {
+      "text": "App Store या Google Play से आधिकारिक Absher ऐप (أبشر) डाउनलोड करें। iPhone पर \"Get\" या Android पर \"Install\" दबाएँ।",
+      "img": "get-absher-app/store-absher.webp"
+    },
+    {
+      "text": "ऐप खोलें और नया अकाउंट रजिस्टर करना चुनें (absher.sa पर: Individuals → नया बनाएँ)।",
+      "art": {
+        "kind": "menu",
+        "app": "Absher",
+        "title": "Welcome",
+        "items": [
+          "Log In with Nafath",
+          "Log In",
+          "Create a new account"
+        ],
+        "pick": 2
+      }
+    },
+    {
+      "text": "इक़ामा नंबर, जन्म तिथि, मोबाइल नंबर और ईमेल डालें, फिर यूज़रनेम और पासवर्ड चुनें।",
+      "art": {
+        "kind": "register",
+        "app": "Absher",
+        "fields": [
+          "Iqama number",
+          "Date of birth",
+          "Mobile number",
+          "Email"
+        ],
+        "button": "Next"
+      }
+    },
+    {
+      "text": "रजिस्ट्रेशन पूरा करने के लिए SMS से आया कोड डालें।",
+      "art": {
+        "kind": "otp",
+        "app": "Absher"
+      }
+    },
+    {
+      "text": "अकाउंट एक्टिवेट करें। तरीक़े: Absher सेल्फ़-सर्विस मशीन, आपके बैंक का ऐप (कई सऊदी बैंकों में \"Absher activation\" है), या जवाज़ात ऑफ़िस।",
+      "art": {
+        "kind": "scene",
+        "title": "3 ways to activate",
+        "items": [
+          {
+            "icon": "kiosk",
+            "label": "Absher machine"
+          },
+          {
+            "icon": "bank",
+            "label": "Bank app"
+          },
+          {
+            "icon": "office",
+            "label": "Jawazat"
+          }
+        ]
+      }
+    },
+    {
+      "text": "एक्टिवेशन के बाद पहली बार लॉगिन करें (देखें: Absher में लॉगिन कैसे करें)।",
+      "img": "login-absher/home-login.webp"
+    }
+  ],
+  "problems": [
+    {
+      "q": "लिखा आता है मोबाइल नंबर किसी और अकाउंट में है",
+      "a": "अगर आपका नंबर किसी और के Absher में था, तो रजिस्टर करने पर वह आपके अकाउंट में आ जाता है। जो नंबर कोई दोस्त या साथी अपने Absher के लिए इस्तेमाल करता है, उसे कभी रजिस्टर न करें।"
+    },
+    {
+      "q": "मेरा सऊदी बैंक अकाउंट नहीं है",
+      "a": "एक्टिवेट करने के लिए Absher सेल्फ़-सर्विस मशीन या जवाज़ात ऑफ़िस जाएँ।"
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false,
+  "channels": [
+    "app",
+    "web"
+  ]
+}

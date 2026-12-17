@@ -24,6 +24,24 @@ SRC = ROOT / "src"
 OUT = ROOT / "site"
 DOMAIN = "https://iqamly.com"
 LANGS = ["en", "bn"]  # add "bn", "ur", "hi", "ne", "tl" ... when translated
+# "light" languages: only the most-needed guides are translated so far (home + guides list + these guides)
+LIGHT_GUIDES = ("check-huroob check-iqama-expiry check-exit-reentry-visa check-final-exit check-traffic-violations check-sims-on-iqama "
+                "login-absher open-absher-account setup-nafath qiwa-contract qiwa-accept-transfer check-gosi labor-complaint "
+                "pay-iqama-renewal-fee check-court-case").split()
+LIGHT = {"hi": LIGHT_GUIDES, "ur": LIGHT_GUIDES}
+ALL_LANGS = LANGS + list(LIGHT)
+
+
+def has_page(l, path):
+    """Does language l have this page? Full languages have every page; light ones only home, guides list and their guides."""
+    if l in LANGS: return True
+    if l not in LIGHT: return False
+    return path in ("", "guides/") or any(path == f"guides/{s_}/" for s_ in LIGHT[l])
+
+
+def full_lang(lang):
+    """Pages a light language doesn't have link to the English ones."""
+    return lang if lang in LANGS else "en"
 # Cloudflare Web Analytics (visit counts, no cookies). Paste the token from
 # Cloudflare dashboard → Analytics & Logs → Web Analytics → Add a site → the "token" in the snippet.
 # Leave empty to turn it off.
@@ -77,9 +95,9 @@ def sm_url(u):
     """Sitemap entry with last-modified date and language alternates."""
     out = f"<url><loc>{u}</loc>"
     if LASTMOD.get(u): out += f"<lastmod>{LASTMOD[u]}</lastmod>"
-    m = re.match(rf"{re.escape(DOMAIN)}/({'|'.join(LANGS)})/(.*)$", u)
+    m = re.match(rf"{re.escape(DOMAIN)}/({'|'.join(ALL_LANGS)})/(.*)$", u)
     if m:
-        out += "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{DOMAIN}/{l}/{m.group(2)}"/>' for l in LANGS)
+        out += "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{DOMAIN}/{l}/{m.group(2)}"/>' for l in ALL_LANGS if has_page(l, m.group(2)))
         out += f'<xhtml:link rel="alternate" hreflang="x-default" href="{DOMAIN}/en/{m.group(2)}"/>'
     return out + "</url>\n"
 
@@ -136,19 +154,21 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
                        "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": lang,
                        "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR"},
                        "publisher": {"@type": "Organization", "name": "Iqamly", "url": DOMAIN}})
+    fl = full_lang(lang)   # tools/news/about live in a full language
     og_type = "article" if re.match(r"(guides|news)/.+", path) else "website"
     ld = ("".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)) if jsonld else ""
     nav = "".join(
-        f'<a href="/{lang}/{slug}/" class="{"on" if active == slug else ""}">{e(t[key])}</a>'
+        f'<a href="/{lang if slug == "guides" else fl}/{slug}/" class="{"on" if active == slug else ""}">{e(t[key])}</a>'
         for slug, key in [("guides", "nav_guides"), ("tools", "nav_tools"), ("news", "nav_news"), ("about", "nav_about")]
     )
     alternates = "".join(
-        f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{l}/{path}">' for l in LANGS
+        f'<link rel="alternate" hreflang="{l}" href="{DOMAIN}/{l}/{path}">' for l in ALL_LANGS if has_page(l, path)
     ) + f'<link rel="alternate" hreflang="x-default" href="{DOMAIN}/en/{path}">'
     sw_path = "" if path == "404" else path
     head_links = '<meta name="robots" content="noindex">' if path == "404" else f'<link rel="canonical" href="{DOMAIN}/{lang}/{path}">\n{alternates}'
-    switch = "".join(f'<a class="langsw" href="/{l}/{sw_path}" hreflang="{l}" lang="{l}">{LANG_LABELS[l]}</a>'
-                     for l in LANGS if l != lang)
+    sw = lambda ls: "".join(f'<a class="langsw" href="/{l}/{sw_path}" hreflang="{l}" lang="{l}">{LANG_LABELS[l]}</a>' for l in ls)
+    switch_all = sw([l for l in ALL_LANGS if l != lang and has_page(l, sw_path)])           # footer: every language that has this page
+    switch = sw([l for l in LANGS if l != lang] if lang in LANGS else ["en"])               # header: kept short for small phones
     full_title = f"{t['tagline']} - {t['site_name']}" if title == t["site_name"] else f"{seo_title or title} - {t['site_name']}"
     return f"""<!doctype html>
 <html lang="{lang}" dir="{t['dir']}">
@@ -161,7 +181,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:type" content="{og_type}">
-<meta property="og:locale" content="{'bn_BD' if lang == 'bn' else 'en_US'}">
+<meta property="og:locale" content="{ {'bn': 'bn_BD', 'hi': 'hi_IN', 'ur': 'ur_PK'}.get(lang, 'en_US') }">
 <meta property="og:url" content="{DOMAIN}/{lang}/{path}">
 <meta property="og:site_name" content="Iqamly">
 <meta property="og:image" content="{image}">
@@ -183,7 +203,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="/{lang}/"><img src="/assets/logo.svg" alt="">{e(t['site_name'])}</a>
-<nav class="nav"><a class="navhisab{" on" if active == "hisab" else ""}" href="/hisab/#{lang}">💰 <span class="hl">{e(t['nav_hisab'])}</span><span class="hs">{e(t['nav_hisab_short'])}</span></a>{nav}{switch}<button class="themebtn" type="button" aria-label="{e(t['theme_toggle'])}" title="{e(t['theme_toggle'])}"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
+<nav class="nav"><a class="navhisab{" on" if active == "hisab" else ""}" href="/hisab/#{fl}">💰 <span class="hl">{e(t['nav_hisab'])}</span><span class="hs">{e(t['nav_hisab_short'])}</span></a>{nav}{switch}<button class="themebtn" type="button" aria-label="{e(t['theme_toggle'])}" title="{e(t['theme_toggle'])}"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
 </div></header>
 <main>
 {body}
@@ -191,16 +211,16 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 <nav class="tabbar" aria-label="menu">
 <a href="/{lang}/" class="{"on" if active == "" and path == "" else ""}"><span>🏠</span>{e(t['nav_home'])}</a>
 <a href="/{lang}/guides/" class="{"on" if active == "guides" else ""}"><span>📘</span>{e(t['nav_guides'])}</a>
-<a href="/hisab/#{lang}"><span>💰</span>{e(t['nav_hisab'])}</a>
-<a href="/{lang}/tools/" class="{"on" if active == "tools" else ""}"><span>🧮</span>{e(t['nav_tools'])}</a>
-<a href="/{lang}/news/" class="{"on" if active == "news" else ""}"><span>📰</span>{e(t['nav_news'])}</a>
+<a href="/hisab/#{fl}"><span>💰</span>{e(t['nav_hisab'])}</a>
+<a href="/{fl}/tools/" class="{"on" if active == "tools" else ""}"><span>🧮</span>{e(t['nav_tools'])}</a>
+<a href="/{fl}/news/" class="{"on" if active == "news" else ""}"><span>📰</span>{e(t['nav_news'])}</a>
 </nav>
 <button class="totop" type="button" aria-label="top">↑</button>
 <footer><div class="fcrenel"></div><div class="wrap fgrid">
 <div><a class="logo flogo" href="/{lang}/"><img src="/assets/logo.svg" alt="">{e(t['site_name'])}</a>
 <p class="ftag">{e(t['tagline'])}</p><p class="fdis">{e(t['footer_disclaimer'])}</p>{community(t, "footer")}</div>
-<div><b>{e(t['nav_guides'])}</b><a href="/{lang}/guides/">{e(t['all_guides'])}</a><a href="/{lang}/tools/">{e(t['nav_tools'])}</a><a href="/{lang}/news/">{e(t['nav_news'])}</a><a href="{YT_CHANNEL}" target="_blank" rel="noopener">▶ YouTube</a><a href="{PDF_URL}" target="_blank" rel="noopener">📄 {e(t['pdf_short'])}</a><a href="{TRAVEL_URL}" target="_blank" rel="noopener">🕌 {e(t['travel_short'])}</a></div>
-<div><b>Iqamly</b><a href="/{lang}/about/">{e(t['footer_about'])}</a><a href="/{lang}/privacy/">{e(t['footer_privacy'])}</a>{switch}</div>
+<div><b>{e(t['nav_guides'])}</b><a href="/{lang}/guides/">{e(t['all_guides'])}</a><a href="/{fl}/tools/">{e(t['nav_tools'])}</a><a href="/{fl}/news/">{e(t['nav_news'])}</a><a href="{YT_CHANNEL}" target="_blank" rel="noopener">▶ YouTube</a><a href="{PDF_URL}" target="_blank" rel="noopener">📄 {e(t['pdf_short'])}</a><a href="{TRAVEL_URL}" target="_blank" rel="noopener">🕌 {e(t['travel_short'])}</a></div>
+<div><b>Iqamly</b><a href="/{fl}/about/">{e(t['footer_about'])}</a><a href="/{fl}/privacy/">{e(t['footer_privacy'])}</a>{switch_all}</div>
 </div><div class="wrap fbottom">© 2026 Iqamly · 🔒 {e(t['trust_password'])}</div></footer>
 <script src="/assets/app.js?v={ASSET_V}" defer></script>
 {analytics()}
@@ -234,11 +254,11 @@ HERO_ART = """<svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg"><rec
 CATS = [
     ("start", "🚀", ["get-sim-card", "open-absher-account", "setup-nafath", "login-absher", "reset-absher-password", "change-absher-mobile-number", "tawakkalna-app", "national-address", "check-sims-on-iqama"]),
     ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "update-passport-info", "check-exit-reentry-visa", "check-final-exit", "digital-documents",
-                     "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "pay-iqama-renewal-fee", "pay-dependent-fee", "family-exit-reentry-visa"]),
-    ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "check-professional-verification", "balady-health-certificate", "musaned-domestic-worker"]),
+                     "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "pay-iqama-renewal-fee", "pay-dependent-fee", "family-exit-reentry-visa", "extend-exit-reentry-visa", "newborn-birth-registration-iqama"]),
+    ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "check-professional-verification", "balady-health-certificate", "musaned-domestic-worker", "check-salary-wage-protection"]),
     ("vehicle", "🚗", ["get-driving-license", "book-driving-school-appointment", "prepare-driving-computer-test", "check-driving-license", "renew-driving-license", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "najm-accident-report", "vehicle-ownership", "vehicle-driving-authorization", "book-fahas", "renew-istimara"]),
-    ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive"]),
-    ("life", "🏠", ["family-visit-visa", "nusuk-umrah-permit", "hajj-for-residents", "ejar-rent-contract", "sehhaty-appointment", "report-scam-kollona-amn", "pay-electricity-bill", "pay-mobile-internet-bill"]),
+    ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive", "bangladesh-nid-from-abroad"]),
+    ("life", "🏠", ["family-visit-visa", "extend-family-visit-visa", "open-bank-wallet-account", "nusuk-umrah-permit", "hajj-for-residents", "ejar-rent-contract", "sehhaty-appointment", "report-scam-kollona-amn", "pay-electricity-bill", "pay-mobile-internet-bill"]),
 ]
 HOME_SITS = [("help_salary", "💰"), ("help_huroob", "⚠️"), ("help_gohome", "✈️"), ("help_jobchange", "🔁"), ("help_vacation", "🧳"), ("help_lost", "🔎")]
 POPULAR = ["check-huroob", "check-iqama-expiry", "check-traffic-violations", "bangladesh-epassport-apply", "check-exit-reentry-visa", "check-sims-on-iqama"]
@@ -311,7 +331,8 @@ PDF_FOR = {"update-resident-photo": ["photo", "kb"], "bangladesh-epassport-apply
            "report-lost-iqama": ["jpg2pdf", "kb"], "report-scam-kollona-amn": ["kb"], "check-vehicle-insurance": ["jpg2pdf", "kb"],
            "bangladesh-special-exit": ["jpg2pdf", "kb"], "qiwa-employment-certificate": ["pdf2jpg", "compress"],
            "check-gosi": ["pdf2jpg", "compress"], "ejar-rent-contract": ["pdf2jpg", "compress", "merge"], "bmet-card-check": ["pdf2jpg"],
-           "book-fahas": ["pdf2jpg"]}
+           "book-fahas": ["pdf2jpg"], "bangladesh-nid-from-abroad": ["bdphoto", "jpg2pdf", "kb"],
+           "newborn-birth-registration-iqama": ["photo", "jpg2pdf"], "extend-family-visit-visa": ["jpg2pdf"]}
 
 
 def pdf_tools_html(g, t, lang):
@@ -336,7 +357,10 @@ RELATED = {   # hand-picked links; the rest comes from the same category
     "bmet-card-check": ["visa-check-fake-visa"],
     "najm-accident-report": ["emergency-what-to-do"],
     "report-lost-iqama": ["emergency-what-to-do"],
-    "family-visit-visa": ["visa-check-fake-visa"],
+    "family-visit-visa": ["visa-check-fake-visa", "extend-family-visit-visa"],
+    "check-exit-reentry-visa": ["extend-exit-reentry-visa"],
+    "check-salary-wage-protection": ["labor-complaint", "tool:overtime", "worker-rights"],
+    "open-bank-wallet-account": ["remittance-apps-comparison", "hisab"],
 }
 TOOL_HINTS = [("driving", "tool:driving-test"), ("balady", "tool:health-test"), ("health-cert", "tool:health-test"),
               ("professional", "tool:svp-test"), ("svp", "tool:svp-test"), ("final-exit", "tool:end-of-service"), ("dependent", "tool:dependent-fee"), ("remittance", "tool:riyal-rate"),
@@ -357,11 +381,12 @@ def related_html(g, by, t, lang):
     tools = {s_: (ic, tk) for s_, ic, tk, _ in TOOLS}
     out = []
     for it in items[:6]:
-        if it == "hisab": out.append(f'<a href="/hisab/#{lang}">💰 {e(t["hisab_title"])}</a>')
+        fl = full_lang(lang)
+        if it == "hisab": out.append(f'<a href="/hisab/#{fl}">💰 {e(t["hisab_title"])}</a>')
         elif it.startswith("tool:") and it[5:] in tools:
-            ic, tk = tools[it[5:]]; out.append(f'<a href="/{lang}/tools/{it[5:]}/">{ic} {e(t[tk])}</a>')
+            ic, tk = tools[it[5:]]; out.append(f'<a href="/{fl}/tools/{it[5:]}/">{ic} {e(t[tk])}</a>')
         elif it in by: out.append(f'<a href="/{lang}/guides/{it}/">{by[it]["icon"]} {e(by[it]["title"])}</a>')
-        elif it in REFP: out.append(f'<a href="/{lang}/guides/{it}/">{REFP[it]["icon"]} {e(REFP[it][lang]["title"])}</a>')
+        elif it in REFP and lang in REFP[it]: out.append(f'<a href="/{lang}/guides/{it}/">{REFP[it]["icon"]} {e(REFP[it][lang]["title"])}</a>')
     return f'<section class="related"><h2>🔗 {e(t["related_title"])}</h2><div class="pop">{"".join(out)}</div></section>' if out else ""
 
 
@@ -474,87 +499,13 @@ def tool_groups(t, lang):
 
 def lang_chips(lang):
     soon = ["bn", "hi", "ur", "ne", "tl"]
-    chips = [f'<a href="/{l}/" class="{"on" if l == lang else ""}" lang="{l}">{LANG_LABELS[l]}</a>' for l in LANGS]
-    chips += [f"<span>{LANG_LABELS[l]}</span>" for l in soon if l not in LANGS]
+    chips = [f'<a href="/{l}/" class="{"on" if l == lang else ""}" lang="{l}">{LANG_LABELS[l]}</a>' for l in ALL_LANGS]
+    chips += [f"<span>{LANG_LABELS[l]}</span>" for l in soon if l not in ALL_LANGS]
     return '<div class="langs">' + "".join(chips) + "</div>"
 
 
-def build_lang(lang):
-    t = load(SRC / "i18n" / f"{lang}.json")
-    t.update({k: v for k, v in DAILY_TX[lang].items() if isinstance(v, str)})
-    t.update({k: v for k, v in NEW_TX[lang].items() if isinstance(v, str)})
-    guides = sorted((load(p) for p in (SRC / "guides" / lang).glob("*.json")), key=lambda g: g["order"])
-    base = OUT / lang
-    pages = []
-
-    # search index
-    write(base / "guides.json", json.dumps(
-        [{"title": g["title"], "summary": g["summary"], "where": g["where"], "icon": g["icon"],
-          "url": f"/{lang}/guides/{g['slug']}/"} for g in guides], ensure_ascii=False))
-
-    # reference pages (tables, directories, checklists)
-    refs = build_refpages(t, lang, base, pages, layout, e, write, DOMAIN, {g["slug"]: g for g in guides}, None)
-    for slug_, ic_, ti_, su_ in refs:
-        LASTMOD[f"{DOMAIN}/{lang}/guides/{slug_}/"] = gdate("refpages.py")
-    ref_cards = "".join(f'<a class="card" href="/{lang}/guides/{s_}/"><span class="ic">{ic_}</span><span class="cbody"><h3>{e(ti_)}</h3><p>{e(su_)}</p></span></a>'
-                        for s_, ic_, ti_, su_ in refs)
-    gj = json.loads((base / "guides.json").read_text(encoding="utf-8"))
-    gj += [{"title": ti_, "summary": su_, "where": "", "icon": ic_, "url": f"/{lang}/guides/{s_}/"} for s_, ic_, ti_, su_ in refs]
-    # tools are searchable too, and every entry carries English keywords (slug + English title) so "iqama" finds Bangla pages
-    gj += [{"title": t[tk], "summary": t[dk], "where": "", "icon": ic, "url": f"/{lang}/tools/{sl}/"} for sl, ic, tk, dk in TOOLS]
-    gj.append({"title": t["hisab_title"], "summary": t["hisab_desc"], "where": "", "icon": "💰", "url": f"/hisab/#{lang}", "k": "hisab money account"})
-    en_t = load(SRC / "i18n" / "en.json"); en_t.update({k: v for k, v in DAILY_TX["en"].items() if isinstance(v, str)}); en_t.update({k: v for k, v in NEW_TX["en"].items() if isinstance(v, str)})
-    en_title = {f"/guides/{g['slug']}/": g["title"] for g in (load(p) for p in (SRC / "guides" / "en").glob("*.json"))}
-    en_title.update({f"/guides/{s_}/": REFP[s_]["en"].get("title", "") for s_ in REFP if "en" in REFP[s_]})
-    en_title.update({f"/tools/{sl}/": en_t.get(tk, "") for sl, ic, tk, dk in TOOLS})
-    for g in gj:
-        path = g["url"].split(f"/{lang}", 1)[-1]
-        g["k"] = (g.get("k", "") + " " + path.replace("/", " ").replace("-", " ") + " " + en_title.get(path, "")).strip().lower()
-    write(base / "guides.json", json.dumps(gj, ensure_ascii=False))
-    ref_sec = f'<section id="refs"><h2><span class="cic">📌</span>{e(t["ref_title"])}</h2><div class="grid">{ref_cards}</div></section>'
-    ref_home = (f'<section><h2><span class="cic">📌</span>{e(t["ref_title"])}</h2><div class="grid">'
-                + "".join(f'<a class="card" href="/{lang}/guides/{s_}/"><span class="ic">{ic_}</span><span class="cbody"><h3>{e(ti_)}</h3><p>{e(su_)}</p></span></a>'
-                          for s_, ic_, ti_, su_ in refs[:4])
-                + f'</div><a class="seeall" href="/{lang}/guides/#refs">{e(t["see_all"])} ({dg(len(refs), lang)}) →</a></section>')
-
-    # home
-    by = {g["slug"]: g for g in guides}
-    pop = "".join(f'<a href="/{lang}/guides/{x}/" title="{e(by[x]["title"])}">{by[x]["icon"]} {e(POP_SHORT.get(lang, {}).get(x) or by[x]["title"])}</a>' for x in POPULAR if x in by)
-    sits = "".join(f'<a href="/{lang}/help/#{k}">{ic} {e(t[k])}</a>' for k, ic in HOME_SITS)
-    body = f"""
-<div class="hero"><div class="wrap hero-in">
-<div class="hero-text">
-<p class="hello">{e(t['hero_hello'])}</p>
-<h1>{e(t['hero_a'])} <mark>{e(t['hero_b'])}</mark></h1>
-<p class="sub">{e(t['hero_text'])}</p>
-<form class="search" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" aria-label="{e(t['search_placeholder'])}"><button type="submit" id="searchbtn">{e(t['search_btn'])}</button><ul id="results" class="results"></ul></form>
-<ul class="stats"><li><b>{dg(len(guides), lang)}</b> {e(t['stat_guides'])}</li><li>🌐 {e(t['stat_langs'])}</li><li>✓ {e(t['stat_free'])}</li></ul>
-<p class="poptitle">{e(t['sit_title'])}</p><div class="sits">{sits}<a class="sitmore" href="/{lang}/help/">{e(t['sit_more'])} →</a></div>
-<a class="helpcta hisabcta" href="/hisab/#{lang}">💰 {e(t['hisab_cta'])}</a>
-<p class="poptitle">{e(t['popular_now'])}</p><div class="pop popgrid">{pop}</div>
-</div>
-<div class="hero-art" aria-hidden="true">{HERO_ART}</div>
-</div><div class="crenel"></div></div></div>
-<div class="wrap">
-{home_rates(lang, e)}
-<div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
-{cat_sections(guides, t, lang, limit=4)}
-{ref_home}
-<section><h2><span class="cic">🧮</span>{e(t['tools_title'])}</h2><div class="grid">{tool_cards(t, lang, HOME_TOOLS)}</div><a class="seeall" href="/{lang}/tools/">{e(t['all_tools'])} →</a></section>
-<section class="pwa" hidden><div><h2><span class="cic">📲</span>{e(t['pwa_title'])}</h2><p>{e(t['pwa_text'])}</p><p class="pwa-ios" hidden>{e(t['pwa_ios'])}</p></div><button class="btn btn-main pwa-btn" type="button" data-done="{e(t['pwa_done'])}" hidden>{e(t['pwa_btn'])}</button></section>
-<section><h2><span class="cic">🌐</span>{e(t['languages_title'])}</h2><p>{e(t['languages_text'])}</p>{lang_chips(lang)}</section>
-</div>"""
-    write(base / "index.html", layout(t, lang, t["site_name"], body, ""))
-    pages.append("")
-
-    # guides list
-    body = f"""<div class="wrap"><div class="page"><h1>{e(t['guides_title'])}</h1><p class="lead">{e(t['guides_intro'])}</p>
-<form class="search pagesearch" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" aria-label="{e(t['search_placeholder'])}"><button type="submit" id="searchbtn">{e(t['search_btn'])}</button><ul id="results" class="results"></ul></form>
-{ref_sec}{cat_sections(guides, t, lang)}</div></div>"""
-    write(base / "guides" / "index.html", layout(t, lang, t["guides_title"], body, "guides/", "guides"))
-    pages.append("guides/")
-
-    # each guide
+def guide_pages(guides, by, t, lang, base, pages):
+    """One page per guide."""
     for g in guides:
         url = f"{DOMAIN}/{lang}/guides/{g['slug']}/"
         needs = "".join(f"<li>{rich(n)}</li>" for n in g["needs"])
@@ -609,7 +560,8 @@ def build_lang(lang):
 <p><a href="/{lang}/guides/">← {e(t['back'])}</a></p>
 </article></div>"""
         path = f"guides/{g['slug']}/"
-        img = og_card(lang, g["slug"], g["title"], g["icon"])
+        img = (og_card(lang, g["slug"], g["title"], g["icon"]) if lang in ("en", "bn")   # share image fonts: Bangla/English only
+               else og_card("en", g["slug"], load(SRC / "guides" / "en" / f"{g['slug']}.json")["title"], g["icon"]))
         ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["summary"],
                "inLanguage": lang, "image": img, "url": url, "dateModified": g.get("last_checked") or None,
                "author": {"@type": "Organization", "name": "Iqamly", "url": DOMAIN},
@@ -632,6 +584,85 @@ def build_lang(lang):
         seo = g["title"] if YEAR in g["title"] or YEAR.translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")) in g["title"] else f"{g['title']} ({YEAR})"
         write(base / path / "index.html", layout(t, lang, g["title"], body, path, "guides", g["summary"], img, ld, seo_title=seo))
         pages.append(path)
+
+
+def build_lang(lang):
+    t = load(SRC / "i18n" / f"{lang}.json")
+    t.update({k: v for k, v in DAILY_TX[lang].items() if isinstance(v, str)})
+    t.update({k: v for k, v in NEW_TX[lang].items() if isinstance(v, str)})
+    guides = sorted((load(p) for p in (SRC / "guides" / lang).glob("*.json")), key=lambda g: g["order"])
+    base = OUT / lang
+    pages = []
+
+    # search index
+    write(base / "guides.json", json.dumps(
+        [{"title": g["title"], "summary": g["summary"], "where": g["where"], "icon": g["icon"],
+          "url": f"/{lang}/guides/{g['slug']}/"} for g in guides], ensure_ascii=False))
+
+    # reference pages (tables, directories, checklists)
+    refs = build_refpages(t, lang, base, pages, layout, e, write, DOMAIN, {g["slug"]: g for g in guides}, None)
+    for slug_, ic_, ti_, su_ in refs:
+        LASTMOD[f"{DOMAIN}/{lang}/guides/{slug_}/"] = gdate("refpages.py")
+    ref_cards = "".join(f'<a class="card" href="/{lang}/guides/{s_}/"><span class="ic">{ic_}</span><span class="cbody"><h3>{e(ti_)}</h3><p>{e(su_)}</p></span></a>'
+                        for s_, ic_, ti_, su_ in refs)
+    gj = json.loads((base / "guides.json").read_text(encoding="utf-8"))
+    gj += [{"title": ti_, "summary": su_, "where": "", "icon": ic_, "url": f"/{lang}/guides/{s_}/"} for s_, ic_, ti_, su_ in refs]
+    # tools are searchable too, and every entry carries English keywords (slug + English title) so "iqama" finds Bangla pages
+    gj += [{"title": t[tk], "summary": t[dk], "where": "", "icon": ic, "url": f"/{lang}/tools/{sl}/"} for sl, ic, tk, dk in TOOLS]
+    gj.append({"title": t["hisab_title"], "summary": t["hisab_desc"], "where": "", "icon": "💰", "url": f"/hisab/#{lang}", "k": "hisab money account"})
+    en_t = load(SRC / "i18n" / "en.json"); en_t.update({k: v for k, v in DAILY_TX["en"].items() if isinstance(v, str)}); en_t.update({k: v for k, v in NEW_TX["en"].items() if isinstance(v, str)})
+    en_title = {f"/guides/{g['slug']}/": g["title"] for g in (load(p) for p in (SRC / "guides" / "en").glob("*.json"))}
+    en_title.update({f"/guides/{s_}/": REFP[s_]["en"].get("title", "") for s_ in REFP if "en" in REFP[s_]})
+    en_title.update({f"/tools/{sl}/": en_t.get(tk, "") for sl, ic, tk, dk in TOOLS})
+    for g in gj:
+        path = g["url"].split(f"/{lang}", 1)[-1]
+        g["k"] = (g.get("k", "") + " " + path.replace("/", " ").replace("-", " ") + " " + en_title.get(path, "")).strip().lower()
+    write(base / "guides.json", json.dumps(gj, ensure_ascii=False))
+    ref_sec = f'<section id="refs"><h2><span class="cic">📌</span>{e(t["ref_title"])}</h2><div class="grid">{ref_cards}</div></section>'
+    ref_home = (f'<section><h2><span class="cic">📌</span>{e(t["ref_title"])}</h2><div class="grid">'
+                + "".join(f'<a class="card" href="/{lang}/guides/{s_}/"><span class="ic">{ic_}</span><span class="cbody"><h3>{e(ti_)}</h3><p>{e(su_)}</p></span></a>'
+                          for s_, ic_, ti_, su_ in refs[:4])
+                + f'</div><a class="seeall" href="/{lang}/guides/#refs">{e(t["see_all"])} ({dg(len(refs), lang)}) →</a></section>')
+
+    # home
+    by = {g["slug"]: g for g in guides}
+    pop = "".join(f'<a href="/{lang}/guides/{x}/" title="{e(by[x]["title"])}">{by[x]["icon"]} {e(POP_SHORT.get(lang, {}).get(x) or by[x]["title"])}</a>' for x in POPULAR if x in by)
+    sits = "".join(f'<a href="/{lang}/help/#{k}">{ic} {e(t[k])}</a>' for k, ic in HOME_SITS)
+    body = f"""
+<div class="hero"><div class="wrap hero-in">
+<div class="hero-text">
+<p class="hello">{e(t['hero_hello'])}</p>
+<h1>{e(t['hero_a'])} <mark>{e(t['hero_b'])}</mark></h1>
+<p class="sub">{e(t['hero_text'])}</p>
+<form class="search" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" data-req="{e(t['req_btn'])}" data-reqdone="{e(t['req_done'])}" aria-label="{e(t['search_placeholder'])}"><button type="submit" id="searchbtn">{e(t['search_btn'])}</button><ul id="results" class="results"></ul></form>
+<ul class="stats"><li><b>{dg(len(guides), lang)}</b> {e(t['stat_guides'])}</li><li>🌐 {e(t['stat_langs'])}</li><li>✓ {e(t['stat_free'])}</li></ul>
+<p class="poptitle">{e(t['sit_title'])}</p><div class="sits">{sits}<a class="sitmore" href="/{lang}/help/">{e(t['sit_more'])} →</a></div>
+<a class="helpcta hisabcta" href="/hisab/#{lang}">💰 {e(t['hisab_cta'])}</a>
+<p class="poptitle">{e(t['popular_now'])}</p><div class="pop popgrid">{pop}</div>
+</div>
+<div class="hero-art" aria-hidden="true">{HERO_ART}</div>
+</div><div class="crenel"></div></div></div>
+<div class="wrap">
+{home_rates(lang, e)}
+<div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
+{cat_sections(guides, t, lang, limit=4)}
+{ref_home}
+<section><h2><span class="cic">🧮</span>{e(t['tools_title'])}</h2><div class="grid">{tool_cards(t, lang, HOME_TOOLS)}</div><a class="seeall" href="/{lang}/tools/">{e(t['all_tools'])} →</a></section>
+<section class="pwa" hidden><div><h2><span class="cic">📲</span>{e(t['pwa_title'])}</h2><p>{e(t['pwa_text'])}</p><p class="pwa-ios" hidden>{e(t['pwa_ios'])}</p></div><button class="btn btn-main pwa-btn" type="button" data-done="{e(t['pwa_done'])}" hidden>{e(t['pwa_btn'])}</button></section>
+<section><h2><span class="cic">🌐</span>{e(t['languages_title'])}</h2><p>{e(t['languages_text'])}</p>{lang_chips(lang)}</section>
+</div>"""
+    write(base / "index.html", layout(t, lang, t["site_name"], body, ""))
+    pages.append("")
+
+    # guides list
+    body = f"""<div class="wrap"><div class="page"><h1>{e(t['guides_title'])}</h1><p class="lead">{e(t['guides_intro'])}</p>
+<form class="search pagesearch" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" data-req="{e(t['req_btn'])}" data-reqdone="{e(t['req_done'])}" aria-label="{e(t['search_placeholder'])}"><button type="submit" id="searchbtn">{e(t['search_btn'])}</button><ul id="results" class="results"></ul></form>
+{ref_sec}{cat_sections(guides, t, lang)}</div></div>"""
+    write(base / "guides" / "index.html", layout(t, lang, t["guides_title"], body, "guides/", "guides"))
+    pages.append("guides/")
+
+    # each guide
+    guide_pages(guides, by, t, lang, base, pages)
 
     # tools
     body = f"""<div class="wrap"><div class="page"><h1>{e(t['tools_page_title'])}</h1>
@@ -765,7 +796,7 @@ document.getElementById('h2g').addEventListener('submit',function(ev){{
     # "Find my guide" — situations mapped to guides in order
     HELP = [("help_new", "👋", ["get-sim-card", "setup-nafath", "open-absher-account", "login-absher", "tawakkalna-app", "national-address", "check-health-insurance", "ejar-rent-contract"]),
             ("help_gohome", "✈️", ["check-iqama-expiry", "check-court-case", "check-huroob", "bangladesh-special-exit", "check-final-exit"]),
-            ("help_huroob", "⚠️", ["check-huroob", "check-court-case", "labor-complaint", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive"]),
+            ("help_huroob", "⚠️", ["check-huroob", "check-court-case", "labor-complaint", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive", "bangladesh-nid-from-abroad"]),
             ("help_salary", "💰", ["qiwa-contract", "check-gosi", "qiwa-employment-certificate", "labor-complaint", "musaned-domestic-worker", "report-scam-kollona-amn"]),
             ("help_jobchange", "🔁", ["qiwa-contract", "check-huroob", "check-company-nitaqat", "qiwa-accept-transfer", "qiwa-employment-certificate"]),
             ("help_vacation", "🧳", ["check-passport", "check-court-case", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "check-exit-reentry-visa"]),
@@ -941,6 +972,55 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
     return t, pages
 
 
+def build_light(lang):
+    """A light language: home, guides list and the translated guides. Everything else links to English."""
+    t = load(SRC / "i18n" / "en.json")
+    t.update({k: v for k, v in DAILY_TX["en"].items() if isinstance(v, str)})
+    t.update({k: v for k, v in NEW_TX["en"].items() if isinstance(v, str)})
+    t.update(load(SRC / "i18n" / f"{lang}.json"))
+    guides = sorted((load(SRC / "guides" / lang / f"{s_}.json") for s_ in LIGHT[lang]), key=lambda g: g["order"])
+    by = {g["slug"]: g for g in guides}
+    base = OUT / lang
+    pages = []
+    en_title = {s_: load(SRC / "guides" / "en" / f"{s_}.json")["title"] for s_ in LIGHT[lang]}
+    write(base / "guides.json", json.dumps(
+        [{"title": g["title"], "summary": g["summary"], "where": g["where"], "icon": g["icon"], "url": f"/{lang}/guides/{g['slug']}/",
+          "k": (g["slug"].replace("-", " ") + " " + en_title[g["slug"]]).lower()} for g in guides], ensure_ascii=False))
+    search = (f'<form class="search{{cls}}" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t["search_placeholder"])}" '
+              f'data-empty="{e(t["search_empty"])}" data-req="{e(t["req_btn"])}" data-reqdone="{e(t["req_done"])}" aria-label="{e(t["search_placeholder"])}">'
+              f'<button type="submit" id="searchbtn">{e(t["search_btn"])}</button><ul id="results" class="results"></ul></form>')
+    cards = "".join(card(g, lang, t) for g in guides)
+    more = (f'<section class="lightmore"><h2><span class="cic">🌐</span>{e(t["light_more_title"])}</h2><p>{e(t["light_more_text"])}</p>'
+            f'<p><a class="btn btn-main" href="/en/guides/">{e(t["light_more_btn"])} →</a> <a class="btn btn-soft" href="/bn/guides/" lang="bn">বাংলা →</a></p></section>')
+    body = f"""
+<div class="hero"><div class="wrap hero-in">
+<div class="hero-text">
+<p class="hello">{e(t['hero_hello'])}</p>
+<h1>{e(t['hero_a'])} <mark>{e(t['hero_b'])}</mark></h1>
+<p class="sub">{e(t['hero_text'])}</p>
+{search.replace("{cls}", "")}
+<ul class="stats"><li><b>{len(guides)}</b> {e(t['stat_guides'])}</li><li>✓ {e(t['stat_free'])}</li></ul>
+</div>
+<div class="hero-art" aria-hidden="true">{HERO_ART}</div>
+</div><div class="crenel"></div></div></div>
+<div class="wrap">
+<div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
+<section><h2><span class="cic">📘</span>{e(t['guides_title'])}</h2><div class="grid">{cards}</div></section>
+{more}
+{community(t)}
+<section><h2><span class="cic">🌐</span>{e(t['languages_title'])}</h2><p>{e(t['languages_text'])}</p>{lang_chips(lang)}</section>
+</div>"""
+    write(base / "index.html", layout(t, lang, t["site_name"], body, ""))
+    pages.append("")
+    body = f"""<div class="wrap"><div class="page"><h1>{e(t['guides_title'])}</h1><p class="lead">{e(t['guides_intro'])}</p>
+{search.replace("{cls}", " pagesearch")}
+<div class="grid">{cards}</div>{more}</div></div>"""
+    write(base / "guides" / "index.html", layout(t, lang, t["guides_title"], body, "guides/", "guides", t["guides_intro"]))
+    pages.append("guides/")
+    guide_pages(guides, by, t, lang, base, pages)
+    return t, pages
+
+
 def main():
     import gen_art
     gen_art.main()
@@ -951,6 +1031,9 @@ def main():
     for lang in LANGS:
         t, pages = build_lang(lang)
         urls += [f"{DOMAIN}/{lang}/{p}" for p in pages]
+    for lang in LIGHT:
+        t, pages = build_light(lang)
+        urls += [f"{DOMAIN}/{lang}/{p}" for p in pages]
 
     t = load(SRC / "i18n" / "en.json")
     # root: send visitors to their language (English for now)
@@ -959,7 +1042,7 @@ def main():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="{DOMAIN}/en/">
 <meta http-equiv="refresh" content="0; url=en/">
-<script>var l=(navigator.language||'en').slice(0,2),ok={json.dumps(LANGS)};location.replace((ok.indexOf(l)>-1?l:'en')+'/');</script>
+<script>var l=(navigator.language||'en').slice(0,2),ok={json.dumps(ALL_LANGS)};location.replace((ok.indexOf(l)>-1?l:'en')+'/');</script>
 </head><body><a href="/en/">{e(t['site_name'])}</a></body></html>""")
     tb = load(SRC / "i18n" / "bn.json")
     nf_body = "".join(f'<div lang="{l}"><h1>{e(x["notfound_title"])}</h1><p>{e(x["notfound_text"])}</p>'
