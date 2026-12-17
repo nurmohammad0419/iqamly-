@@ -452,3 +452,11 @@ html:not([data-theme=light]) .dt-timer.low{background:#3a1515;color:#f87171}
 .rrfaq summary{font-weight:700;cursor:pointer}
 .rowcard{display:block}.rowcard p{margin:6px 0;font-size:15px;line-height:1.5}.rowcard p span{color:var(--muted);font-size:13px;display:block}
 .rowcard a{word-break:break-all;font-weight:600}.rowcard[hidden]{display:none}
+
+/* situation chips under the home search: tap your problem, get the guides in order */
+.sits{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:620px}
+.sits a{display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:600;line-height:1.3}
+.sits a:hover{background:rgba(255,255,255,.22)}
+.sits a.sitmore{grid-column:1/-1;justify-content:center;background:transparent;border-style:dashed}
+.pagesearch{margin:6px 0 22px;box-shadow:0 6px 18px rgba(0,0,0,.10);border:1px solid var(--line)}
+.sit:target{outline:3px solid var(--accent);border-radius:14px}

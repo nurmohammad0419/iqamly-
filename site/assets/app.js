@@ -5,6 +5,39 @@
   var me = document.currentScript && document.currentScript.src;
   var root = me ? me.replace(/assets\/app\.js.*$/, "") : "/";
 
+  // Smarter search: understands common spellings (আকামা = ইকামা, হুরুপ = হুরুব, অ্যাবশার = Absher),
+  // ignores small words (কীভাবে, না, আমার) and ranks guides by how many words match.
+  var SYN = [["ইকামা", "আকামা", "একামা", "ইক্বামা", "iqama", "akama", "ikama"], ["হুরুব", "হুরুপ", "হুরূব", "হুরোব", "huroob", "huroub", "horob"],
+    ["absher", "অ্যাবশার", "আবশার", "আবশির", "এবশার", "আবশের", "আবশেয়ার"], ["qiwa", "কিওয়া", "কিউয়া", "কিবা", "কিয়া"], ["nafath", "নাফাদ", "নাফাত", "নাফাথ", "নফাদ"],
+    ["ইন্স্যুরেন্স", "ইন্সুরেন্স", "ইনসুরেন্স", "ইন্সুরান্স", "বীমা", "insurance"], ["কাফালা", "কফিল", "স্পন্সর", "kafala", "sponsor", "ট্রান্সফার", "transfer"],
+    ["বেতন", "স্যালারি", "সেলারি", "মজুরি", "salary"], ["ছুটি", "ভ্যাকেশন", "vacation", "রি-এন্ট্রি", "রিএন্ট্রি", "reentry"], ["জরিমানা", "মুখালাফা", "fine", "violation"],
+    ["tawakkalna", "তাওয়াক্কালনা", "তাওয়াকালনা", "তাওকালনা"], ["জাওয়াজাত", "জাওয়াজাত", "jawazat"], ["সিম", "sim", "নম্বর"], ["লাইসেন্স", "লাইসেন্স", "license", "licence"],
+    ["রেট", "rate", "টাকা পাঠা", "রেমিট্যান্স", "remit"], ["দেশে যা", "দেশে ফের", "এক্সিট", "exit"], ["হিসাব", "hisab", "খরচ"]];
+  var STOP = " না নাই নেই কি কী কিভাবে কীভাবে কেমনে কেমন আমার আমি আমাকে করব করবো করতে করে করি পাচ্ছি পাই পাইনি হবে হয় কোথায় দিয়ে জন্য এর ও আর চাই লাগবে দেখব দেখবো দেখতে যাব যাবো একটা কোন কোনো দেব দেবো দিব নেব নেবো নিব how to do i my the a of for in is can what ";
+  function alts(w) {
+    for (var i = 0; i < SYN.length; i++) for (var j = 0; j < SYN[i].length; j++) if (w.indexOf(SYN[i][j]) !== -1 || (w.length > 2 && SYN[i][j].indexOf(w) === 0)) return SYN[i];
+    return [w];
+  }
+  function rank(list, q) {
+    var words = q.split(/[\s,?।!.]+/).filter(function (w) { return w && STOP.indexOf(" " + w + " ") === -1; });
+    if (!words.length) words = [q];
+    var groups = words.map(alts);
+    return list.map(function (g, i) {
+      var title = g.title.toLowerCase(), all = (g.title + " " + g.summary + " " + g.where + " " + (g.k || "")).toLowerCase(), sc = 0;
+      groups.forEach(function (al) {
+        if (al.some(function (a) { return title.indexOf(a) !== -1; })) sc += 3;
+        else if (al.some(function (a) { return all.indexOf(a) !== -1; })) sc += 1;
+      });
+      return { g: g, sc: sc, i: i };
+    }).filter(function (x) { return x.sc > 0; })
+      .sort(function (a, b) { return b.sc - a.sc || a.i - b.i; })
+      .slice(0, 8).map(function (x) { return x.g; });
+  }
+
+  // Help page: a link like /bn/help/#help_salary opens that situation
+  var sit = location.hash && document.getElementById(location.hash.slice(1));
+  if (sit && sit.tagName === "DETAILS") sit.open = true;
+
   // Search on the home page
   var box = document.getElementById("search");
   var list = document.getElementById("results");
@@ -20,9 +53,7 @@
       var q = box.value.trim().toLowerCase();
       list.innerHTML = "";
       if (q.length < 2) return;
-      var hits = guides.filter(function (g) {
-        return (g.title + " " + g.summary + " " + g.where + " " + (g.k || "")).toLowerCase().indexOf(q) !== -1;
-      }).slice(0, 6);
+      var hits = rank(guides, q);
       if (!hits.length) {
         var li = document.createElement("li");
         var s = document.createElement("span");

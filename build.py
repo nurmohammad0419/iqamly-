@@ -240,6 +240,7 @@ CATS = [
     ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive"]),
     ("life", "🏠", ["family-visit-visa", "nusuk-umrah-permit", "hajj-for-residents", "ejar-rent-contract", "sehhaty-appointment", "report-scam-kollona-amn", "pay-electricity-bill", "pay-mobile-internet-bill"]),
 ]
+HOME_SITS = [("help_salary", "💰"), ("help_huroob", "⚠️"), ("help_gohome", "✈️"), ("help_jobchange", "🔁"), ("help_vacation", "🧳"), ("help_lost", "🔎")]
 POPULAR = ["check-huroob", "check-iqama-expiry", "check-traffic-violations", "bangladesh-epassport-apply", "check-exit-reentry-visa", "check-sims-on-iqama"]
 
 
@@ -451,6 +452,7 @@ def build_lang(lang):
     # home
     by = {g["slug"]: g for g in guides}
     pop = "".join(f'<a href="/{lang}/guides/{x}/">{by[x]["icon"]} {e(by[x]["title"])}</a>' for x in POPULAR if x in by)
+    sits = "".join(f'<a href="/{lang}/help/#{k}">{ic} {e(t[k])}</a>' for k, ic in HOME_SITS)
     body = f"""
 <div class="hero"><div class="wrap hero-in">
 <div class="hero-text">
@@ -459,7 +461,8 @@ def build_lang(lang):
 <p class="sub">{e(t['hero_text'])}</p>
 <form class="search" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" aria-label="{e(t['search_placeholder'])}"><button type="submit" id="searchbtn">{e(t['search_btn'])}</button><ul id="results" class="results"></ul></form>
 <ul class="stats"><li><b>{len(guides)}</b> {e(t['stat_guides'])}</li><li>🌐 {e(t['stat_langs'])}</li><li>✓ {e(t['stat_free'])}</li></ul>
-<a class="helpcta" href="/{lang}/help/">🧭 {e(t['help_cta'])}</a> <a class="helpcta hisabcta" href="/hisab/#{lang}">💰 {e(t['hisab_cta'])}</a>
+<p class="poptitle">{e(t['sit_title'])}</p><div class="sits">{sits}<a class="sitmore" href="/{lang}/help/">{e(t['sit_more'])} →</a></div>
+<a class="helpcta hisabcta" href="/hisab/#{lang}">💰 {e(t['hisab_cta'])}</a>
 <p class="poptitle">{e(t['popular_now'])}</p><div class="pop">{pop}</div>
 </div>
 <div class="hero-art" aria-hidden="true">{HERO_ART}</div>
@@ -478,6 +481,7 @@ def build_lang(lang):
 
     # guides list
     body = f"""<div class="wrap"><div class="page"><h1>{e(t['guides_title'])}</h1><p class="lead">{e(t['guides_intro'])}</p>
+<form class="search pagesearch" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" aria-label="{e(t['search_placeholder'])}"><button type="submit" id="searchbtn">{e(t['search_btn'])}</button><ul id="results" class="results"></ul></form>
 {ref_sec}{cat_sections(guides, t, lang)}</div></div>"""
     write(base / "guides" / "index.html", layout(t, lang, t["guides_title"], body, "guides/", "guides"))
     pages.append("guides/")
@@ -695,7 +699,7 @@ document.getElementById('h2g').addEventListener('submit',function(ev){{
     items = ""
     for key, ic, slugs in HELP:
         lis = "".join(f'<li><a href="/{lang}/guides/{x}/">{by[x]["icon"]} {e(by[x]["title"])}</a></li>' for x in slugs if x in by)
-        items += f'<details class="sit"><summary><span class="sic">{ic}</span>{e(t[key])}</summary><ol class="path">{lis}</ol></details>'
+        items += f'<details class="sit" id="{key}"><summary><span class="sic">{ic}</span>{e(t[key])}</summary><ol class="path">{lis}</ol></details>'
     body = f"""<div class="wrap"><div class="page"><h1>🧭 {e(t['help_title'])}</h1><p class="lead">{e(t['help_intro'])}</p>{items}</div></div>"""
     write(base / "help" / "index.html", layout(t, lang, t["help_title"], body, "help/", "guides", t["help_desc"]))
     pages.append("help/")
