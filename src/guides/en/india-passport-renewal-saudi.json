@@ -1,0 +1,52 @@
+{
+  "slug": "india-passport-renewal-saudi",
+  "order": 71,
+  "icon": "🛂",
+  "channels": [
+    "web",
+    "store"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "title": "Renew your Indian passport in Saudi Arabia (VFS, fees, documents)",
+  "summary": "Fill the form online, book a slot, and hand it in at a VFS centre. A normal 36-page passport costs SAR 460, plus SAR 8 welfare fund and the VFS charge.",
+  "where": "Passport Seva portal · VFS Global centre",
+  "time": 60,
+  "fee": "SAR 460 (36 pages) or SAR 644 (60 pages), plus SAR 8 + VFS charge",
+  "needs": [
+    "Your current passport (and any extra booklet)",
+    "A valid iqama (only iqama holders can get a reissue here)",
+    "Copies of the first two and last two pages of the passport, and any observation page",
+    "A recent 2x2 inch colour photo with a white background",
+    "The application form printed from the portal (you sign it at the VFS counter)"
+  ],
+  "steps": [
+    "Renew when less than one year of validity is left or the pages are full. You can only apply in Saudi Arabia if you hold a valid iqama; visitors get only an Emergency Certificate to go back to India.",
+    "Fill the reissue form online on the [Passport Seva portal](https://www.passportindia.gov.in/) and print it. Check that your name, date of birth and address match your old passport.",
+    "Book a slot on the [VFS Global site for India in Saudi Arabia](https://visa.vfsglobal.com/sau/en/ind/). Passport centres include Riyadh (Umm Al Hamam), Al Khobar, Dammam, Buraidah, Jubail, Hail and Sakaka, and in the west Jeddah, Abha/Khamis Mushayt and Tabuk. Hail takes passport applications without an appointment.",
+    "Go in person on the day with your documents. Even children must come. Pay at the counter and keep the receipt.",
+    "Fees on the Embassy's fee page (updated 14 Dec 2026): 36 pages SAR 460, 60 pages SAR 644, under 18 (5 years) SAR 331. On top: SAR 8 for the Indian Community Welfare Fund and the VFS service charge of SAR 13 plus VAT. The VFS page still shows older, lower fees, so pay what the counter asks and check your receipt.",
+    "Tatkal (urgent) costs SAR 919 for 36 pages or SAR 1,103 for 60 pages in total. It is usually ready in about 3 working days, and only some centres (Riyadh, Jeddah, Dammam) take it.",
+    "A normal passport is usually ready in about a week; the date is on your receipt. Collect it yourself, or send someone with your written letter and the original receipt.",
+    "When you get the new passport, update the passport details on Absher so your iqama and visa records match. See [update passport info](/en/guides/update-passport-info/)."
+  ],
+  "problems": [
+    {
+      "q": "My passport expired more than 3 years ago",
+      "a": "You need a sworn affidavit signed in front of the Consular Officer. The Jeddah consulate also asks for a birth certificate copy, address proof and Form-10. Ask VFS before you go."
+    },
+    {
+      "q": "My passport says ECR. Can it be removed?",
+      "a": "Yes, if you qualify (for example 10th class pass, or more than 3 years of work abroad). You apply for a reissue with proof, because the Embassy cannot add a note to the old passport. See [ECR and eMigrate](/en/guides/india-emigrate-ecr/)."
+    },
+    {
+      "q": "I lost my passport",
+      "a": "A lost passport is replaced, not reissued, and it costs more (SAR 919 for 36 pages). Ask VFS which papers you need."
+    },
+    {
+      "q": "My employer is keeping my passport",
+      "a": "Under Saudi labour rules an employer may not keep a worker's passport or iqama. Ask for it in writing, and if that fails, file a labour complaint or call the Embassy's toll-free line 800 247 1234."
+    }
+  ],
+  "source": "https://www.eoiriyadh.gov.in/page/passport-fee/"
+}

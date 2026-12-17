@@ -1,0 +1,45 @@
+{
+  "slug": "nicop-pak-id",
+  "order": 75,
+  "icon": "🪪",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "title": "NICOP from Saudi Arabia: apply or renew online with the Pak ID app",
+  "summary": "NICOP is the ID card for Pakistanis living abroad. Apply, renew or correct it on NADRA's Pak ID app and get it by courier. Fees, time and the steps.",
+  "where": "NADRA Pak ID app · id.nadra.gov.pk",
+  "time": 30,
+  "fee": "About $20 normal, $30 urgent, $40 executive",
+  "needs": [
+    "Your old CNIC or NICOP (number and photo)",
+    "Your passport",
+    "A smartphone with a good camera (for photo and fingerprints)",
+    "A debit or credit card for the fee",
+    "Details of a relative who can verify you, if the app asks"
+  ],
+  "steps": [
+    "Install NADRA's official Pak ID app (check the publisher is NADRA) or open the [Pak Identity website](https://id.nadra.gov.pk/identity-documents/identity-nicop/).",
+    "Sign up with your email and mobile number and set a password.",
+    "Choose NICOP, then new, renewal, change of details, or lost card.",
+    "Fill in your details exactly as in your documents: name, date and place of birth, Pakistani and Saudi addresses, parents and spouse.",
+    "Take a clear photo and give your fingerprints in the app as it shows. If the app cannot take them, it will ask you to visit a NADRA counter.",
+    "Upload the documents the app lists and complete the attestation (verification by a relative) if asked.",
+    "Pay by card. News reports (April and July 2026) give these fees for the Middle East zone: normal $20 (about 31 days), urgent $30 (about 23 days), executive $40 (about 9 days). Pay the amount the app shows.",
+    "Note the tracking number and follow the status in the app. The card is sent by courier to your address.",
+    "Help: NADRA +92 51 111 786 100 or support.pakid@nadra.gov.pk. In western Saudi Arabia the Jeddah consulate also offers NADRA services, by appointment only."
+  ],
+  "problems": [
+    {
+      "q": "The app does not accept my fingerprints",
+      "a": "Use good light, clean fingers and try again. If it still fails, book a NADRA appointment at the Embassy or Consulate (see [Pakistan Embassy appointment](/en/guides/pakistan-embassy-appointment/))."
+    },
+    {
+      "q": "Do I need NICOP?",
+      "a": "You need a CNIC or NICOP for a Pakistani passport and for a Roshan Digital Account. NICOP is meant for Pakistanis living abroad."
+    }
+  ],
+  "source": "https://mofa.gov.pk/nicop"
+}

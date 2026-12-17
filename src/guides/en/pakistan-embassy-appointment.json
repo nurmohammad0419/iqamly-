@@ -1,0 +1,41 @@
+{
+  "slug": "pakistan-embassy-appointment",
+  "order": 77,
+  "icon": "🗓️",
+  "channels": [
+    "web",
+    "store"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "title": "Pakistan Embassy Riyadh and Consulate Jeddah: book an appointment",
+  "summary": "Passport and NADRA services at the Pakistan missions in Saudi Arabia now work by online appointment. Where to book, what to bring, and how to avoid agents.",
+  "where": "Embassy of Pakistan Riyadh · Consulate General Jeddah",
+  "time": 15,
+  "fee": "Booking is free",
+  "needs": [
+    "Your CNIC or NICOP and passport",
+    "Your iqama",
+    "An email address and mobile number",
+    "The appointment confirmation (SMS, email or PDF) on the day"
+  ],
+  "steps": [
+    "Know which office serves you. The Consulate General in Jeddah serves Pakistanis in the western region. The Embassy in Riyadh serves the rest of the country.",
+    "Jeddah: since 1 October 2026 NADRA and passport services are by appointment only. Book at [appointment.parepjeddah.org](https://appointment.parepjeddah.org): choose the service, date and time.",
+    "Riyadh: the Embassy started online appointments for passports in October 2026. Book only through the official site; Pakistan's foreign ministry booking page is [mofa.gov.pk/appointment](https://mofa.gov.pk/appointment).",
+    "Bring all original documents and copies, and show the confirmation at reception to get a token.",
+    "The Jeddah passport section works Sunday to Thursday, about 8 AM to 4 PM. Friday and Saturday are off. Jeddah consulate phone: 012 669 1046.",
+    "Never pay anyone for an appointment. The Embassy warns against agents and middlemen."
+  ],
+  "problems": [
+    {
+      "q": "No slot is free and I must travel soon",
+      "a": "Ask for the urgent service when you book, or call the mission and explain your travel date."
+    },
+    {
+      "q": "I only need a NICOP",
+      "a": "You can usually do it from your phone without visiting. See [NICOP with the Pak ID app](/en/guides/nicop-pak-id/)."
+    }
+  ],
+  "source": "https://parepjeddah.org/?p=325"
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "india-embassy-appointment",
+  "order": 72,
+  "icon": "🗓️",
+  "channels": [
+    "web",
+    "store"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "title": "Indian Embassy and VFS in Saudi Arabia: book an appointment and get help",
+  "summary": "Most Indian consular services (passport, police clearance, attestation, birth registration) are done at VFS centres, not at the Embassy. How to book, where to go, and who to call in an emergency.",
+  "where": "VFS Global centre · Embassy Riyadh / Consulate Jeddah",
+  "time": 20,
+  "fee": "Free to book; each service has its own fee",
+  "needs": [
+    "Your passport and iqama (originals and copies)",
+    "The filled form for your service (printed)",
+    "Photos if the service needs them",
+    "An email address and a Saudi mobile number for the booking"
+  ],
+  "steps": [
+    "First find where your service is done. Passport, police clearance certificate (PCC), attestation, NRI certificate and birth registration go to a VFS centre. Only the Emergency Certificate (a travel paper to go back to India) is applied for at the Embassy or Consulate itself, with cash in riyals.",
+    "Book a slot on the [VFS Global site for India in Saudi Arabia](https://visa.vfsglobal.com/sau/en/ind/). Choose the service and the centre near you. Slots are limited, so book early.",
+    "Riyadh Embassy area centres: Riyadh (Umm Al Hamam, Batha), Al Khobar, Dammam, Buraidah, Jubail, Hail, Sakaka and Wadi Al Dawasir. Jeddah Consulate area: Jeddah (Al Andalus, Al Ruwais), Abha/Khamis Mushayt and Tabuk.",
+    "Go in person on your day with the originals, copies and the booking confirmation. For a PCC your own presence is required.",
+    "Register a child's birth with the Embassy or Consulate within 1 year, through the VFS centre.",
+    "VFS call centre: Riyadh area 011 408 0366, Jeddah area 012 665 7877.",
+    "For an emergency (death, arrest, unpaid wages, a worker in trouble), call the Embassy's 24-hour toll-free line 800 247 1234 (Riyadh area) or 800 244 0003 (Jeddah area). WhatsApp: +966 54 420 5063 (Riyadh), +966 55 612 2301 (Jeddah).",
+    "You can also file a complaint online on [MADAD](https://www.madad.gov.in/), the Indian government's grievance portal for Indians abroad, and track it there."
+  ],
+  "problems": [
+    {
+      "q": "No slots are free",
+      "a": "Check again in the morning, or try another centre in your area. Hail takes passport applications without an appointment."
+    },
+    {
+      "q": "Someone is selling VFS appointments",
+      "a": "Book only on the official VFS site. The booking itself is free."
+    },
+    {
+      "q": "I need to go home urgently and my passport is with my employer",
+      "a": "Call the Embassy's toll-free line. The Embassy can issue an Emergency Certificate to travel back to India."
+    }
+  ],
+  "source": "https://www.eoiriyadh.gov.in/page/consular-service"
+}

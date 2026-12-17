@@ -1,0 +1,46 @@
+{
+  "slug": "pakistan-passport-renewal-saudi",
+  "order": 76,
+  "icon": "🛂",
+  "channels": [
+    "web",
+    "store"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "title": "Renew your Pakistani passport in Saudi Arabia (online or at the Embassy)",
+  "summary": "Renew online on the DGIP portal, or at the Embassy in Riyadh or Consulate in Jeddah with an appointment. A 36-page, 5-year passport costs SAR 150 normal or SAR 250 urgent at the Consulate.",
+  "where": "DGIP online portal · Embassy Riyadh / Consulate Jeddah",
+  "time": 60,
+  "fee": "From SAR 150 (36 pages, 5 years, normal)",
+  "needs": [
+    "Your CNIC or NICOP (original and copy)",
+    "Your current passport (original and a copy of the data page)",
+    "Your iqama (original and copy)",
+    "For a child: B-Form or child's NICOP, parents' CNIC, passport and iqama, and one parent present"
+  ],
+  "steps": [
+    "Choose your way: online on the [DGIP online passport portal](https://onlinemrp.dgip.gov.pk) without visiting, or in person at the Pakistan Embassy in Riyadh or Consulate in Jeddah.",
+    "In person you need an appointment first. Jeddah: [appointment.parepjeddah.org](https://appointment.parepjeddah.org). Riyadh: book only on the Embassy's official site. See [Pakistan Embassy appointment](/en/guides/pakistan-embassy-appointment/).",
+    "Fees at the Jeddah Consulate (SAR, normal / urgent): 36 pages 5 years 150 / 250; 36 pages 10 years 275 / 445; 72 pages 5 years 225 / 370; 72 pages 10 years 410 / 665. Children under 15 get only a 5-year passport. Online fees can differ.",
+    "On the day, show your appointment confirmation (SMS, email or PDF) at reception and take a token.",
+    "At the counter pay the fee and give your photo and fingerprints. Check the data form carefully, sign it and hand it in.",
+    "Normal takes about 4 weeks and urgent about 2 weeks. You can ask for home delivery at the delivery counter with your receipt.",
+    "When you get the new passport, update the passport details on Absher. See [update passport info](/en/guides/update-passport-info/)."
+  ],
+  "problems": [
+    {
+      "q": "My CNIC or NICOP has expired",
+      "a": "Renew it first, because the passport needs a valid CNIC or NICOP. See [NICOP with the Pak ID app](/en/guides/nicop-pak-id/)."
+    },
+    {
+      "q": "I lost my passport",
+      "a": "It costs more (first loss: SAR 300 normal for 36 pages, 5 years) and you need an affidavit."
+    },
+    {
+      "q": "I want to change my name or date of birth",
+      "a": "Bring documentary proof of the change. Usually your NICOP must show the new details first."
+    }
+  ],
+  "source": "https://parepjeddah.org/?p=325"
+}

@@ -82,7 +82,7 @@
   "trust_free": "100% मुफ़्त गाइड",
   "trust_official": "यह सरकारी सेवा नहीं है — हम सिर्फ़ रास्ता दिखाते हैं",
   "light_more_title": "और गाइड चाहिए?",
-  "light_more_text": "हिन्दी में अभी 15 सबसे ज़रूरी गाइड हैं। बाकी सभी गाइड और टूल English में देखें।",
+  "light_more_text": "हिन्दी में अभी {n} गाइड हैं। बाकी सभी गाइड और टूल English में देखें।",
   "light_more_btn": "English में सभी गाइड",
   "stat_guides": "गाइड",
   "stat_free": "मुफ़्त",
@@ -95,5 +95,7 @@
   "em_free": "सभी कॉल मुफ़्त",
   "em_more": "मुसीबत में क्या करें",
   "em_nums": "सभी इमरजेंसी नंबर",
-  "em_btn_short": "SOS"
+  "em_btn_short": "SOS",
+  "country_title": "भारतीयों के लिए: पासपोर्ट, दूतावास, आधार",
+  "country_icon": "🇮🇳"
 }

@@ -1,0 +1,42 @@
+{
+  "slug": "roshan-digital-account",
+  "order": 78,
+  "icon": "🏦",
+  "channels": [
+    "web",
+    "app"
+  ],
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "title": "Roshan Digital Account: open a Pakistani bank account online from Saudi Arabia",
+  "summary": "A Pakistani bank account you open online from abroad, with no branch visit. Money comes only from abroad and can be sent back. Who can open it, documents, and tax.",
+  "where": "Website or app of a participating Pakistani bank",
+  "time": 20,
+  "fee": "Free to open (ask your bank about charges)",
+  "needs": [
+    "Your CNIC, NICOP or POC",
+    "Your passport",
+    "Proof that you live abroad (your iqama)",
+    "Proof of income: employment letter, salary slip or bank statement"
+  ],
+  "steps": [
+    "Pakistanis living abroad with a CNIC, NICOP or POC can open it. It is a normal account, but money can only come in from abroad, and you can send the money back out freely.",
+    "Choose a bank from the State Bank's [Roshan Digital Account page](https://www.sbp.org.pk/RDA/index.html). Banks taking part include HBL, UBL, MCB, Meezan, Bank Alfalah, Allied Bank, Bank AL Habib, Faysal, Askari, JS Bank, Dubai Islamic, HabibMetro, Standard Chartered, BOP and Samba.",
+    "Open the account only from the bank's official website or app (follow the link on the State Bank page). Fill the form and upload your documents.",
+    "The bank confirms within about 48 hours for individuals. It may ask for more documents.",
+    "Send money from Saudi Arabia to the account by bank transfer or a remittance app.",
+    "You can use the money for Naya Pakistan Certificates (in USD, PKR, GBP, EUR, SAR or AED, from 3 months to 5 years), shares, funds or property.",
+    "Tax (State Bank page): profit on the account itself is tax-free; Naya Pakistan Certificate profit has a final 10% tax; shares and funds 15%. You do not need to file a return for these."
+  ],
+  "problems": [
+    {
+      "q": "Can I deposit cash in Pakistan into it?",
+      "a": "No. Only money from abroad can come in, plus profit from your investments."
+    },
+    {
+      "q": "Someone offers to open the account for me for a fee",
+      "a": "Do not share your documents or passwords. Open it yourself on the bank's own app or website; it takes about 20 minutes."
+    }
+  ],
+  "source": "https://www.sbp.org.pk/RDA/index.html"
+}

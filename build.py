@@ -28,13 +28,19 @@ LANGS = ["en", "bn"]  # add "bn", "ur", "hi", "ne", "tl" ... when translated
 LIGHT_GUIDES = ("check-huroob check-iqama-expiry check-exit-reentry-visa check-final-exit check-traffic-violations check-sims-on-iqama "
                 "login-absher open-absher-account setup-nafath qiwa-contract qiwa-accept-transfer check-gosi labor-complaint "
                 "pay-iqama-renewal-fee check-court-case claim-end-of-service").split()
-LIGHT = {"hi": LIGHT_GUIDES, "ur": LIGHT_GUIDES}
+# guides for one country's people: shown only in that language (and English), never on the other light sites
+INDIA_GUIDES = ["india-passport-renewal-saudi", "india-embassy-appointment", "india-emigrate-ecr", "aadhaar-for-nri"]
+PAK_GUIDES = ["pakistan-passport-renewal-saudi", "pakistan-embassy-appointment", "nicop-pak-id", "roshan-digital-account"]
+COUNTRY_GUIDES = {"hi": INDIA_GUIDES, "ur": PAK_GUIDES}
+LIGHT = {"hi": LIGHT_GUIDES + INDIA_GUIDES, "ur": LIGHT_GUIDES + PAK_GUIDES}
 ALL_LANGS = LANGS + list(LIGHT)
 
 
 def has_page(l, path):
     """Does language l have this page? Full languages have every page; light ones only home, guides list and their guides."""
-    if l in LANGS: return True
+    if l in LANGS:
+        m_ = re.fullmatch(r"guides/([\w-]+)/", path)   # a guide only some full languages have (India / Pakistan guides: English only)
+        return not (m_ and (SRC / "guides" / "en" / f"{m_[1]}.json").exists() and not (SRC / "guides" / l / f"{m_[1]}.json").exists())
     if l not in LIGHT: return False
     return path in ("", "guides/") or any(path == f"guides/{s_}/" for s_ in tuple(LIGHT[l]) + tuple(LIGHT_REF))
 
@@ -263,6 +269,8 @@ CATS = [
     ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "check-professional-verification", "balady-health-certificate", "musaned-domestic-worker", "check-salary-wage-protection", "claim-end-of-service"]),
     ("vehicle", "🚗", ["get-driving-license", "book-driving-school-appointment", "prepare-driving-computer-test", "check-driving-license", "renew-driving-license", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "najm-accident-report", "vehicle-ownership", "vehicle-driving-authorization", "book-fahas", "renew-istimara"]),
     ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive", "bangladesh-nid-from-abroad", "bangladesh-birth-registration-abroad", "embassy-power-of-attorney", "probashi-kallyan-bank-loan"]),
+    ("in", "🇮🇳", INDIA_GUIDES),
+    ("pk", "🇵🇰", PAK_GUIDES),
     ("life", "🏠", ["family-visit-visa", "extend-family-visit-visa", "open-bank-wallet-account", "nusuk-umrah-permit", "hajj-for-residents", "ejar-rent-contract", "sehhaty-appointment", "report-scam-kollona-amn", "pay-electricity-bill", "pay-mobile-internet-bill"]),
 ]
 HOME_SITS = [("help_salary", "💰"), ("help_huroob", "⚠️"), ("help_gohome", "✈️"), ("help_jobchange", "🔁"), ("help_vacation", "🧳"), ("help_lost", "🔎")]
@@ -338,7 +346,8 @@ PDF_FOR = {"update-resident-photo": ["photo", "kb"], "bangladesh-epassport-apply
            "check-gosi": ["pdf2jpg", "compress"], "ejar-rent-contract": ["pdf2jpg", "compress", "merge"], "bmet-card-check": ["pdf2jpg"],
            "book-fahas": ["pdf2jpg"], "bangladesh-nid-from-abroad": ["bdphoto", "jpg2pdf", "kb"],
            "newborn-birth-registration-iqama": ["photo", "jpg2pdf"], "extend-family-visit-visa": ["jpg2pdf"],
-           "bangladesh-birth-registration-abroad": ["bdphoto", "jpg2pdf", "kb"], "embassy-power-of-attorney": ["photo", "jpg2pdf", "merge"]}
+           "bangladesh-birth-registration-abroad": ["bdphoto", "jpg2pdf", "kb"], "embassy-power-of-attorney": ["photo", "jpg2pdf", "merge"],
+           "india-passport-renewal-saudi": ["photo", "kb"], "india-embassy-appointment": ["photo", "jpg2pdf"], "nicop-pak-id": ["kb", "jpg2pdf"]}
 
 
 def pdf_tools_html(g, t, lang):
@@ -358,6 +367,9 @@ RELATED = {   # hand-picked links; the rest comes from the same category
     "get-sim-card": ["sim-balance-recharge-codes", "internet-apn-settings"],
     "remittance-incentive": ["tool:riyal-rate", "remittance-apps-comparison", "hisab"],
     "check-final-exit": ["tool:end-of-service", "claim-end-of-service"],
+    "india-passport-renewal-saudi": ["india-embassy-appointment", "india-emigrate-ecr", "update-passport-info"],
+    "pakistan-passport-renewal-saudi": ["pakistan-embassy-appointment", "nicop-pak-id", "update-passport-info"],
+    "roshan-digital-account": ["nicop-pak-id", "tool:remit-rates"],
     "claim-end-of-service": ["tool:end-of-service", "tool:leave-salary", "labor-complaint", "worker-rights"],
     "labor-complaint": ["claim-end-of-service", "worker-rights"],
     "probashi-kallyan-bank-loan": ["welfare-board-benefits", "bmet-card-check"],
@@ -1009,15 +1021,19 @@ def build_light(lang):
     gj = [{"title": g["title"], "summary": g["summary"], "where": g["where"], "icon": g["icon"], "url": f"/{lang}/guides/{g['slug']}/",
            "k": (g["slug"].replace("-", " ") + " " + en_title[g["slug"]]).lower()} for g in guides]
     gj += [{"title": ti_, "summary": su_, "where": "", "icon": ic_, "url": f"/{lang}/guides/{s_}/",
-            "k": (s_.replace("-", " ") + " " + REFP[s_]["en"].get("title", "") + " emergency").lower()} for s_, ic_, ti_, su_ in refs]
+            "k": re.sub(r"\s*(and )?bangladesh\w*( missions)?", "", (s_.replace("-", " ") + " " + REFP[s_]["en"].get("title", "") + " emergency").lower())}
+           for s_, ic_, ti_, su_ in refs]
     write(base / "guides.json", json.dumps(gj, ensure_ascii=False))
     search = (f'<form class="search{{cls}}" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t["search_placeholder"])}" '
               f'data-empty="{e(t["search_empty"])}" data-req="{e(t["req_btn"])}" data-reqdone="{e(t["req_done"])}" aria-label="{e(t["search_placeholder"])}">'
               f'<button type="submit" id="searchbtn">{e(t["search_btn"])}</button><ul id="results" class="results"></ul></form>')
+    mine = COUNTRY_GUIDES.get(lang, [])
     cards = "".join(f'<a class="card emcard" href="/{lang}/guides/{s_}/"><span class="ic">{ic_}</span><span class="cbody"><h3>{e(ti_)}</h3><p>{e(su_)}</p></span></a>'
-                    for s_, ic_, ti_, su_ in refs) + "".join(card(g, lang, t) for g in guides)
+                    for s_, ic_, ti_, su_ in refs) + "".join(card(g, lang, t) for g in guides if g["slug"] not in mine)
+    country = (f'<section class="cat"><h2><span class="cic">{t["country_icon"]}</span>{e(t["country_title"])}</h2>'
+               f'<div class="grid">{"".join(card(by[s_], lang, t) for s_ in mine if s_ in by)}</div></section>') if mine else ""
     more = (f'<section class="lightmore"><h2><span class="cic">🌐</span>{e(t["light_more_title"])}</h2><p>{e(t["light_more_text"])}</p>'
-            f'<p><a class="btn btn-main" href="/en/guides/">{e(t["light_more_btn"])} →</a> <a class="btn btn-soft" href="/bn/guides/" lang="bn">বাংলা →</a></p></section>')
+            f'<p><a class="btn btn-main" href="/en/guides/">{e(t["light_more_btn"])} →</a></p></section>').replace("{n}", str(len(guides)))
     body = f"""{em_strip(t, lang)}
 <div class="hero"><div class="wrap hero-in">
 <div class="hero-text">
@@ -1031,6 +1047,7 @@ def build_light(lang):
 </div><div class="crenel"></div></div></div>
 <div class="wrap">
 <div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
+{country}
 <section><h2><span class="cic">📘</span>{e(t['guides_title'])}</h2><div class="grid">{cards}</div></section>
 {more}
 {community(t)}
@@ -1040,7 +1057,7 @@ def build_light(lang):
     pages.append("")
     body = f"""{em_strip(t, lang)}<div class="wrap"><div class="page"><h1>{e(t['guides_title'])}</h1><p class="lead">{e(t['guides_intro'])}</p>
 {search.replace("{cls}", " pagesearch")}
-<div class="grid">{cards}</div>{more}</div></div>"""
+{country}<div class="grid">{cards}</div>{more}</div></div>"""
     write(base / "guides" / "index.html", layout(t, lang, t["guides_title"], body, "guides/", "guides", t["guides_intro"]))
     pages.append("guides/")
     guide_pages(guides, by, t, lang, base, pages)
