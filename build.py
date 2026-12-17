@@ -191,7 +191,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 <nav class="tabbar" aria-label="menu">
 <a href="/{lang}/" class="{"on" if active == "" and path == "" else ""}"><span>🏠</span>{e(t['nav_home'])}</a>
 <a href="/{lang}/guides/" class="{"on" if active == "guides" else ""}"><span>📘</span>{e(t['nav_guides'])}</a>
-<a href="/hisab/#{lang}"><span>💰</span>{e(t['nav_hisab_short'])}</a>
+<a href="/hisab/#{lang}"><span>💰</span>{e(t['nav_hisab'])}</a>
 <a href="/{lang}/tools/" class="{"on" if active == "tools" else ""}"><span>🧮</span>{e(t['nav_tools'])}</a>
 <a href="/{lang}/news/" class="{"on" if active == "news" else ""}"><span>📰</span>{e(t['nav_news'])}</a>
 </nav>
@@ -242,6 +242,30 @@ CATS = [
 ]
 HOME_SITS = [("help_salary", "💰"), ("help_huroob", "⚠️"), ("help_gohome", "✈️"), ("help_jobchange", "🔁"), ("help_vacation", "🧳"), ("help_lost", "🔎")]
 POPULAR = ["check-huroob", "check-iqama-expiry", "check-traffic-violations", "bangladesh-epassport-apply", "check-exit-reentry-visa", "check-sims-on-iqama"]
+# short names for the "most needed" buttons, so they are not cut off on a phone
+POP_SHORT = {"bn": {"check-huroob": "হুরুব আছে কিনা দেখুন", "check-iqama-expiry": "ইকামার মেয়াদ দেখুন",
+                    "check-traffic-violations": "ট্রাফিক জরিমানা দেখুন", "bangladesh-epassport-apply": "ই-পাসপোর্টের আবেদন",
+                    "check-exit-reentry-visa": "এক্সিট রি-এন্ট্রি ভিসা দেখুন", "check-sims-on-iqama": "ইকামায় কোন সিম আছে"},
+             "en": {"check-huroob": "Check for huroob", "check-iqama-expiry": "Check iqama expiry",
+                    "check-traffic-violations": "Check traffic fines", "bangladesh-epassport-apply": "Bangladesh e-passport",
+                    "check-exit-reentry-visa": "Check exit re-entry visa", "check-sims-on-iqama": "SIMs on your iqama"}}
+BN_DIGITS = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
+BN_MONTHS = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"]
+EN_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def dg(x, lang):
+    """Numbers in Bangla digits on Bangla pages."""
+    return str(x).translate(BN_DIGITS) if lang == "bn" else str(x)
+
+
+def nice_date(iso, lang):
+    """2026-11-29 -> ২৯ নভেম্বর ২০২৬ / 29 Nov 2026. Only real dates from the guide file; nothing is made up."""
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})$", str(iso or ""))
+    if not m:
+        return ""
+    y, mo, d = int(m[1]), int(m[2]), int(m[3])
+    return dg(f"{d} {BN_MONTHS[mo - 1]} {y}", lang) if lang == "bn" else f"{d} {EN_MONTHS[mo - 1]} {y}"
 
 
 def yt_id(v):
@@ -354,14 +378,15 @@ def video_html(g, t):
 def card(g, lang, t=None):
     meta = ""
     if t:
-        ok = (f'<span class="ok">✓ {e(t["with_photos"])}</span>' if g.get("verified")
-              else f'<span class="wip">{e(t["being_checked"])}</span>')
-        meta = f'<span class="meta2">⏱ {g["time"]} {e(t["minutes"])} · {ok}</span>'
+        d = nice_date(g.get("last_checked"), lang)
+        ok = (f' · <span class="ok">✓ {e(t["with_photos"])}</span>' if g.get("verified")
+              else (f' · {e(t["updated_on"])}: {e(d)}' if d else ""))
+        meta = f'<span class="meta2">⏱ {dg(g["time"], lang)} {e(t["minutes"])}{ok}</span>'
     return (f'<a class="card" href="/{lang}/guides/{g["slug"]}/"><span class="ic">{g["icon"]}</span>'
             f'<span class="cbody"><h3>{e(g["title"])}</h3><p>{e(g["summary"])}</p>{meta}</span></a>')
 
 
-def cat_sections(guides, t, lang):
+def cat_sections(guides, t, lang, limit=None):
     by = {g["slug"]: g for g in guides}
     used, chips, secs = set(), [], []
     for key, ic, slugs in CATS:
@@ -370,8 +395,11 @@ def cat_sections(guides, t, lang):
         if not gs:
             continue
         chips.append(f'<a href="#c-{key}">{ic} {e(t["cat_" + key])}</a>')
+        shown = gs[:limit] if limit else gs
+        more = (f'<a class="seeall" href="/{lang}/guides/#c-{key}">{e(t["see_all"])} ({dg(len(gs), lang)}) →</a>'
+                if limit and len(gs) > limit else "")
         secs.append(f'<section id="c-{key}" class="cat"><h2><span class="cic">{ic}</span>{e(t["cat_" + key])}'
-                    f'<small>{len(gs)}</small></h2><div class="grid">{"".join(card(x, lang, t) for x in gs)}</div></section>')
+                    f'<small>{dg(len(gs), lang)}</small></h2><div class="grid">{"".join(card(x, lang, t) for x in shown)}</div>{more}</section>')
     rest = [g for g in guides if g["slug"] not in used]
     if rest:
         secs.append(f'<section class="cat"><h2>{e(t["guides_title"])}</h2><div class="grid">{"".join(card(x, lang, t) for x in rest)}</div></section>')
@@ -400,15 +428,48 @@ TOOLS = [("driving-test", "🚦", "tool_dt_title", "tool_dt_desc"),
          ("reminders", "⏰", "tool_rem_title", "tool_rem_desc")]
 
 
-def tool_cards(t, lang):
+TOOL_GROUPS = [("tg_money", "💸", ["hisab", "remit-rates", "zakat"]),
+               ("tg_iqama", "🪪", ["visa-iqama-cost", "dependent-fee", "reminders", "hijri-date"]),
+               ("tg_pay", "💼", ["end-of-service", "overtime", "leave-salary"]),
+               ("tg_test", "📝", ["driving-test", "health-test", "svp-test"]),
+               ("tg_daily", "🧰", ["cv-maker", "prayer-times", "arabic-phrases", "pdf", "travel"])]
+HOME_TOOLS = ["hisab", "visa-iqama-cost", "end-of-service", "remit-rates", "driving-test", "cv-maker"]
+HIDDEN_TOOLS = {"riyal-rate"}  # its calculator is offered from the remit-rates card and page
+
+
+def tool_card_map(t, lang):
     hisab = (f'<a class="card hisabcard" href="/hisab/#{lang}"><span class="ic">💰</span>'
              f'<span class="cbody"><h3>{e(t["hisab_title"])}</h3><p>{e(t["hisab_desc"])}</p></span></a>')
     travel = (f'<a class="card" href="{TRAVEL_URL}" target="_blank" rel="noopener"><span class="ic">🕌</span>'
               f'<span class="cbody"><h3>{e(t["travel_title"])} ↗</h3><p>{e(t["travel_desc"])}</p></span></a>')
     pdf = (f'<a class="card" href="{PDF_URL}" target="_blank" rel="noopener"><span class="ic">📄</span>'
            f'<span class="cbody"><h3>{e(t["pdf_title"])} ↗</h3><p>{e(t["pdf_desc"])}</p></span></a>')
-    return hisab + "".join(f'<a class="card" href="/{lang}/tools/{slug}/"><span class="ic">{ic}</span>'
-                   f'<span class="cbody"><h3>{e(t[tk])}</h3><p>{e(t[dk])}</p></span></a>' for slug, ic, tk, dk in TOOLS) + pdf + travel
+    m = {"hisab": hisab, "pdf": pdf, "travel": travel}
+    for slug, ic, tk, dk in TOOLS:
+        if slug in HIDDEN_TOOLS:
+            continue
+        desc = t[dk] + (" " + t["rr_card_more"] if slug == "remit-rates" else "")
+        m[slug] = (f'<a class="card" href="/{lang}/tools/{slug}/"><span class="ic">{ic}</span>'
+                   f'<span class="cbody"><h3>{e(t[tk])}</h3><p>{e(desc)}</p></span></a>')
+    return m
+
+
+def tool_cards(t, lang, only=None):
+    m = tool_card_map(t, lang)
+    return "".join(m[k] for k in only if k in m) if only else "".join(m.values())
+
+
+def tool_groups(t, lang):
+    m = tool_card_map(t, lang)
+    used, out = set(), []
+    for key, ic, slugs in TOOL_GROUPS:
+        cards = [m[x] for x in slugs if x in m]
+        used.update(slugs)
+        if key == "tg_daily":
+            cards += [v for k, v in m.items() if k not in used and k not in slugs]
+        out.append(f'<section class="cat"><h2><span class="cic">{ic}</span>{e(t[key])}<small>{dg(len(cards), lang)}</small></h2>'
+                   f'<div class="grid">{"".join(cards)}</div></section>')
+    return "".join(out)
 
 
 def lang_chips(lang):
@@ -450,11 +511,15 @@ def build_lang(lang):
         path = g["url"].split(f"/{lang}", 1)[-1]
         g["k"] = (g.get("k", "") + " " + path.replace("/", " ").replace("-", " ") + " " + en_title.get(path, "")).strip().lower()
     write(base / "guides.json", json.dumps(gj, ensure_ascii=False))
-    ref_sec = f'<section><h2><span class="cic">📌</span>{e(t["ref_title"])}</h2><div class="grid">{ref_cards}</div></section>'
+    ref_sec = f'<section id="refs"><h2><span class="cic">📌</span>{e(t["ref_title"])}</h2><div class="grid">{ref_cards}</div></section>'
+    ref_home = (f'<section><h2><span class="cic">📌</span>{e(t["ref_title"])}</h2><div class="grid">'
+                + "".join(f'<a class="card" href="/{lang}/guides/{s_}/"><span class="ic">{ic_}</span><span class="cbody"><h3>{e(ti_)}</h3><p>{e(su_)}</p></span></a>'
+                          for s_, ic_, ti_, su_ in refs[:4])
+                + f'</div><a class="seeall" href="/{lang}/guides/#refs">{e(t["see_all"])} ({dg(len(refs), lang)}) →</a></section>')
 
     # home
     by = {g["slug"]: g for g in guides}
-    pop = "".join(f'<a href="/{lang}/guides/{x}/">{by[x]["icon"]} {e(by[x]["title"])}</a>' for x in POPULAR if x in by)
+    pop = "".join(f'<a href="/{lang}/guides/{x}/" title="{e(by[x]["title"])}">{by[x]["icon"]} {e(POP_SHORT.get(lang, {}).get(x) or by[x]["title"])}</a>' for x in POPULAR if x in by)
     sits = "".join(f'<a href="/{lang}/help/#{k}">{ic} {e(t[k])}</a>' for k, ic in HOME_SITS)
     body = f"""
 <div class="hero"><div class="wrap hero-in">
@@ -463,19 +528,19 @@ def build_lang(lang):
 <h1>{e(t['hero_a'])} <mark>{e(t['hero_b'])}</mark></h1>
 <p class="sub">{e(t['hero_text'])}</p>
 <form class="search" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" aria-label="{e(t['search_placeholder'])}"><button type="submit" id="searchbtn">{e(t['search_btn'])}</button><ul id="results" class="results"></ul></form>
-<ul class="stats"><li><b>{len(guides)}</b> {e(t['stat_guides'])}</li><li>🌐 {e(t['stat_langs'])}</li><li>✓ {e(t['stat_free'])}</li></ul>
+<ul class="stats"><li><b>{dg(len(guides), lang)}</b> {e(t['stat_guides'])}</li><li>🌐 {e(t['stat_langs'])}</li><li>✓ {e(t['stat_free'])}</li></ul>
 <p class="poptitle">{e(t['sit_title'])}</p><div class="sits">{sits}<a class="sitmore" href="/{lang}/help/">{e(t['sit_more'])} →</a></div>
 <a class="helpcta hisabcta" href="/hisab/#{lang}">💰 {e(t['hisab_cta'])}</a>
-<p class="poptitle">{e(t['popular_now'])}</p><div class="pop">{pop}</div>
+<p class="poptitle">{e(t['popular_now'])}</p><div class="pop popgrid">{pop}</div>
 </div>
 <div class="hero-art" aria-hidden="true">{HERO_ART}</div>
 </div><div class="crenel"></div></div></div>
 <div class="wrap">
 {home_rates(lang, e)}
 <div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
-{cat_sections(guides, t, lang)}
-{ref_sec}
-<section><h2><span class="cic">🧮</span>{e(t['tools_title'])}</h2><div class="grid">{tool_cards(t, lang)}</div></section>
+{cat_sections(guides, t, lang, limit=4)}
+{ref_home}
+<section><h2><span class="cic">🧮</span>{e(t['tools_title'])}</h2><div class="grid">{tool_cards(t, lang, HOME_TOOLS)}</div><a class="seeall" href="/{lang}/tools/">{e(t['all_tools'])} →</a></section>
 <section class="pwa" hidden><div><h2><span class="cic">📲</span>{e(t['pwa_title'])}</h2><p>{e(t['pwa_text'])}</p><p class="pwa-ios" hidden>{e(t['pwa_ios'])}</p></div><button class="btn btn-main pwa-btn" type="button" data-done="{e(t['pwa_done'])}" hidden>{e(t['pwa_btn'])}</button></section>
 <section><h2><span class="cic">🌐</span>{e(t['languages_title'])}</h2><p>{e(t['languages_text'])}</p>{lang_chips(lang)}</section>
 </div>"""
@@ -509,20 +574,29 @@ def build_lang(lang):
         web = g.get("web_steps")
         web_html = (f'<h2>🌐 {e(t["in_browser"])}</h2><ol class="steps">'
                     + "".join(step(s, f"web{i}") for i, s in enumerate(web, 1)) + "</ol>") if web else ""
-        draft = "" if g.get("verified") else f'<p class="draft">{e(t["draft_note"])}</p>'
-        checked = f' · {e(t["last_checked"])}: {e(g["last_checked"])}' if g.get("last_checked") else ""
+        has_art = any(isinstance(s, dict) and s.get("art") and not s.get("img") for s in g["steps"] + (g.get("web_steps") or []))
+        draft = "" if g.get("verified") else f'<p class="gnote">ℹ️ {e(t["art_note"] if has_art else t["draft_note"])}</p>'
+        cdate = nice_date(g.get("last_checked"), lang)
+        if not cdate:
+            checked_top = ""
+        elif g.get("verified"):
+            checked_top = f'<p class="checked">✓ {e(t["last_checked"])}: {e(cdate)} · <a href="{e(g["source"])}" rel="noopener" target="_blank">{e(t["source"])}</a></p>'
+        else:
+            checked_top = f'<p class="checked upd">{e(t["last_updated"])}: {e(cdate)}</p>'
+        clabel = t["last_checked"] if g.get("verified") else t["last_updated"]
+        checked = f' · {e(clabel)}: {e(cdate)}' if cdate else ""
         wa = "https://wa.me/?text=" + html.escape(g["title"] + " — " + url).replace(" ", "%20")
         nsteps = len(g["steps"]) + len(g.get("web_steps") or [])
         body = f"""<div class="wrap"><nav class="crumb"><a href="/{lang}/">{e(t['nav_home'])}</a> › <a href="/{lang}/guides/">{e(t['nav_guides'])}</a></nav><article class="page guide">
 <header class="ghead"><span class="gic">{g['icon']}</span><div><h1>{e(g['title'])}</h1>
 <p class="lead">{e(g['summary'])}</p></div></header>
-<ul class="facts"><li><b>{e(t['where'])}</b>{e(g['where'])}</li><li><b>{e(t['time'])}</b>{g['time']} {e(t['minutes'])}</li><li><b>{e(t['fee'])}</b>{e(g['fee'])}</li><li><b>{e(t['steps'])}</b>{nsteps}</li></ul>
-{badges}{draft}
+<ul class="facts mini"><li><b>{e(t['where'])}:</b> {e(g['where'])}</li><li><b>{e(t['time'])}:</b> {dg(g['time'], lang)} {e(t['minutes'])}</li><li><b>{e(t['fee'])}:</b> {e(g['fee'])}</li><li><b>{e(t['steps_n'])}:</b> {dg(nsteps, lang)}</li></ul>
+{checked_top}{badges}
 <div class="actbar" data-lang="{lang}" data-novoice="{e(t['tts_novoice'])}" data-stop="{e(t['tts_stop'])}" data-all="{e(t['tts_all'])}" data-step="{e(t['tts_step'])}"><button class="btn btn-soft tts-all" type="button" hidden>{e(t['tts_all'])}</button><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">🟢 {e(t['share_top'])}</a><button class="btn btn-soft nshare" type="button" data-title="{e(g['title'])}" data-url="{url}" hidden>↗ {e(t['share_more'])}</button></div><p class="ttsmsg" hidden></p>
 {video_html(g, t)}
 <h2>{e(t['you_need'])}</h2><ul>{needs}</ul>
 <h2>{e(t['steps'])}</h2><ol class="steps">{steps}</ol>{web_html}
-<p class="safety">🔒 {e(t['safety'])}</p>
+{draft}<p class="safety">🔒 {e(t['safety'])}</p>
 {f"<h2>{e(t['problems'])}</h2>{problems}" if problems else ""}
 {pdf_tools_html(g, t, lang)}
 {related_html(g, by, t, lang)}
@@ -561,7 +635,7 @@ def build_lang(lang):
 
     # tools
     body = f"""<div class="wrap"><div class="page"><h1>{e(t['tools_page_title'])}</h1>
-<div class="grid">{tool_cards(t, lang)}</div></div></div>"""
+{tool_groups(t, lang)}</div></div>"""
     write(base / "tools" / "index.html", layout(t, lang, t["tools_page_title"], body, "tools/", "tools"))
     pages.append("tools/")
 
