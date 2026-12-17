@@ -460,3 +460,20 @@ html:not([data-theme=light]) .dt-timer.low{background:#3a1515;color:#f87171}
 .sits a.sitmore{grid-column:1/-1;justify-content:center;background:transparent;border-style:dashed}
 .pagesearch{margin:6px 0 22px;box-shadow:0 6px 18px rgba(0,0,0,.10);border:1px solid var(--line)}
 .sit:target{outline:3px solid var(--accent);border-radius:14px}
+.form textarea{font:inherit;font-size:17px;padding:13px;color:var(--ink);border:1px solid var(--line2);border-radius:12px;background:var(--card);resize:vertical}
+.cvbox{display:grid;gap:12px;padding:14px;border:1px solid var(--line2);border-radius:14px;background:var(--card)}
+.cv2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cvdel,.cvclr{font-size:14px;justify-self:start}
+.cvdoc{background:#fff;color:#111;border:1px solid var(--line2);border-radius:12px;padding:22px 20px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;max-width:720px}
+.cvdoc h2{margin:0;font-size:24px;color:#0b3d2e;letter-spacing:.5px}
+.cvdoc .cvrole{margin:2px 0 4px;font-size:16px;font-weight:700;color:#14532d}
+.cvdoc .cvc{margin:0 0 6px;color:#333}
+.cvdoc h3{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:#0b3d2e;border-bottom:2px solid #0b3d2e;padding-bottom:3px;margin:16px 0 8px}
+.cvdoc p{margin:4px 0}.cvdoc table{border-collapse:collapse}.cvdoc td{padding:2px 14px 2px 0;vertical-align:top}.cvdoc td:first-child{font-weight:700}
+.cvdoc .cvjob{margin-bottom:10px}.cvdoc .cvjob p span{float:right;color:#444;font-weight:400}.cvdoc .cvat{color:#444;font-style:italic}
+.cvdoc ul{margin:4px 0 0 18px;padding:0}.cvdoc .cvtags{list-style:none;margin:0;display:flex;flex-wrap:wrap;gap:6px}.cvdoc .cvtags li{border:1px solid #bbb;border-radius:4px;padding:1px 8px}
+.cvbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.vcsplit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.vcsplit div{background:var(--card);border-radius:12px;padding:10px}.vcsplit small,.vcsplit b{display:block}.vcsplit b{font-size:18px}
+#erbox{gap:14px}
+.rrfaq details p{margin:8px 0 2px}
+@media print{body *{visibility:hidden}#cvdoc,#cvdoc *{visibility:visible}#cvdoc{position:absolute;left:0;top:0;width:100%;max-width:none;border:0;padding:0}@page{margin:14mm}}

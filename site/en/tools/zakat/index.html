@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zakat calculator: zakat on gold, silver and money in Saudi riyals - Iqamly</title>
+<meta name="description" content="Add up cash, bank, gold, silver and business goods to see whether zakat is due and how much, using today&#x27;s gold and silver prices.">
+<link rel="canonical" href="https://iqamly.com/en/tools/zakat/">
+<link rel="alternate" hreflang="en" href="https://iqamly.com/en/tools/zakat/"><link rel="alternate" hreflang="bn" href="https://iqamly.com/bn/tools/zakat/"><link rel="alternate" hreflang="x-default" href="https://iqamly.com/en/tools/zakat/">
+<meta property="og:title" content="Zakat calculator: zakat on gold, silver and money in Saudi riyals - Iqamly">
+<meta property="og:description" content="Add up cash, bank, gold, silver and business goods to see whether zakat is due and how much, using today&#x27;s gold and silver prices.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://iqamly.com/en/tools/zakat/">
+<meta property="og:site_name" content="Iqamly">
+<meta property="og:image" content="https://iqamly.com/assets/og-default.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zakat calculator: zakat on gold, silver and money in Saudi riyals - Iqamly">
+<meta name="twitter:description" content="Add up cash, bank, gold, silver and business goods to see whether zakat is due and how much, using today&#x27;s gold and silver prices.">
+<meta name="twitter:image" content="https://iqamly.com/assets/og-default.png">
+<meta name="theme-color" content="#0f766e"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Zakat calculator (in riyals)", "description": "Add up cash, bank, gold, silver and business goods to see whether zakat is due and how much, using today's gold and silver prices.", "url": "https://iqamly.com/en/tools/zakat/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SAR"}, "publisher": {"@type": "Organization", "name": "Iqamly", "url": "https://iqamly.com"}}</script>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Iqamly">
+<link rel="stylesheet" href="/assets/style.css?v=e8c0dd10">
+<meta name="color-scheme" content="light dark">
+<script>try{var th=localStorage.getItem("iq-theme");if(th)document.documentElement.dataset.theme=th;}catch(_){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/en/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<nav class="nav"><a class="navhisab" href="/hisab/#en">💰 <span class="hl">Money Book</span><span class="hs">Money</span></a><a href="/en/guides/" class="">Guides</a><a href="/en/tools/" class="on">Tools</a><a href="/en/news/" class="">News</a><a href="/en/about/" class="">About</a><a class="langsw" href="/bn/tools/zakat/" hreflang="bn" lang="bn">বাংলা</a><button class="themebtn" type="button" aria-label="Night / day mode" title="Night / day mode"><span class="i-moon">🌙</span><span class="i-sun">☀️</span></button></nav>
+</div></header>
+<main>
+<div class="wrap"><div class="page"><h1>🤲 Zakat calculator (in riyals)</h1><p class="lead">Enter what you have in riyals (leave a box empty if none). Today&#x27;s gold and silver prices fill in by themselves, and you can change them.</p>
+<form class="form" onsubmit="return false">
+<h2>Money</h2><label>Cash in hand (SAR)<input id="cash" type="number" min="0" step="any" inputmode="decimal"></label><label>In bank and wallets (SAR)<input id="bank" type="number" min="0" step="any" inputmode="decimal"></label><label>Savings back home, in riyals (SAR)<input id="home" type="number" min="0" step="any" inputmode="decimal"></label><label>Money others owe you that you will get back (SAR)<input id="recv" type="number" min="0" step="any" inputmode="decimal"></label><label>Business goods, at selling price (SAR)<input id="goods" type="number" min="0" step="any" inputmode="decimal"></label>
+<h2>Gold and silver (grams)</h2><label>24 carat gold (grams)<input id="g24" type="number" min="0" step="any" inputmode="decimal"></label><label>22 carat gold (grams)<input id="g22" type="number" min="0" step="any" inputmode="decimal"></label><label>21 carat gold (grams)<input id="g21" type="number" min="0" step="any" inputmode="decimal"></label><label>18 carat gold (grams)<input id="g18" type="number" min="0" step="any" inputmode="decimal"></label><label>Silver (grams)<input id="ag" type="number" min="0" step="any" inputmode="decimal"></label><label>24 carat gold price per gram (SAR)<input id="pg" type="number" min="0" step="any" inputmode="decimal"></label><label>Silver price per gram (SAR)<input id="pa" type="number" min="0" step="any" inputmode="decimal"></label><p class="meta" id="pmsg"></p>
+<h2>Take away</h2><label>Debts you must pay now (SAR)<input id="debt" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Which nisab to use<select id="nis"><option value="ag">Silver (595 g), more people pay zakat</option><option value="au">Gold (85 g)</option></select></label>
+</form><div class="result" id="out"></div>
+<p class="note">ℹ️ Remember: zakat is due only when wealth at or above the nisab has been held for one full lunar (Hijri) year. Scholars differ on zakat on jewellery you wear, and on whether to use the gold or silver nisab. Ask a local scholar to be sure.</p><p class="meta">This calculator is only a help. Gold and silver prices come from the international market, and shop prices can differ. Your details are not sent anywhere.</p>
+<p><a href="/en/tools/remit-rates/">💸 Today&#x27;s money rates and gold price →</a></p></div></div><script>(function(){var NF=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});var T={"zk_title": "Zakat calculator (in riyals)", "zk_desc": "Add up cash, bank, gold, silver and business goods to see whether zakat is due and how much, using today's gold and silver prices.", "zk_seo": "Zakat calculator: zakat on gold, silver and money in Saudi riyals", "zk_intro": "Enter what you have in riyals (leave a box empty if none). Today's gold and silver prices fill in by themselves, and you can change them.", "zk_s_cash": "Money", "zk_cash": "Cash in hand (SAR)", "zk_bank": "In bank and wallets (SAR)", "zk_home": "Savings back home, in riyals (SAR)", "zk_recv": "Money others owe you that you will get back (SAR)", "zk_goods": "Business goods, at selling price (SAR)", "zk_s_gold": "Gold and silver (grams)", "zk_g": "carat gold (grams)", "zk_ag": "Silver (grams)", "zk_pg": "24 carat gold price per gram (SAR)", "zk_pa": "Silver price per gram (SAR)", "zk_s_debt": "Take away", "zk_debt": "Debts you must pay now (SAR)", "zk_nis": "Which nisab to use", "zk_nis_ag": "Silver (595 g), more people pay zakat", "zk_nis_au": "Gold (85 g)", "zk_net": "Total zakatable wealth", "zk_nisab": "Nisab", "zk_due": "Zakat due (2.5%)", "zk_no": "Your wealth is below the nisab, so zakat is not due this year.", "zk_bdt": "About, in taka", "zk_live": "Today's prices filled in", "zk_off": "Could not get today's prices. Please type them in.", "zk_rules": "Remember: zakat is due only when wealth at or above the nisab has been held for one full lunar (Hijri) year. Scholars differ on zakat on jewellery you wear, and on whether to use the gold or silver nisab. Ask a local scholar to be sure.", "zk_note": "This calculator is only a help. Gold and silver prices come from the international market, and shop prices can differ. Your details are not sent anywhere.", "zk_rate": "Today's money rates and gold price"},$=function(i){return document.getElementById(i)},F=['cash','bank','home','recv','goods','g24','g22','g21','g18','ag','debt'],K='iq-zakat',BD=0;
+function n(i){var x=parseFloat($(i).value);return x>0?x:0}
+var s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')}catch(_){}
+F.forEach(function(i){if(s[i])$(i).value=s[i]});if(s.nis)$('nis').value=s.nis;
+function calc(){var o={};F.forEach(function(i){o[i]=$(i).value});o.nis=$('nis').value;try{localStorage.setItem(K,JSON.stringify(o))}catch(_){}
+ var pg=n('pg'),pa=n('pa'),gold=(n('g24')+n('g22')*22/24+n('g21')*21/24+n('g18')*18/24)*pg,silv=n('ag')*pa;
+ var net=n('cash')+n('bank')+n('home')+n('recv')+n('goods')+gold+silv-n('debt'),nis=$('nis').value==='au'?85*pg:595*pa,out=$('out');
+ out.style.display='block';
+ if(!(nis>0)){out.innerHTML=T.zk_off;return;}
+ var h='<div>'+T.zk_net+': <b>'+NF.format(Math.max(0,net))+' SAR</b></div><div>'+T.zk_nisab+': <b>'+NF.format(nis)+' SAR</b></div>';
+ if(net>=nis){var z=net*0.025;h+='<div>'+T.zk_due+'</div><div class="big">'+NF.format(z)+' SAR</div>'+(BD?'<div class="meta">'+T.zk_bdt+': '+NF.format(z*BD)+' ৳</div>':'');}
+ else h+='<p><b>'+T.zk_no+'</b></p>';
+ out.innerHTML=h;}
+F.concat(['pg','pa','nis']).forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+var GK='iq-metal',c=null;try{c=JSON.parse(localStorage.getItem(GK)||'null')}catch(_){}
+function put(g,a,live){if(g>0)$('pg').value=(Math.round(g*100)/100);if(a>0)$('pa').value=(Math.round(a*100)/100);$('pmsg').textContent=live?'✓ '+T.zk_live:'';calc();}
+if(c)put(c.g,c.a,false);else calc();
+fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json').then(function(x){return x.json()}).then(function(d){
+ var x=d&&d.sar;if(!x||!(x.xau>0))throw 0;var g=1/x.xau/31.1034768,a=x.xag>0?1/x.xag/31.1034768:0;BD=x.bdt||0;
+ try{localStorage.setItem(GK,JSON.stringify({g:g,a:a}))}catch(_){}put(g,a,true);}).catch(function(){if(!c){$('pmsg').textContent='⚠️ '+T.zk_off;calc();}});})();</script>
+</main>
+<nav class="tabbar" aria-label="menu">
+<a href="/en/" class=""><span>🏠</span>Home</a>
+<a href="/en/guides/" class=""><span>📘</span>Guides</a>
+<a href="/hisab/#en"><span>💰</span>Money</a>
+<a href="/en/tools/" class="on"><span>🧮</span>Tools</a>
+<a href="/en/news/" class=""><span>📰</span>News</a>
+</nav>
+<button class="totop" type="button" aria-label="top">↑</button>
+<footer><div class="fcrenel"></div><div class="wrap fgrid">
+<div><a class="logo flogo" href="/en/"><img src="/assets/logo.svg" alt="">Iqamly</a>
+<p class="ftag">Iqama help &amp; Saudi guides in your language</p><p class="fdis">Iqamly is an independent guide. It is not part of any government agency. Information is for help only — the official website or app is always the final word.</p></div>
+<div><b>Guides</b><a href="/en/guides/">See all guides</a><a href="/en/tools/">Tools</a><a href="/en/news/">News</a><a href="https://www.youtube.com/@iqamly?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube</a><a href="https://dailypdflife.com/" target="_blank" rel="noopener">📄 PDF tools (DailyPdfLife)</a><a href="https://gospotguide.com/" target="_blank" rel="noopener">🕌 Travel guide (GoSpotGuide)</a></div>
+<div><b>Iqamly</b><a href="/en/about/">About</a><a href="/en/privacy/">Privacy</a><a class="langsw" href="/bn/tools/zakat/" hreflang="bn" lang="bn">বাংলা</a></div>
+</div><div class="wrap fbottom">© 2026 Iqamly · 🔒 We never ask for your password or OTP</div></footer>
+<script src="/assets/app.js?v=e8c0dd10" defer></script>
+
+</body>
+</html>

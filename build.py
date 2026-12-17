@@ -388,10 +388,12 @@ SV_CFG = json.dumps(json.loads('{"bank": "SVQ", "n": 30, "min": 30, "pass1": 15,
 
 from tools_daily import build_daily_tools, DAILY_TOOLS, TX as DAILY_TX, home_rates
 from refpages import build_refpages, P as REFP
+from tools_new import build_new_tools, NEW_TOOLS, TX as NEW_TX
 TOOLS = [("driving-test", "🚦", "tool_dt_title", "tool_dt_desc"),
          ("health-test", "🧑‍🍳", "tool_ht_title", "tool_ht_desc"),
          ("svp-test", "🔧", "tool_sv_title", "tool_sv_desc"),
          *DAILY_TOOLS,
+         *NEW_TOOLS,
          ("end-of-service", "🧮", "tool_eos_title", "tool_eos_desc"),
          ("overtime", "⏱️", "tool_ot_title", "tool_ot_desc"),
          ("hijri-date", "📅", "tool_hijri_title", "tool_hijri_desc"),
@@ -419,6 +421,7 @@ def lang_chips(lang):
 def build_lang(lang):
     t = load(SRC / "i18n" / f"{lang}.json")
     t.update({k: v for k, v in DAILY_TX[lang].items() if isinstance(v, str)})
+    t.update({k: v for k, v in NEW_TX[lang].items() if isinstance(v, str)})
     guides = sorted((load(p) for p in (SRC / "guides" / lang).glob("*.json")), key=lambda g: g["order"])
     base = OUT / lang
     pages = []
@@ -439,7 +442,7 @@ def build_lang(lang):
     # tools are searchable too, and every entry carries English keywords (slug + English title) so "iqama" finds Bangla pages
     gj += [{"title": t[tk], "summary": t[dk], "where": "", "icon": ic, "url": f"/{lang}/tools/{sl}/"} for sl, ic, tk, dk in TOOLS]
     gj.append({"title": t["hisab_title"], "summary": t["hisab_desc"], "where": "", "icon": "💰", "url": f"/hisab/#{lang}", "k": "hisab money account"})
-    en_t = load(SRC / "i18n" / "en.json"); en_t.update({k: v for k, v in DAILY_TX["en"].items() if isinstance(v, str)})
+    en_t = load(SRC / "i18n" / "en.json"); en_t.update({k: v for k, v in DAILY_TX["en"].items() if isinstance(v, str)}); en_t.update({k: v for k, v in NEW_TX["en"].items() if isinstance(v, str)})
     en_title = {f"/guides/{g['slug']}/": g["title"] for g in (load(p) for p in (SRC / "guides" / "en").glob("*.json"))}
     en_title.update({f"/guides/{s_}/": REFP[s_]["en"].get("title", "") for s_ in REFP if "en" in REFP[s_]})
     en_title.update({f"/tools/{sl}/": en_t.get(tk, "") for sl, ic, tk, dk in TOOLS})
@@ -802,6 +805,7 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
           layout(t, lang, t["tool_sv_title"], body, "tools/svp-test/", "tools", t["tool_sv_desc"]))
     pages.append("tools/svp-test/")
     build_daily_tools(t, lang, base, pages, layout, e, write)
+    build_new_tools(t, lang, base, pages, layout, e, write)
 
     # news
     BN_D = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
@@ -889,7 +893,7 @@ def main():
                       f'<a class="btn" href="/{l}/guides/">{e(x["nav_guides"])}</a></p></div>' for l, x in (("bn", tb), ("en", t)))
     write(OUT / "404.html", layout(t, "en", t["notfound_title"], f'<div class="wrap"><div class="page">{nf_body}</div></div>', "404"))
     TOOL_SRC = {"driving-test": ["static/assets/dtest-q.js", "static/assets/dtest.js"], "health-test": ["static/assets/htest-q.js"],
-                "svp-test": ["static/assets/svp-q.js"], **{d[0]: ["tools_daily.py"] for d in DAILY_TOOLS}}
+                "svp-test": ["static/assets/svp-q.js"], **{d[0]: ["tools_daily.py"] for d in DAILY_TOOLS}, **{d[0]: ["tools_new.py"] for d in NEW_TOOLS}}
     for u in urls:
         if LASTMOD.get(u): continue
         m_ = re.match(rf"{re.escape(DOMAIN)}/(\w+)/(.*)$", u); lg, pth = m_.group(1), m_.group(2)

@@ -438,6 +438,110 @@ P["emergency-what-to-do"] = {
 }
 
 
+P["worker-rights"] = {
+ "icon": "⚖️",
+ "bn": {"title": "সৌদিতে শ্রমিকের অধিকার: প্রশ্ন ও উত্তর (কাজের সময়, ছুটি, বেতন, পাসপোর্ট)",
+        "summary": "দিনে কত ঘণ্টা কাজ, ওভারটাইম, ঈদ আর অসুস্থতার ছুটি, পাসপোর্ট কে রাখবে, ইকামার খরচ কে দেবে, চাকরি গেলে কী পাবেন, সহজ ভাষায়।",
+        "intro": "সৌদি শ্রম আইন আর মানবসম্পদ মন্ত্রণালয়ের (HRSD) সচেতনতা গাইড দেখে লেখা। প্রশ্নে চাপ দিলে উত্তর খুলবে। আপনার চুক্তিতে এর চেয়ে ভালো সুবিধা লেখা থাকলে সেটাই চলবে।",
+        "faq": [
+          ("⏰ কাজের সময় ও ছুটি", [
+            ("দিনে কত ঘণ্টা কাজ করাতে পারে?", "দিনে ৮ ঘণ্টা, সপ্তাহে ৪৮ ঘণ্টা। রমজানে মুসলিম কর্মীদের দিনে ৬ ঘণ্টা, সপ্তাহে ৩৬ ঘণ্টা। একটানা ৫ ঘণ্টা কাজের পর অন্তত ৩০ মিনিট বিরতি পাওয়ার কথা।"),
+            ("ওভারটাইমে কত টাকা পাওয়ার কথা?", "বাড়তি প্রতি ঘণ্টার জন্য সেই ঘণ্টার বেতন, সাথে মূল বেতনের হিসাবে ঘণ্টাপ্রতি বেতনের আরও ৫০%। Iqamly-র ওভারটাইম হিসাব টুলে নিজের অঙ্ক দেখে নিতে পারেন।"),
+            ("সাপ্তাহিক ছুটি কবে?", "সাধারণত শুক্রবার, পুরো একদিন বেতনসহ। এই ছুটির বদলে টাকা দিয়ে কাজ করানো যায় না।"),
+            ("বছরে কত দিন ছুটি পাব?", "বেতনসহ ২১ দিন। একই কোম্পানিতে ৫ বছর পূর্ণ হলে ৩০ দিন।"),
+            ("ঈদ আর জাতীয় দিবসে ছুটি আছে?", "হ্যাঁ, বেতনসহ: ঈদুল ফিতরে ৪ দিন, ঈদুল আযহায় ৪ দিন, প্রতিষ্ঠা দিবস (২২ ফেব্রুয়ারি) আর জাতীয় দিবস (২৩ সেপ্টেম্বর)।"),
+            ("অসুস্থ হলে বেতন কাটবে?", "ডাক্তারের সার্টিফিকেট থাকলে বছরে প্রথম ৩০ দিন পুরো বেতন, পরের ৬০ দিন বেতনের তিন ভাগের চার ভাগ (৭৫%), তার পরের ৩০ দিন বিনা বেতনে ছুটি।"),
+            ("বিয়ে বা হজের জন্য ছুটি আছে?", "বিয়েতে ৫ দিন বেতনসহ ছুটি। একই কোম্পানিতে টানা ২ বছর কাজের পর জীবনে একবার হজের ছুটি পাওয়া যায়।")]),
+          ("💰 বেতন, পাসপোর্ট ও খরচ", [
+            ("বেতন কীভাবে দিতে হবে?", "মজুরি সুরক্ষা ব্যবস্থা (WPS) অনুযায়ী ব্যাংক বা অনুমোদিত ওয়ালেটে, নির্দিষ্ট সময়ে। বেতন না পেলে বা দেরি হলে Qiwa-তে অভিযোগ করা যায়।"),
+            ("কোম্পানি কি আমার পাসপোর্ট বা ইকামা রেখে দিতে পারে?", "না। আইন অনুযায়ী কোম্পানি কর্মীর পাসপোর্ট বা ইকামা নিজের কাছে রাখতে পারে না। এগুলো আপনার কাছেই থাকার কথা।"),
+            ("ইকামা, লেভি আর এক্সিট রি-এন্ট্রির খরচ কে দেবে?", "কোম্পানি। রিক্রুটমেন্ট খরচ, ইকামা ও ওয়ার্ক পারমিট ফি আর নবায়ন, পেশা পরিবর্তন, এক্সিট রি-এন্ট্রি আর চুক্তি শেষে দেশে ফেরার টিকিট কোম্পানির দেওয়ার কথা। বেতন থেকে এগুলো কাটা বেআইনি। ফ্যামিলির ফি সাধারণত আপনার।"),
+            ("প্রবেশন (পরীক্ষামূলক সময়) কত দিন হতে পারে?", "লিখিত চুক্তিতে থাকলে সর্বোচ্চ ১৮০ দিন।")]),
+          ("📤 চাকরি শেষ হলে", [
+            ("চাকরি শেষে কত টাকা পাব (সার্ভিস বেনিফিট)?", "প্রথম ৫ বছরের প্রতি বছরের জন্য অর্ধেক মাসের বেতন, তার পরের প্রতি বছরের জন্য পুরো এক মাসের বেতন। শেষ মাসের বেতন ধরে হিসাব হয়।"),
+            ("নিজে চাকরি ছাড়লে কি সার্ভিস বেনিফিট পাব?", "২ থেকে ৫ বছর কাজ করলে তিন ভাগের এক ভাগ, ৫ থেকে ১০ বছরে তিন ভাগের দুই ভাগ, ১০ বছর বা বেশি হলে পুরোটা। ২ বছরের কম হলে সাধারণত পাওয়া যায় না।"),
+            ("কারণ ছাড়া চাকরি থেকে বের করে দিলে?", "অনির্দিষ্ট মেয়াদের চুক্তিতে প্রতি বছরের জন্য ১৫ দিনের বেতন ক্ষতিপূরণ। নির্দিষ্ট মেয়াদের চুক্তিতে বাকি মেয়াদের বেতন। কোনো ক্ষেত্রেই ২ মাসের বেতনের কম নয়। এটা সার্ভিস বেনিফিটের বাইরে আলাদা পাওনা।")]),
+          ("📢 অভিযোগ কোথায় করবেন", [
+            ("বেতন বা পাওনা না পেলে কী করব?", "প্রথমে Qiwa-র Wady সেবায় আপস-মীমাংসার জন্য অভিযোগ করুন। সমাধান না হলে মামলা শ্রম আদালতে যায়, যা Najiz-এ দেখা যায়। মন্ত্রণালয়ের হেল্পলাইন ১৯৯১১।"),
+            ("দূতাবাস কি সাহায্য করে?", "হ্যাঁ, বাংলাদেশ দূতাবাসের শ্রম উইং শ্রমিকদের সমস্যায় পরামর্শ ও সাহায্য করে। টোল-ফ্রি নম্বর ৮০০১০০০১২৫।")])],
+        "note": "সূত্র: সৌদি মানবসম্পদ মন্ত্রণালয়ের (HRSD) শ্রমিক সচেতনতা গাইড, ডিসেম্বর ২০২৫। আইন বদলাতে পারে, তাই বড় সিদ্ধান্তের আগে hrsd.gov.sa বা Qiwa-তে মিলিয়ে নিন। এটা আইনি পরামর্শ নয়।",
+        "links": [("guide:labor-complaint", "📢 শ্রম অভিযোগ কীভাবে করবেন"), ("tool:end-of-service", "🧮 সার্ভিস বেনিফিট হিসাব"), ("tool:overtime", "⏱️ ওভারটাইম হিসাব"),
+                  ("tool:visa-iqama-cost", "🧾 ইকামা ও লেভি খরচ হিসাব"), ("guide:check-huroob", "🚫 হুরুব আছে কিনা দেখুন"), ("url:https://www.hrsd.gov.sa", "🏛️ মানবসম্পদ মন্ত্রণালয় (HRSD)")]},
+ "en": {"title": "Worker rights in Saudi Arabia: questions and answers (hours, leave, salary, passport)",
+        "summary": "Working hours, overtime, Eid and sick leave, who keeps your passport, who pays iqama costs, and what you get when a job ends, in plain words.",
+        "intro": "Written from Saudi labour law and the Ministry of Human Resources (HRSD) awareness guide. Tap a question to open the answer. If your contract gives you better terms, those apply.",
+        "faq": [
+          ("⏰ Working hours and leave", [
+            ("How many hours a day can I be made to work?", "8 hours a day and 48 hours a week. In Ramadan, Muslim workers work 6 hours a day and 36 hours a week. After 5 hours in a row you should get a break of at least 30 minutes."),
+            ("How much should I get for overtime?", "For each extra hour, that hour's wage plus 50% of your hourly basic wage. You can check your own figure with Iqamly's overtime calculator."),
+            ("When is the weekly day off?", "Usually Friday, a full day with pay. It cannot be swapped for cash."),
+            ("How many days of annual leave do I get?", "21 days with pay, and 30 days once you complete 5 years with the same employer."),
+            ("Are Eid and national holidays paid?", "Yes: 4 days for Eid al-Fitr, 4 days for Eid al-Adha, Founding Day (22 February) and National Day (23 September), all with pay."),
+            ("Will my pay be cut if I am sick?", "With a medical certificate, the first 30 days a year are on full pay, the next 60 days on three quarters (75%) pay, and the next 30 days unpaid."),
+            ("Is there leave for marriage or Hajj?", "5 days of paid leave for marriage. After 2 years in a row with the same employer you can take Hajj leave once.")]),
+          ("💰 Salary, passport and costs", [
+            ("How must my salary be paid?", "By bank or an approved wallet, on time, under the Wage Protection System (WPS). If salary is late or unpaid you can complain on Qiwa."),
+            ("Can my employer keep my passport or iqama?", "No. By law the employer may not keep a worker's passport or iqama. They should stay with you."),
+            ("Who pays for the iqama, levy and exit re-entry?", "The employer. Recruitment costs, iqama and work permit fees and their renewal, profession change, exit re-entry and the ticket home at the end of the contract are the employer's to pay. Deducting them from salary is illegal. The dependent fee is usually yours."),
+            ("How long can probation be?", "At most 180 days, if it is written in the contract.")]),
+          ("📤 When a job ends", [
+            ("How much end-of-service benefit do I get?", "Half a month's wage for each of the first 5 years, and a full month's wage for each year after that, based on your last wage."),
+            ("Do I get the benefit if I resign?", "One third after 2 to 5 years, two thirds after 5 to 10 years, and the full amount after 10 years or more. Under 2 years, usually nothing."),
+            ("What if I am dismissed without a valid reason?", "On an open-ended contract, 15 days' wage for each year of service. On a fixed-term contract, the wages for the rest of the term. Never less than 2 months' wage. This is on top of the end-of-service benefit.")]),
+          ("📢 Where to complain", [
+            ("What do I do if my salary or dues are not paid?", "First file a complaint through Qiwa's Wady service for amicable settlement. If it is not settled, the case goes to the labour court, which you can follow on Najiz. The ministry helpline is 19911."),
+            ("Can the embassy help?", "Yes. The Bangladesh Embassy's labour wing advises and helps workers. Toll-free number 8001000125.")])],
+        "note": "Source: HRSD worker awareness guide, December 2025. Laws can change, so check hrsd.gov.sa or Qiwa before a big decision. This is not legal advice.",
+        "links": [("guide:labor-complaint", "📢 How to file a labour complaint"), ("tool:end-of-service", "🧮 End-of-service calculator"), ("tool:overtime", "⏱️ Overtime calculator"),
+                  ("tool:visa-iqama-cost", "🧾 Iqama and levy cost calculator"), ("guide:check-huroob", "🚫 Check for huroob"), ("url:https://www.hrsd.gov.sa", "🏛️ Ministry of Human Resources (HRSD)")]},
+}
+
+P["welfare-board-benefits"] = {
+ "icon": "🤝",
+ "bn": {"title": "প্রবাসী কল্যাণ বোর্ডের সুবিধা: মৃত্যু অনুদান ৩ লাখ টাকা, লাশ পরিবহন, বৃত্তি, ঋণ",
+        "summary": "ওয়েজ আর্নার্স কল্যাণ বোর্ডের সদস্য হলে আপনি আর আপনার পরিবার কী সাহায্য পান, কোন কাগজ লাগে, আর অক্টোবর ২০২৬ থেকে নতুন ফি কত।",
+        "intro": "বৈধভাবে বিদেশে কাজে যাওয়া কর্মীরা ওয়েজ আর্নার্স কল্যাণ বোর্ডের (WEWB) সদস্য হন। এই তথ্যগুলো পরিবারকেও জানিয়ে রাখুন, কারণ বিপদের সময় আবেদন সাধারণত পরিবারকেই করতে হয়।",
+        "groups": [
+          ("✅ যে সাহায্যগুলো পাওয়া যায়", ["প্রবাসে কর্মী মারা গেলে পরিবার ৩ লাখ টাকা আর্থিক অনুদান পায়। ছুটিতে দেশে এসে মারা গেলেও পাওয়া যায়।",
+                                          "লাশ দেশে এলে পরিবহন ও দাফনের জন্য ৩৫,০০০ টাকার চেক দেওয়া হয়, ঢাকা, চট্টগ্রাম আর সিলেট বিমানবন্দরের কল্যাণ ডেস্ক থেকে।",
+                                          "অসুস্থ বা আহত কর্মীর চিকিৎসা সহায়তা।", "কর্মীর সন্তানদের শিক্ষাবৃত্তি।"]),
+          ("📄 মৃত্যু অনুদানের জন্য যে কাগজ লাগে", ["ওয়ারিশ সনদ: ইউপি চেয়ারম্যান, পৌরসভার মেয়র বা কাউন্সিলরের দেওয়া, ইউএনও বা এডিএম-এর প্রতিস্বাক্ষরসহ",
+                                          "৪০০ টাকার স্ট্যাম্পে অঙ্গীকারনামা, হলফনামা ও ক্ষমতাপত্র", "মৃত কর্মীর পাসপোর্টের কপি আর মৃত্যু সনদ",
+                                          "যে ওয়ারিশ টাকা নেবেন তার ব্যাংক হিসাবের সনদ", "ওয়ারিশদের ছবি আর জাতীয় পরিচয়পত্রের কপি"]),
+          ("💳 সদস্য ফি (১ অক্টোবর ২০২৬ থেকে)", ["কল্যাণ ফি ৫,৫০০ টাকা (আগে ছিল ৩,৫০০ টাকা)", "সাথে ১,০০০ টাকা বিমা ফি", "BMET স্মার্ট কার্ড এখন ফ্রি",
+                                          "বিদেশে থাকা অবস্থায় সদস্য হতে বা নবায়ন করতে দূতাবাসের শ্রম উইং বা অনলাইনে যোগাযোগ করুন"]),
+          ("🏦 দেশে ফেরার পর: প্রবাসী কল্যাণ ব্যাংক", ["বিদেশে যাওয়ার জন্য অভিবাসন ঋণ", "ফেরত আসা কর্মীদের ব্যবসা বা কাজ শুরু করতে পুনর্বাসন ঋণ",
+                                          "ঋণের পরিমাণ আর শর্ত বদলায়, তাই pkb.gov.bd বা কাছের শাখায় জেনে নিন"])],
+        "tips_h": "জরুরি টিপস",
+        "tips": ["BMET স্মার্ট কার্ড, পাসপোর্ট আর চুক্তির কপি পরিবারকে দিয়ে রাখুন, আর ফোনেও ছবি তুলে রাখুন।",
+                 "এই অনুদান পেতে কাউকে টাকা দেবেন না। আবেদনের নিয়ম জানতে জেলা কর্মসংস্থান ও জনশক্তি অফিস (DEMO) বা wewb.gov.bd দেখুন।",
+                 "সৌদিতে কেউ মারা গেলে লাশ দেশে পাঠানোর জন্য দূতাবাসের মৃত্যু-সংক্রান্ত হটলাইনে যোগাযোগ করুন: +966570212180।"],
+        "note": "সূত্র: ওয়েজ আর্নার্স কল্যাণ বোর্ডের ঘোষণা নিয়ে ফাইন্যান্সিয়াল এক্সপ্রেসের খবর (২২ সেপ্টেম্বর ২০২৬) আর কল্যাণ বোর্ডের অনুদান নির্দেশিকা। চিকিৎসা সহায়তা আর বৃত্তির পরিমাণ সময়ে সময়ে বদলায়, তাই wewb.gov.bd-তে মিলিয়ে নিন।",
+        "links": [("url:https://www.wewb.gov.bd", "🏛️ ওয়েজ আর্নার্স কল্যাণ বোর্ড"), ("url:https://www.pkb.gov.bd", "🏦 প্রবাসী কল্যাণ ব্যাংক"), ("guide:bmet-card-check", "🪪 BMET কার্ড চেক"),
+                  ("guide:helplines-directory", "☎️ দূতাবাসের নম্বর"), ("guide:worker-rights", "⚖️ শ্রমিকের অধিকার")]},
+ "en": {"title": "Wage Earners' Welfare Board benefits: Tk 3 lakh death grant, body transport, scholarships, loans",
+        "summary": "What you and your family get as a member of the Wage Earners' Welfare Board, which papers are needed, and the new fees from October 2026.",
+        "intro": "Workers who go abroad legally become members of the Wage Earners' Welfare Board (WEWB). Share this with your family too, because in an emergency they usually have to apply.",
+        "groups": [
+          ("✅ Help you can get", ["If a worker dies abroad, the family gets a grant of Tk 3 lakh. It is also paid if the worker dies in Bangladesh while on leave.",
+                                  "When the body arrives, a cheque of Tk 35,000 for transport and burial is given at the welfare desks of Dhaka, Chattogram and Sylhet airports.",
+                                  "Medical help for sick or injured workers.", "Scholarships for workers' children."]),
+          ("📄 Papers for the death grant", ["Family (heirship) certificate from the UP chairman, pourashava mayor or councillor, countersigned by the UNO or ADM",
+                                  "Undertaking, affidavit and power of attorney on Tk 400 stamp paper", "Copy of the worker's passport and the death certificate",
+                                  "Bank account certificate of the heir who will receive the money", "Photos and national ID copies of the heirs"]),
+          ("💳 Membership fees (from 1 October 2026)", ["Welfare fee Tk 5,500 (was Tk 3,500)", "Plus a Tk 1,000 insurance fee", "The BMET smart card is now free",
+                                  "To join or renew from abroad, contact the embassy labour wing or apply online"]),
+          ("🏦 After you return: Probashi Kallyan Bank", ["Migration loan for going abroad", "Rehabilitation loan for returnees to start a business or work",
+                                  "Loan amounts and terms change, so check pkb.gov.bd or the nearest branch"])],
+        "tips_h": "Important tips",
+        "tips": ["Give your family copies of your BMET smart card, passport and contract, and keep photos on your phone too.",
+                 "Do not pay anyone to get this grant. To learn how to apply, check the District Employment and Manpower Office (DEMO) or wewb.gov.bd.",
+                 "If someone dies in Saudi Arabia, contact the embassy's death-related hotline to send the body home: +966570212180."],
+        "note": "Sources: Financial Express report on the Wage Earners' Welfare Board announcement (22 September 2026) and the board's grant guidelines. Medical help and scholarship amounts change from time to time, so check wewb.gov.bd.",
+        "links": [("url:https://www.wewb.gov.bd", "🏛️ Wage Earners' Welfare Board"), ("url:https://www.pkb.gov.bd", "🏦 Probashi Kallyan Bank"), ("guide:bmet-card-check", "🪪 BMET card check"),
+                  ("guide:helplines-directory", "☎️ Embassy numbers"), ("guide:worker-rights", "⚖️ Worker rights")]},
+}
+
 def build_refpages(t, lang, base, pages, layout, e, write, DOMAIN, by, tool_names):
     out = []
     for slug, d in P.items():
@@ -477,6 +581,8 @@ def build_refpages(t, lang, base, pages, layout, e, write, DOMAIN, by, tool_name
         elif "groups" in L:
             for h, items in L["groups"]:
                 parts.append(f"<h2>{e(h)}</h2><ul>" + "".join(f"<li>{e(x)}</li>" for x in items) + "</ul>")
+        for h, qa in L.get("faq", []):   # questions and answers, each opens on tap
+            parts.append(f'<h2>{e(h)}</h2><div class="rrfaq">' + "".join(f"<details><summary>{e(q)}</summary><p>{e(x)}</p></details>" for q, x in qa) + "</div>")
         links = []
         for ref, lab in L.get("links", []):
             kind, s = ref.split(":", 1)
@@ -504,6 +610,9 @@ document.querySelector('.ckreset').onclick=function(){s={};B.forEach(function(b)
                   {"@type": "ListItem", "position": 1, "name": t["nav_home"], "item": f"{DOMAIN}/{lang}/"},
                   {"@type": "ListItem", "position": 2, "name": t["nav_guides"], "item": f"{DOMAIN}/{lang}/guides/"},
                   {"@type": "ListItem", "position": 3, "name": L["title"], "item": url}]}]
+        if L.get("faq"):
+            ld.append({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang, "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": x}} for h, qa in L["faq"] for q, x in qa]})
         path = f"guides/{slug}/"
         write(base / path / "index.html", layout(t, lang, L["title"], body, path, "guides", L["summary"], "", ld))
         pages.append(path); out.append((slug, icon, L["title"], L["summary"]))
