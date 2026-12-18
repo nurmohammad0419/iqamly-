@@ -28,7 +28,7 @@ LANGS = ["en", "bn"]  # add "bn", "ur", "hi", "ne", "tl" ... when translated
 LIGHT_GUIDES = ("check-huroob check-iqama-expiry check-exit-reentry-visa check-final-exit check-traffic-violations check-sims-on-iqama "
                 "login-absher open-absher-account setup-nafath qiwa-contract qiwa-accept-transfer check-gosi labor-complaint "
                 "pay-iqama-renewal-fee check-court-case claim-end-of-service "
-                "pay-dependent-fee extend-exit-reentry-visa get-driving-license pay-traffic-fines family-visit-visa").split()
+                "pay-dependent-fee extend-exit-reentry-visa get-driving-license pay-traffic-fines family-visit-visa shopping-deals-saudi").split()
 # guides for one country's people: shown only in that language (and English), never on the other light sites
 INDIA_GUIDES = ["india-passport-renewal-saudi", "india-embassy-appointment", "india-emigrate-ecr", "aadhaar-for-nri", "send-money-india"]
 PAK_GUIDES = ["pakistan-passport-renewal-saudi", "pakistan-embassy-appointment", "nicop-pak-id", "roshan-digital-account", "send-money-pakistan"]
@@ -272,7 +272,7 @@ CATS = [
     ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive", "bangladesh-nid-from-abroad", "bangladesh-birth-registration-abroad", "embassy-power-of-attorney", "probashi-kallyan-bank-loan"]),
     ("in", "🇮🇳", INDIA_GUIDES),
     ("pk", "🇵🇰", PAK_GUIDES),
-    ("life", "🏠", ["family-visit-visa", "extend-family-visit-visa", "open-bank-wallet-account", "nusuk-umrah-permit", "hajj-for-residents", "ejar-rent-contract", "sehhaty-appointment", "report-scam-kollona-amn", "pay-electricity-bill", "pay-mobile-internet-bill"]),
+    ("life", "🏠", ["family-visit-visa", "extend-family-visit-visa", "open-bank-wallet-account", "nusuk-umrah-permit", "hajj-for-residents", "ejar-rent-contract", "sehhaty-appointment", "report-scam-kollona-amn", "pay-electricity-bill", "pay-mobile-internet-bill", "shopping-deals-saudi"]),
 ]
 HOME_SITS = [("help_salary", "💰"), ("help_huroob", "⚠️"), ("help_gohome", "✈️"), ("help_jobchange", "🔁"), ("help_vacation", "🧳"), ("help_lost", "🔎")]
 POPULAR = ["check-huroob", "check-iqama-expiry", "check-traffic-violations", "bangladesh-epassport-apply", "check-exit-reentry-visa", "check-sims-on-iqama"]
@@ -365,6 +365,7 @@ RELATED = {   # hand-picked links; the rest comes from the same category
     "check-professional-verification": ["tool:svp-test"],
     "remittance-incentive": ["tool:riyal-rate", "hisab", "bmet-card-check"],
     "pay-dependent-fee": ["tool:dependent-fee"],
+    "shopping-deals-saudi": ["report-scam-kollona-amn", "hisab", "open-bank-wallet-account"],
     "get-sim-card": ["sim-balance-recharge-codes", "internet-apn-settings"],
     "remittance-incentive": ["tool:riyal-rate", "remittance-apps-comparison", "hisab"],
     "check-final-exit": ["tool:end-of-service", "claim-end-of-service"],

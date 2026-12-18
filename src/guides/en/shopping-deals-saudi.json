@@ -1,0 +1,47 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-18",
+  "order": 79,
+  "slug": "shopping-deals-saudi",
+  "icon": "🛒",
+  "title": "How to find real shopping offers in Saudi Arabia (supermarkets, hypermarkets, online)",
+  "summary": "Big supermarkets and hypermarkets post new offers every week in their apps and flyers, and online stores run big sales a few times a year. Compare the real price, buy online only from trusted stores, keep your receipt, and complain on 1900 if a shop cheats you.",
+  "where": "The store's app or website, the shop itself, or a trusted online store",
+  "time": 10,
+  "fee": "Free",
+  "channels": [
+    "app",
+    "web",
+    "store"
+  ],
+  "source": "https://mc.gov.sa",
+  "needs": [
+    "A phone with the store's app (optional, but most offers are posted there)",
+    "Your receipt or order number for any return or complaint"
+  ],
+  "steps": [
+    "**Weekly offers:** the big supermarket and hypermarket chains post new offers every week, in their own app, on their website and in printed flyers at the shop entrance. Install the app of the 1–2 shops near you and check before you go.",
+    "**Compare the real price,** not just the big red number. Look at the price per kg or per litre on the shelf label, and check the pack size — a \"discount\" pack is sometimes smaller.",
+    "**Points cards:** most big chains have a free loyalty card or app that gives points or member-only prices. Ask at the counter; never pay to join.",
+    "**Big sale seasons:** prices drop most during **White Friday** (late November), **Ramadan and Eid**, **Founding Day** (22 February) and **National Day** (23 September). Buy expensive things (phones, appliances) then.",
+    "⚠️ Reported (not yet confirmed on an official page): A shop needs a **Ministry of Commerce discount license** before announcing a sale, and the license (with a QR code) should be shown in the shop or on the website. If an \"offer\" has no license, or the old price was raised just before the sale, it may be a fake discount.",
+    "**Online shopping:** buy from well-known stores or a shop's official app. Before buying from a new website or a social-media page, check that it is a real registered business — online stores are verified on the Ministry's [Business Platform](https://business.sa). Prefer card payment or cash on delivery; never send a bank transfer to an unknown seller.",
+    "**Buy now, pay later** (paying in instalments in the app) is still a debt. Use it only if you can pay every instalment on time.",
+    "⚠️ Reported (not yet confirmed on an official page): For online orders you can usually cancel within **7 days** of receiving an item you have not used (some items are excluded). In shops, the return policy must be written on the receipt or shown in the shop — \"sold goods are not returned\" is not allowed. Keep the receipt.",
+    "**If a shop or online store cheats you,** complain to the Ministry of Commerce: call **1900**, or use the Ministry's **Balagh Tijari** (commercial report) app. Add a photo of the price label or receipt."
+  ],
+  "problems": [
+    {
+      "q": "The price at the cash counter is higher than the price on the shelf.",
+      "a": "Show the shelf label to the cashier and ask them to correct it. If they refuse, take a photo of the label and the receipt and report it on 1900 or the Balagh Tijari app."
+    },
+    {
+      "q": "I paid an online store and the order never came.",
+      "a": "Contact the store with your order number first. If it does not answer, complain on 1900, and ask your bank about disputing the card payment. Report scam websites to Kollona Amn."
+    },
+    {
+      "q": "A social-media ad offers a phone at half price and asks for my card details and an OTP.",
+      "a": "This is a common scam. Real stores never ask for your OTP by phone or chat. Do not pay, and do not share any code."
+    }
+  ]
+}
