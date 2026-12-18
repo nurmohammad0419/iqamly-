@@ -43,7 +43,7 @@ def has_page(l, path):
         m_ = re.fullmatch(r"guides/([\w-]+)/", path)   # a guide only some full languages have (India / Pakistan guides: English only)
         return not (m_ and (SRC / "guides" / "en" / f"{m_[1]}.json").exists() and not (SRC / "guides" / l / f"{m_[1]}.json").exists())
     if l not in LIGHT: return False
-    return path in ("", "guides/") or any(path == f"guides/{s_}/" for s_ in tuple(LIGHT[l]) + tuple(LIGHT_REF))
+    return path in ("", "guides/", "tools/letter-maker/") or any(path == f"guides/{s_}/" for s_ in tuple(LIGHT[l]) + tuple(LIGHT_REF))
 
 
 def full_lang(lang):
@@ -478,11 +478,13 @@ SV_CFG = json.dumps(json.loads('{"bank": "SVQ", "n": 30, "min": 30, "pass1": 15,
 from tools_daily import build_daily_tools, DAILY_TOOLS, TX as DAILY_TX, home_rates
 from refpages import build_refpages, P as REFP, LIGHT_REF
 from tools_new import build_new_tools, NEW_TOOLS, TX as NEW_TX
+from tools_letter import build_letter_tool, letter_card, TX as LT_TX
 TOOLS = [("driving-test", "🚦", "tool_dt_title", "tool_dt_desc"),
          ("health-test", "🧑‍🍳", "tool_ht_title", "tool_ht_desc"),
          ("svp-test", "🔧", "tool_sv_title", "tool_sv_desc"),
          *DAILY_TOOLS,
          *NEW_TOOLS,
+         ("letter-maker", "✉️", "lt_card", "lt_card_desc"),
          ("end-of-service", "🧮", "tool_eos_title", "tool_eos_desc"),
          ("overtime", "⏱️", "tool_ot_title", "tool_ot_desc"),
          ("hijri-date", "📅", "tool_hijri_title", "tool_hijri_desc"),
@@ -493,7 +495,7 @@ TOOL_GROUPS = [("tg_money", "💸", ["hisab", "remit-rates", "zakat"]),
                ("tg_iqama", "🪪", ["visa-iqama-cost", "dependent-fee", "reminders", "hijri-date"]),
                ("tg_pay", "💼", ["end-of-service", "overtime", "leave-salary"]),
                ("tg_test", "📝", ["driving-test", "health-test", "svp-test"]),
-               ("tg_daily", "🧰", ["cv-maker", "prayer-times", "arabic-phrases", "pdf", "travel"])]
+               ("tg_daily", "🧰", ["letter-maker", "cv-maker", "prayer-times", "arabic-phrases", "pdf", "travel"])]
 HOME_TOOLS = ["hisab", "visa-iqama-cost", "end-of-service", "remit-rates", "driving-test", "cv-maker"]
 HIDDEN_TOOLS = {"riyal-rate"}  # its calculator is offered from the remit-rates card and page
 
@@ -626,6 +628,7 @@ def build_lang(lang):
     t = load(SRC / "i18n" / f"{lang}.json")
     t.update({k: v for k, v in DAILY_TX[lang].items() if isinstance(v, str)})
     t.update({k: v for k, v in NEW_TX[lang].items() if isinstance(v, str)})
+    t.update(LT_TX[lang])
     guides = sorted((load(p) for p in (SRC / "guides" / lang).glob("*.json")), key=lambda g: g["order"])
     base = OUT / lang
     pages = []
@@ -645,7 +648,7 @@ def build_lang(lang):
     # tools are searchable too, and every entry carries English keywords (slug + English title) so "iqama" finds Bangla pages
     gj += [{"title": t[tk], "summary": t[dk], "where": "", "icon": ic, "url": f"/{lang}/tools/{sl}/"} for sl, ic, tk, dk in TOOLS]
     gj.append({"title": t["hisab_title"], "summary": t["hisab_desc"], "where": "", "icon": "💰", "url": f"/hisab/#{lang}", "k": "hisab money account"})
-    en_t = load(SRC / "i18n" / "en.json"); en_t.update({k: v for k, v in DAILY_TX["en"].items() if isinstance(v, str)}); en_t.update({k: v for k, v in NEW_TX["en"].items() if isinstance(v, str)})
+    en_t = load(SRC / "i18n" / "en.json"); en_t.update({k: v for k, v in DAILY_TX["en"].items() if isinstance(v, str)}); en_t.update({k: v for k, v in NEW_TX["en"].items() if isinstance(v, str)}); en_t.update(LT_TX["en"])
     en_title = {f"/guides/{g['slug']}/": g["title"] for g in (load(p) for p in (SRC / "guides" / "en").glob("*.json"))}
     en_title.update({f"/guides/{s_}/": REFP[s_]["en"].get("title", "") for s_ in REFP if "en" in REFP[s_]})
     en_title.update({f"/tools/{sl}/": en_t.get(tk, "") for sl, ic, tk, dk in TOOLS})
@@ -942,6 +945,7 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
     pages.append("tools/svp-test/")
     build_daily_tools(t, lang, base, pages, layout, e, write, asset_v=ASSET_V)
     build_new_tools(t, lang, base, pages, layout, e, write)
+    build_letter_tool(t, lang, base, pages, layout, e, write, has_page)
 
     # news
     BN_D = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
@@ -1019,6 +1023,7 @@ def build_light(lang):
     t.update({k: v for k, v in DAILY_TX["en"].items() if isinstance(v, str)})
     t.update({k: v for k, v in NEW_TX["en"].items() if isinstance(v, str)})
     t.update(load(SRC / "i18n" / f"{lang}.json"))
+    t.update(LT_TX[lang])
     guides = sorted((load(SRC / "guides" / lang / f"{s_}.json") for s_ in LIGHT[lang]), key=lambda g: g["order"])
     by = {g["slug"]: g for g in guides}
     base = OUT / lang
@@ -1056,6 +1061,7 @@ def build_light(lang):
 <div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
 {cat_sections(guides, t, lang, tiles=True, first=first)}
 {ref_sec}
+<section class="cat"><h2><span class="cic">🧰</span>{e(t['lt_home_h'])}</h2><div class="grid">{letter_card(t, lang, e)}</div></section>
 {more}
 {community(t)}
 <section><h2><span class="cic">🌐</span>{e(t['languages_title'])}</h2><p>{e(t['languages_text'])}</p>{lang_chips(lang)}</section>
@@ -1068,6 +1074,7 @@ def build_light(lang):
     write(base / "guides" / "index.html", layout(t, lang, t["guides_title"], body, "guides/", "guides", t["guides_intro"]))
     pages.append("guides/")
     guide_pages(guides, by, t, lang, base, pages)
+    build_letter_tool(t, lang, base, pages, layout, e, write, has_page)
     return t, pages
 
 
@@ -1100,7 +1107,7 @@ def main():
                       f'<a class="btn" href="/{l}/guides/">{e(x["nav_guides"])}</a></p></div>' for l, x in (("bn", tb), ("en", t)))
     write(OUT / "404.html", layout(t, "en", t["notfound_title"], f'<div class="wrap"><div class="page">{nf_body}</div></div>', "404"))
     TOOL_SRC = {"driving-test": ["static/assets/dtest-q.js", "static/assets/dtest.js"], "health-test": ["static/assets/htest-q.js"],
-                "svp-test": ["static/assets/svp-q.js"], **{d[0]: ["tools_daily.py"] for d in DAILY_TOOLS}, **{d[0]: ["tools_new.py"] for d in NEW_TOOLS}}
+                "svp-test": ["static/assets/svp-q.js"], **{d[0]: ["tools_daily.py"] for d in DAILY_TOOLS}, **{d[0]: ["tools_new.py"] for d in NEW_TOOLS}, "letter-maker": ["tools_letter.py"]}
     for u in urls:
         if LASTMOD.get(u): continue
         m_ = re.match(rf"{re.escape(DOMAIN)}/(\w+)/(.*)$", u); lg, pth = m_.group(1), m_.group(2)
