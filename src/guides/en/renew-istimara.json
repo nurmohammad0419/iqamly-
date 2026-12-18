@@ -6,7 +6,7 @@
   "summary": "Renew the vehicle registration (istimara) of a car in your name in Absher after Fahas, insurance and fines are in order.",
   "where": "Absher app",
   "time": 10,
-  "fee": "Depends on the vehicle — often SAR 100 per year for a private car (Absher shows the exact fee)",
+  "fee": "Shown in Absher before you pay — it depends on the car",
   "channels": [
     "app",
     "web"
@@ -21,7 +21,7 @@
   "steps": [
     "Make sure Fahas is valid — see [book a Fahas appointment](/en/guides/book-fahas/) — and that the car has valid insurance.",
     "Pay any unpaid fines — see [traffic violations](/en/guides/check-traffic-violations/).",
-    "Pay the istimara renewal fee through your bank app: SADAD → Government payments → Traffic → vehicle registration renewal.",
+    "Pay the istimara renewal fee through your bank app: SADAD → Government payments → Traffic → vehicle registration renewal. ⚠️ Reported (not yet confirmed on an official page): a private car often pays about SAR 100 a year, newer cars may also pay a fuel-efficiency fee, and you can renew for more than one year. Check the exact fee in the official Absher app.",
     {
       "text": "Log in to Absher — see [How to log in to Absher](/en/guides/login-absher/). Open My Vehicles and choose the car.",
       "art": {
@@ -73,5 +73,5 @@
   ],
   "source": "https://www.absher.sa",
   "verified": false,
-  "last_checked": "2026-11-29"
+  "last_checked": "2026-12-17"
 }

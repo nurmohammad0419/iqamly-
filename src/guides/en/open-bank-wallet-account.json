@@ -21,7 +21,7 @@
     "Employer or salary details (some banks ask)"
   ],
   "steps": [
-    "Choose a bank or wallet licensed by SAMA. Download the app only from its official Google Play or App Store page. Ask your company which bank it pays salaries through.",
+    "Choose a bank or wallet licensed by SAMA (check the name in SAMA's list of licensed entities on sama.gov.sa). Download the app only from its official Google Play or App Store page. Ask your company which bank it pays salaries through.",
     "First check that the mobile number is registered on your iqama — see [check which SIMs are on your iqama](/en/guides/check-sims-on-iqama/). If Absher has a different number, see [change your Absher mobile number](/en/guides/change-absher-mobile-number/).",
     "In the app choose to open a new account, enter your iqama number and mobile number. Approve in the Nafath app by matching the number shown — see [set up Nafath](/en/guides/setup-nafath/).",
     "Answer the job, salary and address questions correctly (if you have no national address, see the [national address guide](/en/guides/national-address/)). Some banks ask for a selfie or video check.",
@@ -42,5 +42,5 @@
       "a": "No. Get salary into an account in your own name. Using someone else's account, or letting others use yours, can get you into trouble."
     }
   ],
-  "source": "https://www.sama.gov.sa"
+  "source": "https://sama.gov.sa/en-US/LicenseEntities/Pages/Licensed_Payment_Service_Providers_companies.aspx"
 }

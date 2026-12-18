@@ -21,11 +21,11 @@
   "steps": [
     "Aadhaar enrolment is done only at Aadhaar centres in India. From Saudi Arabia you can prepare and book: UIDAI allows NRIs to book an appointment online before travelling, on the [UIDAI website](https://uidai.gov.in/).",
     "At the centre, choose NRI status. Your valid Indian passport is the only identity proof accepted for NRIs. Giving an email address is required.",
-    "If your address is in India, give an Indian address proof. If you have no address in India, use Form 2, which takes the address written in your passport.",
+    "If your address is in India, give an Indian address proof. If you have no address in India, use Form 2, which takes the address written in your passport. Children use different forms: ask the centre for the right form for a child.",
     "A mobile number is optional. A foreign number gets no SMS, so give an Indian number if you have one; you need it later for OTPs.",
     "New enrolment is free. Updating name, date of birth, address, mobile or email costs ₹75. Updating photo or fingerprints costs ₹125.",
-    "The Aadhaar letter is posted by India Post to the address you give. For a foreign address there is a postage charge.",
-    "Already have Aadhaar? You can download e-Aadhaar and do some updates online on the UIDAI website, but only with an OTP sent to your registered Indian mobile. Keep that number active, or change it at a centre on your next visit."
+    "The Aadhaar letter is posted by India Post to the address you give. You can also download e-Aadhaar later. Ask the centre if a foreign address costs extra postage.",
+    "Already have Aadhaar? You can download e-Aadhaar and do some updates online on the UIDAI website, but only with an OTP sent to your registered Indian mobile. Keep that number active, or change it at a centre on your next visit. ⚠️ Reported (not yet confirmed on an official page): if your old Indian number still works, the new official Aadhaar app can change it to a new number at home (OTP and face check). If the old number is closed, you must visit an Aadhaar centre in India. Check on the official UIDAI website before you try."
   ],
   "problems": [
     {
@@ -41,5 +41,5 @@
       "a": "Yes. An NRI can act as the head of family for family members living in India."
     }
   ],
-  "source": "https://uidai.gov.in/images/Form-2-English.pdf"
+  "source": "https://uidai.gov.in/en/my-aadhaar/downloads/enrolment-and-update-forms.html"
 }

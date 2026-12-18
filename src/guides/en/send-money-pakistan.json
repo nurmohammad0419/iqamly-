@@ -1,0 +1,45 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "order": 54,
+  "slug": "send-money-pakistan",
+  "icon": "💸",
+  "title": "How to send money to Pakistan safely from Saudi Arabia",
+  "summary": "Send through a Saudi bank or a SAMA-licensed money-transfer company or app, to a bank account, mobile wallet or cash pick-up. Pakistan keeps eligible transfers free and has a new prize draw for families who receive money in a bank account. Hundi is illegal.",
+  "where": "Your Saudi bank or a SAMA-licensed money-transfer company / app",
+  "time": 5,
+  "fee": "Eligible transfers are meant to be free for sender and receiver (see step 3); the exchange rate still differs — compare the final rupee amount",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "source": "https://www.sbp.org.pk/our-operations/home-remittance",
+  "needs": [
+    "A licensed channel: a Saudi bank or a SAMA-licensed transfer company / app",
+    "The receiver's name as on their CNIC, and their bank account (IBAN), mobile wallet number (JazzCash, Easypaisa…) or cash pick-up details",
+    "Your Iqama (for registering with the transfer service)"
+  ],
+  "steps": [
+    "Send only through a **legal channel**: your Saudi bank's transfer service, or a money-transfer company or app licensed by the Saudi Central Bank (SAMA). You can check a company's name on SAMA's [licensed entities page](https://www.sama.gov.sa/en-US/Supervision/LicenseEntities/Pages/default.aspx). Never use hundi.",
+    "Choose Pakistan and the payout type: **bank account**, **mobile wallet** (JazzCash, Easypaisa and others) or **cash pick-up**. Type the receiver's name exactly as on their CNIC.",
+    "⚠️ Reported (not yet confirmed on an official page): State Bank of Pakistan says eligible home remittances stay **free for both sender and receiver** (circular of 2 July 2026). Under the earlier rule, an eligible transfer is **USD 200 or more**. If you are charged a fee on such a transfer, ask the bank or company why.",
+    "⚠️ Reported (not yet confirmed on an official page): **Pasban Remittance Reward Scheme** (from 1 October 2026): if your family receives USD 100 or more into a **bank account** every month for 3 months in a row within a quarter, they get draw entries automatically — one entry per USD 100. It is free. Prizes are drawn every quarter; the first draw is on 15 January 2027 and results are published at [1LINK](https://1link.net.pk/pasbanrewards).",
+    "⚠️ Reported (not yet confirmed on an official page): **Sohni Dharti Remittance Program**: no new points since 1 July 2026. Points earned up to 30 June 2026 can still be used until 30 June 2027.",
+    "Want a Pakistani bank account in your own name, opened online from Saudi Arabia? See [Roshan Digital Account](/en/guides/roshan-digital-account/).",
+    "⚠️ Reported (not yet confirmed on an official page): Tax: money that comes from abroad through the banking channel is not asked about for its source by FBR (Income Tax Ordinance, section 111(4)), within the conditions of that section. Keep your bank receipts."
+  ],
+  "problems": [
+    {
+      "q": "My family has not received the money.",
+      "a": "Contact the bank or company you sent it with, using the reference number on your receipt. For a wallet, check the number and the name on the CNIC; for a bank, check the IBAN."
+    },
+    {
+      "q": "Hundi gives a better rate — why not use it?",
+      "a": "Moving money outside licensed banks and companies is illegal in Saudi Arabia and in Pakistan. There is no protection if the money is lost, no free-transfer rule, and the receiver can't take part in the Pasban draw."
+    },
+    {
+      "q": "Someone offers to register my family for the Pasban draw for a fee, or asks for an OTP.",
+      "a": "It is a scam. Entries are created automatically from the bank's records and joining is free. Never share passwords, OTPs or Nafath codes."
+    }
+  ]
+}

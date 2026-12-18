@@ -6,15 +6,16 @@
     "app"
   ],
   "verified": false,
-  "last_checked": "2026-12-03",
+  "last_checked": "2026-12-17",
   "title": "How to register on Tawakkalna and keep your iqama on your phone",
-  "summary": "Tawakkalna is the Saudi government's official super app. Residents can keep a digital iqama, work card, driving license, national address and many services in one place.",
+  "summary": "Tawakkalna is the Saudi government's official super app. Residents can keep digital documents such as the iqama and use many services in one place.",
   "where": "Tawakkalna app",
   "time": 5,
   "fee": "Free",
   "needs": [
     "Your iqama number and date of birth (as written on your iqama)",
-    "The mobile number registered in Absher"
+    "The mobile number registered in Absher",
+    "You are 15 or older"
   ],
   "steps": [
     {
@@ -26,7 +27,7 @@
       }
     },
     {
-      "text": "Open the app, tap Register and choose \"Citizen / Resident\".",
+      "text": "Open the app and choose to register (pick the option for citizens and residents).",
       "art": {
         "kind": "menu",
         "app": "Tawakkalna",
@@ -41,7 +42,7 @@
     "Enter your iqama number and date of birth. If your iqama shows a Hijri date, enter the Hijri date — see the [Hijri date converter](/en/tools/hijri-date/).",
     "Enter the code sent to the mobile number registered in Absher, and set a passcode.",
     {
-      "text": "On the home screen you find your digital cards — iqama, work card, driving license — and your national address. You can change the app language in settings.",
+      "text": "On the home screen you find your digital documents (for example your iqama) and other services. You can change the app language in settings.",
       "art": {
         "kind": "result",
         "app": "Tawakkalna",
@@ -67,7 +68,7 @@
   "problems": [
     {
       "q": "The code goes to an old number",
-      "a": "Your mobile number in Absher must be updated first. Ask your employer, or update it through Absher."
+      "a": "The code goes to the number registered in Absher. Change it first — see [change your Absher mobile number](/en/guides/change-absher-mobile-number/)."
     },
     {
       "q": "Is the digital iqama accepted?",

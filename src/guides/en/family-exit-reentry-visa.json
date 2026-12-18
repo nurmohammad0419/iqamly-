@@ -1,6 +1,6 @@
 {
   "verified": false,
-  "last_checked": "2026-12-09",
+  "last_checked": "2026-12-17",
   "order": 23,
   "slug": "family-exit-reentry-visa",
   "icon": "🧳",
@@ -8,15 +8,15 @@
   "summary": "Issue the vacation (exit re-entry) visa for your family members yourself in Absher, without an agent.",
   "where": "Absher app or absher.sa → Family Members",
   "time": 10,
-  "fee": "Single visa: SAR 200 for up to 2 months + SAR 100 per extra month · Multiple: SAR 500 for up to 3 months + SAR 200 per extra month",
+  "fee": "Shown in Absher before you pay. Single visa from SAR 200 (up to 2 months). Reported (not yet confirmed on an official page): SAR 100 per extra month; multiple visa SAR 500 for up to 3 months + SAR 200 per extra month",
   "channels": [
     "app",
     "web"
   ],
-  "source": "https://www.absher.sa",
+  "source": "http://absher.sa/wps/vanityurl/en/guide/Issuance-of-exit-reentry-final-exit-visa",
   "needs": [
     "Your Absher login (you are the family's sponsor)",
-    "Family member's Iqama and passport valid for the whole trip",
+    "Family member's Iqama valid, and passport valid for at least 90 days (Absher's rule). The person must be inside Saudi when the visa is issued",
     "Dependent fee paid up — see [dependent fee](/en/guides/pay-dependent-fee/)",
     "Visa fee paid first through SADAD on the family member's number; no unpaid traffic fines"
   ],

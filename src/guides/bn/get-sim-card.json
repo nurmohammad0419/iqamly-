@@ -170,11 +170,12 @@
     },
     {
       "q": "আমার ইকামায় কয়টা নম্বর আছে কীভাবে দেখব?",
-      "a": "টেলিকম নিয়ন্ত্রক সংস্থা CST-র \"My Number\" সেবায় আপনার আইডিতে রেজিস্টার করা নম্বরগুলো দেখা যায়।"
+      "a": "টেলিকম নিয়ন্ত্রক সংস্থা CST-র ফ্রি সেবা **Inquire about my numbers** (Arqami) ব্যবহার করুন — cst.gov.sa বা CST অ্যাপে। আপনার ইকামায় রেজিস্টার করা সব নম্বর আর ডেটা সিম এতে দেখা যায় — দেখুন [ইকামায় কোন সিম আছে দেখার গাইড](/bn/guides/check-sims-on-iqama/)।"
     }
   ],
-  "source": "https://www.cst.gov.sa",
+  "source": "https://www.cst.gov.sa/en/services/inquire-about-my-numbers",
   "verified": false,
+  "last_checked": "2026-12-17",
   "channels": [
     "store",
     "app"

@@ -75,14 +75,14 @@
   "problems": [
     {
       "q": "No times are available",
-      "a": "Try another branch in your region, or check again early in the morning when new slots open."
+      "a": "Try another branch in your region, or check again later. New times are added from time to time."
     },
     {
       "q": "Do I still need to go?",
-      "a": "Many services now work fully online. Jawazat asks people to visit only when a service cannot be done online."
+      "a": "Many services can now be done fully online in Absher. Book a visit only if the service you need cannot be finished online."
     }
   ],
-  "source": "https://www.absher.sa",
+  "source": "https://my.gov.sa/en/services/538565",
   "verified": false,
-  "last_checked": "2026-11-29"
+  "last_checked": "2026-12-17"
 }

@@ -7,7 +7,7 @@
     "web"
   ],
   "verified": false,
-  "last_checked": "2026-12-03",
+  "last_checked": "2026-12-17",
   "title": "প্রতারণা, হয়রানি বা অপরাধের রিপোর্ট কীভাবে করবেন (Kollona Amn ও Absher)",
   "summary": "প্রতারিত হলে, হুমকি পেলে বা অপরাধ দেখলে অফিসিয়াল Kollona Amn অ্যাপ বা Absher দিয়ে নিজেই পুলিশে রিপোর্ট করতে পারেন — ছবি, ভিডিও বা ভয়েস নোটসহ।",
   "where": "Kollona Amn অ্যাপ (كلنا أمن) বা Absher",
@@ -45,7 +45,7 @@
       }
     },
     "ম্যাপে জায়গা বেছে নিন, কী হয়েছে লিখুন, আর প্রমাণ যোগ করুন: ছবি, ভিডিও, স্ক্রিনশট বা ভয়েস নোট। তারপর পাঠান। অ্যাপে রিপোর্টের অবস্থা দেখতে পারবেন।",
-    "টাকার প্রতারণা হলে Absher-এও রিপোর্ট করা যায়: My Services → Public Security → Report Financial Fraud — দেখুন [Absher লগইনের গাইড](/bn/guides/login-absher/)।"
+    "টাকার প্রতারণা হলে (যেমন mada কার্ডে) Absher-এও রিপোর্ট করা যায়: **My Services → Public Security → Financial Fraud Reports**। যে অ্যাকাউন্টে টাকা গেছে তার নম্বর হাতে রাখুন — দেখুন [Absher লগইনের গাইড](/bn/guides/login-absher/)।"
   ],
   "problems": [
     {

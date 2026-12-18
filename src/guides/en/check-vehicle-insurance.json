@@ -3,7 +3,7 @@
   "order": 41,
   "icon": "🛡️",
   "title": "How to check if your car insurance is valid",
-  "summary": "See your car's insurance company and expiry date in Absher, Tawakkalna or the Najm app — driving without valid insurance can bring a fine.",
+  "summary": "See your car's insurance company and expiry date in Absher or the Najm app — driving without valid insurance can bring a fine.",
   "where": "Absher app → Vehicles, or the Najm app",
   "time": 2,
   "fee": "Free to check",
@@ -13,7 +13,7 @@
     "app",
     "web"
   ],
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-17",
   "needs": [
     "Absher login (or Najm app login)",
     "Your car registered in your name or one you are allowed to drive"
@@ -24,7 +24,7 @@
     "Tap the car you want to check.",
     "Scroll down to the **insurance** part: insurance company, policy status and expiry date.",
     "Other ways: the **Najm** app → **My Vehicles** (add the car with its plate number) or the **Tawakkalna** app → vehicles.",
-    "Insurance expired? Renew it with any licensed insurance company before you drive. A new policy can take a little time to show in Absher."
+    "Insurance expired? Renew it with any licensed insurance company before you drive. A new policy can take a little time to show in Absher. ⚠️ Reported (not yet confirmed on an official page): the fine for driving without valid insurance is SAR 100-150, and since 2023 the system checks an uninsured car again every 15 days, so each check can bring a new fine. Check your car's insurance status in the official Absher app."
   ],
   "problems": [
     {

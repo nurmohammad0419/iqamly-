@@ -6,14 +6,14 @@
   "summary": "Workers in food and public-health shops — restaurants, bakeries, salons, laundries — need a health certificate from Balady. Here is how to get or renew it without visiting the municipality.",
   "where": "Balady app or balady.gov.sa",
   "time": 30,
-  "fee": "Service fee per Balady's fee rules (shown when you apply) + the medical check fee",
+  "fee": "Balady service fee (the service page lists 60, checked Dec 2026; the app shows the exact amount) + the medical check fee",
   "channels": [
     "app",
     "web"
   ],
   "source": "https://balady.gov.sa/en/services/issuance-health-certificate",
   "verified": false,
-  "last_checked": "2026-12-09",
+  "last_checked": "2026-12-17",
   "needs": [
     "Your Iqama and a Balady account (log in with Nafath)",
     "Your shop's municipal licence, and your profession matching the work",
@@ -22,12 +22,12 @@
   ],
   "steps": [
     "Open the **Balady** app or balady.gov.sa and log in with **Nafath**.",
-    "Go to **Health certificates** → **Issuance of Health Certificate** (or *Renewal* if you already have one). Your shop's authorised person can also apply for you.",
+    "Go to **Services**, search **Health Certificates**, choose **Issuance of Health Certificate** (or *Renewal* if you already have one) and tap **Start Service**. Your shop's authorised person can also apply for you.",
     "Balady checks the shop's licence and that your profession fits the work.",
     "Do the **medical examination** at a Ministry of Health approved centre (the service shows where).",
     "If your city requires it, complete the **health-education course** online and pass its test.",
-    "Pay the service fee in the app (SADAD, mada, Visa/Mastercard or Apple Pay).",
-    "The certificate is issued in Balady — print it or show the **digital certificate** in the app when an inspector asks."
+    "Pay the service fee in the app (SADAD, mada, Visa or Mastercard).",
+    "Balady says issuing takes about 4 to 10 days. The certificate is issued in Balady — print it or show the **digital certificate** in the app when an inspector asks."
   ],
   "problems": [
     {

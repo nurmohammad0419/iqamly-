@@ -3,7 +3,7 @@
   "order": 3,
   "icon": "🪪",
   "title": "How to set up the Nafath app",
-  "summary": "Nafath lets you log in to Absher, Qiwa and banks with your face — no password needed.",
+  "summary": "Nafath lets you log in to Absher, Qiwa, GOSI and banks by approving a request in the app — no password needed.",
   "where": "Nafath app",
   "time": 10,
   "fee": "Free",
@@ -18,7 +18,7 @@
       "img": "setup-nafath/store-nafath.webp"
     },
     {
-      "text": "Open the app and log in with your iqama number and your Absher password.",
+      "text": "Open the app, go to Settings and choose to activate your Absher digital identity. Enter your iqama number and Absher password.",
       "art": {
         "kind": "login",
         "app": "Nafath",
@@ -26,7 +26,7 @@
       }
     },
     {
-      "text": "Enter the code that comes by SMS to your registered number.",
+      "text": "Enter the code that comes by SMS to your registered number, and answer the question shown.",
       "art": {
         "kind": "otp",
         "app": "Nafath"
@@ -40,26 +40,27 @@
       }
     },
     {
-      "text": "Do the face scan: hold the phone in front of your face in good light, without glasses or a cap.",
+      "text": "Do the biometric check the app asks for (face, or fingerprint with the camera): good light, no glasses or cap.",
       "art": {
         "kind": "face",
         "app": "Nafath"
       }
     },
     {
-      "text": "Done. From now on, when a site asks for Nafath, open this app and accept the request.",
+      "text": "Done. When a site asks for Nafath, open this app, accept the request, choose the same number shown on the site and enter your PIN.",
       "img": "login-absher/nafath-accept.webp"
     }
   ],
   "problems": [
     {
-      "q": "The face scan does not work",
+      "q": "The face or fingerprint scan does not work",
       "a": "Try in bright light, remove glasses, keep the phone at eye level. If it still fails, Absher self-service machines and Jawazat offices can help."
     }
   ],
-  "source": "https://apps.apple.com/app/id1598909871",
+  "source": "https://sdaia.gov.sa/en/Services/ServicesGuidelines/SingleSignontoGovernmentPrivateServices.pdf",
   "verified": false,
   "channels": [
     "app"
-  ]
+  ],
+  "last_checked": "2026-12-17"
 }

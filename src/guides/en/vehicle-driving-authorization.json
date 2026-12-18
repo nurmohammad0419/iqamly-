@@ -1,6 +1,6 @@
 {
   "verified": false,
-  "last_checked": "2026-12-09",
+  "last_checked": "2026-12-17",
   "order": 45,
   "slug": "vehicle-driving-authorization",
   "icon": "🔑",
@@ -8,7 +8,7 @@
   "summary": "Give a friend or family member permission to drive your car through Absher, so the police do not stop them for driving a car that is not theirs.",
   "where": "Absher app or absher.sa → Vehicles",
   "time": 5,
-  "fee": "Free inside Saudi Arabia (driving abroad needs a separate international authorization)",
+  "fee": "Shown in Absher before you confirm (free or a very small fee inside Saudi Arabia; driving abroad needs a separate international authorization)",
   "channels": [
     "app",
     "web"

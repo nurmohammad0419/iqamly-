@@ -1,10 +1,10 @@
 {
   "verified": false,
-  "last_checked": "2026-12-09",
+  "last_checked": "2026-12-17",
   "order": 32,
   "slug": "check-professional-verification",
   "icon": "🧰",
-  "title": "How to check your skill test (Professional Verification / SVP) result",
+  "title": "How to check your skill test (SVP) result",
   "summary": "See if you have passed the Saudi skill test for your profession on the official Qiwa SVP site, with only your Iqama or passport number.",
   "where": "svp.qiwa.sa (website)",
   "time": 2,
@@ -12,7 +12,7 @@
   "channels": [
     "web"
   ],
-  "source": "https://svp.qiwa.sa",
+  "source": "https://svp-international.qiwa.sa/applicant-result",
   "needs": [
     "Your Iqama number (or passport number if you are outside Saudi Arabia)"
   ],
@@ -22,7 +22,7 @@
     "Choose **Iqama number** — or **Passport number** if you have no Iqama yet.",
     "Type the number, tick **I'm not a robot**, and tap **Check**.",
     "Read the result: *passed the exam in occupation …* = you passed. *did not pass* = a new test is needed. No record = no test has been done yet.",
-    "Need a test? Your employer books and pays for it on the SVP portal. The result is valid for **5 years**."
+    "Need a test? Your employer registers you for it on the SVP portal and normally pays. Ask HR how long the result is valid for your job."
   ],
   "problems": [
     {
@@ -32,6 +32,10 @@
     {
       "q": "Do I have to pay for the test myself?",
       "a": "Normally the employer books and pays. Be careful of agents who ask for money to 'pass' you — results come only from the official test centers."
+    },
+    {
+      "q": "The site looks different from these steps",
+      "a": "⚠️ These steps are not yet confirmed: we could not yet check the svp.qiwa.sa labels or the search by iqama number. The official result check we found is [svp-international.qiwa.sa](https://svp-international.qiwa.sa/applicant-result) (\"Verify Applicant Result\"), which asks for your **passport number**; to check a certificate it asks for the certificate number and passport number. If the site looks different, please tell Iqamly with the feedback box on this page so we can fix this guide."
     }
   ]
 }

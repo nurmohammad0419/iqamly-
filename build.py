@@ -30,8 +30,8 @@ LIGHT_GUIDES = ("check-huroob check-iqama-expiry check-exit-reentry-visa check-f
                 "pay-iqama-renewal-fee check-court-case claim-end-of-service "
                 "pay-dependent-fee extend-exit-reentry-visa get-driving-license pay-traffic-fines family-visit-visa").split()
 # guides for one country's people: shown only in that language (and English), never on the other light sites
-INDIA_GUIDES = ["india-passport-renewal-saudi", "india-embassy-appointment", "india-emigrate-ecr", "aadhaar-for-nri"]
-PAK_GUIDES = ["pakistan-passport-renewal-saudi", "pakistan-embassy-appointment", "nicop-pak-id", "roshan-digital-account"]
+INDIA_GUIDES = ["india-passport-renewal-saudi", "india-embassy-appointment", "india-emigrate-ecr", "aadhaar-for-nri", "send-money-india"]
+PAK_GUIDES = ["pakistan-passport-renewal-saudi", "pakistan-embassy-appointment", "nicop-pak-id", "roshan-digital-account", "send-money-pakistan"]
 COUNTRY_GUIDES = {"hi": INDIA_GUIDES, "ur": PAK_GUIDES}
 LIGHT = {"hi": LIGHT_GUIDES + INDIA_GUIDES, "ur": LIGHT_GUIDES + PAK_GUIDES}
 ALL_LANGS = LANGS + list(LIGHT)

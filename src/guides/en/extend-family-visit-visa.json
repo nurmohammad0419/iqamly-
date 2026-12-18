@@ -24,22 +24,22 @@
     "Check the visa's last date. The request opens within the last 7 days before expiry. Absher refuses it earlier.",
     "Buy or extend the visitor's health insurance for the extra time. Without insurance the visa is not extended. You can check it in the [health insurance guide](/en/guides/check-health-insurance/).",
     "Pay the 100 SAR fee to Passports (Jawazat) through SADAD (the SADAD section of your bank app).",
-    "Log in to your Absher (see [how to log in to Absher](/en/guides/login-absher/)). Under Family Members or visitor services, choose \"Extend Visit Visa\".",
+    "Log in to your Absher (see [how to log in to Absher](/en/guides/login-absher/)). Under Family Members or visitor services, choose \"Extension of Visit Visa\".",
     "Pick the visitor, check the details and confirm. Then check the new end date and keep a screenshot.",
-    "There is a limit on total stay (reported as 180 days from entry). After that the visitor must leave. For the visa rules, see the [family visit visa guide](/en/guides/family-visit-visa/)."
+    "The total stay cannot go past 180 days from entry. After that the visitor must leave. For the visa rules, see the [family visit visa guide](/en/guides/family-visit-visa/)."
   ],
   "problems": [
     {
       "q": "Absher says it cannot be extended",
-      "a": "Common reasons: more than 7 days still left, no or short insurance, unpaid traffic fines, a short passport, or the total stay limit reached. If the reason is unclear, write to Jawazat through Absher's Tawasul or call 992."
+      "a": "Common reasons: more than 7 days still left, no or short insurance, unpaid traffic fines, a short passport, or the total stay limit reached. If the reason is unclear, write to Jawazat through Absher's Tawasul."
     },
     {
       "q": "It expired more than 3 days ago",
-      "a": "Then it usually can't be extended online and a fine may apply. Contact Jawazat (992) right away. Don't let the visitor overstay; the host can be fined too."
+      "a": "Then it usually can't be extended online and a fine may apply. Contact Jawazat right away (through Absher's Tawasul). Don't let the visitor overstay; the host can be fined too."
     },
     {
       "q": "Can a multiple-entry visa be extended without leaving?",
-      "a": "Jawazat has said multiple-entry visitors must leave at the end of each allowed stay. Check what option Absher shows for your visa."
+      "a": "Jawazat has said multiple-entry visitors must leave at the end of each allowed stay. Check what option Absher shows for your visa. ⚠️ Reported (not yet confirmed on an official page): since 2025, visitors from Bangladesh, India, Pakistan and some other countries usually get only a single-entry visa. Check in the official Absher app."
     }
   ],
   "source": "https://www.absher.sa"

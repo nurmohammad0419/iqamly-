@@ -12,7 +12,7 @@
   "summary": "NICOP is the ID card for Pakistanis living abroad. Apply, renew or correct it on NADRA's Pak ID app and get it by courier. Fees, time and the steps.",
   "where": "NADRA Pak ID app · id.nadra.gov.pk",
   "time": 30,
-  "fee": "About $20 normal, $30 urgent, $40 executive",
+  "fee": "About $20 normal, $30 urgent, $40 executive (from news reports; pay what the app shows)",
   "needs": [
     "Your old CNIC or NICOP (number and photo)",
     "Your passport",
@@ -22,14 +22,14 @@
   ],
   "steps": [
     "Install NADRA's official Pak ID app (check the publisher is NADRA) or open the [Pak Identity website](https://id.nadra.gov.pk/identity-documents/identity-nicop/).",
-    "Sign up with your email and mobile number and set a password.",
+    "Sign up with your email and mobile number and set a password. ⚠️ Reported (not yet confirmed on an official page): a Saudi (foreign) mobile number can now be used to sign up. Check in the official Pak ID app or on the NADRA website.",
     "Choose NICOP, then new, renewal, change of details, or lost card.",
     "Fill in your details exactly as in your documents: name, date and place of birth, Pakistani and Saudi addresses, parents and spouse.",
-    "Take a clear photo and give your fingerprints in the app as it shows. If the app cannot take them, it will ask you to visit a NADRA counter.",
+    "Take a clear photo and give your fingerprints in the app as it shows. If the app cannot take them, it will ask you to visit a NADRA counter. ⚠️ Reported (not yet confirmed on an official page): if your fingerprints fail, the app may offer a face check instead. Check in the official Pak ID app.",
     "Upload the documents the app lists and complete the attestation (verification by a relative) if asked.",
     "Pay by card. News reports (April and July 2026) give these fees for the Middle East zone: normal $20 (about 31 days), urgent $30 (about 23 days), executive $40 (about 9 days). Pay the amount the app shows.",
     "Note the tracking number and follow the status in the app. The card is sent by courier to your address.",
-    "Help: NADRA +92 51 111 786 100 or support.pakid@nadra.gov.pk. In western Saudi Arabia the Jeddah consulate also offers NADRA services, by appointment only."
+    "Help: use the contact details shown in the Pak ID app or on id.nadra.gov.pk. The helpline +92 51 111 786 100 and support.pakid@nadra.gov.pk could not be re-checked on an official page, so confirm them there first. In western Saudi Arabia the Jeddah consulate also offers NADRA services, by appointment only."
   ],
   "problems": [
     {
@@ -41,5 +41,5 @@
       "a": "You need a CNIC or NICOP for a Pakistani passport and for a Roshan Digital Account. NICOP is meant for Pakistanis living abroad."
     }
   ],
-  "source": "https://mofa.gov.pk/nicop"
+  "source": "https://id.nadra.gov.pk/identity-documents/identity-nicop/"
 }

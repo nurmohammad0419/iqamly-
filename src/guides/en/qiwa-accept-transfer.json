@@ -7,7 +7,7 @@
     "app"
   ],
   "verified": false,
-  "last_checked": "2026-11-30",
+  "last_checked": "2026-12-17",
   "title": "How to accept a job transfer (naql kafala) in Qiwa",
   "summary": "When a new employer wants to transfer you, they send a request in Qiwa. You must read the new contract and accept it yourself in your Qiwa individual account.",
   "where": "Qiwa app or qiwa.sa (Individuals)",
@@ -43,9 +43,9 @@
       }
     },
     "Open the request and read the new contract carefully: company name, job title, salary, allowances and contract length. Do not accept if anything is different from what you agreed.",
-    "If everything is correct, tick \"I have read the Contract and Terms of service and agree…\", tap \"Accept the Request\", and confirm \"Accept the Request\" again in the popup.",
+    "If everything is correct, tick the box to say you have read and agree to the contract and terms, tap the accept button (for example \"Accept the Request\"), and confirm again in the popup. The exact words on the buttons may differ.",
     {
-      "text": "Check the status. After you accept, it usually changes to \"Pending Completing Transfer In Absher by New Employer\" — the new company must finish the transfer. If your current contract is still running, it may first wait for your current employer's approval or notice period.",
+      "text": "Check the status. After you accept, it should show that the new employer must finish the transfer in Absher (for example \"Pending Completing Transfer In Absher by New Employer\"; the exact words may differ). The new employer has 14 days to finish it in Absher or Muqeem. If they don't, the request is cancelled and must be sent again. If your current contract is still running, it may first wait for your current employer's approval or notice period.",
       "art": {
         "kind": "result",
         "app": "Qiwa",

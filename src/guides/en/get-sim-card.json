@@ -170,11 +170,12 @@
     },
     {
       "q": "How do I see all numbers on my iqama?",
-      "a": "The telecom regulator CST has a \"My Number\" service to check numbers registered to your ID."
+      "a": "Use CST's free service **Inquire about my numbers** (Arqami) on cst.gov.sa or the CST app. It lists every number and data SIM registered to your iqama — see [check which SIMs are on your iqama](/en/guides/check-sims-on-iqama/)."
     }
   ],
-  "source": "https://www.cst.gov.sa",
+  "source": "https://www.cst.gov.sa/en/services/inquire-about-my-numbers",
   "verified": false,
+  "last_checked": "2026-12-17",
   "channels": [
     "store",
     "app"

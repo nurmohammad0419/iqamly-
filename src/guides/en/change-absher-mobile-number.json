@@ -3,30 +3,32 @@
   "order": 6,
   "icon": "📱",
   "title": "How to change your mobile number in Absher (even without the old SIM)",
-  "summary": "Lost your old number? Change the mobile number of your Absher / Nafath digital identity yourself in the Absher app with a face scan — no login needed.",
+  "summary": "Lost your old number? Change the mobile number of your Absher / Nafath digital identity yourself in the Absher app with a biometric check — no login needed.",
   "where": "Absher app (before login) — or an Absher self-service kiosk",
   "time": 5,
   "fee": "Free",
-  "source": "https://www.absher.sa",
+  "source": "https://www.absher.sa/wps/portal/individuals/static/changemobilenumber/",
   "verified": false,
   "channels": [
     "app"
   ],
-  "last_checked": "2026-12-07",
+  "last_checked": "2026-12-17",
   "needs": [
     "Your iqama number",
     "A new SIM registered in YOUR iqama (check: “Which SIMs are on my iqama” guide)",
-    "The Absher app on your phone"
+    "The Absher app on your phone",
+    "You are 75 or younger (Absher's rule for this service)"
   ],
   "steps": [
     "Put the new SIM in your phone. It must be registered under your own iqama — see [which SIM numbers are on your iqama](/en/guides/check-sims-on-iqama/).",
-    "Open the Absher app but do NOT log in. On the first screen open **Digital Identity** management.",
+    "Open the Absher app but do NOT log in. On the first screen open **Digital Identity** management (the exact name may differ).",
     "Choose **Update Mobile Number** (for your digital identity).",
     "Enter your **iqama number** and your **new mobile number**, then tap to continue.",
     "Type the code sent by SMS to the NEW number.",
-    "Finish the **face scan** (biometric check) with the front camera — good light, no glasses or cap.",
-    "Wait about 10 minutes before you log in to Absher or Nafath with the new number.",
-    "No app or face scan not working? Go to an **Absher self-service kiosk** (in many malls and Jawazat offices): enter your iqama number, choose **Update Mobile** and confirm with your fingerprint."
+    "Finish the **biometric check** the app asks for (face, or fingerprint with the camera). Use good light, no glasses or cap.",
+    "If login with the new number does not work at once, wait a few minutes and try again.",
+    "App or biometric check not working? Go to an **Absher self-service kiosk** (in many malls and Jawazat offices) or an Absher registration and activation office: enter your iqama number, choose the option to update your mobile number and confirm with your fingerprint.",
+    "You can also change it in the **Nafath app**: Settings → update the mobile number of your Absher digital identity, with your iqama number and Absher password, then the SMS code and the biometric check."
   ],
   "problems": [
     {
@@ -34,7 +36,7 @@
       "a": "The new SIM must be in your own name. Register it on your iqama at the mobile company shop with your fingerprint, then try again — or use a kiosk / Jawazat office."
     },
     {
-      "q": "The face scan keeps failing.",
+      "q": "The face or fingerprint scan keeps failing.",
       "a": "Use bright, even light, remove glasses and head cover, hold the phone at eye level. Still failing: use a self-service kiosk with your fingerprint."
     },
     {

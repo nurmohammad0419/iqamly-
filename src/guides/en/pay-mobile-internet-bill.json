@@ -40,9 +40,10 @@
   "problems": [
     {
       "q": "My line was stopped",
-      "a": "After paying, it can take a short time to work again. If not, contact the provider in its official app."
+      "a": "After paying, the line can take a short time to work again. If not, complain in the provider's official app and keep the reference number. If it is not fixed in 5 days, escalate to the regulator CST (cst.gov.sa or 19966) with that number."
     }
   ],
-  "source": "https://www.my.gov.sa",
-  "verified": false
+  "source": "https://www.cst.gov.sa/en/services/Telecom-Complaints-Escalation",
+  "verified": false,
+  "last_checked": "2026-12-17"
 }

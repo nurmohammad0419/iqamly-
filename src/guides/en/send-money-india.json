@@ -1,0 +1,45 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "order": 53,
+  "slug": "send-money-india",
+  "icon": "💸",
+  "title": "How to send money to India safely from Saudi Arabia",
+  "summary": "Send through a Saudi bank or a SAMA-licensed money-transfer company or app. India pays no government bonus on money sent home, but an NRE account keeps your savings in rupees, tax-free and easy to bring back. Hawala is illegal.",
+  "where": "Your Saudi bank or a SAMA-licensed money-transfer company / app",
+  "time": 5,
+  "fee": "Each bank or company sets its own fee and exchange rate — compare the final rupee amount before you send. India adds no bonus.",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "source": "https://rbidocs.rbi.org.in/rdocs/faqs/PDFs/ACCOUNTRESIDENTS16012025.PDF",
+  "needs": [
+    "A licensed channel: a Saudi bank or a SAMA-licensed transfer company / app",
+    "The receiver's name as on the bank account, account number and IFSC code — or cash pick-up details",
+    "Your Iqama (for registering with the transfer service)"
+  ],
+  "steps": [
+    "Send only through a **legal channel**: your Saudi bank's transfer service, or a money-transfer company or app licensed by the Saudi Central Bank (SAMA). You can check a company's name on SAMA's [licensed entities page](https://www.sama.gov.sa/en-US/Supervision/LicenseEntities/Pages/default.aspx). Never use hawala.",
+    "Choose India and the payout type: **bank account** (account number + IFSC code) or **cash pick-up**. Indian banks receive this money from Gulf exchange houses under arrangements approved by the Reserve Bank of India (RBI).",
+    "Type the receiver's name exactly as on their bank account, and check the IFSC code. Keep the receipt and reference number until the money arrives.",
+    "⚠️ Reported (not yet confirmed on an official page): For **cash pick-up** (RBI's Money Transfer Service Scheme), one transfer can be up to USD 2,500 and one person can receive up to 30 transfers a year. Up to ₹50,000 can be paid in cash; more than that must go into the receiver's bank account. Check with the transfer company.",
+    "For your own savings, open an **NRE account** at an Indian bank (as a non-resident Indian). It is a rupee account filled with money sent from abroad, you can send the money back out freely, and its interest is **tax-free in India**. An **NRO account** is for money you earn in India (rent, pension); its interest is taxed.",
+    "⚠️ Reported (not yet confirmed on an official page): NRE/NRO account holders can use **UPI** with a Saudi mobile number, if their Indian bank supports international numbers. This is for paying inside India from your own account — ask your bank.",
+    "India does **not** pay a government bonus or reward points on money sent home (unlike Bangladesh or Pakistan). What you gain from a legal channel is safety, a receipt, and a clean bank record."
+  ],
+  "problems": [
+    {
+      "q": "The money has not arrived.",
+      "a": "Contact the bank or company you sent it with, using the reference number on your receipt. Ask the receiver's bank to check the name, account number and IFSC code."
+    },
+    {
+      "q": "Hawala gives a better rate — why not use it?",
+      "a": "Moving money outside licensed banks and companies is illegal in Saudi Arabia and in India. There is no protection if the money is lost, and the money or your family's account can be frozen in a criminal case."
+    },
+    {
+      "q": "Someone called asking for my OTP or password to 'release' my transfer.",
+      "a": "Never share passwords, OTPs or Nafath codes. Banks and transfer companies do not ask for them by phone. Type them only in the official app."
+    }
+  ]
+}

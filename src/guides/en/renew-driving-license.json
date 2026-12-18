@@ -3,7 +3,7 @@
   "order": 39,
   "icon": "🪪",
   "title": "How to renew your driving license in Absher",
-  "summary": "Renew your Saudi driving license online when less than 180 days are left: do the medical check, pay the fee, then renew in Absher.",
+  "summary": "Renew your Saudi driving license online when it is near its end (Absher currently says less than 180 days left): do the medical check, pay the fee, then renew in Absher.",
   "where": "Absher + approved medical center",
   "time": 20,
   "fee": "About SAR 40 per year for a private license (Absher shows the exact amount) + medical check fee",
@@ -14,12 +14,12 @@
   "needs": [
     "An Absher account (see: How to log in to Absher)",
     "Valid iqama",
-    "Less than 180 days left on your license (or already expired)",
+    "Less than 180 days left on your license, or already expired (go by what Absher shows)",
     "No unpaid traffic fines",
     "A medical check at an approved center"
   ],
   "steps": [
-    "Check when your license ends — see [How to check your driving license](/en/guides/check-driving-license/). Online renewal opens when less than 180 days are left.",
+    "Check when your license ends — see [How to check your driving license](/en/guides/check-driving-license/). Online renewal opens near the end of the license: Absher currently says less than 180 days left, but if the renewal button appears earlier, you can renew. A public (transport) license cannot be renewed in Absher — book a Muroor appointment instead (see [Absher appointments](/en/guides/absher-appointment/)).",
     "Pay any unpaid traffic fines first — see [traffic violations](/en/guides/check-traffic-violations/). Renewal is blocked while fines are unpaid.",
     "Do the driving-license medical check (eye test and general check) at an approved medical center. The center sends the result to the system — wait 1–2 days before renewing.",
     {
@@ -68,5 +68,5 @@
   ],
   "source": "https://www.absher.sa",
   "verified": false,
-  "last_checked": "2026-11-29"
+  "last_checked": "2026-12-17"
 }

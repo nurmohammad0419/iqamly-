@@ -6,7 +6,7 @@
     "web"
   ],
   "verified": false,
-  "last_checked": "2026-12-03",
+  "last_checked": "2026-12-17",
   "title": "How to check your company's Nitaqat colour (red or green)",
   "summary": "Your company's Nitaqat colour (Platinum, Green or Red) affects iqama renewal and job transfers. You can check it yourself with your iqama number.",
   "where": "HRSD inquiry page (es.hrsd.gov.sa)",
@@ -50,8 +50,8 @@
         "pick": 0
       }
     },
-    "What it means: Platinum and Green companies can normally renew iqamas and hire. A Red company has many services stopped.",
-    "If your company is Red, or your salary is 3 months late, your contract is not documented, or your iqama expired and was not renewed, you may be able to transfer to a new employer without your current employer's approval — see [How to accept a job transfer in Qiwa](/en/guides/qiwa-accept-transfer/)."
+    "What it means: Platinum and Green companies can normally renew work permits. Only Mid Green and above can bring new workers from abroad. A Red company has most services stopped.",
+    "If your company is Red, or your salary is months late, you may be able to move to a new employer without your current employer's approval through Qiwa's freedom-of-movement service. The rules change; check the conditions in Qiwa or call 19911 before you act — see [How to accept a job transfer in Qiwa](/en/guides/qiwa-accept-transfer/)."
   ],
   "problems": [
     {
@@ -65,6 +65,10 @@
     {
       "q": "The page shows an error",
       "a": "Retype the picture code, or try again later — the site is sometimes slow."
+    },
+    {
+      "q": "The page looks different from these steps",
+      "a": "⚠️ These steps are not yet confirmed: we could not yet check that this HRSD page still shows your company's Nitaqat colour from an iqama number. If the page looks different or shows no colour, ask your company HR, and please tell Iqamly with the feedback box on this page so we can fix this guide."
     }
   ],
   "source": "https://www.hrsd.gov.sa/en/ministry-services/services/الاستعلام-عن-نطاق-المنشأة"
