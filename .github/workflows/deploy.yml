@@ -19,20 +19,37 @@ jobs:
           python3 -c "from PIL import features; assert features.check('raqm'), 'Bangla text shaping (raqm) missing'"
           python3 build.py
       - name: Deploy (site/ + worker)
+        id: deploy
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4.171.0"
           command: deploy
-      # after deploying: show whether the live site serves the new pages (does not fail the run)
+      # After deploying, check that the live site serves this build. It uses the worker's own
+      # workers.dev address: Cloudflare's bot protection on iqamly.com answers GitHub's servers with 403.
+      # Fails the run (deploy is already done) so a broken page shows up as a failed run.
       - name: Check live site
-        continue-on-error: true
+        env:
+          BASE: ${{ steps.deploy.outputs.deployment-url }}
         run: |
-          sleep 20
-          for u in /studio /bn/tools/remit-rates/ /api/rates; do
-            code=$(curl -s -o /tmp/p -w "%{http_code}" "https://iqamly.com$u?check=$GITHUB_SHA")
-            echo "$u -> HTTP $code, $(wc -c < /tmp/p) bytes"
+          BASE="${BASE%/}"; [ -n "$BASE" ] || BASE="https://iqamly.com"
+          echo "Checking $BASE"
+          sleep 15
+          fail=0
+          # the build's asset version must be live (proves the new site/ was deployed)
+          want=$(grep -o 'v=[0-9a-f]\{6,\}' site/en/index.html | head -1)
+          got=$(curl -s "$BASE/en/?check=$GITHUB_SHA" | grep -o 'v=[0-9a-f]\{6,\}' | head -1)
+          if [ "$want" = "$got" ]; then echo "assets $want: live"; else echo "::error::asset version: built $want, live '${got}'"; fail=1; fi
+          # key pages, plus every guide changed in this push
+          pages="/en/ /bn/ /hi/ /ur/ /api/rates"
+          for f in $(git diff --name-only "${{ github.event.before }}" HEAD -- 'src/guides/*/*.json' 2>/dev/null); do
+            [ -f "$f" ] || continue
+            l=$(echo "$f" | cut -d/ -f3); g=$(basename "$f" .json)
+            [ -f "site/$l/guides/$g/index.html" ] && pages="$pages /$l/guides/$g/"
           done
-          curl -s "https://iqamly.com/studio?check=$GITHUB_SHA" | grep -o 'href="/studio/rates"[^<]*' || echo "studio: rates button NOT found"
-          curl -s "https://iqamly.com/studio?check=$GITHUB_SHA" | grep -c "function rateView\|id=\"ratevid\"" | sed "s/^/studio: rate video page + button found x/"
+          for u in $pages; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$BASE$u?check=$GITHUB_SHA")
+            if [ "$code" = 200 ]; then echo "$u -> 200"; else echo "::error::$u -> HTTP $code"; fail=1; fi
+          done
+          exit $fail
