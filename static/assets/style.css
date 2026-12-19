@@ -598,3 +598,6 @@ html[lang=ur] .topics b{line-height:1.8;font-size:14px}
 #ltprint{display:none}
 @media print{body.ltpg>*:not(#ltprint){display:none!important}body.ltpg #ltprint{display:block!important}body.ltpg #ltprint,body.ltpg #ltprint *{visibility:visible}
 #ltprint .ltpage{padding:0;font-size:12.5pt;break-after:page;page-break-after:always}#ltprint .ltpage:last-child{break-after:auto;page-break-after:auto}#ltprint .ltpage[dir=rtl]{font-size:14pt}}
+/* one-line DailyPdfLife tool hint inside a guide step or under "You need" */
+.ptip{display:block;margin-top:6px;font-size:14px;line-height:1.6;color:var(--muted,#555)}
+.ptip a{font-weight:600}

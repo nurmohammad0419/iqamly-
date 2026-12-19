@@ -53,6 +53,7 @@ TX = {
   "lt_clear": "সব মুছে নতুন করুন", "lt_sure": "সব তথ্য মুছে যাবে। নিশ্চিত?",
   "lt_tip": "PDF সেভ করতে: বোতাম চাপার পর প্রিন্টারের জায়গায় \"Save as PDF\" বেছে নিন। আরবি আর ইংরেজি আলাদা পাতায় আসবে।",
   "lt_how": "প্রিন্ট করে নিজে সই করুন, কোম্পানিকে দিন। একটা কপিতে কোম্পানির রিসিভ সই বা সিল আর তারিখ নিয়ে নিজের কাছে রাখুন।",
+  "lt_pdf": "সই ও মোহরসহ কপিটা ফোনে স্ক্যান করে PDF রাখুন, বা ইমেইলে পাঠাতে PDF-এ সই করুন (ফ্রি):", "lt_pdf_scan": "কাগজ স্ক্যান করে PDF", "lt_pdf_sign": "PDF-এ সই করুন",
   "lt_note": "এটা একটা নমুনা চিঠি, আইনি পরামর্শ নয়। দেওয়ার আগে সব তথ্য মিলিয়ে নিন।",
   "lt_route": "অফিসিয়াল অভিযোগ ফ্রি: মানবসম্পদ মন্ত্রণালয় (HRSD) / Qiwa-র Wady সেবা, গৃহকর্মীরা Musaned, হেল্পলাইন 19911। ট্রান্সফার Qiwa-তে।",
   "lt_more_c": "শ্রম অভিযোগ কীভাবে করবেন", "lt_more_r": "সৌদিতে শ্রমিকের অধিকার", "lt_more_e": "চাকরি শেষের পাওনা হিসাব",
@@ -97,6 +98,7 @@ TX = {
   "lt_clear": "Clear and start again", "lt_sure": "All details will be deleted. Are you sure?",
   "lt_tip": "To save a PDF: after tapping the button, choose \"Save as PDF\" as the printer. Arabic and English print on separate pages.",
   "lt_how": "Print it, sign it yourself and hand it to the company. Keep a copy with the company's signature or stamp and the date as proof.",
+  "lt_pdf": "Keep the stamped copy as a PDF by scanning it with your phone, or sign the PDF to send it by email (free):", "lt_pdf_scan": "Scan papers to PDF", "lt_pdf_sign": "Sign a PDF",
   "lt_note": "This is a sample letter, not legal advice. Check every detail before you hand it in.",
   "lt_route": "Official complaints are free: Ministry of Human Resources (HRSD) / Qiwa's Wady service, Musaned for domestic workers, helpline 19911. Transfers are done on Qiwa.",
   "lt_more_c": "How to file a labor complaint", "lt_more_r": "Worker rights in Saudi Arabia", "lt_more_e": "End-of-service calculator",
@@ -141,6 +143,7 @@ TX = {
   "lt_clear": "सब मिटाकर नया बनाएं", "lt_sure": "सारी जानकारी मिट जाएगी। पक्का?",
   "lt_tip": "PDF सेव करने के लिए: बटन दबाने के बाद प्रिंटर की जगह \"Save as PDF\" चुनें। अरबी और अंग्रेज़ी अलग पन्नों पर आएंगे।",
   "lt_how": "प्रिंट करके ख़ुद साइन करें और कंपनी को दें। एक कॉपी पर कंपनी का रिसीव साइन या मोहर और तारीख़ लेकर अपने पास रखें।",
+  "lt_pdf": "मोहर लगी कॉपी को फ़ोन से स्कैन करके PDF रखें, या ईमेल से भेजने के लिए PDF पर साइन करें (मुफ़्त):", "lt_pdf_scan": "कागज़ स्कैन करके PDF", "lt_pdf_sign": "PDF पर साइन करें",
   "lt_note": "यह एक नमूना पत्र है, क़ानूनी सलाह नहीं। देने से पहले हर जानकारी जांच लें।",
   "lt_route": "आधिकारिक शिकायत मुफ़्त है: मानव संसाधन मंत्रालय (HRSD) / Qiwa की Wady सेवा, घरेलू कामगार Musaned, हेल्पलाइन 19911। ट्रांसफ़र Qiwa पर होता है।",
   "lt_more_c": "श्रम शिकायत कैसे करें", "lt_more_r": "सऊदी में कामगार के अधिकार", "lt_more_e": "नौकरी ख़त्म होने का बकाया कैलकुलेटर",
@@ -185,6 +188,7 @@ TX = {
   "lt_clear": "سب مٹا کر نیا بنائیں", "lt_sure": "ساری معلومات مٹ جائیں گی۔ پکا؟",
   "lt_tip": "PDF محفوظ کرنے کے لیے: بٹن دبانے کے بعد پرنٹر کی جگہ \"Save as PDF\" چنیں۔ عربی اور انگریزی الگ صفحوں پر آئیں گے۔",
   "lt_how": "پرنٹ کر کے خود دستخط کریں اور کمپنی کو دیں۔ ایک کاپی پر کمپنی کا وصولی کا دستخط یا مہر اور تاریخ لے کر اپنے پاس رکھیں۔",
+  "lt_pdf": "مہر والی کاپی فون سے اسکین کر کے PDF رکھیں، یا ای میل سے بھیجنے کے لیے PDF پر دستخط کریں (مفت):", "lt_pdf_scan": "کاغذات اسکین کر کے PDF", "lt_pdf_sign": "PDF پر دستخط کریں",
   "lt_note": "یہ ایک نمونہ خط ہے، قانونی مشورہ نہیں۔ دینے سے پہلے ہر معلومات جانچ لیں۔",
   "lt_route": "سرکاری شکایت مفت ہے: وزارت افرادی قوت (HRSD) / Qiwa کی Wady سروس، گھریلو ملازمین Musaned، ہیلپ لائن 19911۔ ٹرانسفر Qiwa پر ہوتا ہے۔",
   "lt_more_c": "لیبر شکایت کیسے کریں", "lt_more_r": "سعودی عرب میں مزدور کے حقوق", "lt_more_e": "ملازمت ختم ہونے کے واجبات کا کیلکولیٹر",
@@ -351,7 +355,7 @@ def build_letter_tool(t, lang, base, pages, layout, e, write, has_page):
 <div class="ltview" role="radiogroup" aria-label="{e(X['lt_view'])}"><label class="chk"><input type="radio" name="ltv" data-k="view" value="both"> {e(X['lt_v_both'])}</label><label class="chk"><input type="radio" name="ltv" data-k="view" value="ar"> {e(X['lt_v_ar'])}</label><label class="chk"><input type="radio" name="ltv" data-k="view" value="en"> {e(X['lt_v_en'])}</label></div>
 <div id="ltdoc" class="ltdoc"></div>
 <p class="cvbtns"><button type="button" class="btn btn-main" id="pr">{e(X['lt_print'])}</button> <button type="button" class="btn" id="cpa">{e(X['lt_cp_ar'])}</button> <button type="button" class="btn" id="cpe">{e(X['lt_cp_en'])}</button></p>
-<p class="meta">{e(X['lt_tip'])}</p><p class="meta">✍️ {e(X['lt_how'])}</p>
+<p class="meta">{e(X['lt_tip'])}</p><p class="meta">✍️ {e(X['lt_how'])}</p><p class="meta ptip">🛠️ {e(X['lt_pdf'])} <a href="https://dailypdflife.com/scan-to-pdf" target="_blank" rel="noopener">📄 {e(X['lt_pdf_scan'])} ↗</a> · <a href="https://dailypdflife.com/sign-pdf" target="_blank" rel="noopener">🖊️ {e(X['lt_pdf_sign'])} ↗</a></p>
 <p class="note">⚖️ {e(X['lt_note'])} {e(X['lt_route'])}</p>
 <p><button type="button" class="btn cvclr" id="clr">{e(X['lt_clear'])}</button></p></div></div>
 <p class="ltlinks">{links}</p></div></div>

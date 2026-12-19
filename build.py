@@ -331,30 +331,76 @@ def yt_sub(t):
             f'<span><b>{e(t["yt_sub_title"])}</b><small>{e(t["yt_sub_text"])}</small></span><span class="ytsub-btn">{e(t["yt_sub_btn"])}</span></a>')
 
 
-# DailyPdfLife tools that help with a guide (photos, scans, PDFs)
-PDF_TOOLS = {"kb": ("image-to-kb", "🗜️", "ছবি KB-তে ছোট করুন", "Resize photo to KB"),
-             "photo": ("passport-photo", "🧑", "পাসপোর্ট সাইজ ছবি", "Passport-size photo"),
-             "bdphoto": ("photo-signature-resizer", "✍️", "বাংলাদেশি ফর্মের ছবি ও সই", "Photo & signature for Bangladesh forms"),
-             "jpg2pdf": ("merge-and-jpg#jpg", "📸", "ছবি থেকে PDF", "Photos to PDF"),
-             "merge": ("merge-and-jpg#merge", "📎", "PDF জোড়া দিন", "Merge PDFs"),
-             "compress": ("split-and-compress#compress", "📉", "PDF ছোট করুন", "Compress PDF"),
-             "pdf2jpg": ("pdf-to-jpg", "🖼️", "PDF থেকে ছবি", "PDF to image")}
-PDF_FOR = {"update-resident-photo": ["photo", "kb"], "bangladesh-epassport-apply": ["bdphoto", "jpg2pdf", "kb"],
-           "bangladesh-embassy-appointment": ["photo", "jpg2pdf"], "family-visit-visa": ["jpg2pdf", "merge", "compress"],
-           "get-driving-license": ["photo", "kb"], "renew-driving-license": ["photo", "kb"], "book-driving-school-appointment": ["photo", "kb"],
-           "report-lost-iqama": ["jpg2pdf", "kb"], "report-scam-kollona-amn": ["kb"], "check-vehicle-insurance": ["jpg2pdf", "kb"],
-           "bangladesh-special-exit": ["jpg2pdf", "kb"], "qiwa-employment-certificate": ["pdf2jpg", "compress"],
+# DailyPdfLife tools that help with a guide (photos, scans, PDFs). Every tool here works on the reader's phone (nothing uploaded).
+# key: (path on dailypdflife.com, icon, {lang: label})
+PDF_TOOLS = {
+    "kb": ("image-to-kb", "🗜️", {"bn": "ছবি KB-তে ছোট করুন", "en": "Resize photo to KB", "hi": "फ़ोटो को KB में छोटा करें", "ur": "تصویر کو KB میں چھوٹا کریں"}),
+    "photo": ("passport-photo", "🧑", {"bn": "পাসপোর্ট সাইজ ছবি", "en": "Passport-size photo", "hi": "पासपोर्ट साइज़ फ़ोटो", "ur": "پاسپورٹ سائز تصویر"}),
+    "bdphoto": ("photo-signature-resizer", "✍️", {"bn": "বাংলাদেশি ফর্মের ছবি ও সই", "en": "Photo & signature for Bangladesh forms", "hi": "बांग्लादेशी फ़ॉर्म के लिए फ़ोटो और साइन", "ur": "بنگلہ دیشی فارم کے لیے تصویر اور دستخط"}),
+    "copy": ("document-copy", "🪪", {"bn": "ইকামা ও পাসপোর্টের কপি", "en": "Iqama & passport copy", "hi": "इक़ामा और पासपोर्ट की कॉपी", "ur": "اقامہ اور پاسپورٹ کی کاپی"}),
+    "scan": ("scan-to-pdf", "📄", {"bn": "কাগজ স্ক্যান করে PDF", "en": "Scan papers to PDF", "hi": "कागज़ स्कैन करके PDF", "ur": "کاغذات اسکین کر کے PDF"}),
+    "heic": ("heic-to-jpg", "🍏", {"bn": "iPhone-এর ছবি JPG করুন", "en": "iPhone photo to JPG", "hi": "iPhone फ़ोटो को JPG करें", "ur": "iPhone تصویر کو JPG کریں"}),
+    "jpg2pdf": ("merge-and-jpg#jpg", "📸", {"bn": "ছবি থেকে PDF", "en": "Photos to PDF", "hi": "फ़ोटो से PDF", "ur": "تصویروں سے PDF"}),
+    "merge": ("merge-and-jpg#merge", "📎", {"bn": "PDF জোড়া দিন", "en": "Merge PDFs", "hi": "PDF जोड़ें", "ur": "PDF جوڑیں"}),
+    "compress": ("split-and-compress#compress", "📉", {"bn": "PDF ছোট করুন", "en": "Compress PDF", "hi": "PDF छोटा करें", "ur": "PDF چھوٹا کریں"}),
+    "pdf2jpg": ("pdf-to-jpg", "🖼️", {"bn": "PDF থেকে ছবি", "en": "PDF to image", "hi": "PDF से फ़ोटो", "ur": "PDF سے تصویر"}),
+    "sign": ("sign-pdf", "🖊️", {"bn": "PDF-এ সই করুন", "en": "Sign a PDF", "hi": "PDF पर साइन करें", "ur": "PDF پر دستخط کریں"}),
+}
+# the box of tools at the end of a guide
+PDF_FOR = {"update-resident-photo": ["photo", "heic", "kb"], "bangladesh-epassport-apply": ["bdphoto", "jpg2pdf", "kb"],
+           "bangladesh-embassy-appointment": ["copy", "photo", "jpg2pdf"], "family-visit-visa": ["scan", "kb", "merge", "compress"],
+           "get-driving-license": ["photo", "copy", "kb"], "renew-driving-license": ["photo", "kb"], "book-driving-school-appointment": ["photo", "kb"],
+           "report-lost-iqama": ["photo", "jpg2pdf", "kb"], "report-scam-kollona-amn": ["kb"], "check-vehicle-insurance": ["jpg2pdf", "kb"],
+           "bangladesh-special-exit": ["copy", "jpg2pdf", "kb"], "qiwa-employment-certificate": ["pdf2jpg", "compress"],
            "check-gosi": ["pdf2jpg", "compress"], "ejar-rent-contract": ["pdf2jpg", "compress", "merge"], "bmet-card-check": ["pdf2jpg"],
-           "book-fahas": ["pdf2jpg"], "bangladesh-nid-from-abroad": ["bdphoto", "jpg2pdf", "kb"],
+           "book-fahas": ["pdf2jpg"], "bangladesh-nid-from-abroad": ["copy", "bdphoto", "scan", "kb"],
            "newborn-birth-registration-iqama": ["photo", "jpg2pdf"], "extend-family-visit-visa": ["jpg2pdf"],
-           "bangladesh-birth-registration-abroad": ["bdphoto", "jpg2pdf", "kb"], "embassy-power-of-attorney": ["photo", "jpg2pdf", "merge"],
-           "india-passport-renewal-saudi": ["photo", "kb"], "india-embassy-appointment": ["photo", "jpg2pdf"], "nicop-pak-id": ["kb", "jpg2pdf"]}
+           "bangladesh-birth-registration-abroad": ["copy", "bdphoto", "scan", "kb"], "embassy-power-of-attorney": ["copy", "photo", "merge"],
+           "india-passport-renewal-saudi": ["copy", "photo", "kb"], "india-embassy-appointment": ["copy", "photo", "jpg2pdf"],
+           "nicop-pak-id": ["scan", "kb", "jpg2pdf"], "claim-end-of-service": ["scan", "copy", "merge"], "labor-complaint": ["scan", "merge"],
+           "pakistan-passport-renewal-saudi": ["copy"], "pakistan-embassy-appointment": ["copy"], "probashi-kallyan-bank-loan": ["copy", "photo"],
+           "roshan-digital-account": ["scan", "kb", "compress"], "update-passport-info": ["copy"], "india-emigrate-ecr": ["copy"]}
+# one short line at the exact place a guide needs it: "need" = under the "You need" list, a number = inside that step
+PDF_HINTS = {
+    "update-resident-photo": {"need": ["photo", "heic"]},
+    "bangladesh-birth-registration-abroad": {"need": ["copy"], 4: ["scan", "bdphoto"]},
+    "bangladesh-embassy-appointment": {6: ["copy"]},
+    "bangladesh-nid-from-abroad": {"need": ["copy"], 2: ["scan", "bdphoto"]},
+    "bangladesh-special-exit": {"need": ["copy"]},
+    "claim-end-of-service": {"need": ["scan", "copy"]},
+    "embassy-power-of-attorney": {"need": ["copy", "photo"]},
+    "family-visit-visa": {4: ["scan", "kb"]},
+    "get-driving-license": {"need": ["photo", "copy"]},
+    "india-embassy-appointment": {"need": ["copy", "photo"]},
+    "india-passport-renewal-saudi": {"need": ["copy", "photo"]},
+    "india-emigrate-ecr": {4: ["copy"]},
+    "labor-complaint": {1: ["scan"]},
+    "newborn-birth-registration-iqama": {"need": ["photo"]},
+    "nicop-pak-id": {6: ["scan", "kb"]},
+    "pakistan-embassy-appointment": {"need": ["copy"]},
+    "pakistan-passport-renewal-saudi": {"need": ["copy"]},
+    "probashi-kallyan-bank-loan": {"need": ["copy", "photo"]},
+    "report-lost-iqama": {"need": ["photo"]},
+    "roshan-digital-account": {3: ["scan", "kb"]},
+    "update-passport-info": {3: ["copy"]},
+}
+
+
+def pdf_link(k, lang, cls=""):
+    path, ic, lab = PDF_TOOLS[k]
+    return f'<a{cls} href="{PDF_URL}{path}" target="_blank" rel="noopener">{ic} {e(lab.get(lang, lab["en"]))} ↗</a>'
+
+
+def pdf_hint(g, where, t, lang):
+    keys = PDF_HINTS.get(g["slug"], {}).get(where)
+    if not keys: return ""
+    return f'<span class="ptip">🛠️ {e(t["pdf_tip"])} ' + " · ".join(pdf_link(k, lang) for k in keys) + "</span>"
 
 
 def pdf_tools_html(g, t, lang):
     keys = PDF_FOR.get(g["slug"])
     if not keys: return ""
-    links = "".join(f'<a href="{PDF_URL}{PDF_TOOLS[k][0]}" target="_blank" rel="noopener">{PDF_TOOLS[k][1]} {e(PDF_TOOLS[k][2] if lang == "bn" else PDF_TOOLS[k][3])} ↗</a>' for k in keys)
+    links = "".join(pdf_link(k, lang) for k in keys)
     return f'<section class="related pdftools"><h2>📄 {e(t["pdf_box_title"])}</h2><p class="meta">{e(t["pdf_box_text"])}</p><div class="pop">{links}</div></section>'
 
 
@@ -549,12 +595,13 @@ def guide_pages(guides, by, t, lang, base, pages):
         needs = "".join(f"<li>{rich(n)}</li>" for n in g["needs"])
         def step(s, i):
             # a step is either text, or {"text": ..., "img": "check-iqama-expiry/1.webp"} (image in static/guides/)
+            tip = pdf_hint(g, i, t, lang) if isinstance(i, int) else ""
             if isinstance(s, str):
-                return f"<li>{rich(s)}</li>"
+                return f"<li>{rich(s)}{tip}</li>"
             src = s.get("img") or (f"{g['slug']}/{i}.svg" if s.get("art") else "")
             img = (f'<img class="shot" src="/guides/{e(src)}" alt="{e(plain(s["text"]))}" loading="lazy">'
                    if src else "")
-            return f'<li id="step{i}">{rich(s["text"])}{img}</li>'
+            return f'<li id="step{i}">{rich(s["text"])}{tip}{img}</li>'
         steps = "".join(step(s, i) for i, s in enumerate(g["steps"], 1))
         problems = "".join(f"<details><summary>{e(p['q'])}</summary><p>{rich(p['a'])}</p></details>" for p in g.get("problems", []))
         badge_txt = {"app": "📱 " + t["ch_app"], "web": "🌐 " + t["ch_web"], "store": "🏬 " + t["ch_store"]}
@@ -583,7 +630,7 @@ def guide_pages(guides, by, t, lang, base, pages):
 {checked_top}{badges}
 <div class="actbar" data-lang="{lang}" data-novoice="{e(t['tts_novoice'])}" data-stop="{e(t['tts_stop'])}" data-all="{e(t['tts_all'])}" data-step="{e(t['tts_step'])}"><button class="btn btn-soft tts-all" type="button" hidden>{e(t['tts_all'])}</button><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">🟢 {e(t['share_top'])}</a><button class="btn btn-soft nshare" type="button" data-title="{e(g['title'])}" data-url="{url}" hidden>↗ {e(t['share_more'])}</button></div><p class="ttsmsg" hidden></p>
 {video_html(g, t)}
-<h2>{e(t['you_need'])}</h2><ul>{needs}</ul>
+<h2>{e(t['you_need'])}</h2><ul>{needs}</ul>{pdf_hint(g, 'need', t, lang)}
 <h2>{e(t['steps'])}</h2><ol class="steps">{steps}</ol>{web_html}
 {draft}<p class="safety">🔒 {e(t['safety'])}</p>
 {f"<h2>{e(t['problems'])}</h2>{problems}" if problems else ""}
