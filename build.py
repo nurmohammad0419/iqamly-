@@ -28,7 +28,7 @@ LANGS = ["en", "bn"]  # add "bn", "ur", "hi", "ne", "tl" ... when translated
 LIGHT_GUIDES = ("check-huroob check-iqama-expiry check-exit-reentry-visa check-final-exit check-traffic-violations check-sims-on-iqama "
                 "login-absher open-absher-account setup-nafath qiwa-contract qiwa-accept-transfer check-gosi labor-complaint "
                 "pay-iqama-renewal-fee check-court-case claim-end-of-service "
-                "pay-dependent-fee extend-exit-reentry-visa get-driving-license pay-traffic-fines family-visit-visa shopping-deals-saudi "
+                "pay-dependent-fee extend-exit-reentry-visa get-driving-license pay-traffic-fines family-visit-visa shopping-deals-saudi international-driving-permit "
                 "labor-rights-basics employer-kept-passport summer-midday-work-ban change-iqama-profession change-job-without-employer-approval "
                 "emergency-numbers-hospital health-insurance-coverage-complaint public-transport-saudi rules-to-avoid-fines permanent-family-visa expat-death-repatriation").split()
 # guides for one country's people: shown only in that language (and English), never on the other light sites
@@ -45,7 +45,7 @@ def has_page(l, path):
         m_ = re.fullmatch(r"guides/([\w-]+)/", path)   # a guide only some full languages have (India / Pakistan guides: English only)
         return not (m_ and (SRC / "guides" / "en" / f"{m_[1]}.json").exists() and not (SRC / "guides" / l / f"{m_[1]}.json").exists())
     if l not in LIGHT: return False
-    return path in ("", "guides/") or any(path == f"guides/{s_}/" for s_ in tuple(LIGHT[l]) + tuple(LIGHT_REF))
+    return path in ("", "guides/", "tools/letter-maker/") or any(path == f"guides/{s_}/" for s_ in tuple(LIGHT[l]) + tuple(LIGHT_REF))
 
 
 def full_lang(lang):
@@ -270,7 +270,7 @@ CATS = [
     ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "update-passport-info", "check-exit-reentry-visa", "check-final-exit", "digital-documents",
                      "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "pay-iqama-renewal-fee", "pay-dependent-fee", "family-exit-reentry-visa", "extend-exit-reentry-visa", "newborn-birth-registration-iqama"]),
     ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "check-professional-verification", "balady-health-certificate", "musaned-domestic-worker", "check-salary-wage-protection", "claim-end-of-service", "labor-rights-basics", "employer-kept-passport", "summer-midday-work-ban", "change-iqama-profession", "change-job-without-employer-approval"]),
-    ("vehicle", "🚗", ["get-driving-license", "book-driving-school-appointment", "prepare-driving-computer-test", "check-driving-license", "renew-driving-license", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "najm-accident-report", "vehicle-ownership", "vehicle-driving-authorization", "book-fahas", "renew-istimara"]),
+    ("vehicle", "🚗", ["get-driving-license", "book-driving-school-appointment", "prepare-driving-computer-test", "check-driving-license", "renew-driving-license", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "najm-accident-report", "vehicle-ownership", "vehicle-driving-authorization", "international-driving-permit", "book-fahas", "renew-istimara"]),
     ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive", "bangladesh-nid-from-abroad", "bangladesh-birth-registration-abroad", "embassy-power-of-attorney", "probashi-kallyan-bank-loan"]),
     ("in", "🇮🇳", INDIA_GUIDES),
     ("pk", "🇵🇰", PAK_GUIDES),
@@ -333,36 +333,84 @@ def yt_sub(t):
             f'<span><b>{e(t["yt_sub_title"])}</b><small>{e(t["yt_sub_text"])}</small></span><span class="ytsub-btn">{e(t["yt_sub_btn"])}</span></a>')
 
 
-# DailyPdfLife tools that help with a guide (photos, scans, PDFs)
-PDF_TOOLS = {"kb": ("image-to-kb", "🗜️", "ছবি KB-তে ছোট করুন", "Resize photo to KB"),
-             "photo": ("passport-photo", "🧑", "পাসপোর্ট সাইজ ছবি", "Passport-size photo"),
-             "bdphoto": ("photo-signature-resizer", "✍️", "বাংলাদেশি ফর্মের ছবি ও সই", "Photo & signature for Bangladesh forms"),
-             "jpg2pdf": ("merge-and-jpg#jpg", "📸", "ছবি থেকে PDF", "Photos to PDF"),
-             "merge": ("merge-and-jpg#merge", "📎", "PDF জোড়া দিন", "Merge PDFs"),
-             "compress": ("split-and-compress#compress", "📉", "PDF ছোট করুন", "Compress PDF"),
-             "pdf2jpg": ("pdf-to-jpg", "🖼️", "PDF থেকে ছবি", "PDF to image")}
-PDF_FOR = {"update-resident-photo": ["photo", "kb"], "bangladesh-epassport-apply": ["bdphoto", "jpg2pdf", "kb"],
-           "bangladesh-embassy-appointment": ["photo", "jpg2pdf"], "family-visit-visa": ["jpg2pdf", "merge", "compress"],
-           "get-driving-license": ["photo", "kb"], "renew-driving-license": ["photo", "kb"], "book-driving-school-appointment": ["photo", "kb"],
-           "report-lost-iqama": ["jpg2pdf", "kb"], "report-scam-kollona-amn": ["kb"], "check-vehicle-insurance": ["jpg2pdf", "kb"],
-           "bangladesh-special-exit": ["jpg2pdf", "kb"], "qiwa-employment-certificate": ["pdf2jpg", "compress"],
+# DailyPdfLife tools that help with a guide (photos, scans, PDFs). Every tool here works on the reader's phone (nothing uploaded).
+# key: (path on dailypdflife.com, icon, {lang: label})
+PDF_TOOLS = {
+    "kb": ("image-to-kb", "🗜️", {"bn": "ছবি KB-তে ছোট করুন", "en": "Resize photo to KB", "hi": "फ़ोटो को KB में छोटा करें", "ur": "تصویر کو KB میں چھوٹا کریں"}),
+    "photo": ("passport-photo", "🧑", {"bn": "পাসপোর্ট সাইজ ছবি", "en": "Passport-size photo", "hi": "पासपोर्ट साइज़ फ़ोटो", "ur": "پاسپورٹ سائز تصویر"}),
+    "bdphoto": ("photo-signature-resizer", "✍️", {"bn": "বাংলাদেশি ফর্মের ছবি ও সই", "en": "Photo & signature for Bangladesh forms", "hi": "बांग्लादेशी फ़ॉर्म के लिए फ़ोटो और साइन", "ur": "بنگلہ دیشی فارم کے لیے تصویر اور دستخط"}),
+    "copy": ("document-copy", "🪪", {"bn": "ইকামা ও পাসপোর্টের কপি", "en": "Iqama & passport copy", "hi": "इक़ामा और पासपोर्ट की कॉपी", "ur": "اقامہ اور پاسپورٹ کی کاپی"}),
+    "scan": ("scan-to-pdf", "📄", {"bn": "কাগজ স্ক্যান করে PDF", "en": "Scan papers to PDF", "hi": "कागज़ स्कैन करके PDF", "ur": "کاغذات اسکین کر کے PDF"}),
+    "heic": ("heic-to-jpg", "🍏", {"bn": "iPhone-এর ছবি JPG করুন", "en": "iPhone photo to JPG", "hi": "iPhone फ़ोटो को JPG करें", "ur": "iPhone تصویر کو JPG کریں"}),
+    "jpg2pdf": ("merge-and-jpg#jpg", "📸", {"bn": "ছবি থেকে PDF", "en": "Photos to PDF", "hi": "फ़ोटो से PDF", "ur": "تصویروں سے PDF"}),
+    "merge": ("merge-and-jpg#merge", "📎", {"bn": "PDF জোড়া দিন", "en": "Merge PDFs", "hi": "PDF जोड़ें", "ur": "PDF جوڑیں"}),
+    "compress": ("split-and-compress#compress", "📉", {"bn": "PDF ছোট করুন", "en": "Compress PDF", "hi": "PDF छोटा करें", "ur": "PDF چھوٹا کریں"}),
+    "pdf2jpg": ("pdf-to-jpg", "🖼️", {"bn": "PDF থেকে ছবি", "en": "PDF to image", "hi": "PDF से फ़ोटो", "ur": "PDF سے تصویر"}),
+    "sign": ("sign-pdf", "🖊️", {"bn": "PDF-এ সই করুন", "en": "Sign a PDF", "hi": "PDF पर साइन करें", "ur": "PDF پر دستخط کریں"}),
+}
+# the box of tools at the end of a guide
+PDF_FOR = {"update-resident-photo": ["photo", "heic", "kb"], "bangladesh-epassport-apply": ["bdphoto", "jpg2pdf", "kb"],
+           "bangladesh-embassy-appointment": ["copy", "photo", "jpg2pdf"], "family-visit-visa": ["scan", "kb", "merge", "compress"],
+           "get-driving-license": ["photo", "copy", "kb"], "renew-driving-license": ["photo", "kb"], "international-driving-permit": ["photo", "copy", "kb"], "book-driving-school-appointment": ["photo", "kb"],
+           "report-lost-iqama": ["photo", "jpg2pdf", "kb"], "report-scam-kollona-amn": ["kb"], "check-vehicle-insurance": ["jpg2pdf", "kb"],
+           "bangladesh-special-exit": ["copy", "jpg2pdf", "kb"], "qiwa-employment-certificate": ["pdf2jpg", "compress"],
            "check-gosi": ["pdf2jpg", "compress"], "ejar-rent-contract": ["pdf2jpg", "compress", "merge"], "bmet-card-check": ["pdf2jpg"],
-           "book-fahas": ["pdf2jpg"], "bangladesh-nid-from-abroad": ["bdphoto", "jpg2pdf", "kb"],
+           "book-fahas": ["pdf2jpg"], "bangladesh-nid-from-abroad": ["copy", "bdphoto", "scan", "kb"],
            "newborn-birth-registration-iqama": ["photo", "jpg2pdf"], "extend-family-visit-visa": ["jpg2pdf"],
-           "bangladesh-birth-registration-abroad": ["bdphoto", "jpg2pdf", "kb"], "embassy-power-of-attorney": ["photo", "jpg2pdf", "merge"],
-           "india-passport-renewal-saudi": ["photo", "kb"], "india-embassy-appointment": ["photo", "jpg2pdf"], "nicop-pak-id": ["kb", "jpg2pdf"]}
+           "bangladesh-birth-registration-abroad": ["copy", "bdphoto", "scan", "kb"], "embassy-power-of-attorney": ["copy", "photo", "merge"],
+           "india-passport-renewal-saudi": ["copy", "photo", "kb"], "india-embassy-appointment": ["copy", "photo", "jpg2pdf"],
+           "nicop-pak-id": ["scan", "kb", "jpg2pdf"], "claim-end-of-service": ["scan", "copy", "merge"], "labor-complaint": ["scan", "merge"],
+           "pakistan-passport-renewal-saudi": ["copy"], "pakistan-embassy-appointment": ["copy"], "probashi-kallyan-bank-loan": ["copy", "photo"],
+           "roshan-digital-account": ["scan", "kb", "compress"], "update-passport-info": ["copy"], "india-emigrate-ecr": ["copy"]}
+# one short line at the exact place a guide needs it: "need" = under the "You need" list, a number = inside that step
+PDF_HINTS = {
+    "update-resident-photo": {"need": ["photo", "heic"]},
+    "bangladesh-birth-registration-abroad": {"need": ["copy"], 4: ["scan", "bdphoto"]},
+    "bangladesh-embassy-appointment": {6: ["copy"]},
+    "bangladesh-nid-from-abroad": {"need": ["copy"], 2: ["scan", "bdphoto"]},
+    "bangladesh-special-exit": {"need": ["copy"]},
+    "claim-end-of-service": {"need": ["scan", "copy"]},
+    "embassy-power-of-attorney": {"need": ["copy", "photo"]},
+    "family-visit-visa": {4: ["scan", "kb"]},
+    "get-driving-license": {"need": ["photo", "copy"]},
+    "international-driving-permit": {"need": ["photo", "copy"]},
+    "india-embassy-appointment": {"need": ["copy", "photo"]},
+    "india-passport-renewal-saudi": {"need": ["copy", "photo"]},
+    "india-emigrate-ecr": {4: ["copy"]},
+    "labor-complaint": {1: ["scan"]},
+    "newborn-birth-registration-iqama": {"need": ["photo"]},
+    "nicop-pak-id": {6: ["scan", "kb"]},
+    "pakistan-embassy-appointment": {"need": ["copy"]},
+    "pakistan-passport-renewal-saudi": {"need": ["copy"]},
+    "probashi-kallyan-bank-loan": {"need": ["copy", "photo"]},
+    "report-lost-iqama": {"need": ["photo"]},
+    "roshan-digital-account": {3: ["scan", "kb"]},
+    "update-passport-info": {3: ["copy"]},
+}
+
+
+def pdf_link(k, lang, cls=""):
+    path, ic, lab = PDF_TOOLS[k]
+    return f'<a{cls} href="{PDF_URL}{path}" target="_blank" rel="noopener">{ic} {e(lab.get(lang, lab["en"]))} ↗</a>'
+
+
+def pdf_hint(g, where, t, lang):
+    keys = PDF_HINTS.get(g["slug"], {}).get(where)
+    if not keys: return ""
+    return f'<span class="ptip">🛠️ {e(t["pdf_tip"])} ' + " · ".join(pdf_link(k, lang) for k in keys) + "</span>"
 
 
 def pdf_tools_html(g, t, lang):
     keys = PDF_FOR.get(g["slug"])
     if not keys: return ""
-    links = "".join(f'<a href="{PDF_URL}{PDF_TOOLS[k][0]}" target="_blank" rel="noopener">{PDF_TOOLS[k][1]} {e(PDF_TOOLS[k][2] if lang == "bn" else PDF_TOOLS[k][3])} ↗</a>' for k in keys)
+    links = "".join(pdf_link(k, lang) for k in keys)
     return f'<section class="related pdftools"><h2>📄 {e(t["pdf_box_title"])}</h2><p class="meta">{e(t["pdf_box_text"])}</p><div class="pop">{links}</div></section>'
 
 
 RELATED = {   # hand-picked links; the rest comes from the same category
     "book-driving-school-appointment": ["tool:driving-test", "prepare-driving-computer-test", "check-traffic-violations"],
     "prepare-driving-computer-test": ["tool:driving-test", "book-driving-school-appointment"],
+    "international-driving-permit": ["renew-driving-license", "check-traffic-violations", "get-driving-license"],
     "balady-health-certificate": ["tool:health-test"],
     "check-professional-verification": ["tool:svp-test"],
     "remittance-incentive": ["tool:riyal-rate", "hisab", "bmet-card-check"],
@@ -480,11 +528,13 @@ SV_CFG = json.dumps(json.loads('{"bank": "SVQ", "n": 30, "min": 30, "pass1": 15,
 from tools_daily import build_daily_tools, DAILY_TOOLS, TX as DAILY_TX, home_rates
 from refpages import build_refpages, P as REFP, LIGHT_REF
 from tools_new import build_new_tools, NEW_TOOLS, TX as NEW_TX
+from tools_letter import build_letter_tool, letter_card, TX as LT_TX
 TOOLS = [("driving-test", "🚦", "tool_dt_title", "tool_dt_desc"),
          ("health-test", "🧑‍🍳", "tool_ht_title", "tool_ht_desc"),
          ("svp-test", "🔧", "tool_sv_title", "tool_sv_desc"),
          *DAILY_TOOLS,
          *NEW_TOOLS,
+         ("letter-maker", "✉️", "lt_card", "lt_card_desc"),
          ("end-of-service", "🧮", "tool_eos_title", "tool_eos_desc"),
          ("overtime", "⏱️", "tool_ot_title", "tool_ot_desc"),
          ("hijri-date", "📅", "tool_hijri_title", "tool_hijri_desc"),
@@ -495,7 +545,7 @@ TOOL_GROUPS = [("tg_money", "💸", ["hisab", "remit-rates", "zakat"]),
                ("tg_iqama", "🪪", ["visa-iqama-cost", "dependent-fee", "reminders", "hijri-date"]),
                ("tg_pay", "💼", ["end-of-service", "overtime", "leave-salary"]),
                ("tg_test", "📝", ["driving-test", "health-test", "svp-test"]),
-               ("tg_daily", "🧰", ["cv-maker", "prayer-times", "arabic-phrases", "pdf", "travel"])]
+               ("tg_daily", "🧰", ["letter-maker", "cv-maker", "prayer-times", "arabic-phrases", "pdf", "travel"])]
 HOME_TOOLS = ["hisab", "visa-iqama-cost", "end-of-service", "remit-rates", "driving-test", "cv-maker"]
 HIDDEN_TOOLS = {"riyal-rate"}  # its calculator is offered from the remit-rates card and page
 
@@ -549,12 +599,13 @@ def guide_pages(guides, by, t, lang, base, pages):
         needs = "".join(f"<li>{rich(n)}</li>" for n in g["needs"])
         def step(s, i):
             # a step is either text, or {"text": ..., "img": "check-iqama-expiry/1.webp"} (image in static/guides/)
+            tip = pdf_hint(g, i, t, lang) if isinstance(i, int) else ""
             if isinstance(s, str):
-                return f"<li>{rich(s)}</li>"
+                return f"<li>{rich(s)}{tip}</li>"
             src = s.get("img") or (f"{g['slug']}/{i}.svg" if s.get("art") else "")
             img = (f'<img class="shot" src="/guides/{e(src)}" alt="{e(plain(s["text"]))}" loading="lazy">'
                    if src else "")
-            return f'<li id="step{i}">{rich(s["text"])}{img}</li>'
+            return f'<li id="step{i}">{rich(s["text"])}{tip}{img}</li>'
         steps = "".join(step(s, i) for i, s in enumerate(g["steps"], 1))
         problems = "".join(f"<details><summary>{e(p['q'])}</summary><p>{rich(p['a'])}</p></details>" for p in g.get("problems", []))
         badge_txt = {"app": "📱 " + t["ch_app"], "web": "🌐 " + t["ch_web"], "store": "🏬 " + t["ch_store"]}
@@ -583,7 +634,7 @@ def guide_pages(guides, by, t, lang, base, pages):
 {checked_top}{badges}
 <div class="actbar" data-lang="{lang}" data-novoice="{e(t['tts_novoice'])}" data-stop="{e(t['tts_stop'])}" data-all="{e(t['tts_all'])}" data-step="{e(t['tts_step'])}"><button class="btn btn-soft tts-all" type="button" hidden>{e(t['tts_all'])}</button><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">🟢 {e(t['share_top'])}</a><button class="btn btn-soft nshare" type="button" data-title="{e(g['title'])}" data-url="{url}" hidden>↗ {e(t['share_more'])}</button></div><p class="ttsmsg" hidden></p>
 {video_html(g, t)}
-<h2>{e(t['you_need'])}</h2><ul>{needs}</ul>
+<h2>{e(t['you_need'])}</h2><ul>{needs}</ul>{pdf_hint(g, 'need', t, lang)}
 <h2>{e(t['steps'])}</h2><ol class="steps">{steps}</ol>{web_html}
 {draft}<p class="safety">🔒 {e(t['safety'])}</p>
 {f"<h2>{e(t['problems'])}</h2>{problems}" if problems else ""}
@@ -628,6 +679,7 @@ def build_lang(lang):
     t = load(SRC / "i18n" / f"{lang}.json")
     t.update({k: v for k, v in DAILY_TX[lang].items() if isinstance(v, str)})
     t.update({k: v for k, v in NEW_TX[lang].items() if isinstance(v, str)})
+    t.update(LT_TX[lang])
     guides = sorted((load(p) for p in (SRC / "guides" / lang).glob("*.json")), key=lambda g: g["order"])
     base = OUT / lang
     pages = []
@@ -647,7 +699,7 @@ def build_lang(lang):
     # tools are searchable too, and every entry carries English keywords (slug + English title) so "iqama" finds Bangla pages
     gj += [{"title": t[tk], "summary": t[dk], "where": "", "icon": ic, "url": f"/{lang}/tools/{sl}/"} for sl, ic, tk, dk in TOOLS]
     gj.append({"title": t["hisab_title"], "summary": t["hisab_desc"], "where": "", "icon": "💰", "url": f"/hisab/#{lang}", "k": "hisab money account"})
-    en_t = load(SRC / "i18n" / "en.json"); en_t.update({k: v for k, v in DAILY_TX["en"].items() if isinstance(v, str)}); en_t.update({k: v for k, v in NEW_TX["en"].items() if isinstance(v, str)})
+    en_t = load(SRC / "i18n" / "en.json"); en_t.update({k: v for k, v in DAILY_TX["en"].items() if isinstance(v, str)}); en_t.update({k: v for k, v in NEW_TX["en"].items() if isinstance(v, str)}); en_t.update(LT_TX["en"])
     en_title = {f"/guides/{g['slug']}/": g["title"] for g in (load(p) for p in (SRC / "guides" / "en").glob("*.json"))}
     en_title.update({f"/guides/{s_}/": REFP[s_]["en"].get("title", "") for s_ in REFP if "en" in REFP[s_]})
     en_title.update({f"/tools/{sl}/": en_t.get(tk, "") for sl, ic, tk, dk in TOOLS})
@@ -944,6 +996,7 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
     pages.append("tools/svp-test/")
     build_daily_tools(t, lang, base, pages, layout, e, write, asset_v=ASSET_V)
     build_new_tools(t, lang, base, pages, layout, e, write)
+    build_letter_tool(t, lang, base, pages, layout, e, write, has_page)
 
     # news
     BN_D = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
@@ -1021,6 +1074,7 @@ def build_light(lang):
     t.update({k: v for k, v in DAILY_TX["en"].items() if isinstance(v, str)})
     t.update({k: v for k, v in NEW_TX["en"].items() if isinstance(v, str)})
     t.update(load(SRC / "i18n" / f"{lang}.json"))
+    t.update(LT_TX[lang])
     guides = sorted((load(SRC / "guides" / lang / f"{s_}.json") for s_ in LIGHT[lang]), key=lambda g: g["order"])
     by = {g["slug"]: g for g in guides}
     base = OUT / lang
@@ -1058,6 +1112,7 @@ def build_light(lang):
 <div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
 {cat_sections(guides, t, lang, tiles=True, first=first)}
 {ref_sec}
+<section class="cat"><h2><span class="cic">🧰</span>{e(t['lt_home_h'])}</h2><div class="grid">{letter_card(t, lang, e)}</div></section>
 {more}
 {community(t)}
 <section><h2><span class="cic">🌐</span>{e(t['languages_title'])}</h2><p>{e(t['languages_text'])}</p>{lang_chips(lang)}</section>
@@ -1070,6 +1125,7 @@ def build_light(lang):
     write(base / "guides" / "index.html", layout(t, lang, t["guides_title"], body, "guides/", "guides", t["guides_intro"]))
     pages.append("guides/")
     guide_pages(guides, by, t, lang, base, pages)
+    build_letter_tool(t, lang, base, pages, layout, e, write, has_page)
     return t, pages
 
 
@@ -1102,7 +1158,7 @@ def main():
                       f'<a class="btn" href="/{l}/guides/">{e(x["nav_guides"])}</a></p></div>' for l, x in (("bn", tb), ("en", t)))
     write(OUT / "404.html", layout(t, "en", t["notfound_title"], f'<div class="wrap"><div class="page">{nf_body}</div></div>', "404"))
     TOOL_SRC = {"driving-test": ["static/assets/dtest-q.js", "static/assets/dtest.js"], "health-test": ["static/assets/htest-q.js"],
-                "svp-test": ["static/assets/svp-q.js"], **{d[0]: ["tools_daily.py"] for d in DAILY_TOOLS}, **{d[0]: ["tools_new.py"] for d in NEW_TOOLS}}
+                "svp-test": ["static/assets/svp-q.js"], **{d[0]: ["tools_daily.py"] for d in DAILY_TOOLS}, **{d[0]: ["tools_new.py"] for d in NEW_TOOLS}, "letter-maker": ["tools_letter.py"]}
     for u in urls:
         if LASTMOD.get(u): continue
         m_ = re.match(rf"{re.escape(DOMAIN)}/(\w+)/(.*)$", u); lg, pth = m_.group(1), m_.group(2)
