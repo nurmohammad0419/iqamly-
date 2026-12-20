@@ -28,7 +28,7 @@ LANGS = ["en", "bn"]  # add "bn", "ur", "hi", "ne", "tl" ... when translated
 LIGHT_GUIDES = ("check-huroob check-iqama-expiry check-exit-reentry-visa check-final-exit check-traffic-violations check-sims-on-iqama "
                 "login-absher open-absher-account setup-nafath qiwa-contract qiwa-accept-transfer check-gosi labor-complaint "
                 "pay-iqama-renewal-fee check-court-case claim-end-of-service "
-                "pay-dependent-fee extend-exit-reentry-visa get-driving-license pay-traffic-fines family-visit-visa shopping-deals-saudi").split()
+                "pay-dependent-fee extend-exit-reentry-visa get-driving-license pay-traffic-fines family-visit-visa shopping-deals-saudi international-driving-permit").split()
 # guides for one country's people: shown only in that language (and English), never on the other light sites
 INDIA_GUIDES = ["india-passport-renewal-saudi", "india-embassy-appointment", "india-emigrate-ecr", "aadhaar-for-nri", "send-money-india"]
 PAK_GUIDES = ["pakistan-passport-renewal-saudi", "pakistan-embassy-appointment", "nicop-pak-id", "roshan-digital-account", "send-money-pakistan"]
@@ -268,7 +268,7 @@ CATS = [
     ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "update-passport-info", "check-exit-reentry-visa", "check-final-exit", "digital-documents",
                      "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "pay-iqama-renewal-fee", "pay-dependent-fee", "family-exit-reentry-visa", "extend-exit-reentry-visa", "newborn-birth-registration-iqama"]),
     ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "check-professional-verification", "balady-health-certificate", "musaned-domestic-worker", "check-salary-wage-protection", "claim-end-of-service"]),
-    ("vehicle", "🚗", ["get-driving-license", "book-driving-school-appointment", "prepare-driving-computer-test", "check-driving-license", "renew-driving-license", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "najm-accident-report", "vehicle-ownership", "vehicle-driving-authorization", "book-fahas", "renew-istimara"]),
+    ("vehicle", "🚗", ["get-driving-license", "book-driving-school-appointment", "prepare-driving-computer-test", "check-driving-license", "renew-driving-license", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "najm-accident-report", "vehicle-ownership", "vehicle-driving-authorization", "international-driving-permit", "book-fahas", "renew-istimara"]),
     ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive", "bangladesh-nid-from-abroad", "bangladesh-birth-registration-abroad", "embassy-power-of-attorney", "probashi-kallyan-bank-loan"]),
     ("in", "🇮🇳", INDIA_GUIDES),
     ("pk", "🇵🇰", PAK_GUIDES),
@@ -349,7 +349,7 @@ PDF_TOOLS = {
 # the box of tools at the end of a guide
 PDF_FOR = {"update-resident-photo": ["photo", "heic", "kb"], "bangladesh-epassport-apply": ["bdphoto", "jpg2pdf", "kb"],
            "bangladesh-embassy-appointment": ["copy", "photo", "jpg2pdf"], "family-visit-visa": ["scan", "kb", "merge", "compress"],
-           "get-driving-license": ["photo", "copy", "kb"], "renew-driving-license": ["photo", "kb"], "book-driving-school-appointment": ["photo", "kb"],
+           "get-driving-license": ["photo", "copy", "kb"], "renew-driving-license": ["photo", "kb"], "international-driving-permit": ["photo", "copy", "kb"], "book-driving-school-appointment": ["photo", "kb"],
            "report-lost-iqama": ["photo", "jpg2pdf", "kb"], "report-scam-kollona-amn": ["kb"], "check-vehicle-insurance": ["jpg2pdf", "kb"],
            "bangladesh-special-exit": ["copy", "jpg2pdf", "kb"], "qiwa-employment-certificate": ["pdf2jpg", "compress"],
            "check-gosi": ["pdf2jpg", "compress"], "ejar-rent-contract": ["pdf2jpg", "compress", "merge"], "bmet-card-check": ["pdf2jpg"],
@@ -371,6 +371,7 @@ PDF_HINTS = {
     "embassy-power-of-attorney": {"need": ["copy", "photo"]},
     "family-visit-visa": {4: ["scan", "kb"]},
     "get-driving-license": {"need": ["photo", "copy"]},
+    "international-driving-permit": {"need": ["photo", "copy"]},
     "india-embassy-appointment": {"need": ["copy", "photo"]},
     "india-passport-renewal-saudi": {"need": ["copy", "photo"]},
     "india-emigrate-ecr": {4: ["copy"]},
@@ -407,6 +408,7 @@ def pdf_tools_html(g, t, lang):
 RELATED = {   # hand-picked links; the rest comes from the same category
     "book-driving-school-appointment": ["tool:driving-test", "prepare-driving-computer-test", "check-traffic-violations"],
     "prepare-driving-computer-test": ["tool:driving-test", "book-driving-school-appointment"],
+    "international-driving-permit": ["renew-driving-license", "check-traffic-violations", "get-driving-license"],
     "balady-health-certificate": ["tool:health-test"],
     "check-professional-verification": ["tool:svp-test"],
     "remittance-incentive": ["tool:riyal-rate", "hisab", "bmet-card-check"],
