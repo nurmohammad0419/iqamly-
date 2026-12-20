@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+// CI passes VERSION_CODE (the workflow run number), KEYSTORE_FILE and KEY_PASS.
+def vcode = (System.getenv("VERSION_CODE") ?: "1").toInteger()
+
+android {
+    namespace 'com.iqamly.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.iqamly.app"
+        minSdk 21
+        targetSdk 35
+        versionCode vcode
+        versionName "1.0.${vcode}"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(System.getenv("KEYSTORE_FILE") ?: "upload.jks")
+            storePassword System.getenv("KEY_PASS")
+            keyAlias "upload"
+            keyPassword System.getenv("KEY_PASS")
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Iqamly logo card (from static/assets/logo.svg), centred in the 108dp adaptive icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="14" android:translateY="14" android:scaleX="1.25" android:scaleY="1.25">
+        <path android:fillColor="#FFFFFF" android:pathData="M18,17 H46 A6,6 0 0 1 52,23 V41 A6,6 0 0 1 46,47 H18 A6,6 0 0 1 12,41 V23 A6,6 0 0 1 18,17 Z" />
+        <path android:fillColor="#0F766E" android:pathData="M18,29 A5,5 0 1 0 28,29 A5,5 0 1 0 18,29 Z" />
+        <path android:fillColor="#0F766E" android:pathData="M16,41 C17.5,37 20,35 23,35 C26,35 28.5,37 30,41 Z" />
+        <path android:fillColor="#0F766E" android:pathData="M35.75,25 H45.25 A1.75,1.75 0 0 1 45.25,28.5 H35.75 A1.75,1.75 0 0 1 35.75,25 Z" />
+        <path android:fillColor="#F59E0B" android:pathData="M35.75,32 H41.25 A1.75,1.75 0 0 1 41.25,35.5 H35.75 A1.75,1.75 0 0 1 35.75,32 Z" />
+    </group>
+</vector>
