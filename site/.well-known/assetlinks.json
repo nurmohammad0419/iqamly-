@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.iqamly.app",
+      "sha256_cert_fingerprints": [
+        "78:FA:9D:64:A6:57:65:FF:1B:C2:9E:D6:AA:AB:A4:CA:73:74:F6:C2:72:CD:2F:D5:95:B1:71:41:D8:03:2A:FE"
+      ]
+    }
+  }
+]
