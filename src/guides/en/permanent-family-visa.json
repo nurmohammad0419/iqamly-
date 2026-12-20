@@ -1,0 +1,41 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-20",
+  "order": 89,
+  "slug": "permanent-family-visa",
+  "icon": "👨‍👩‍👧",
+  "title": "How to bring your wife and children to live with you (permanent family visa)",
+  "summary": "A permanent family visa lets your wife and children live with you on dependent iqamas. Not every worker qualifies — it depends on your profession and salary. You pay a monthly dependent fee for each person.",
+  "where": "Ministry of Foreign Affairs visa portal (visa.mofa.gov.sa), then Jawazat / Absher",
+  "time": 30,
+  "fee": "Visa fee plus a monthly dependent fee per person",
+  "channels": [
+    "web",
+    "store"
+  ],
+  "source": "https://visa.mofa.gov.sa",
+  "needs": [
+    "A valid iqama",
+    "A qualifying profession and salary",
+    "Attested marriage certificate and children's birth certificates",
+    "Family passports"
+  ],
+  "steps": [
+    "⚠️ Reported (not yet confirmed on an official page): Only some workers can bring family: it depends on the **profession on your iqama** and a **minimum salary**. Labourer-type professions usually do not qualify. Ask HR, or try the application — it tells you if you are not eligible.",
+    "Apply on the Ministry of Foreign Affairs visa portal **visa.mofa.gov.sa** (family visa). Fill in your details and your family members, and print the application.",
+    "Get your **marriage certificate** and **children's birth certificates** attested by your home country's foreign ministry and the Saudi embassy there.",
+    "Your family applies for the visa at the **Saudi embassy or visa centre** in your home country with the documents, then travels.",
+    "⚠️ Reported (not yet confirmed on an official page): After arrival, the **dependent iqama** must be issued within about **90 days** through Absher / Jawazat.",
+    "You must pay the **monthly dependent fee** for each family member — see [how to pay the dependent fee](/en/guides/pay-dependent-fee/)."
+  ],
+  "problems": [
+    {
+      "q": "The system says my profession is not eligible.",
+      "a": "Only qualifying professions can bring family permanently. You can still invite them on a [family visit visa](/en/guides/family-visit-visa/)."
+    },
+    {
+      "q": "Can I bring my parents permanently?",
+      "a": "Generally no — parents come on a family visit visa."
+    }
+  ]
+}

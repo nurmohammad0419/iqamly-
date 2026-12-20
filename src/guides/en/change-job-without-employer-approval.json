@@ -1,0 +1,39 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-20",
+  "order": 84,
+  "slug": "change-job-without-employer-approval",
+  "icon": "🚪",
+  "title": "When you can change jobs without your employer's approval",
+  "summary": "Since the 2021 labour reform, many workers can move to a new employer through Qiwa without the current employer's consent — for example when the contract has ended. Never just stop working: get the transfer approved first.",
+  "where": "Qiwa (the new employer sends the request; you accept)",
+  "time": 15,
+  "fee": "Paid by the new employer",
+  "channels": [
+    "web"
+  ],
+  "source": "https://qiwa.sa",
+  "needs": [
+    "A new employer who agrees to hire you",
+    "Your Qiwa account (Nafath)",
+    "Your contract details (see them in Qiwa)"
+  ],
+  "steps": [
+    "Open **Qiwa** and check your contract: its **end date** and status. Transfers without consent are mainly allowed **when the contract has ended** (and in some other cases set by the Ministry).",
+    "Find a new employer. **The new employer sends the transfer request** in Qiwa Business.",
+    "Accept the request in your Qiwa account — see [how to accept a transfer in Qiwa](/en/guides/qiwa-accept-transfer/).",
+    "⚠️ Reported (not yet confirmed on an official page): Qiwa may also allow a transfer without consent if your salary was **not paid for 3 months in a row**, or after **12 months** in Saudi Arabia in some cases. Check what Qiwa shows for you, or call **19911**.",
+    "**Do not stop working or leave your job before the transfer is approved.** If you disappear, your employer can report you as absent (huroob) — see [how to check huroob](/en/guides/check-huroob/).",
+    "If your employer is not paying you, also file a complaint — see [how to file a labour complaint](/en/guides/labor-complaint/)."
+  ],
+  "problems": [
+    {
+      "q": "My employer says I can never leave without his permission.",
+      "a": "That is no longer true in most cases. Check your contract in Qiwa and ask 19911 what applies to you."
+    },
+    {
+      "q": "I am a domestic worker (driver, maid).",
+      "a": "Domestic workers have separate rules and transfer through Musaned."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-20",
+  "order": 87,
+  "slug": "public-transport-saudi",
+  "icon": "🚇",
+  "title": "Cheap ways to travel in Saudi Arabia: Riyadh Metro, buses and trains",
+  "summary": "Riyadh has a metro and city buses on one card, the Haramain train links Jeddah, Makkah and Madinah, and intercity buses go everywhere. Use licensed taxis and apps only.",
+  "where": "Metro and bus stations, the HHR Train app, the SAPTCO app",
+  "time": 5,
+  "fee": "Varies by trip",
+  "channels": [
+    "app",
+    "web",
+    "store"
+  ],
+  "source": "https://sar.hhr.sa",
+  "needs": [
+    "Your iqama (for booking train and intercity bus tickets)",
+    "A bank card or cash for tickets"
+  ],
+  "steps": [
+    "⚠️ Reported (not yet confirmed on an official page): **Riyadh Metro:** a 2-hour ticket is **SAR 4**. Buy a reusable **Darb card** (about **SAR 10**) at a station machine and top it up. Use the same card to enter and exit.",
+    "The same **Darb card** also works on **Riyadh city buses**. Plan your trip in the official metro/bus app or at the station map.",
+    "**Haramain train** (Jeddah, King Abdullah Economic City, Makkah, Madinah): buy tickets on the official site **sar.hhr.sa** or the **HHR Train** app. Book early — prices go up near the date. Only Muslims may travel to or from Makkah.",
+    "**Intercity buses:** SAPTCO runs buses between most cities. Book in its app or at the bus station.",
+    "**Taxis:** use licensed taxis or well-known ride apps. Avoid private cars that offer rides at airports or on the street — they are illegal and unsafe."
+  ],
+  "problems": [
+    {
+      "q": "I lost my Darb card.",
+      "a": "Buy a new card at a station. Keep the receipt when you top up."
+    },
+    {
+      "q": "Can I take the train to Makkah for Umrah?",
+      "a": "Yes, if you are Muslim. You also need an Umrah permit — see the Nusuk guide."
+    }
+  ]
+}

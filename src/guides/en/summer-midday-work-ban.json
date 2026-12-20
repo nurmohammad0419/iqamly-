@@ -1,0 +1,37 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-20",
+  "order": 82,
+  "slug": "summer-midday-work-ban",
+  "icon": "☀️",
+  "title": "Summer midday work ban: no outdoor work in the sun from 12 to 3 pm",
+  "summary": "Every summer, Saudi Arabia bans work under direct sun in the middle of the day to protect workers from heat stroke. If your company breaks the rule, you can report it.",
+  "where": "Ministry of Human Resources (HRSD) — report on 19911",
+  "time": 3,
+  "fee": "Free",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "source": "https://hrsd.gov.sa",
+  "needs": [
+    "Nothing — this rule protects every private-sector worker who works outdoors"
+  ],
+  "steps": [
+    "⚠️ Reported (not yet confirmed on an official page): The ban runs every year from **15 June to 15 September**, from **12:00 noon to 3:00 pm**.",
+    "During those hours, a private-sector company **must not make you work outdoors under direct sun** (construction sites, roads, farms, loading). Work in shade or indoors is allowed.",
+    "Your company can move your hours earlier or later, but your total daily hours stay within the legal limit — see [your basic rights](/en/guides/labor-rights-basics/).",
+    "If your company makes you work in the sun during those hours, report it to the Ministry of Human Resources on **19911**. Give the company name, place and time.",
+    "**Heat stroke warning signs:** headache, dizziness, vomiting, confusion, stopping sweating. Move the person to shade, cool them with water and call **997** (ambulance)."
+  ],
+  "problems": [
+    {
+      "q": "Will I lose my job if I report the company?",
+      "a": "Reports go to the Ministry, not to your employer. If you are punished for reporting, file a labour complaint."
+    },
+    {
+      "q": "Is the rule the same in other Gulf countries?",
+      "a": "No — the UAE, Oman, Bahrain and others set their own dates and hours."
+    }
+  ]
+}

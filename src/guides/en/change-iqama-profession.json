@@ -1,0 +1,38 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-20",
+  "order": 83,
+  "slug": "change-iqama-profession",
+  "icon": "🔄",
+  "title": "How to change the profession (job title) on your iqama",
+  "summary": "The profession on your iqama is changed through Qiwa. Your employer sends the request and you accept it in your own Qiwa account. Some professions need a matching degree or a skill test.",
+  "where": "Qiwa (employer: Qiwa Business; you: Qiwa Individuals)",
+  "time": 15,
+  "fee": "Paid by the employer",
+  "channels": [
+    "web"
+  ],
+  "source": "https://qiwa.sa",
+  "needs": [
+    "Your employer's agreement",
+    "A Qiwa account (log in with Nafath)",
+    "For some professions: an attested degree or the professional verification (skill) test"
+  ],
+  "steps": [
+    "Ask your employer (HR) to change your profession. **The employer starts the request** in Qiwa Business → Services → Manage professions → Change profession.",
+    "You get a notification. Log in to **Qiwa Individuals** with Nafath and **accept** (or reject) the request.",
+    "Some professions need proof: an **attested degree**, a **professional licence**, or passing the [skill (SVP) test](/en/guides/check-professional-verification/).",
+    "⚠️ Reported (not yet confirmed on an official page): The government fee is reported as **about SAR 1,000**, paid by the employer. Some professions (for example \"General Manager\") are **closed** to expats and cannot be chosen.",
+    "When it is approved, the new profession shows in Qiwa and on your iqama in Absher. Check your [work contract](/en/guides/qiwa-contract/) is updated too."
+  ],
+  "problems": [
+    {
+      "q": "My employer wants me to pay the fee.",
+      "a": "Government fees for the employer's requests are the employer's cost. Ask HR, and complain on 19911 if money is taken from your salary."
+    },
+    {
+      "q": "The profession I want is not in the list.",
+      "a": "Some professions are only for Saudis or are closed for changes. Ask HR which professions your degree allows."
+    }
+  ]
+}

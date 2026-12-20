@@ -1,0 +1,40 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-20",
+  "order": 90,
+  "slug": "expat-death-repatriation",
+  "icon": "🕊️",
+  "title": "If an expat dies in Saudi Arabia: burial, sending the body home and the family's rights",
+  "summary": "When an expat dies, the hospital, police, employer and embassy all have a part. The family can choose burial in Saudi Arabia (for Muslims) or sending the body home. The worker's unpaid salary and end-of-service money go to the family.",
+  "where": "Hospital, police, the employer, your country's embassy",
+  "time": 30,
+  "fee": "Repatriation costs vary",
+  "channels": [
+    "store"
+  ],
+  "source": "https://www.moi.gov.sa",
+  "needs": [
+    "The deceased's passport and iqama",
+    "Contact details of the employer and family",
+    "Hospital death report (and police report if an accident)"
+  ],
+  "steps": [
+    "The **hospital issues a death report**. If the death was an accident or sudden, the **police** also make a report.",
+    "Tell the **employer (sponsor)** and your country's **embassy or consulate** at once. The embassy guides the family and issues the papers it needs (such as a no-objection letter).",
+    "The **Saudi death certificate** is issued by Civil Affairs (Ahwal, Ministry of Interior).",
+    "Choose: **burial in Saudi Arabia** (Muslims; the family or embassy gives consent) or **sending the body home**. For sending home, the iqama is cancelled and the body is flown with the embassy's papers. It can take **weeks**.",
+    "⚠️ Reported (not yet confirmed on an official page): For a worker, the **employer is responsible for the cost of sending the body home**. Ask the embassy if the employer refuses.",
+    "The worker's **unpaid salary and end-of-service award** belong to the family. If death was from a **work accident**, GOSI pays benefits to the family — see [GOSI](/en/guides/check-gosi/).",
+    "Many home countries give **financial help** to the family of a worker who dies abroad (for example a welfare board). Ask your embassy's labour wing."
+  ],
+  "problems": [
+    {
+      "q": "The employer is not answering.",
+      "a": "Contact the embassy's labour or welfare wing; they can follow up with the employer and the Ministry of Human Resources."
+    },
+    {
+      "q": "The family cannot travel to Saudi Arabia.",
+      "a": "The embassy can accept a power of attorney from the family — see the power of attorney guide."
+    }
+  ]
+}

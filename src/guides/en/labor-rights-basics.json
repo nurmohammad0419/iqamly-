@@ -1,0 +1,40 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-20",
+  "order": 80,
+  "slug": "labor-rights-basics",
+  "icon": "⚖️",
+  "title": "Your basic rights as a worker in Saudi Arabia: hours, rest days, leave and overtime",
+  "summary": "Saudi labour law sets the most hours you can be made to work, your weekly rest day, your yearly leave and how overtime is paid. Know these numbers so you can see when something is wrong.",
+  "where": "Saudi Labour Law (Ministry of Human Resources, HRSD)",
+  "time": 5,
+  "fee": "Free",
+  "channels": [
+    "web"
+  ],
+  "source": "https://hrsd.gov.sa",
+  "needs": [
+    "Your work contract (see it in Qiwa)",
+    "Your basic salary amount"
+  ],
+  "steps": [
+    "**Working hours:** normally at most **8 hours a day or 48 hours a week**. In **Ramadan**, Muslim workers work at most **6 hours a day or 36 a week**. Prayer, meal and rest breaks are not counted.",
+    "**Weekly rest:** you get at least **one full paid day off every week** (usually Friday).",
+    "**Overtime:** every extra hour must be paid as your hourly wage **plus 50% of your basic hourly wage**. Work on Eid and official holidays also counts as overtime. Use the overtime calculator to check your pay.",
+    "**Yearly leave:** at least **21 days paid leave** a year, and **30 days** after **5 years** with the same employer. Your employer may choose the dates, but cannot cancel your leave.",
+    "⚠️ Reported (not yet confirmed on an official page): **Sick leave** (with a medical report): the first **30 days** in a year on full pay, the next **60 days** on three-quarters pay, then **30 days** unpaid.",
+    "⚠️ Reported (not yet confirmed on an official page): **Public holidays** on full pay include about **4 days for Eid al-Fitr**, **4 days for Eid al-Adha**, **Founding Day** (22 February) and **National Day** (23 September).",
+    "Your salary must be paid **into your bank account** on time every month (wage protection). Check it with [the salary-check guide](/en/guides/check-salary-wage-protection/).",
+    "If these rights are not given, first talk to your employer, then file a complaint — see [how to file a labour complaint](/en/guides/labor-complaint/)."
+  ],
+  "problems": [
+    {
+      "q": "My company makes me work 12 hours a day and pays nothing extra.",
+      "a": "Hours above the legal limit are overtime and must be paid at +50% of basic. Keep a record of your hours (dates, start and end time, photos) and file a labour complaint."
+    },
+    {
+      "q": "Do these rules apply to house drivers and maids?",
+      "a": "Domestic workers have their own regulation with different rules. Their complaints go through the Musaned platform."
+    }
+  ]
+}

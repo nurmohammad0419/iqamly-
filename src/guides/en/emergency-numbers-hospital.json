@@ -1,0 +1,38 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-20",
+  "order": 85,
+  "slug": "emergency-numbers-hospital",
+  "icon": "🚑",
+  "title": "Emergency numbers in Saudi Arabia and how to get hospital treatment",
+  "summary": "Save these numbers now. In an emergency go straight to the nearest hospital emergency department. For health advice, call 937.",
+  "where": "Any hospital emergency department; phone numbers below",
+  "time": 2,
+  "fee": "Emergency care first; insurance or payment after",
+  "channels": [
+    "store"
+  ],
+  "source": "https://www.moh.gov.sa",
+  "needs": [
+    "Your iqama or digital iqama (Absher app)",
+    "Your health insurance details, if you have them"
+  ],
+  "steps": [
+    "**911** is the single emergency number in Riyadh, Makkah and the Eastern Province. Elsewhere use: **999** police, **997** ambulance (Red Crescent), **998** fire / Civil Defence, **993** traffic accidents.",
+    "**937** is the Ministry of Health line for medical advice, finding a clinic and health complaints — free, 24 hours.",
+    "In a serious emergency (chest pain, bad injury, difficulty breathing, heat stroke), go to the **nearest hospital emergency department** or call for an ambulance. Do not wait to check insurance first.",
+    "⚠️ Reported (not yet confirmed on an official page): Hospitals give **first emergency treatment** to stabilise a patient, then may transfer them or ask for insurance or payment.",
+    "Your employer must give you **health insurance**. Check yours — see [how to check health insurance](/en/guides/check-health-insurance/) and [what insurance covers](/en/guides/health-insurance-coverage-complaint/).",
+    "For a non-emergency, book a doctor at a government health centre through [the Sehhaty app](/en/guides/sehhaty-appointment/)."
+  ],
+  "problems": [
+    {
+      "q": "I don't speak Arabic. What do I say on the phone?",
+      "a": "Say your location first (city, district, a nearby landmark), then 'ambulance' or 'police'. Send your location by WhatsApp to someone who speaks Arabic if needed."
+    },
+    {
+      "q": "The hospital says my insurance is not active.",
+      "a": "Check your insurance status, and tell your employer at once — providing insurance is their duty."
+    }
+  ]
+}

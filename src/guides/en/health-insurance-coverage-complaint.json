@@ -1,0 +1,40 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-20",
+  "order": 86,
+  "slug": "health-insurance-coverage-complaint",
+  "icon": "🩺",
+  "title": "Your health insurance at work: what it covers and how to complain",
+  "summary": "Private-sector employers must provide health insurance for their foreign workers. If a hospital or insurance company refuses covered treatment, complain to the insurer first, then to the Council of Health Insurance.",
+  "where": "Your insurance company, then the Council of Health Insurance (CCHI)",
+  "time": 10,
+  "fee": "Free",
+  "channels": [
+    "web",
+    "app"
+  ],
+  "source": "https://www.cchi.gov.sa",
+  "needs": [
+    "Your iqama number",
+    "Your insurance card or policy number (shown in the insurer's app)",
+    "Documents from the hospital (refusal, bills)"
+  ],
+  "steps": [
+    "Your employer **must provide health insurance** for you. Check that it is active — see [how to check health insurance](/en/guides/check-health-insurance/).",
+    "⚠️ Reported (not yet confirmed on an official page): The insurance cost is the employer's duty and should **not be cut from your salary**.",
+    "Download your **insurance company's app**: it shows your card, your class, which hospitals are in your network and approvals for treatment.",
+    "At the hospital, show your iqama or insurance card. For tests or operations the hospital asks the insurer for **approval** — ask the hospital's insurance desk to follow it up.",
+    "If treatment is refused or delayed, **complain to the insurance company first** (its app, website or phone) and keep the complaint number.",
+    "⚠️ Reported (not yet confirmed on an official page): If it is not solved, complain to the **Council of Health Insurance (CCHI)** through its website, or call **920001177**."
+  ],
+  "problems": [
+    {
+      "q": "My company has not given me insurance.",
+      "a": "That breaks the law. Ask HR in writing; if nothing happens, file a labour complaint or tell the Ministry on 19911."
+    },
+    {
+      "q": "The hospital wants cash for something the insurer did not approve.",
+      "a": "Ask for the refusal in writing and complain to the insurer. In an emergency, life-saving treatment comes first."
+    }
+  ]
+}

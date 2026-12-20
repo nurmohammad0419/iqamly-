@@ -1,0 +1,40 @@
+{
+  "verified": false,
+  "last_checked": "2026-12-20",
+  "order": 81,
+  "slug": "employer-kept-passport",
+  "icon": "🛂",
+  "title": "What to do if your employer keeps your passport or iqama",
+  "summary": "Your passport and iqama belong to you. An employer is not allowed to keep them without your written consent. Ask for them back first, then complain to the Ministry of Human Resources.",
+  "where": "Ministry of Human Resources (19911, Qiwa / HRSD app) or the police",
+  "time": 10,
+  "fee": "Free",
+  "channels": [
+    "app",
+    "web",
+    "store"
+  ],
+  "source": "https://hrsd.gov.sa",
+  "needs": [
+    "Your iqama number (it is printed on your iqama, or ask HR)",
+    "A copy or photo of your passport, if you have one"
+  ],
+  "steps": [
+    "Keep a **photo or copy** of your passport and iqama on your phone, now, even if you still have them.",
+    "Your employer is **not allowed to keep your passport or iqama without your written consent**. Ask for them back politely, in writing (WhatsApp or e-mail is fine) so you have a record.",
+    "⚠️ Reported (not yet confirmed on an official page): An employer who keeps a worker's passport or iqama can be fined **about SAR 3,000 per worker**.",
+    "If they refuse, file a complaint with the Ministry of Human Resources: call **19911** or follow [how to file a labour complaint](/en/guides/labor-complaint/). You can also report it to the **police**.",
+    "Your **digital iqama** in the Absher app works as ID in most places while you wait — see [digital documents](/en/guides/digital-documents/).",
+    "If you are forced to work, cannot leave, or your pay is taken, this can be **human trafficking**. Tell the Ministry (19911) or the police, and contact your embassy."
+  ],
+  "problems": [
+    {
+      "q": "I signed a paper letting the company keep my passport. Can I still get it back?",
+      "a": "Ask in writing for it whenever you need it (travel, embassy, bank). If they still refuse, complain on 19911."
+    },
+    {
+      "q": "I am a house driver or maid.",
+      "a": "Domestic workers complain through the Musaned platform, or by calling 19911."
+    }
+  ]
+}
