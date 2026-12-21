@@ -5,3 +5,6 @@
 /main/ /bn/ 301
 /_blob /bn/ 301
 /_blob/ /bn/ 301
+# short address for app stores
+/privacy /en/privacy/ 301
+/privacy/ /en/privacy/ 301

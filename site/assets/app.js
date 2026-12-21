@@ -1,3 +1,36 @@
+/* In the Iqamly Android app (a WebView, see app/), printing and saving a file made in the page
+   go through the app's IqamlyAndroid bridge, because a plain WebView ignores both. */
+(function () {
+  var N = window.IqamlyAndroid;
+  if (!N) return;
+  window.print = function () { N.print(); };
+  var blobs = {}, make = URL.createObjectURL;
+  URL.createObjectURL = function (o) { var u = make.call(URL, o); if (o instanceof Blob) blobs[u] = o; return u; };
+  function save(a) {
+    var href = a.getAttribute("href") || "", blob = blobs[a.href], name = a.getAttribute("download") || "iqamly-file";
+    if (blob) {
+      var fr = new FileReader();
+      fr.onload = function () { N.saveFile(name, blob.type || "application/octet-stream", String(fr.result).split(",")[1] || ""); };
+      fr.readAsDataURL(blob);
+      return true;
+    }
+    var m = href.match(/^data:([^;,]*)(;base64)?,(.*)$/);
+    if (!m) return false;
+    var b64 = m[2] ? m[3] : btoa(unescape(encodeURIComponent(decodeURIComponent(m[3]))));
+    N.saveFile(name, m[1] || "application/octet-stream", b64);
+    return true;
+  }
+  var click = HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click = function () {
+    if (this.hasAttribute("download") && save(this)) return;
+    return click.apply(this, arguments);
+  };
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a[download]");
+    if (a && save(a)) ev.preventDefault();
+  }, true);
+})();
+
 // Iqamly — small helpers: guide search and "did this help" buttons.
 (function () {
   var lang = document.documentElement.lang || "en";

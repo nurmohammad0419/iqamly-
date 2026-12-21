@@ -1,0 +1,16 @@
+{
+  "appId": "com.iqamly.app",
+  "appName": "Iqamly",
+  "webDir": "www",
+  "server": {
+    "url": "https://iqamly.com/bn/?source=app",
+    "allowNavigation": ["iqamly.com"],
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 0 }
+  }
+}

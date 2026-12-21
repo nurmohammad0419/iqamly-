@@ -46,7 +46,7 @@
   "tools_page_title": "Free tools",
   "tool_eos_title": "End of service calculator",
   "tool_eos_desc": "Estimate the end-of-service award (gratuity) you may get when your job ends.",
-  "footer_disclaimer": "Iqamly is an independent guide. It is not part of any government agency. Information is for help only — the official website or app is always the final word.",
+  "footer_disclaimer": "Iqamly is not affiliated with any government agency. It is an independent guide; information is for help only — the official website or app is always the final word.",
   "footer_privacy": "Privacy",
   "footer_about": "About",
   "about_title": "About Iqamly",
@@ -101,7 +101,7 @@
   "about_p1": "Iqamly was started by an expat who has worked in Saudi Arabia since 2017. Many workers pay offices 50–100 SAR for simple online tasks in Absher or Qiwa, only because the apps are hard to understand. Iqamly shows every step, in simple words and in your own language, so you can do it yourself — for free.",
   "about_promise": "Our promise:",
   "about_p2": "we never ask for your password, OTP or Nafath code, and we never do government tasks for you. We only show you the way.",
-  "about_p3": "Iqamly is independent and is not connected to any government agency.",
+  "about_p3": "Iqamly is independent and is not affiliated with any government agency.",
   "privacy_p1": "Iqamly does not ask for, collect or store your iqama number, passport, passwords or any personal documents.",
   "privacy_p2": "The calculators work only inside your browser. The numbers you type are not sent to us.",
   "privacy_p3": "We count visits with privacy-friendly statistics (no cookies), and we keep the answers to \"Did this guide help you?\": the guide, the language, yes or no, and your short note if you write one. We do not store your name, phone number or IP address with them.",
@@ -235,5 +235,68 @@
   "em_btn_short": "SOS",
   "cat_in": "India: passport, embassy & Aadhaar",
   "cat_pk": "Pakistan: passport, NICOP & embassy",
-  "topics_title": "Guides by topic"
+  "topics_title": "Guides by topic",
+  "privacy_sections": [
+    [
+      "Who we are",
+      [
+        "Iqamly (iqamly.com and the Iqamly Android app) gives free step-by-step guides and calculators for expats in Saudi Arabia. Iqamly is an independent helper. Iqamly is not affiliated with any government agency, and it is not a government service."
+      ]
+    ],
+    [
+      "What we never collect",
+      [
+        "We do not ask for, collect or store your iqama number, passport, passwords, OTP or Nafath codes, name, phone number, email, contacts, photos, location or device identifiers. There is no sign-up and no account. We show no ads and we never sell or share data for advertising."
+      ]
+    ],
+    [
+      "What stays only on your phone",
+      [
+        "The Money Book (income, expenses, money sent home), reminders and your settings (language, dark mode) are saved only in your phone's browser or app storage. They are never sent to us. If you clear the app's data or uninstall it, they are deleted. A backup file you export stays with you."
+      ]
+    ],
+    [
+      "What we receive",
+      [
+        "\"Did this guide help you?\": the guide, the language, yes or no, and a short note only if you write one.",
+        "\"Request a guide\": the text you type. Please do not write personal details in it.",
+        "Visit statistics: we use Cloudflare Web Analytics, which counts page visits without cookies and without building a profile of you.",
+        "We do not store your IP address, name or phone number with any of these."
+      ]
+    ],
+    [
+      "Services we use",
+      [
+        "Cloudflare hosts the site and the app's pages. Like any web host it handles your IP address to deliver pages and block attacks.",
+        "Exchange rates and prayer times come from public services (open.er-api.com, currency-api via jsDelivr, Aladhan). They receive only the request, such as the city you choose, not who you are.",
+        "Guide videos play from YouTube in privacy-enhanced mode (youtube-nocookie.com), only when you press play. The Money Book page loads fonts from Google Fonts.",
+        "Links to government and other websites open those sites; their own privacy policies apply there."
+      ]
+    ],
+    [
+      "The Android app",
+      [
+        "The Iqamly app opens the same pages as iqamly.com. It asks for only one permission, Internet. It does not use the camera, microphone, contacts, location or files, and it has no tracking or advertising SDKs."
+      ]
+    ],
+    [
+      "Children",
+      [
+        "Iqamly is made for adult workers and is not directed to children under 13."
+      ]
+    ],
+    [
+      "Keeping and deleting data",
+      [
+        "We keep guide feedback and requests only to improve the guides. Because they are not linked to you, we cannot look them up by person. If you wrote something in a note that you want removed, contact us with the guide name and the date and we will delete it."
+      ]
+    ],
+    [
+      "Changes and contact",
+      [
+        "If this policy changes, the new version appears on this page with a new date. Questions: use the feedback box on any guide or the contact details on the About page."
+      ]
+    ]
+  ],
+  "privacy_updated": "Last updated: 21 December 2026"
 }

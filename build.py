@@ -1049,10 +1049,11 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
 <p>{e(t['about_p3'])}</p>
 {lang_chips(lang)}</div></div>"""
     write(base / "about" / "index.html", layout(t, lang, t["about_title"], about, "about/", "about"))
+    secs = "".join(f"<h2>{e(h)}</h2>" + ("".join(f"<p>{e(x)}</p>" for x in ps) if len(ps) == 1 else "<ul>" + "".join(f"<li>{e(x)}</li>" for x in ps) + "</ul>")
+                   for h, ps in t.get("privacy_sections", []))
     privacy = f"""<div class="wrap"><div class="page"><h1>{e(t['privacy_title'])}</h1>
-<p>{e(t['privacy_p1'])}</p>
-<p>{e(t['privacy_p2'])}</p>
-<p>{e(t['privacy_p3'])}</p></div></div>"""
+<p><small>{e(t.get('privacy_updated', ''))}</small></p>
+{secs or "<p>" + e(t['privacy_p1']) + "</p>"}</div></div>"""
     write(base / "privacy" / "index.html", layout(t, lang, t["privacy_title"], privacy, "privacy/"))
     pages += ["about/", "privacy/"]
     return t, pages
