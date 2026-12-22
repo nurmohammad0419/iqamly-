@@ -186,9 +186,11 @@ const clean = (s, max) => String(s || "").replace(/[\r\n]+/g, " ").trim().slice(
 const isLink = (s) => /^https:\/\/\S+$/.test(s) || /^gh:[\w.-]+\/[\w.-]+$/.test(s);
 
 async function newJob(env, body) {
-  const title = clean(body.title, 120), video = clean(body.video, 500), cut = clean(body.cut, 200);
+  const title = clean(body.title, 120), cut = clean(body.cut, 200);
+  // one video, or up to 10 clips (space-separated) that the bot joins in this order
+  const video = clean(body.video, 2000).split(/\s+/).filter(isLink).slice(0, 10).join(" ");
   const images = (Array.isArray(body.images) ? body.images : []).map((x) => clean(x, 200)).filter(isLink).slice(0, 40);
-  if (!title || (!isLink(video) && !images.length)) return json({ ok: false, error: "title and video or screenshots needed" }, 400);
+  if (!title || (!video && !images.length)) return json({ ok: false, error: "title and video or screenshots needed" }, 400);
   const mode = ["wide", "short", "both"].includes(body.mode) ? body.mode : "both";
   const text = (images.length ? `title: ${title}\nimages: ${images.join(" ")}\n` : `title: ${title}\nvideo: ${video}\ncut: ${cut}\n`) + `mode: ${mode}\n`;
   const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title: `ভিডিও: ${title}`, body: text }) });
