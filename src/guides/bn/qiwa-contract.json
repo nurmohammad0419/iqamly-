@@ -14,53 +14,19 @@
   "steps": [
     {
       "text": "qiwa.sa-তে গিয়ে Individuals লগইন বেছে নিন।",
-      "art": {
-        "kind": "login",
-        "app": "Qiwa"
-      }
+      "img": "qiwa-contract/login.webp"
     },
-    "Login চাপুন, Nafath দিয়ে লগইন করুন: ইকামা নম্বর দিন, তারপর Nafath অ্যাপে যে নম্বর দেখায় সেটা মিলিয়ে কনফার্ম করুন।",
+    {
+      "text": "Login চাপুন, Nafath দিয়ে লগইন করুন: ইকামা নম্বর দিন, তারপর Nafath অ্যাপে যে নম্বর দেখায় সেটা মিলিয়ে কনফার্ম করুন।",
+      "img": "qiwa-contract/nafath.webp"
+    },
     {
       "text": "চাকরির কন্ট্রাক্টের অংশ খুলুন।",
-      "art": {
-        "kind": "menu",
-        "app": "Qiwa",
-        "title": "My services",
-        "items": [
-          "Employment contracts",
-          "Work permit",
-          "Salary certificate"
-        ],
-        "pick": 0
-      }
+      "img": "qiwa-contract/contracts.webp"
     },
     {
       "text": "প্রতিটা লাইন পড়ুন: পদের নাম, বেসিক বেতন, ভাতা, শুরুর তারিখ আর কন্ট্রাক্টের মেয়াদ।",
-      "art": {
-        "kind": "result",
-        "app": "Qiwa",
-        "title": "Employment contract",
-        "rows": [
-          [
-            "Job title",
-            "Your job"
-          ],
-          [
-            "Basic salary",
-            "•••• SAR"
-          ],
-          [
-            "Allowances",
-            "•••• SAR"
-          ],
-          [
-            "Start date",
-            "dd/mm/yyyy"
-          ]
-        ],
-        "pick": 1,
-        "button": "Approve"
-      }
+      "img": "qiwa-contract/contract-details.webp"
     },
     "সব ঠিক থাকলে অনুমোদন করুন। কিছু ভুল থাকলে **request amendment** (সংশোধনের অনুরোধ) বা বাতিল বেছে নিন আর কোম্পানির সাথে কথা বলুন। অনুমোদন করলে চুক্তিটা নথিভুক্ত (documented) চুক্তি হয়ে যায়, যা আইনে কার্যকর করা যায়।"
   ],
@@ -72,5 +38,6 @@
   ],
   "source": "https://www.hrsd.gov.sa/en/ministry-services/services/إدارة-العقود",
   "verified": false,
-  "last_checked": "2026-12-17"
+  "last_checked": "2026-12-17",
+  "video": "https://youtu.be/eJ_9tZrGhBo"
 }

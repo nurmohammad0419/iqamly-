@@ -14,53 +14,19 @@
   "steps": [
     {
       "text": "Go to qiwa.sa and choose the Individuals login.",
-      "art": {
-        "kind": "login",
-        "app": "Qiwa"
-      }
+      "img": "qiwa-contract/login.webp"
     },
-    "Tap Login and sign in with Nafath: enter your iqama number, then confirm the number shown in the Nafath app.",
+    {
+      "text": "Tap Login and sign in with Nafath: enter your iqama number, then confirm the number shown in the Nafath app.",
+      "img": "qiwa-contract/nafath.webp"
+    },
     {
       "text": "Open the employment contracts section.",
-      "art": {
-        "kind": "menu",
-        "app": "Qiwa",
-        "title": "My services",
-        "items": [
-          "Employment contracts",
-          "Work permit",
-          "Salary certificate"
-        ],
-        "pick": 0
-      }
+      "img": "qiwa-contract/contracts.webp"
     },
     {
       "text": "Read every line: job title, basic salary, allowances, start date and contract length.",
-      "art": {
-        "kind": "result",
-        "app": "Qiwa",
-        "title": "Employment contract",
-        "rows": [
-          [
-            "Job title",
-            "Your job"
-          ],
-          [
-            "Basic salary",
-            "•••• SAR"
-          ],
-          [
-            "Allowances",
-            "•••• SAR"
-          ],
-          [
-            "Start date",
-            "dd/mm/yyyy"
-          ]
-        ],
-        "pick": 1,
-        "button": "Approve"
-      }
+      "img": "qiwa-contract/contract-details.webp"
     },
     "If everything is correct, approve it. If something is wrong, choose **request amendment** (or reject) and talk to your company. Once you approve, the contract becomes a documented contract that can be enforced."
   ],
@@ -72,5 +38,6 @@
   ],
   "source": "https://www.hrsd.gov.sa/en/ministry-services/services/إدارة-العقود",
   "verified": false,
-  "last_checked": "2026-12-17"
+  "last_checked": "2026-12-17",
+  "video": "https://youtu.be/eJ_9tZrGhBo"
 }
