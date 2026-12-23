@@ -466,7 +466,7 @@ async function jobView(n) {
     h += `<div class="card"><h2>ভিডিও</h2><div class="tabs">${f["iqamly-wide.mp4"] ? `<button class="${first === "w" ? "on" : ""}" data-v="w">🖥️ YouTube টিউটোরিয়াল</button>` : ""}${f["iqamly-vertical.mp4"] ? `<button class="${first === "v" ? "on" : ""}" data-v="v">📱 Short</button>` : ""}</div>
       <video id="vid" controls playsinline preload="metadata" src="${fileUrl(fv)}"></video>
       <a class="btn" id="dl" href="${fileUrl(fv, `iqamly-${n}-${first === "w" ? "youtube" : "short"}.mp4`)}">⬇ ভিডিও ডাউনলোড</a>
-      <div class="hint">ডাউনলোড হলে Files অ্যাপে যাবে। গ্যালারিতে নিতে: Files-এ ভিডিও খুলে শেয়ার → “Save Video”।</div></div>`;
+</div>`;
     if (f["thumbnail.png"]) h += `<div class="card"><h2>🖼️ থাম্বনেইল</h2><img src="${fileUrl(f["thumbnail.png"])}" alt="" style="width:100%;border-radius:12px">
       <a class="btn light" href="${fileUrl(f["thumbnail.png"], `iqamly-${n}-thumbnail.png`)}">⬇ থাম্বনেইল ডাউনলোড</a>
       ${f["subtitles-wide.srt"] ? `<a class="btn light" href="${fileUrl(f["subtitles-wide.srt"], `iqamly-${n}-bangla.srt`)}">💬 বাংলা সাবটাইটেল (.srt)</a><div class="hint">YouTube Studio → Subtitles → Bengali → Upload file-এ দিন।</div>` : ""}</div>`;
@@ -502,6 +502,7 @@ async function jobView(n) {
   app.querySelectorAll("[data-v]").forEach((b) => b.onclick = () => {
     app.querySelectorAll("[data-v]").forEach((x) => x.classList.toggle("on", x === b));
     const u = fileUrl(f[b.dataset.v === "v" ? "iqamly-vertical.mp4" : "iqamly-wide.mp4"]);
+    const dl = $("#dl"); dl.innerHTML = "⬇ ভিডিও ডাউনলোড"; dl.classList.remove("light"); delete dl.dataset.label;
     $("#vid").src = u; $("#dl").href = fileUrl(f[b.dataset.v === "v" ? "iqamly-vertical.mp4" : "iqamly-wide.mp4"], `iqamly-${n}-${b.dataset.v === "v" ? "short" : "youtube"}.mp4`);
   });
   app.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => {
@@ -548,6 +549,44 @@ const LOADED = Date.now();
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && Date.now() - LOADED > 600000 && /^#\/(videos|newslist|rates|shorts)?$/.test(location.hash || "#/")) location.reload();
 });
+// Download without leaving Studio: the file is fetched here (with progress), then one more tap opens the phone's
+// own share popup — "Save Video" puts it straight into Photos. (iPhone only allows that popup right after a tap,
+// so a big file is fetched first and the button turns into "সেভ করুন".) Other browsers save it directly.
+const READY = new Map();
+document.addEventListener("click", async (e) => {
+  const a = e.target.closest('a[href*="/api/studio/file/"][href*="&name="]');
+  if (!a) return;
+  e.preventDefault();
+  const name = new URL(a.href, location.href).searchParams.get("name") || "iqamly.mp4";
+  const ready = READY.get(a.href);
+  if (ready) return saveFile(ready, a);
+  if (a.dataset.busy) return;
+  a.dataset.busy = "1"; const label = a.dataset.label || a.innerHTML; a.dataset.label = label;
+  try {
+    const r = await fetch(a.href, { credentials: "same-origin" });
+    if (!r.ok) throw new Error(r.status);
+    const total = Number(r.headers.get("content-length")) || 0, rd = r.body.getReader(), parts = []; let got = 0;
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break;
+      parts.push(value); got += value.length;
+      a.textContent = total ? `⏳ ডাউনলোড ${bn(Math.round(got / total * 100))}%` : `⏳ ডাউনলোড ${bn((got / 1048576).toFixed(1))} MB`;
+    }
+    const file = new File(parts, name, { type: r.headers.get("content-type") || "application/octet-stream" });
+    READY.set(a.href, file);
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { a.innerHTML = "💾 সেভ করুন"; a.classList.remove("light"); toast("তৈরি — “সেভ করুন” চাপুন"); }
+    else { saveFile(file, a); a.innerHTML = label; }
+  } catch (err) { a.innerHTML = label; toast("ডাউনলোড হয়নি, আবার চেষ্টা করুন।"); }
+  delete a.dataset.busy;
+});
+async function saveFile(file, a) {
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== "AbortError") toast("সেভ হয়নি"); }
+    return;
+  }
+  const u = URL.createObjectURL(file), l = document.createElement("a");
+  l.href = u; l.download = file.name; document.body.appendChild(l); l.click(); l.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
 addEventListener("hashchange", route);
 route();
 </script>
