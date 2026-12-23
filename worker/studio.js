@@ -96,6 +96,8 @@ const isNews = (i) => /^খবর:/.test(i.title || "");
 const isRate = (i) => /^রেট:/.test(i.title || "");   // daily rate videos (riyal rate + gold), made by the bot's rates.yml
 const isNote = (c) => /^📢/.test((c.body || "").trim()); // "published" notes written by Studio itself
 const isBot = (c) => c.user && c.user.type === "Bot";
+// Shorts the bot makes from a guide (every day) or from a news post (only when asked here)
+const autoOf = (i) => /guide-short:/.test(i.body || "") ? "guide" : /news-short:/.test(i.body || "") ? "news" : "";
 
 // what the bot's last message says
 function status(issue, comments) {
@@ -129,6 +131,8 @@ async function jobs(env) {
     created: i.created_at,
     status: status(i, byIssue[i.number] || []),
     kind: isNews(i) ? "news" : isRate(i) ? "rate" : "video",
+    auto: autoOf(i),
+    week: /সাপ্তাহিক/.test(i.title || ""),
   }));
 }
 
@@ -167,6 +171,7 @@ async function job(env, n) {
   return {
     n,
     kind: news ? "news" : isRate(issue) ? "rate" : "video",
+    auto: autoOf(issue),
     news: post,
     post: postText.slice(0, 4000),
     noVoice: comments.some((c) => isBot(c) && Date.parse(c.created_at) >= Date.parse(rel ? rel.created_at : 0) - 600000 && /ভয়েস তৈরি হয়নি/.test(c.body)),
@@ -179,7 +184,28 @@ async function job(env, n) {
     script: script.split("\n").slice(2).join("\n").trim(),
     youtube: yt && { title: String(yt.title || ""), shorts_title: String(yt.shorts_title || ""), description: String(yt.description || ""), tags: String(yt.tags || "") },
     failLink: fail ? (fail.body.match(/https:\/\/github\.com\/\S+/) || [""])[0] : "",
+    shorts: news ? await newsShorts(env, n) : [],
   };
+}
+
+// the Short jobs already made from news job n
+async function newsShorts(env, n) {
+  const all = await ghJson(env, "/issues?state=all&per_page=60&sort=created&direction=desc");
+  return all.filter((i) => !i.pull_request && new RegExp(`news-short: ${n}(\\D|$)`).test(i.body || "")).map((i) => i.number);
+}
+
+// "🎬 এই খবরের Short বানান": only on Nur's command, never by itself (news-short.yml in the bot repo)
+async function newsVideo(env, n) {
+  const j = await job(env, n);
+  if (j.kind !== "news" || !j.news || !j.news.bn) return json({ ok: false, error: "no news" }, 400);
+  if (j.shorts.length) {   // made before → make that one again instead of a second job
+    await ghJson(env, `/issues/${j.shorts[0]}/comments`, { method: "POST", body: JSON.stringify({ body: "আবার (again)" }) });
+    return json({ ok: true, n: j.shorts[0] });
+  }
+  const t = clean(j.news.bn.title, 100);
+  const body = `news-short: ${n}\nmode: short\n` + (j.published ? `link: ${j.published}\n` : "") + "\nIqamly Studio থেকে চাওয়া — খবর #" + n;
+  const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title: `ভিডিও: ${t} (খবর Short)`, body }) });
+  return json({ ok: true, n: i.number });
 }
 
 const clean = (s, max) => String(s || "").replace(/[\r\n]+/g, " ").trim().slice(0, max);
@@ -412,6 +438,7 @@ export async function handleStudio(request, env, url) {
     if ((m = route.match(/^job\/(\d{1,6})\/update$/)) && request.method === "POST") return await update(env, m[1], await request.json());
     if ((m = route.match(/^job\/(\d{1,6})\/publish$/)) && request.method === "POST") return await publish(env, m[1]);
     if ((m = route.match(/^job\/(\d{1,6})\/unpublish$/)) && request.method === "POST") return await unpublish(env, m[1]);
+    if ((m = route.match(/^job\/(\d{1,6})\/news-video$/)) && request.method === "POST") return await newsVideo(env, m[1]);
     if ((m = route.match(/^file\/(\d{1,12})$/)) && request.method === "GET") return await file(request, env, m[1], url);
   } catch (e) {
     return json({ ok: false, error: String(e.message || e).slice(0, 100) }, 502);

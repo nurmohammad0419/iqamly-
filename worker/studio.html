@@ -74,6 +74,17 @@ a.small{color:var(--teal);font-size:14px}
 .th b{position:absolute;top:4px;left:4px;background:var(--teal);color:#fff;border-radius:99px;font-size:12px;padding:1px 7px}
 .th button{position:absolute;bottom:4px;border:0;border-radius:8px;background:rgba(11,31,28,.75);color:#fff;font-size:14px;width:28px;height:28px}
 .th button[data-up]{left:4px}.th button[data-rm]{right:4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:block;text-align:start;border:0;border-radius:16px;padding:14px;background:#fff;box-shadow:0 1px 0 var(--line),0 0 0 1.5px var(--line) inset;color:inherit;text-decoration:none;font:inherit}
+.tile .i{font-size:28px;line-height:1}.tile b{display:block;margin-top:8px;font-size:16px}.tile span{display:block;color:var(--mut);font-size:13px;margin-top:2px;line-height:1.35}
+.tile.main{background:var(--teal);color:#fff;box-shadow:none}.tile.main span{color:#d5f5ef}
+.tile:disabled{opacity:.5}
+.auto{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.auto:last-child{border-bottom:0}
+.auto .i{font-size:22px}.auto div{flex:1}.auto small{display:block;color:var(--mut)}
+details.help{background:#fff;border-radius:16px;padding:12px 16px;margin-bottom:14px;box-shadow:0 1px 0 var(--line)}
+details.help summary{font-weight:700;cursor:pointer}details.help ol{padding-inline-start:20px;margin:10px 0 0}details.help li{margin-bottom:6px}
+.filters{display:flex;gap:6px;overflow-x:auto;margin-bottom:6px}.filters button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;white-space:nowrap;color:var(--teal)}
+.filters button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .ytf{margin:12px 0}.ytf b{display:block;margin-bottom:6px}.ytf .btn{margin-top:6px}
 </style>
 </head>
@@ -86,7 +97,9 @@ a.small{color:var(--teal);font-size:14px}
 const $ = (s, el = document) => el.querySelector(s);
 const app = $("#app");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const STATUS = { done: "✅ তৈরি", running: "⏳ এডিট চলছে", starting: "⏳ শুরু হচ্ছে", failed: "❌ সমস্যা", idle: "—" };
+const STATUS = { done: "✅ তৈরি", running: "⏳ তৈরি হচ্ছে", starting: "⏳ শুরু হচ্ছে", failed: "❌ সমস্যা", idle: "—" };
+const ICON = (j) => j.kind === "news" ? "📰" : j.kind === "rate" ? (j.week ? "📈" : "💱") : j.auto === "guide" ? "📘" : j.auto === "news" ? "🗞️" : "🎬";
+let filter = "all";
 let timer = null;
 
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2600); }
@@ -126,20 +139,45 @@ function showLogin() {
 }
 
 async function home() {
-  app.innerHTML = `<div class="card"><h2>💸 আজকের রেট</h2><div class="hint">সৌদি অ্যাপগুলোর টাকা পাঠানোর রেট এখানে বসান, সাথে সাথে সাইটে দেখাবে।</div><a class="btn" href="/studio/rates">💸 অ্যাপের রেট বসান</a>
-      <button class="btn light" id="ratevid">🎬 আজকের রেটের ভিডিও বানান</button><div class="hint">প্রতিদিন সকাল ১০টায় নিজে থেকে তৈরি হয়। ব্যাংক বা অ্যাপের রেট পরে বসালে এই বাটন চাপুন, নতুন রেটসহ আবার তৈরি হবে।</div></div>
-    <div class="card"><h2>আমার ভিডিও ও খবর</h2><div id="list"><div class="empty"><span class="spin"></span></div></div></div>
-    <div class="fabs"><a class="fab2 light" href="#/news">＋ খবর</a><a class="fab2" href="#/new">＋ ভিডিও</a></div>`;
+  app.innerHTML = `<div class="card"><h2>কী করতে চান?</h2><div class="tiles">
+      <a class="tile main" href="#/new"><div class="i">🎬</div><b>নতুন ভিডিও</b><span>স্ক্রিনশট বা স্ক্রিন রেকর্ডিং দিন, বট এডিট করবে</span></a>
+      <a class="tile main" href="#/news"><div class="i">📰</div><b>নতুন খবর</b><span>খবরের লিংক বা ছবি দিন, AI লিখবে</span></a>
+      <a class="tile" href="/studio/rates"><div class="i">💸</div><b>অ্যাপের রেট বসান</b><span>সাথে সাথে সাইটে দেখাবে</span></a>
+      <button class="tile" id="ratevid"><div class="i">💱</div><b>রেটের ভিডিও</b><span>নতুন রেট দিয়ে আজকের ভিডিও আবার বানান</span></button>
+    </div></div>
+    <div class="card"><h2>🤖 বট নিজে যা বানায়</h2><div id="autos"><div class="empty"><span class="spin"></span></div></div>
+      <div class="hint">কোথাও নিজে থেকে পোস্ট হয় না — দেখে ভালো লাগলে ডাউনলোড করে আপনি পোস্ট করবেন।</div></div>
+    <details class="help"><summary>❓ কীভাবে ব্যবহার করবেন</summary><ol>
+      <li><b>ভিডিও:</b> “নতুন ভিডিও” → শিরোনাম লিখুন → প্রতিটা ধাপের স্ক্রিনশট বাছুন → “এডিট শুরু করুন”। ৫–১০ মিনিট পরে নিচের তালিকায় ✅ দেখাবে।</li>
+      <li><b>খবর:</b> “নতুন খবর” → লিংক বা ছবি দিন → AI লেখা দেখে “ওয়েবসাইটে প্রকাশ করুন”। চাইলে সেখানেই “এই খবরের Short বানান”।</li>
+      <li><b>রেট:</b> সকালে অ্যাপের রেট বসান; ভিডিও নিজে তৈরি হয়। পরে রেট বসালে “রেটের ভিডিও” চাপুন।</li>
+      <li>তালিকার যেকোনো লাইনে চাপলে ভিডিও দেখা, ডাউনলোড আর YouTube-এর লেখা কপি করা যায়।</li>
+      <li>❌ দেখালে কাজটা খুলে “আবার বানান” চাপুন। ছবিতে নিজের নাম, ইকামা বা ফোন নম্বর থাকলে বট ঢেকে দেয়, তবু দেখে নিন।</li>
+    </ol></details>
+    <div class="card"><h2>আমার কাজ</h2><div class="filters" id="flt"></div><div id="list"><div class="empty"><span class="spin"></span></div></div></div>`;
   $("#ratevid").onclick = async (e) => {
-    e.target.disabled = true;
-    try { const d = await api("rates-video/new", { method: "POST", body: "{}" }); toast("ভিডিও বানানো শুরু হচ্ছে — ৫–১০ মিনিট লাগবে।"); location.hash = "#/job/" + d.n; }
-    catch (err) { if (err.message !== "login") toast("শুরু করা যায়নি, আবার চেষ্টা করুন।"); e.target.disabled = false; }
+    const b = e.currentTarget; b.disabled = true;
+    try { const d = await api("rates-video/new", { method: "POST", body: "{}" }); toast("রেটের ভিডিও বানানো শুরু হচ্ছে — ৫–১০ মিনিট লাগবে।"); location.hash = "#/job/" + d.n; }
+    catch (err) { if (err.message !== "login") toast("শুরু করা যায়নি, আবার চেষ্টা করুন।"); b.disabled = false; }
   };
   const { jobs } = await api("jobs");
-  $("#list").innerHTML = jobs.length ? jobs.map((j) => `<a class="job" href="#/job/${j.n}">
-      <div class="t">${j.kind === "news" ? "📰 " : j.kind === "rate" ? "💱 " : "🎬 "}${esc(j.title)}<div class="d">#${bn(j.n)} · ${ago(j.created)}</div></div>
+  const last = (fn) => jobs.find(fn);
+  const autoRow = (icon, name, when, j) => `<a class="auto" href="${j ? "#/job/" + j.n : "#/"}"><span class="i">${icon}</span><div><b>${name}</b><small>${when}${j ? " · শেষ: " + ago(j.created) : ""}</small></div>${j ? `<span class="chip ${j.status}">${STATUS[j.status]}</span>` : ""}</a>`;
+  $("#autos").innerHTML = autoRow("💱", "রিয়াল রেট আর স্বর্ণের দামের ভিডিও", "প্রতিদিন সকাল ১১টা", last((j) => j.kind === "rate" && !j.week))
+    + autoRow("📘", "গাইড থেকে একটা Short", "প্রতিদিন বিকাল ৪:৩০", last((j) => j.auto === "guide"))
+    + autoRow("📈", "সাপ্তাহিক রেটের ভিডিও", "প্রতি শুক্রবার দুপুর ১২:৩০", last((j) => j.kind === "rate" && j.week));
+  const F = [["all", "সব"], ["video", "🎬 ভিডিও"], ["news", "📰 খবর"], ["rate", "💱 রেট"], ["busy", "⏳ চলছে"]];
+  const pass = (j) => filter === "all" || (filter === "busy" ? j.status === "running" || j.status === "starting" : j.kind === filter);
+  const draw = () => {
+    $("#flt").innerHTML = F.map(([k, t]) => `<button class="${filter === k ? "on" : ""}" data-f="${k}">${t}</button>`).join("");
+    $("#flt").querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { filter = b.dataset.f; draw(); });
+    const list = jobs.filter(pass);
+    $("#list").innerHTML = list.length ? list.map((j) => `<a class="job" href="#/job/${j.n}">
+      <div class="t">${ICON(j)} ${esc(j.title)}<div class="d">#${bn(j.n)} · ${ago(j.created)}</div></div>
       <span class="chip ${j.status}">${STATUS[j.status]}</span></a>`).join("")
-    : `<div class="empty">এখনো কিছু নেই।<br>নিচের “＋ ভিডিও” বা “＋ খবর” চাপুন।</div>`;
+      : `<div class="empty">${jobs.length ? "এই ভাগে কিছু নেই।" : "এখনো কিছু নেই।<br>ওপরের “নতুন ভিডিও” বা “নতুন খবর” চাপুন।"}</div>`;
+  };
+  draw();
   if (jobs.some((j) => j.status === "running" || j.status === "starting")) timer = setInterval(() => location.hash === "#/" || location.hash === "" ? home() : 0, 30000);
 }
 
@@ -288,6 +326,10 @@ function newsView(n, j, f, busy) {
       <div id="npv">${newsPreview(j.news.bn, img)}</div>
       <button class="btn" id="pub">${j.published ? "🔄 আপডেট করে আবার প্রকাশ করুন" : "✅ ওয়েবসাইটে প্রকাশ করুন"}</button>
       <div class="hint">প্রকাশের আগে তথ্যগুলো আসল খবরের সাথে একবার মিলিয়ে নিন।</div></div>`;
+    h += `<div class="card"><h2>🎬 এই খবরের Short</h2>
+      <div class="hint">খবরের লেখা থেকেই ৩০–৪৫ সেকেন্ডের একটা Short বানাবে (বাংলা ভয়েস, ছবি, সাবটাইটেল)। শুধু আপনি চাপলেই তৈরি হবে।${j.published ? "" : " প্রকাশের পরে বানালে ভিডিওর বিবরণে খবরের লিংক থাকবে।"}</div>
+      <button class="btn${j.shorts && j.shorts.length ? " light" : ""}" id="nvid">${j.shorts && j.shorts.length ? "↻ Short আবার বানান" : "🎬 এই খবরের Short বানান"}</button>
+      ${j.shorts && j.shorts.length ? `<a class="btn light" href="#/job/${j.shorts[0]}">▶ বানানো Short দেখুন (#${bn(j.shorts[0])})</a>` : ""}</div>`;
     h += `<div class="card"><h2>✏️ কিছু বদলাতে চান?</h2><textarea id="fix" placeholder="যেমন: আরও ছোট করুন / ৩ নম্বর তারিখটা ভুল, ১৭ ডিসেম্বর হবে"></textarea>
       <button class="btn light" id="rw">↻ আবার লিখুন</button></div>`;
     if (j.published) h += `<div class="card"><button class="btn light" id="unpub" style="color:var(--red)">🗑️ ওয়েবসাইট থেকে সরান</button></div>`;
@@ -309,6 +351,11 @@ function newsView(n, j, f, busy) {
         if (err.message === "token-site") alert("GitHub token-এ ওয়েবসাইটের রিপো (iqamly-) যোগ করা নেই। GitHub → Settings → Developer settings → Fine-grained tokens → আপনার Studio token → Repository access-এ iqamly- যোগ করুন, আর Permissions → Contents: Read and write দিন।");
         else toast("প্রকাশ হয়নি, আবার চেষ্টা করুন।");
       }
+    };
+    $("#nvid").onclick = async (e) => {
+      const b = e.target; b.disabled = true;
+      try { const d = await api(`job/${n}/news-video`, { method: "POST", body: "{}" }); toast("Short বানানো শুরু হচ্ছে — ৫–১০ মিনিট লাগবে।"); location.hash = "#/job/" + d.n; }
+      catch (err) { if (err.message !== "login") toast("শুরু করা যায়নি, আবার চেষ্টা করুন।"); b.disabled = false; }
     };
     $("#rw").onclick = async (e) => {
       const note = $("#fix").value.trim(); if (!note) return toast("কী বদলাতে হবে লিখুন");
@@ -337,7 +384,7 @@ function rateView(n, j, f, busy) {
     ${j.status === "failed" ? `<p>আজকের রেট পড়া যায়নি বা অন্য সমস্যা হয়েছে। একটু পরে “আবার বানান” চাপুন।</p>${j.failLink ? `<a class="small" href="${esc(j.failLink)}" target="_blank" rel="noopener">বিস্তারিত (GitHub)</a>` : ""}` : ""}
     ${j.noVoice ? `<p class="err">⚠️ এবার ভয়েস তৈরি হয়নি (ফ্রি ভয়েসের দিনের সীমা শেষ হতে পারে) — পরে “আবার বানান” চাপুন।</p>` : ""}
     ${busy && j.made ? `<p class="hint">নিচে আগের ভার্সন দেখাচ্ছে — নতুনটা তৈরি হলে বদলে যাবে।</p>` : ""}</div>`;
-  for (const [key, label] of [["remit", "💸 রিয়াল রেটের ভিডিও"], ["gold", "🪙 স্বর্ণের দামের ভিডিও"]]) {
+  for (const [key, label] of [["week", "📈 সাপ্তাহিক রেটের ভিডিও"], ["remit", "💸 রিয়াল রেটের ভিডিও"], ["gold", "🪙 স্বর্ণের দামের ভিডিও"]]) {
     const v = f[`rate-${key}.mp4`]; if (!v) continue;
     const day = (j.made || "").slice(0, 10);
     h += `<div class="card"><h2>${label}</h2><video controls playsinline preload="metadata" src="${fileUrl(v)}"></video>
@@ -383,20 +430,23 @@ async function jobView(n) {
       h += `<div class="card"><h2>📺 YouTube-এর জন্য</h2><div class="hint" style="margin-bottom:8px">প্রতিটা অংশ কপি করে YouTube-এ আপলোডের সময় বসান।</div>` +
         yt.map(([k, label]) => `<div class="ytf"><b>${label}</b><pre id="yt-${k}">${esc(j.youtube[k])}</pre><button class="btn light ytcp" data-k="${k}">কপি</button></div>`).join("") + `</div>`;
     }
-    if (j.script) h += `<div class="card"><h2>🎙️ ভয়েস স্ক্রিপ্ট</h2><div class="hint" style="margin-bottom:8px">সব লাইন এক রেকর্ডিং-এ পড়ুন, প্রতি লাইনের পর ১ সেকেন্ড থামুন।</div>
+    if (j.auto) h += `<div class="card"><h2>${j.auto === "guide" ? "📘 গাইড থেকে বানানো" : "🗞️ খবর থেকে বানানো"}</h2><div class="hint">বট নিজে ${j.auto === "guide" ? "সাইটের গাইডের ছবি আর লেখা" : "খবরের লেখা"} থেকে বানিয়েছে। পছন্দ না হলে নিচে “আবার বানান” চাপুন।</div></div>`;
+    if (j.script && !j.auto) h += `<div class="card"><h2>🎙️ ভয়েস স্ক্রিপ্ট</h2><div class="hint" style="margin-bottom:8px">সব লাইন এক রেকর্ডিং-এ পড়ুন, প্রতি লাইনের পর ১ সেকেন্ড থামুন।</div>
       <pre id="sc">${esc(j.script)}</pre><button class="btn light" id="cp">কপি করুন</button></div>`;
-    h += `<div class="card"><h2>🎤 ভয়েস বসান</h2>
+    if (!j.auto) h += `<div class="card"><h2>🎤 ভয়েস বসান</h2>
       <div class="tabs"><button type="button" class="on" data-t="vrec">ফোন থেকে</button><button type="button" data-t="vlink">Drive লিংক</button></div>
       <div id="t-vrec"><input id="vo" type="file" accept="audio/*,video/*"><div class="hint">Voice Memos / রেকর্ডার অ্যাপের ফাইল বাছুন।</div><div class="bar"><i></i></div></div>
       <div id="t-vlink" hidden><input id="vol" type="url" placeholder="https://drive.google.com/…"></div>
       <button class="btn" id="sv">ভয়েসসহ ভিডিও বানান</button></div>`;
-    h += `<div class="card"><h2>✏️ ক্যাপশন (YouTube ভিডিওর)</h2><textarea id="caps">${esc(j.captions)}</textarea>
+    if (!j.auto) h += `<div class="card"><h2>✏️ ক্যাপশন (YouTube ভিডিওর)</h2><textarea id="caps">${esc(j.captions)}</textarea>
       <div class="hint">প্রতি লাইনে “নম্বর | লেখা” — শুধু লেখাটা বদলান।</div><button class="btn" id="sc2">ক্যাপশন বদলে আবার বানান</button></div>`;
     h += `<div class="card"><h2>📸 গাইডের ছবি</h2>${f["scenes.jpg"] ? `<img class="scenes" src="${fileUrl(f["scenes.jpg"])}" alt="ধাপগুলো">` : ""}
       ${f["screenshots.zip"] ? `<a class="btn light" href="${fileUrl(f["screenshots.zip"], `screenshots-${n}.zip`)}">⬇ স্ক্রিনশট (zip)</a>` : ""}</div>`;
   }
-  h += `<div class="card"><h2>আরও</h2><div class="row"><button class="btn light" id="again">↻ আবার চালান</button><button class="btn light" id="fresh">✨ নতুন করে এডিট</button></div>
-    <div class="hint">“নতুন করে এডিট” দিলে AI পুরো ভিডিও আবার দেখে নতুনভাবে কাটবে।</div></div>
+  h += j.auto ? `<div class="card"><h2>আরও</h2><button class="btn light" id="again">↻ আবার বানান</button></div>`
+    : `<div class="card"><h2>আরও</h2><div class="row"><button class="btn light" id="again">↻ আবার চালান</button><button class="btn light" id="fresh">✨ নতুন করে এডিট</button></div>
+    <div class="hint">“নতুন করে এডিট” দিলে AI পুরো ভিডিও আবার দেখে নতুনভাবে কাটবে।</div></div>`;
+  h += `
     <a class="btn light" href="#/">← সব ভিডিও</a>`;
   app.innerHTML = h;
 
@@ -428,7 +478,7 @@ async function jobView(n) {
     } catch (err) { toast(err.message === "big" ? "ফাইল অনেক বড়" : "আপলোড হয়নি, আবার চেষ্টা করুন"); btn.disabled = false; btn.textContent = "ভয়েসসহ ভিডিও বানান"; }
   });
   $("#again").onclick = (e) => send({}, e.target);
-  $("#fresh").onclick = (e) => confirm("AI পুরো ভিডিও নতুন করে এডিট করবে। ঠিক আছে?") && send({ fresh: true }, e.target);
+  $("#fresh") && ($("#fresh").onclick = (e) => confirm("AI পুরো ভিডিও নতুন করে এডিট করবে। ঠিক আছে?") && send({ fresh: true }, e.target));
   if (busy) timer = setInterval(() => location.hash === "#/job/" + n && !document.hidden ? jobView(n) : 0, 30000);
 }
 
