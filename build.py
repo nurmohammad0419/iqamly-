@@ -157,7 +157,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
                     "potentialAction": {"@type": "SearchAction", "target": f"{DOMAIN}/{lang}/?q={{search_term_string}}",
                                         "query-input": "required name=search_term_string"}},
                    {"@context": "https://schema.org", "@type": "Organization", "name": "Iqamly", "url": DOMAIN,
-                    "logo": f"{DOMAIN}/assets/apple-touch-icon.png", "sameAs": ["https://www.youtube.com/@iqamly"] + ([SITE["facebook_page"]] if SITE.get("facebook_page") else [])}]
+                    "logo": f"{DOMAIN}/assets/apple-touch-icon.png", "sameAs": ["https://www.youtube.com/@iqamly"] + [SITE[k] for k in ("facebook_page", "tiktok_page") if SITE.get(k)]}]
     elif path.startswith("tools/") and path != "tools/":
         jsonld.append({"@context": "https://schema.org", "@type": "WebApplication", "name": title, "description": desc, "url": page_url,
                        "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": lang,
@@ -321,11 +321,12 @@ SITE = json.loads((Path(__file__).parent / "src" / "site.json").read_text(encodi
 def community(t, where="guide"):
     """WhatsApp / Telegram channel join buttons — only shown when the links are set in src/site.json."""
     wa, tg = SITE.get("whatsapp_channel", "").strip(), SITE.get("telegram_channel", "").strip()
-    fb = SITE.get("facebook_page", "").strip()
-    if not (wa or tg or fb): return ""
+    fb, tt = SITE.get("facebook_page", "").strip(), SITE.get("tiktok_page", "").strip()
+    if not (wa or tg or fb or tt): return ""
     b = ((f'<a class="btn cbtn cwa" href="{e(wa)}" target="_blank" rel="noopener">🟢 {e(t["comm_wa"])}</a>' if wa else "")
          + (f'<a class="btn cbtn ctg" href="{e(tg)}" target="_blank" rel="noopener">✈️ {e(t["comm_tg"])}</a>' if tg else "")
-         + (f'<a class="btn cbtn cfb" href="{e(fb)}" target="_blank" rel="noopener">📘 {e(t["comm_fb"])}</a>' if fb else ""))
+         + (f'<a class="btn cbtn cfb" href="{e(fb)}" target="_blank" rel="noopener">📘 {e(t["comm_fb"])}</a>' if fb else "")
+         + (f'<a class="btn cbtn ctt" href="{e(tt)}" target="_blank" rel="noopener">🎵 {e(t["comm_tt"])}</a>' if tt else ""))
     if where == "footer": return f'<div class="fcomm">{b}</div>'
     return f'<section class="comm"><h2>🔔 {e(t["comm_title"])}</h2><p>{e(t["comm_text"])}</p><div class="cbtns">{b}</div></section>'
 
