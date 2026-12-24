@@ -7,7 +7,7 @@
     "app"
   ],
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "title": "How to check your GOSI record (employer and registered salary)",
   "summary": "See in the official GOSI app which company registered you, since when, and what salary it reported — useful for transfers, disputes and end-of-service.",
   "where": "GOSI app (Taminaty) or gosi.gov.sa",
@@ -56,7 +56,7 @@
     },
     "Compare the wage and start date with your contract in Qiwa — see [Qiwa contract](/en/guides/qiwa-contract/).",
     {
-      "text": "To get proof, open certificates and download the salary or employment certificate (PDF). Banks, landlords and new employers often ask for it.",
+      "text": "To get proof, open certificates and download the salary or employment certificate (PDF). Banks, landlords and new employers often ask for it. After logging in to GOSI, press the \"certificate\" icon and choose the wages certificate. It is free and issued at once.",
       "art": {
         "kind": "menu",
         "app": "GOSI",

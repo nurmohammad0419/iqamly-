@@ -20,7 +20,7 @@
   "steps": [
     "سرکاری MOFA ویزا پلیٹ فارم [visa.mofa.gov.sa](https://visa.mofa.gov.sa) کھولیں۔",
     {
-      "text": "Citizens and Residents → Resident → Family Visit Visa application منتخب کریں۔",
+      "text": "\"Citizen and Resident Services\" → \"Family Visit Request\" چنیں (نام تھوڑے مختلف ہو سکتے ہیں)۔",
       "art": {
         "kind": "menu",
         "app": "MOFA visa platform",
@@ -50,7 +50,7 @@
       }
     },
     {
-      "text": "جمع کریں اور درخواست نمبر لکھ لیں۔ اسی پلیٹ فارم پر صورتِ حال دیکھتے رہیں۔",
+      "text": "جمع کریں اور درخواست نمبر لکھ لیں۔ اسی پلیٹ فارم پر صورتِ حال دیکھتے رہیں۔ درخواست میں کمپنی یا چیمبر آف کامرس کی تصدیق مانگی جائے تو HR سے آن لائن کروائیں۔ اس کے بغیر درخواست آگے نہیں بڑھتی۔",
       "art": {
         "kind": "result",
         "app": "MOFA visa platform",
@@ -78,7 +78,7 @@
     },
     {
       "q": "منظوری میں کتنا وقت لگتا ہے؟",
-      "a": "MOFA کے مطابق تقریباً 1 کام کا دن، کبھی زیادہ۔"
+      "a": "MOFA کے صفحے کے مطابق 3 کاروباری دن، کبھی زیادہ۔"
     },
     {
       "q": "ایک ایجنٹ بھاری فیس لے کر ویزا دلانے کی بات کر رہا ہے",
@@ -87,5 +87,5 @@
   ],
   "source": "https://www.mofa.gov.sa/en/eservices/Pages/Family-Visit-Visa.aspx",
   "verified": false,
-  "last_checked": "2026-12-17"
+  "last_checked": "2026-12-24"
 }

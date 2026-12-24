@@ -13,7 +13,7 @@
     "app",
     "web"
   ],
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "needs": [
     "A valid iqama, and age 15 or over",
     "Absher / Nafath login",
@@ -24,7 +24,7 @@
     "Install the official **Nusuk** app or open **nusuk.sa** and log in (Nafath).",
     "Choose **Hajj** for citizens and residents (domestic pilgrims) and fill in your details and companions.",
     "When package booking opens, compare the packages and book one.",
-    "Pay through **SADAD** (bank app) before the deadline shown, or the booking is cancelled automatically. ⚠️ Reported (not yet confirmed on an official page): in 1447 the time to pay was 72 hours, and only 6 hours near the end of booking. Check the deadline in the Nusuk app.",
+    "Pay the full amount through **SADAD** (bank app) before the deadline shown, or the booking is cancelled automatically. The ministry's FAQ says that in 1447 you had 72 hours, and only 6 hours from 28 Dhu al-Qa'dah. Paying in parts was not possible. Check this year's deadline in the Nusuk app.",
     "Your Hajj permit appears in Nusuk after payment. Priority is usually given to people who have not done Hajj before.",
     "Questions: the ministry's unified number **1966**."
   ],
@@ -40,6 +40,14 @@
     {
       "q": "Can I go for Hajj without a permit?",
       "a": "⚠️ Reported (not yet confirmed on an official page): in 1447 a person caught doing Hajj without a permit was fined up to SAR 20,000, and an expatriate was deported and banned from Saudi Arabia for 10 years. Helping or driving someone without a permit was fined up to SAR 100,000. Do not go without a permit, and check the latest rules in the Nusuk app or Absher."
+    },
+    {
+      "q": "Do I get my money back if I cancel?",
+      "a": "From the ministry's FAQ (1447): cancelling before the permit was issued, by 30 Shawwal, cost nothing. After the permit, 10% was cut during Dhu al-Qa'dah and the full amount from 1 Dhu al-Hijjah. Check the new year's rules in Nusuk."
+    },
+    {
+      "q": "What is the minimum age to register for Hajj?",
+      "a": "The ministry says 15. For residents, age is taken from the passport."
     }
   ]
 }

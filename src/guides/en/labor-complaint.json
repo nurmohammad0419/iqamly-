@@ -49,7 +49,7 @@
       }
     },
     "Attend the friendly settlement session (online or in person) on the date you are given.",
-    "If there is no agreement, the case is sent to the Labor Court (Ministry of Justice). Many sessions can be attended online through Najiz; the court tells you if you must come in person.",
+    "If there is no agreement, the case is sent to the Labor Court (Ministry of Justice). Many sessions can be attended online through Najiz; the court tells you if you must come in person. The ministry says the case goes to the court within 21 working days if there is no settlement.",
     "For help call the HRSD number 19911."
   ],
   "problems": [
@@ -68,9 +68,13 @@
     {
       "q": "Someone offers to handle my case for a fee",
       "a": "You can file yourself for free. If you need a lawyer, use a licensed one and never share your Nafath code. If someone files for you, they need a power of attorney (wakala) from you."
+    },
+    {
+      "q": "I missed the session. What happens?",
+      "a": "If the person who complained does not attend, the case is closed. It can be opened again if 21 working days have not passed, so do it quickly."
     }
   ],
   "source": "https://www.hrsd.gov.sa/en/ministry-services/services/269970",
   "verified": false,
-  "last_checked": "2026-12-17"
+  "last_checked": "2026-12-24"
 }

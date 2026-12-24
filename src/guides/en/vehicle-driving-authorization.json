@@ -1,6 +1,6 @@
 {
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "order": 45,
   "slug": "vehicle-driving-authorization",
   "icon": "🔑",
@@ -23,7 +23,7 @@
   "steps": [
     "Log in to Absher — see [how to log in to Absher](/en/guides/login-absher/).",
     "Open **Vehicles** (My Vehicles) and tap the car you want to lend.",
-    "Tap **Issue Driver Authorization** (also shown as *Vehicle Authorization* / *Add Vehicle User*).",
+    "Tap **Issue Driver Authorization** (also shown as *Vehicle Authorization*). Do not choose *Add Vehicle User*: Absher's guide says that service is for Saudi citizens only.",
     "Type the driver's **Iqama or ID number** and **date of birth**.",
     "Choose the start and end date of the permission, then confirm.",
     "The driver must now open **their own Absher** → driving authorization requests → **Accept**. Until they accept, the permission is not active.",

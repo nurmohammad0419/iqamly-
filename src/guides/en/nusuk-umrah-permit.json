@@ -7,7 +7,7 @@
     "web"
   ],
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "title": "How to book an Umrah or Rawdah permit as a resident (Nusuk)",
   "summary": "Residents of Saudi Arabia need a Nusuk permit (time slot) for Umrah at Masjid al-Haram and for praying in the Rawdah in Madinah. Book it yourself with your iqama in the Nusuk app.",
   "where": "Nusuk app or nusuk.sa (Ministry of Hajj and Umrah)",
@@ -42,7 +42,7 @@
         "pick": 0
       }
     },
-    "Add the people (yourself and any family members), choose the date, then pick a time slot and confirm.",
+    "Add the people (yourself and any family members), choose the date, then pick a time slot and confirm. For the Rawdah there is one more step: confirm your visit in the app between 48 hours and 2 hours before it, or the booking is cancelled.",
     {
       "text": "Your permit appears in the app with a QR code. Staff scan it at the gates — keep your iqama with you too.",
       "art": {
@@ -82,7 +82,15 @@
     },
     {
       "q": "How often can I book the Rawdah?",
-      "a": "⚠️ Reported (not yet confirmed on an official page): a Rawdah permit can usually be booked once every 365 days (people already near the Prophet's Mosque may get a repeat visit through \"Instant Track\"). If you cannot go, cancel early: a booking you neither use nor cancel can block you for a year. Check in the Nusuk app."
+      "a": "Nusuk says once a year with the normal booking. If you are near the Prophet's Mosque you can go again with \"Instant Track\", which gives new slots every 20 minutes. If you cannot go, cancel early so you can book again. If you miss it without cancelling, you can return only through Instant Track."
+    },
+    {
+      "q": "How many times a year can I do Umrah?",
+      "a": "The Ministry of Hajj and Umrah says there is no fixed limit. You can hold only one active permit at a time; book again after it ends."
+    },
+    {
+      "q": "When should I arrive for the Rawdah?",
+      "a": "30 minutes before your time. You need the QR code to enter, and it works only once."
     }
   ],
   "source": "https://www.nusuk.sa"

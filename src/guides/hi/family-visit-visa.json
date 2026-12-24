@@ -20,7 +20,7 @@
   "steps": [
     "आधिकारिक MOFA वीज़ा प्लेटफ़ॉर्म [visa.mofa.gov.sa](https://visa.mofa.gov.sa) खोलें।",
     {
-      "text": "Citizens and Residents → Resident → Family Visit Visa application चुनें।",
+      "text": "\"Citizen and Resident Services\" → \"Family Visit Request\" चुनें (नाम थोड़े अलग हो सकते हैं)।",
       "art": {
         "kind": "menu",
         "app": "MOFA visa platform",
@@ -50,7 +50,7 @@
       }
     },
     {
-      "text": "जमा करें और आवेदन नंबर लिख लें। उसी प्लेटफ़ॉर्म पर स्थिति देखते रहें।",
+      "text": "जमा करें और आवेदन नंबर लिख लें। उसी प्लेटफ़ॉर्म पर स्थिति देखते रहें। आवेदन में कंपनी या चैंबर ऑफ़ कॉमर्स का सत्यापन माँगा जाए तो HR से ऑनलाइन कराएँ। इसके बिना आवेदन आगे नहीं बढ़ता।",
       "art": {
         "kind": "result",
         "app": "MOFA visa platform",
@@ -78,7 +78,7 @@
     },
     {
       "q": "मंज़ूरी में कितना समय लगता है?",
-      "a": "MOFA के अनुसार लगभग 1 कार्यदिवस, कभी ज़्यादा।"
+      "a": "MOFA के पेज के मुताबिक़ 3 कार्यदिवस, कभी ज़्यादा।"
     },
     {
       "q": "एक एजेंट मोटी फ़ीस लेकर वीज़ा दिलाने की बात कर रहा है",
@@ -87,5 +87,5 @@
   ],
   "source": "https://www.mofa.gov.sa/en/eservices/Pages/Family-Visit-Visa.aspx",
   "verified": false,
-  "last_checked": "2026-12-17"
+  "last_checked": "2026-12-24"
 }

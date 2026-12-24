@@ -20,7 +20,7 @@
   "steps": [
     "Open the official MOFA visa platform [visa.mofa.gov.sa](https://visa.mofa.gov.sa).",
     {
-      "text": "Choose Citizens and Residents → Resident → Family Visit Visa application.",
+      "text": "Choose \"Citizen and Resident Services\" → \"Family Visit Request\" (the names may differ a little).",
       "art": {
         "kind": "menu",
         "app": "MOFA visa platform",
@@ -50,7 +50,7 @@
       }
     },
     {
-      "text": "Submit and note the application number. Follow the status on the same platform.",
+      "text": "Submit and note the application number. Follow the status on the same platform. If the application asks for attestation by your employer or the Chamber of Commerce, ask your HR to do it online. Without it the application does not move forward.",
       "art": {
         "kind": "result",
         "app": "MOFA visa platform",
@@ -78,7 +78,7 @@
     },
     {
       "q": "How long does approval take?",
-      "a": "MOFA says about 1 working day, sometimes longer."
+      "a": "MOFA's page says 3 working days, sometimes longer."
     },
     {
       "q": "An agent says he can get the visa for a big fee",
@@ -87,5 +87,5 @@
   ],
   "source": "https://www.mofa.gov.sa/en/eservices/Pages/Family-Visit-Visa.aspx",
   "verified": false,
-  "last_checked": "2026-12-17"
+  "last_checked": "2026-12-24"
 }

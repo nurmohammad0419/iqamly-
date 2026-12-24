@@ -1,6 +1,6 @@
 {
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "order": 45,
   "slug": "vehicle-driving-authorization",
   "icon": "🔑",
@@ -23,7 +23,7 @@
   "steps": [
     "Absher-এ লগইন করুন — দেখুন [Absher-এ লগইনের নিয়ম](/bn/guides/login-absher/)।",
     "**Vehicles** (My Vehicles) খুলে যে গাড়িটা দেবেন সেটাতে চাপুন।",
-    "**Issue Driver Authorization** চাপুন (কোথাও *Vehicle Authorization* / *Add Vehicle User* লেখা থাকে)।",
+    "**Issue Driver Authorization** চাপুন (কোথাও *Vehicle Authorization* লেখা থাকে)। *Add Vehicle User* বেছে নেবেন না: Absher-এর নির্দেশনায় ওটা শুধু সৌদি নাগরিকদের জন্য।",
     "চালকের **ইকামা বা আইডি নম্বর** আর **জন্মতারিখ** লিখুন।",
     "অনুমতি কবে থেকে কবে পর্যন্ত, তারিখ বেছে কনফার্ম করুন।",
     "এবার চালককে **নিজের Absher**-এ ঢুকে ড্রাইভিং অথরাইজেশন রিকোয়েস্ট থেকে **Accept** করতে হবে। Accept না করা পর্যন্ত অনুমতি চালু হয় না।",

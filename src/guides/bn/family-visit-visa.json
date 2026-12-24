@@ -20,7 +20,7 @@
   "steps": [
     "অফিসিয়াল MOFA ভিসা প্ল্যাটফর্ম [visa.mofa.gov.sa](https://visa.mofa.gov.sa) খুলুন।",
     {
-      "text": "Citizens and Residents → Resident → Family Visit Visa application বেছে নিন।",
+      "text": "\"Citizen and Resident Services\" → \"Family Visit Request\" বেছে নিন (নাম একটু আলাদা দেখাতে পারে)।",
       "art": {
         "kind": "menu",
         "app": "MOFA visa platform",
@@ -50,7 +50,7 @@
       }
     },
     {
-      "text": "জমা দিয়ে আবেদন নম্বর লিখে রাখুন। একই প্ল্যাটফর্মে অবস্থা দেখুন।",
+      "text": "জমা দিয়ে আবেদন নম্বর লিখে রাখুন। একই প্ল্যাটফর্মে অবস্থা দেখুন। আবেদনে কোম্পানি বা চেম্বার অফ কমার্সের সত্যায়ন চাইলে কোম্পানির HR-কে অনলাইনে সেটা করতে বলুন। সত্যায়ন ছাড়া আবেদন এগোয় না।",
       "art": {
         "kind": "result",
         "app": "MOFA visa platform",
@@ -78,7 +78,7 @@
     },
     {
       "q": "অনুমোদনে কতদিন লাগে?",
-      "a": "MOFA বলে প্রায় ১ কর্মদিবস, কখনো বেশি।"
+      "a": "MOFA-র পেজে লেখা ৩ কর্মদিবস, কখনো বেশি।"
     },
     {
       "q": "এক দালাল বেশি টাকায় ভিসা করে দেবে বলছে",
@@ -87,5 +87,5 @@
   ],
   "source": "https://www.mofa.gov.sa/en/eservices/Pages/Family-Visit-Visa.aspx",
   "verified": false,
-  "last_checked": "2026-12-17"
+  "last_checked": "2026-12-24"
 }

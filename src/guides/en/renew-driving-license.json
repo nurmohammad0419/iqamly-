@@ -14,12 +14,12 @@
   "needs": [
     "An Absher account (see: How to log in to Absher)",
     "Valid iqama",
-    "Less than 180 days left on your license, or already expired (go by what Absher shows)",
+    "Less than 365 days left on your license, or already expired",
     "No unpaid traffic fines",
     "A medical check at an approved center"
   ],
   "steps": [
-    "Check when your license ends — see [How to check your driving license](/en/guides/check-driving-license/). Online renewal opens near the end of the license: Absher currently says less than 180 days left, but if the renewal button appears earlier, you can renew. A public (transport) license cannot be renewed in Absher — book a Muroor appointment instead (see [Absher appointments](/en/guides/absher-appointment/)).",
+    "Check when your license ends — see [How to check your driving license](/en/guides/check-driving-license/). Online renewal opens near the end of the license: Absher's guide now says less than 365 days left (older guides said 180). A public (transport) license cannot be renewed in Absher — book a Muroor appointment instead (see [Absher appointments](/en/guides/absher-appointment/)).",
     "Pay any unpaid traffic fines first — see [traffic violations](/en/guides/check-traffic-violations/). Renewal is blocked while fines are unpaid.",
     "Do the driving-license medical check (eye test and general check) at an approved medical center. The center sends the result to the system — wait 1–2 days before renewing.",
     {
@@ -37,7 +37,7 @@
       }
     },
     {
-      "text": "Log in to Absher — see [How to log in to Absher](/en/guides/login-absher/). Go to Services → Traffic → \"Renew Driving License\" and follow the steps.",
+      "text": "Log in to Absher — see [How to log in to Absher](/en/guides/login-absher/). Go to My Services → Traffic → \"Renew Driving License\" and follow the steps.",
       "art": {
         "kind": "menu",
         "app": "Absher",
@@ -63,10 +63,10 @@
     },
     {
       "q": "The renewal button does not appear",
-      "a": "Check: iqama valid, fines paid, medical report sent, fee paid, and less than 180 days left. If all is fine, book a Muroor appointment — see [Absher appointments](/en/guides/absher-appointment/)."
+      "a": "Check: iqama valid, fines paid, medical report sent, fee paid, and less than 365 days left. If all is fine, book a Muroor appointment — see [Absher appointments](/en/guides/absher-appointment/)."
     }
   ],
   "source": "https://www.absher.sa",
   "verified": false,
-  "last_checked": "2026-12-17"
+  "last_checked": "2026-12-24"
 }

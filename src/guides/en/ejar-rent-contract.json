@@ -6,12 +6,12 @@
     "web"
   ],
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "title": "How to approve your rent contract in Ejar",
   "summary": "Every home rental in Saudi Arabia must be registered on Ejar. The landlord or agent creates the contract; you, the tenant, review and approve it online.",
   "where": "eservices.ejar.sa (or Absher)",
   "time": 10,
-  "fee": "The Ejar fee is shown in the contract. ⚠️ Reported (not yet confirmed on an official page): Ejar says the registration fee for a home contract is the landlord's to pay, not the tenant's. Check the contract in Ejar.",
+  "fee": "Ejar's official fee for a home contract is SAR 125 a year. ⚠️ Reported (not yet confirmed on an official page): the landlord pays it, not the tenant. Check the contract.",
   "needs": [
     "Nafath app set up (see: How to set up Nafath)",
     "Your iqama number and Saudi mobile number",

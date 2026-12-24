@@ -6,7 +6,7 @@
   "summary": "Renew the vehicle registration (istimara) of a car in your name in Absher after Fahas, insurance and fines are in order.",
   "where": "Absher app",
   "time": 10,
-  "fee": "Shown in Absher before you pay — it depends on the car",
+  "fee": "SAR 100 a year in Absher's guide; some cars have extra fees, shown before you pay",
   "channels": [
     "app",
     "web"
@@ -21,9 +21,9 @@
   "steps": [
     "Make sure Fahas is valid — see [book a Fahas appointment](/en/guides/book-fahas/) — and that the car has valid insurance.",
     "Pay any unpaid fines — see [traffic violations](/en/guides/check-traffic-violations/).",
-    "Pay the istimara renewal fee through your bank app: SADAD → Government payments → Traffic → vehicle registration renewal. ⚠️ Reported (not yet confirmed on an official page): a private car often pays about SAR 100 a year, newer cars may also pay a fuel-efficiency fee, and you can renew for more than one year. Check the exact fee in the official Absher app.",
+    "Pay the istimara renewal fee through your bank app: SADAD → Government payments → Traffic → vehicle registration renewal. Absher's guide gives SAR 100 a year, plus a fine if you are late. ⚠️ Reported (not yet confirmed on an official page): newer cars may also pay a fuel-efficiency fee.",
     {
-      "text": "Log in to Absher — see [How to log in to Absher](/en/guides/login-absher/). Open My Vehicles and choose the car.",
+      "text": "Log in to Absher — see [How to log in to Absher](/en/guides/login-absher/). Open \"Vehicles\" → \"Manage Vehicles\" and choose the car.",
       "art": {
         "kind": "menu",
         "app": "Absher",
@@ -69,9 +69,13 @@
     {
       "q": "Is there a fine for an expired istimara?",
       "a": "Yes, driving with an expired istimara can be fined. Renew before it ends."
+    },
+    {
+      "q": "How early can I renew?",
+      "a": "Absher's terms say when less than 180 days are left."
     }
   ],
   "source": "https://www.absher.sa",
   "verified": false,
-  "last_checked": "2026-12-17"
+  "last_checked": "2026-12-24"
 }

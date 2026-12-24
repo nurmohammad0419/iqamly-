@@ -6,7 +6,7 @@
     "app"
   ],
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "title": "House drivers and domestic workers: check your contract and salary (Musaned)",
   "summary": "If you work for a family (house driver, cook, cleaner, guard), your contract is on Musaned. With the Musaned worker app you can see your contract, salary payments and file a complaint.",
   "where": "Musaned worker app",
@@ -25,7 +25,7 @@
         "name": "Musaned – domestic labor"
       }
     },
-    "When your employer documents your contract on Musaned, you get an SMS link. Open it, enter your iqama number and the verification code to confirm the contract.",
+    "When your employer documents your contract on Musaned, you get an SMS link. Open it, enter your iqama number and the verification code to confirm the contract. Read the contract and answer within 5 days.",
     {
       "text": "In the app, open your contract and check: job, salary, working hours and rest days, and contract dates.",
       "art": {
