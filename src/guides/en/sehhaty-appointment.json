@@ -6,7 +6,7 @@
     "app"
   ],
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "title": "How to book a doctor appointment at a government health centre (Sehhaty)",
   "summary": "The Ministry of Health's Sehhaty app lets citizens and residents book, change or cancel appointments at primary health care centres, and add family members.",
   "where": "Sehhaty app (صحتي)",
@@ -28,23 +28,21 @@
     },
     "Register and log in with your iqama (through Nafath or Absher) — see [How to set up Nafath](/en/guides/setup-nafath/).",
     {
-      "text": "Tap \"Book new appointment\" at the bottom of the screen.",
+      "text": "Tap \"Appointments\" at the bottom of the screen, then \"Book an appointment\".",
       "art": {
         "kind": "menu",
         "app": "Sehhaty",
-        "title": "Services",
+        "title": "Appointments",
         "items": [
-          "Book new appointment",
-          "My appointments",
-          "Medical leave",
-          "Vaccines"
+          "Book an appointment",
+          "My appointments"
         ],
         "pick": 0
       }
     },
-    "Choose the health centre (the app can show the nearest one), the clinic or doctor, then a date and time.",
+    "Choose the health center and the service, then the date and time. You can also choose an in-person or an online visit.",
     {
-      "text": "Confirm. You can see, change or cancel the appointment later in \"My appointments\", and add it to your phone's calendar.",
+      "text": "Confirm, and you get a text message. You can see, change or cancel it later in \"My appointments\", and add it to your phone's calendar.",
       "art": {
         "kind": "result",
         "app": "Sehhaty",

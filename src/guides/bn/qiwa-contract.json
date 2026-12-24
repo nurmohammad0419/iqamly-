@@ -21,7 +21,7 @@
       "img": "qiwa-contract/nafath.webp"
     },
     {
-      "text": "চাকরির কন্ট্রাক্টের অংশ খুলুন।",
+      "text": "\"Services\" থেকে \"Employment Contracts\" খুলুন। চালু চুক্তি নিচের দিকে \"Your current contracts\" অংশে থাকে।",
       "img": "qiwa-contract/contracts.webp"
     },
     {
@@ -38,6 +38,6 @@
   ],
   "source": "https://www.hrsd.gov.sa/en/ministry-services/services/إدارة-العقود",
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "video": "https://youtu.be/Hn9EqqeZfK4"
 }

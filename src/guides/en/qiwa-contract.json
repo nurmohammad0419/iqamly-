@@ -21,7 +21,7 @@
       "img": "qiwa-contract/nafath.webp"
     },
     {
-      "text": "Open the employment contracts section.",
+      "text": "Go to \"Services\" and open \"Employment Contracts\". Your active contract is lower down, under \"Your current contracts\".",
       "img": "qiwa-contract/contracts.webp"
     },
     {
@@ -38,6 +38,6 @@
   ],
   "source": "https://www.hrsd.gov.sa/en/ministry-services/services/إدارة-العقود",
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "video": "https://youtu.be/Hn9EqqeZfK4"
 }

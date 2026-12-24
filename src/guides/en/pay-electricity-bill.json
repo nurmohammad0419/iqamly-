@@ -12,6 +12,7 @@
     "A bank app for payment"
   ],
   "steps": [
+    "To only see the bill you do not need the app: open Saudi Energy's official [View and Pay Bill](https://www.se.com.sa/en/GuestViewBill) page and enter your account number or iqama number (Account number or ID). You can also pay there. To use the app, follow the next steps.",
     {
       "text": "Download the official **SE** app of Saudi Energy (until 2026 called Saudi Electricity Company) from Google Play or the App Store.",
       "art": {
@@ -22,7 +23,7 @@
     },
     "Register or log in, then add your electricity account number.",
     {
-      "text": "The app shows your current bill and past bills.",
+      "text": "The app shows your current bill and past bills. You can pay inside the app with Mada, a credit card or Apple Pay.",
       "art": {
         "kind": "result",
         "app": "SE app",
@@ -44,7 +45,7 @@
         "pick": 1
       }
     },
-    "To pay, open your bank app, go to SADAD bill payments and add **Saudi Energy** as a biller (it may still show as Saudi Electricity Company) with your account number.",
+    "Or pay from your bank app: go to SADAD bill payments and add **Saudi Energy** as a biller (it may still show as Saudi Electricity Company) with your account number.",
     {
       "text": "Pay the amount and keep the receipt.",
       "art": {
@@ -66,7 +67,7 @@
       "a": "Search for both names: Saudi Energy and Saudi Electricity. ⚠️ Reported (not yet confirmed on an official page): the SADAD biller code for electricity is 002. Check the biller name and code in your bank app before you pay."
     }
   ],
-  "source": "https://www.sama.gov.sa/en-US/payment/Pages/SADAD.aspx",
+  "source": "https://www.se.com.sa/en/GuestViewBill",
   "verified": false,
-  "last_checked": "2026-12-17"
+  "last_checked": "2026-12-24"
 }
