@@ -1,0 +1,121 @@
+{
+  "slug": "buy-sim-online",
+  "order": 2,
+  "icon": "🛒",
+  "title": "How to buy a new SIM or eSIM online (STC, Mobily, Zain)",
+  "summary": "Get a new number from the company's app without going to a shop. An eSIM works at once; a normal SIM is delivered to your home. Your identity is checked with Nafath.",
+  "where": "The official app of mystc, Mobily, Zain, Yaqoot, Virgin, Lebara or Salam",
+  "time": 15,
+  "fee": "The package price (shown in the app before you pay)",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "needs": [
+    "A valid iqama",
+    "A working Nafath app (see: [set up Nafath](/en/guides/setup-nafath/))",
+    "A working mobile number for contact",
+    "A mada or other card",
+    "For an eSIM: a phone that supports eSIM, and Wi-Fi"
+  ],
+  "steps": [
+    "**First check that you can buy online.** You need Nafath, and Nafath needs a number already registered in Absher. For your very first SIM, go to a store: [buying your first SIM](/en/guides/get-sim-card/). Also check how many SIMs are in your name: [SIMs on your iqama](/en/guides/check-sims-on-iqama/).",
+    {
+      "text": "Install the company's real app only from the App Store or Google Play: mystc, Mobily, Zain, Yaqoot, Virgin Mobile, Lebara or Salam. Do not buy from a WhatsApp or Facebook link.",
+      "art": {
+        "kind": "store",
+        "app": "App Store",
+        "name": "mystc / Mobily / Zain",
+        "by": "Official company app"
+      }
+    },
+    {
+      "text": "Open the option for a new line, choose Prepaid (you recharge) or Postpaid (monthly bill), and pick a package. **mystc:** Store → Switch to stc. **Mobily:** Store → Active New eSIM → New Line. **Yaqoot:** Order / Activate → Order SIM.",
+      "art": {
+        "kind": "menu",
+        "app": "mystc",
+        "title": "Store",
+        "items": [
+          "Prepaid SIM",
+          "Postpaid SIM",
+          "Data SIM"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "Choose the SIM type. **eSIM:** no delivery, it works in your phone at once. **Normal SIM:** choose \"Deliver the SIM\" and mark your address on the map.",
+      "art": {
+        "kind": "menu",
+        "app": "mystc",
+        "title": "SIM type",
+        "items": [
+          "Use eSIM",
+          "Deliver the SIM"
+        ],
+        "pick": 0
+      }
+    },
+    "Pick a number. Then enter your iqama number and contact number, and type the SMS code in the app.",
+    {
+      "text": "Check the price, validity and data, then pay. See if VAT is included and if the package renews by itself every month.",
+      "art": {
+        "kind": "pay",
+        "app": "Company app",
+        "title": "Your order",
+        "label": "Package price",
+        "button": "Pay"
+      }
+    },
+    {
+      "text": "Open Nafath and confirm: choose the same number the company's app shows. Never accept a request if you did not make an order.",
+      "art": {
+        "kind": "result",
+        "app": "Nafath",
+        "title": "Request",
+        "rows": [
+          [
+            "Number shown",
+            "Same number"
+          ],
+          [
+            "Action",
+            "Accept"
+          ]
+        ],
+        "pick": 1
+      }
+    },
+    "**Turn on an eSIM:** press \"Activate\" in the app, or scan the QR code. iPhone: Settings → Cellular → Add eSIM. Samsung: Settings → Connections → SIM manager → Add eSIM. Keep Wi-Fi on the whole time.",
+    "**Turn on a normal SIM:** when it arrives, open the company's app or the SMS link, scan the barcode on the SIM and activate it; confirm in Nafath if asked. Then test calls and internet."
+  ],
+  "problems": [
+    {
+      "q": "eSIM or normal SIM?",
+      "a": "If your phone supports it, an eSIM is easier and comes at once. But if you change phones you need a new eSIM; the old QR code does not work on another phone. For an older phone, take a normal SIM."
+    },
+    {
+      "q": "How do I know if my phone supports eSIM?",
+      "a": "Look for \"Add eSIM\" in your SIM settings. Or dial *#06#: if you see an EID number, it does."
+    },
+    {
+      "q": "How long does delivery take?",
+      "a": "It depends on the company and city. Mobily says 1 working day. Remote places can take longer; an eSIM is easier there."
+    },
+    {
+      "q": "The app says I cannot get another SIM",
+      "a": "There is a limit per iqama. ⚠️ Reported (not yet confirmed on an official page): 2 prepaid SIMs across all companies. If you have old or unknown numbers, cancel them first."
+    },
+    {
+      "q": "Can I buy a Saudi SIM from my home country?",
+      "a": "Zain says Nafath verification does not work outside Saudi Arabia. Buy it while you are in the Kingdom."
+    },
+    {
+      "q": "Will the new number be used in Absher?",
+      "a": "No, Absher keeps your old number. To change it, see [changing your Absher number](/en/guides/change-absher-mobile-number/). Do not cancel the old SIM before that."
+    }
+  ],
+  "source": "https://www.stc.com.sa/en/personal/lifestyle/mystc.html",
+  "verified": false,
+  "last_checked": "2026-12-24"
+}

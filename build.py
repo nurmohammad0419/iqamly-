@@ -31,7 +31,7 @@ LIGHT_GUIDES = ("check-huroob check-iqama-expiry check-exit-reentry-visa check-f
                 "pay-dependent-fee extend-exit-reentry-visa get-driving-license pay-traffic-fines family-visit-visa shopping-deals-saudi international-driving-permit "
                 "labor-rights-basics employer-kept-passport summer-midday-work-ban change-iqama-profession change-job-without-employer-approval "
                 "emergency-numbers-hospital health-insurance-coverage-complaint public-transport-saudi rules-to-avoid-fines permanent-family-visa expat-death-repatriation "
-                "new-in-saudi-first-90-days request-own-exit-reentry-visa leaving-saudi-checklist report-lost-passport object-traffic-fine sick-leave-sehhaty").split()
+                "new-in-saudi-first-90-days request-own-exit-reentry-visa leaving-saudi-checklist report-lost-passport object-traffic-fine sick-leave-sehhaty buy-sim-online").split()
 # guides for one country's people: shown only in that language (and English), never on the other light sites
 INDIA_GUIDES = ["india-passport-renewal-saudi", "india-embassy-appointment", "india-emigrate-ecr", "aadhaar-for-nri", "send-money-india"]
 PAK_GUIDES = ["pakistan-passport-renewal-saudi", "pakistan-embassy-appointment", "nicop-pak-id", "roshan-digital-account", "send-money-pakistan"]
@@ -267,7 +267,7 @@ HERO_ART = """<svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg"><rec
 
 
 CATS = [
-    ("start", "🚀", ["new-in-saudi-first-90-days", "get-sim-card", "open-absher-account", "setup-nafath", "login-absher", "reset-absher-password", "change-absher-mobile-number", "tawakkalna-app", "national-address", "check-sims-on-iqama"]),
+    ("start", "🚀", ["new-in-saudi-first-90-days", "get-sim-card", "buy-sim-online", "open-absher-account", "setup-nafath", "login-absher", "reset-absher-password", "change-absher-mobile-number", "tawakkalna-app", "national-address", "check-sims-on-iqama"]),
     ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "update-passport-info", "check-exit-reentry-visa", "request-own-exit-reentry-visa", "check-final-exit", "leaving-saudi-checklist", "digital-documents",
                      "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "report-lost-passport", "pay-iqama-renewal-fee", "pay-dependent-fee", "family-exit-reentry-visa", "extend-exit-reentry-visa", "newborn-birth-registration-iqama"]),
     ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "check-professional-verification", "balady-health-certificate", "musaned-domestic-worker", "check-salary-wage-protection", "claim-end-of-service", "sick-leave-sehhaty", "labor-rights-basics", "employer-kept-passport", "summer-midday-work-ban", "change-iqama-profession", "change-job-without-employer-approval"]),
@@ -420,7 +420,8 @@ RELATED = {   # hand-picked links; the rest comes from the same category
     "remittance-incentive": ["tool:riyal-rate", "hisab", "bmet-card-check"],
     "pay-dependent-fee": ["tool:dependent-fee"],
     "shopping-deals-saudi": ["report-scam-kollona-amn", "hisab", "open-bank-wallet-account"],
-    "get-sim-card": ["sim-balance-recharge-codes", "internet-apn-settings"],
+    "buy-sim-online": ["sim-balance-recharge-codes", "check-sims-on-iqama", "internet-apn-settings"],
+    "get-sim-card": ["buy-sim-online", "sim-balance-recharge-codes", "internet-apn-settings"],
     "remittance-incentive": ["tool:riyal-rate", "remittance-apps-comparison", "hisab"],
     "check-final-exit": ["leaving-saudi-checklist", "tool:end-of-service", "claim-end-of-service"],
     "india-passport-renewal-saudi": ["india-embassy-appointment", "india-emigrate-ecr", "update-passport-info"],

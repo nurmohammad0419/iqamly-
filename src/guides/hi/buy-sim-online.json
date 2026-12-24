@@ -1,0 +1,121 @@
+{
+  "slug": "buy-sim-online",
+  "order": 2,
+  "icon": "🛒",
+  "title": "ऑनलाइन नई सिम या eSIM कैसे ख़रीदें (STC, Mobily, Zain)",
+  "summary": "दुकान गए बिना कंपनी की ऐप से नया नंबर लें। eSIM तुरंत चालू होती है और आम सिम घर पर डिलीवर होती है। पहचान Nafath से जाँची जाती है।",
+  "where": "mystc, Mobily, Zain, Yaqoot, Virgin, Lebara या Salam की आधिकारिक ऐप",
+  "time": 15,
+  "fee": "पैकेज की क़ीमत (पैसे देने से पहले ऐप में दिखती है)",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "needs": [
+    "वैध इक़ामा",
+    "चालू Nafath ऐप (देखें: [Nafath चालू करना](/hi/guides/setup-nafath/))",
+    "संपर्क के लिए एक चालू मोबाइल नंबर",
+    "mada या दूसरा कार्ड",
+    "eSIM के लिए: eSIM वाला फ़ोन और Wi-Fi"
+  ],
+  "steps": [
+    "**पहले देखें कि आप ऑनलाइन ले सकते हैं या नहीं।** Nafath चाहिए, और Nafath के लिए Absher में पहले से एक नंबर होना चाहिए। बिल्कुल पहली सिम हो तो पासपोर्ट या इक़ामा लेकर कंपनी के असली स्टोर जाएँ। आपके नाम कितनी सिम हैं यह भी देख लें: [इक़ामा पर सिम](/hi/guides/check-sims-on-iqama/)।",
+    {
+      "text": "सिर्फ़ App Store या Google Play से कंपनी की असली ऐप लें: mystc, Mobily, Zain, Yaqoot, Virgin Mobile, Lebara या Salam। WhatsApp या Facebook के लिंक से न ख़रीदें।",
+      "art": {
+        "kind": "store",
+        "app": "App Store",
+        "name": "mystc / Mobily / Zain",
+        "by": "Official company app"
+      }
+    },
+    {
+      "text": "नई लाइन वाला विकल्प खोलें, Prepaid (ख़ुद रिचार्ज) या Postpaid (हर महीने बिल) चुनें और पैकेज लें। **mystc:** Store → Switch to stc। **Mobily:** Store → Active New eSIM → New Line। **Yaqoot:** Order / Activate → Order SIM।",
+      "art": {
+        "kind": "menu",
+        "app": "mystc",
+        "title": "Store",
+        "items": [
+          "Prepaid SIM",
+          "Postpaid SIM",
+          "Data SIM"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "सिम का प्रकार चुनें। **eSIM:** डिलीवरी का इंतज़ार नहीं, फ़ोन में ही चालू। **आम सिम:** \"Deliver the SIM\" चुनकर नक़्शे पर घर का पता दें।",
+      "art": {
+        "kind": "menu",
+        "app": "mystc",
+        "title": "SIM type",
+        "items": [
+          "Use eSIM",
+          "Deliver the SIM"
+        ],
+        "pick": 0
+      }
+    },
+    "नंबर पसंद करें। फिर इक़ामा नंबर और संपर्क नंबर डालें और SMS में आया कोड ऐप में ही लिखें।",
+    {
+      "text": "क़ीमत, वैधता और डेटा मिलाकर पैसे दें। देखें कि VAT शामिल है या नहीं और पैकेज हर महीने अपने आप रिन्यू होगा या नहीं।",
+      "art": {
+        "kind": "pay",
+        "app": "Company app",
+        "title": "Your order",
+        "label": "Package price",
+        "button": "Pay"
+      }
+    },
+    {
+      "text": "Nafath ऐप खोलकर पहचान पक्की करें: कंपनी की ऐप जो अंक दिखाए, वही Nafath में चुनें। आपने ऑर्डर नहीं किया तो कोई रिक्वेस्ट Accept न करें।",
+      "art": {
+        "kind": "result",
+        "app": "Nafath",
+        "title": "Request",
+        "rows": [
+          [
+            "Number shown",
+            "Same number"
+          ],
+          [
+            "Action",
+            "Accept"
+          ]
+        ],
+        "pick": 1
+      }
+    },
+    "**eSIM चालू करें:** ऐप में \"Activate\" दबाएँ या QR कोड स्कैन करें। iPhone: Settings → Cellular → Add eSIM। Samsung: Settings → Connections → SIM manager → Add eSIM। पूरे समय Wi-Fi चालू रखें।",
+    "**आम सिम चालू करें:** सिम मिलने पर कंपनी की ऐप या SMS के लिंक में सिम का बारकोड स्कैन करके चालू करें, Nafath माँगे तो पक्का करें। फिर कॉल और इंटरनेट चलाकर देखें।"
+  ],
+  "problems": [
+    {
+      "q": "eSIM लें या आम सिम?",
+      "a": "फ़ोन में eSIM चलती हो तो वही आसान है, तुरंत मिलती है। पर फ़ोन बदलने पर नई eSIM लेनी होगी, पुराना QR दूसरे फ़ोन में नहीं चलता। पुराना फ़ोन हो तो आम सिम लें।"
+    },
+    {
+      "q": "कैसे पता चले कि मेरे फ़ोन में eSIM चलती है?",
+      "a": "सिम सेटिंग में \"Add eSIM\" लिखा हो तो चलती है। *#06# डायल करने पर EID नंबर दिखे, तब भी चलती है।"
+    },
+    {
+      "q": "सिम आने में कितना समय लगता है?",
+      "a": "कंपनी और शहर पर निर्भर है। Mobily 1 कार्यदिवस बताती है। दूर की जगहों पर देर हो सकती है, वहाँ eSIM आसान है।"
+    },
+    {
+      "q": "ऐप कहती है और सिम नहीं मिल सकती",
+      "a": "एक इक़ामा पर सिम की सीमा है। ⚠️ ख़बरों के मुताबिक़ (आधिकारिक पेज पर अभी पक्का नहीं): सभी कंपनियों की मिलाकर 2 प्रीपेड। पुराने या अनजान नंबर हों तो पहले उन्हें बंद कराएँ।"
+    },
+    {
+      "q": "क्या अपने देश से सऊदी सिम ले सकता हूँ?",
+      "a": "Zain के मुताबिक़ सऊदी के बाहर Nafath से पहचान नहीं हो सकती। सऊदी में रहते हुए ही लें।"
+    },
+    {
+      "q": "क्या नया नंबर Absher में लग जाएगा?",
+      "a": "नहीं, Absher में पुराना नंबर ही रहता है। उसे बदलने से पहले पुरानी सिम बंद न करें।"
+    }
+  ],
+  "source": "https://www.stc.com.sa/en/personal/lifestyle/mystc.html",
+  "verified": false,
+  "last_checked": "2026-12-24"
+}

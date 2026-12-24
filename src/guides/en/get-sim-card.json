@@ -171,6 +171,10 @@
     {
       "q": "How do I see all numbers on my iqama?",
       "a": "Use CST's free service **Inquire about my numbers** (Arqami) on cst.gov.sa or the CST app. It lists every number and data SIM registered to your iqama — see [check which SIMs are on your iqama](/en/guides/check-sims-on-iqama/)."
+    },
+    {
+      "q": "Can I buy a SIM online?",
+      "a": "Yes, once you have Nafath. See [buying a SIM online](/en/guides/buy-sim-online/)."
     }
   ],
   "source": "https://www.cst.gov.sa/en/services/inquire-about-my-numbers",

@@ -1,0 +1,121 @@
+{
+  "slug": "buy-sim-online",
+  "order": 2,
+  "icon": "🛒",
+  "title": "অনলাইনে নতুন সিম বা eSIM কীভাবে কিনবেন (STC, Mobily, Zain)",
+  "summary": "দোকানে না গিয়ে কোম্পানির অ্যাপ থেকে নতুন নম্বর নিন। eSIM হলে সাথে সাথে চালু, আর সাধারণ সিম বাসায় ডেলিভারি আসে। Nafath দিয়ে পরিচয় যাচাই হয়।",
+  "where": "mystc, Mobily, Zain, Yaqoot, Virgin, Lebara বা Salam-এর অফিসিয়াল অ্যাপ",
+  "time": 15,
+  "fee": "প্যাকেজের দাম (টাকা দেওয়ার আগে অ্যাপে দেখায়)",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "needs": [
+    "বৈধ ইকামা",
+    "চালু Nafath অ্যাপ (দেখুন: [Nafath চালু করা](/bn/guides/setup-nafath/))",
+    "যোগাযোগের জন্য একটা চালু মোবাইল নম্বর",
+    "mada বা অন্য কার্ড",
+    "eSIM নিলে: eSIM চলে এমন ফোন আর Wi-Fi"
+  ],
+  "steps": [
+    "**আগে দেখুন অনলাইনে আপনার হবে কিনা।** Nafath লাগে, আর Nafath চালু করতে Absher-এ আগে থেকে একটা নম্বর থাকতে হয়। একদম প্রথম সিম হলে দোকান থেকে নিন: [প্রথম সিম কেনার গাইড](/bn/guides/get-sim-card/)। আপনার নামে কয়টা সিম আছে সেটাও দেখে নিন: [ইকামায় কয়টা সিম](/bn/guides/check-sims-on-iqama/)।",
+    {
+      "text": "শুধু App Store বা Google Play থেকে কোম্পানির আসল অ্যাপ নামান: mystc, Mobily, Zain, Yaqoot, Virgin Mobile, Lebara বা Salam। WhatsApp বা Facebook-এর লিংক থেকে কিনবেন না।",
+      "art": {
+        "kind": "store",
+        "app": "App Store",
+        "name": "mystc / Mobily / Zain",
+        "by": "Official company app"
+      }
+    },
+    {
+      "text": "নতুন লাইন নেওয়ার অপশন খুলুন, তারপর Prepaid (নিজে রিচার্জ) বা Postpaid (মাসে বিল) বেছে প্যাকেজ নিন। **mystc:** Store → Switch to stc। **Mobily:** Store → Active New eSIM → New Line। **Yaqoot:** Order / Activate → Order SIM।",
+      "art": {
+        "kind": "menu",
+        "app": "mystc",
+        "title": "Store",
+        "items": [
+          "Prepaid SIM",
+          "Postpaid SIM",
+          "Data SIM"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "সিমের ধরন বেছে নিন। **eSIM:** ডেলিভারির অপেক্ষা নেই, ফোনেই চালু হয়। **সাধারণ সিম:** \"Deliver the SIM\" বেছে ম্যাপে বাসার ঠিকানা দিন।",
+      "art": {
+        "kind": "menu",
+        "app": "mystc",
+        "title": "SIM type",
+        "items": [
+          "Use eSIM",
+          "Deliver the SIM"
+        ],
+        "pick": 0
+      }
+    },
+    "নম্বর পছন্দ করুন। তারপর ইকামা নম্বর আর যোগাযোগের নম্বর দিয়ে SMS-এ আসা কোড অ্যাপেই লিখুন।",
+    {
+      "text": "দাম, মেয়াদ আর ডেটা মিলিয়ে দেখে টাকা দিন। দাম ভ্যাটসহ কিনা আর প্রতি মাসে নিজে থেকে নবায়ন হবে কিনা দেখে নিন।",
+      "art": {
+        "kind": "pay",
+        "app": "Company app",
+        "title": "Your order",
+        "label": "Package price",
+        "button": "Pay"
+      }
+    },
+    {
+      "text": "Nafath অ্যাপ খুলে পরিচয় নিশ্চিত করুন: কোম্পানির অ্যাপে যে সংখ্যা দেখায়, Nafath-এ সেটাই বাছুন। নিজে অর্ডার না করলে কোনো রিকোয়েস্ট Accept করবেন না।",
+      "art": {
+        "kind": "result",
+        "app": "Nafath",
+        "title": "Request",
+        "rows": [
+          [
+            "Number shown",
+            "Same number"
+          ],
+          [
+            "Action",
+            "Accept"
+          ]
+        ],
+        "pick": 1
+      }
+    },
+    "**eSIM চালু করুন:** অ্যাপে \"Activate\" চাপুন, বা QR কোড স্ক্যান করুন। iPhone: Settings → Cellular → Add eSIM। Samsung: Settings → Connections → SIM manager → Add eSIM। পুরোটা সময় Wi-Fi চালু রাখুন।",
+    "**সাধারণ সিম চালু করুন:** সিম হাতে পেলে কোম্পানির অ্যাপে বা SMS-এর লিংকে গিয়ে সিমের বারকোড স্ক্যান করে চালু করুন, Nafath চাইলে নিশ্চিত করুন। শেষে কল আর ইন্টারনেট চালিয়ে দেখুন।"
+  ],
+  "problems": [
+    {
+      "q": "eSIM নেব নাকি সাধারণ সিম?",
+      "a": "ফোনে eSIM চললে eSIM সহজ, সাথে সাথে পাবেন। তবে ফোন বদলালে নতুন করে eSIM নিতে হয়, পুরোনো QR আরেক ফোনে চলে না। পুরোনো ফোন হলে সাধারণ সিম নিন।"
+    },
+    {
+      "q": "আমার ফোনে eSIM চলে কিনা কীভাবে বুঝব?",
+      "a": "ফোনের সিম সেটিংসে \"Add eSIM\" লেখা থাকলে চলে। *#06# ডায়াল করে EID নম্বর দেখালেও বুঝবেন চলে।"
+    },
+    {
+      "q": "সিম আসতে কতদিন লাগে?",
+      "a": "কোম্পানি আর শহর অনুযায়ী আলাদা। Mobily বলছে ১ কর্মদিবস। NEOM বা ছোট শহরে দেরি হতে পারে, সেখানে eSIM সুবিধাজনক।"
+    },
+    {
+      "q": "অ্যাপ বলছে আর সিম নেওয়া যাবে না",
+      "a": "এক ইকামায় সিমের সীমা আছে। ⚠️ খবর অনুযায়ী (অফিসিয়াল পেজে এখনো নিশ্চিত নয়): সব কোম্পানি মিলিয়ে ২টা প্রিপেইড। অচেনা বা পুরোনো নম্বর থাকলে আগে সেটা বন্ধ করান।"
+    },
+    {
+      "q": "দেশে বসে সৌদির সিম কিনতে পারব?",
+      "a": "Zain বলছে সৌদির বাইরে থেকে Nafath যাচাই করা যায় না। তাই সৌদিতে থাকতেই কিনুন।"
+    },
+    {
+      "q": "নতুন নম্বর Absher-এ লাগবে?",
+      "a": "Absher-এ আগের নম্বরই থাকবে। বদলাতে চাইলে দেখুন [Absher-এর নম্বর বদলানো](/bn/guides/change-absher-mobile-number/)। তার আগে পুরোনো সিম বন্ধ করবেন না।"
+    }
+  ],
+  "source": "https://www.stc.com.sa/en/personal/lifestyle/mystc.html",
+  "verified": false,
+  "last_checked": "2026-12-24"
+}

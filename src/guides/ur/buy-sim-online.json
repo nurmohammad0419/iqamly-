@@ -1,0 +1,121 @@
+{
+  "slug": "buy-sim-online",
+  "order": 2,
+  "icon": "🛒",
+  "title": "آن لائن نئی سم یا eSIM کیسے خریدیں (STC، Mobily، Zain)",
+  "summary": "دکان گئے بغیر کمپنی کی ایپ سے نیا نمبر لیں۔ eSIM فوراً چالو ہوتی ہے اور عام سم گھر پر ڈیلیور ہوتی ہے۔ شناخت Nafath سے جانچی جاتی ہے۔",
+  "where": "mystc، Mobily، Zain، Yaqoot، Virgin، Lebara یا Salam کی سرکاری ایپ",
+  "time": 15,
+  "fee": "پیکج کی قیمت (پیسے دینے سے پہلے ایپ میں نظر آتی ہے)",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "needs": [
+    "کارآمد اقامہ",
+    "چالو Nafath ایپ (دیکھیں: [Nafath چالو کرنا](/ur/guides/setup-nafath/))",
+    "رابطے کے لیے ایک چالو موبائل نمبر",
+    "mada یا دوسرا کارڈ",
+    "eSIM کے لیے: eSIM والا فون اور Wi-Fi"
+  ],
+  "steps": [
+    "**پہلے دیکھیں کہ آپ آن لائن لے سکتے ہیں یا نہیں۔** Nafath چاہیے، اور Nafath کے لیے Absher میں پہلے سے ایک نمبر ہونا چاہیے۔ بالکل پہلی سم ہو تو پاسپورٹ یا اقامہ لے کر کمپنی کے اصلی اسٹور جائیں۔ آپ کے نام کتنی سمیں ہیں یہ بھی دیکھ لیں: [اقامہ پر سمیں](/ur/guides/check-sims-on-iqama/)۔",
+    {
+      "text": "صرف App Store یا Google Play سے کمپنی کی اصلی ایپ لیں: mystc، Mobily، Zain، Yaqoot، Virgin Mobile، Lebara یا Salam۔ WhatsApp یا Facebook کے لنک سے نہ خریدیں۔",
+      "art": {
+        "kind": "store",
+        "app": "App Store",
+        "name": "mystc / Mobily / Zain",
+        "by": "Official company app"
+      }
+    },
+    {
+      "text": "نئی لائن والا آپشن کھولیں، Prepaid (خود ریچارج) یا Postpaid (ہر مہینے بل) چنیں اور پیکج لیں۔ **mystc:** ⁦Store → Switch to stc⁩۔ **Mobily:** ⁦Store → Active New eSIM → New Line⁩۔ **Yaqoot:** ⁦Order / Activate → Order SIM⁩۔",
+      "art": {
+        "kind": "menu",
+        "app": "mystc",
+        "title": "Store",
+        "items": [
+          "Prepaid SIM",
+          "Postpaid SIM",
+          "Data SIM"
+        ],
+        "pick": 0
+      }
+    },
+    {
+      "text": "سم کی قسم چنیں۔ **eSIM:** ڈیلیوری کا انتظار نہیں، فون میں ہی چالو۔ **عام سم:** \"Deliver the SIM\" چن کر نقشے پر گھر کا پتہ دیں۔",
+      "art": {
+        "kind": "menu",
+        "app": "mystc",
+        "title": "SIM type",
+        "items": [
+          "Use eSIM",
+          "Deliver the SIM"
+        ],
+        "pick": 0
+      }
+    },
+    "نمبر پسند کریں۔ پھر اقامہ نمبر اور رابطہ نمبر ڈالیں اور SMS میں آیا کوڈ ایپ میں ہی لکھیں۔",
+    {
+      "text": "قیمت، مدت اور ڈیٹا ملا کر پیسے دیں۔ دیکھیں کہ VAT شامل ہے یا نہیں اور پیکج ہر مہینے خود تجدید ہوگا یا نہیں۔",
+      "art": {
+        "kind": "pay",
+        "app": "Company app",
+        "title": "Your order",
+        "label": "Package price",
+        "button": "Pay"
+      }
+    },
+    {
+      "text": "Nafath ایپ کھول کر شناخت کی تصدیق کریں: کمپنی کی ایپ جو نمبر دکھائے، وہی Nafath میں چنیں۔ آپ نے آرڈر نہیں کیا تو کوئی درخواست Accept نہ کریں۔",
+      "art": {
+        "kind": "result",
+        "app": "Nafath",
+        "title": "Request",
+        "rows": [
+          [
+            "Number shown",
+            "Same number"
+          ],
+          [
+            "Action",
+            "Accept"
+          ]
+        ],
+        "pick": 1
+      }
+    },
+    "**eSIM چالو کریں:** ایپ میں \"Activate\" دبائیں یا QR کوڈ اسکین کریں۔ iPhone: ⁦Settings → Cellular → Add eSIM⁩۔ Samsung: ⁦Settings → Connections → SIM manager → Add eSIM⁩۔ پورا وقت Wi-Fi چالو رکھیں۔",
+    "**عام سم چالو کریں:** سم ملنے پر کمپنی کی ایپ یا SMS کے لنک میں سم کا بارکوڈ اسکین کر کے چالو کریں، Nafath مانگے تو تصدیق کریں۔ پھر کال اور انٹرنیٹ چلا کر دیکھیں۔"
+  ],
+  "problems": [
+    {
+      "q": "eSIM لیں یا عام سم؟",
+      "a": "فون میں eSIM چلتی ہو تو وہی آسان ہے، فوراً ملتی ہے۔ مگر فون بدلنے پر نئی eSIM لینی ہوگی، پرانا QR دوسرے فون میں نہیں چلتا۔ پرانا فون ہو تو عام سم لیں۔"
+    },
+    {
+      "q": "کیسے پتہ چلے کہ میرے فون میں eSIM چلتی ہے؟",
+      "a": "سم سیٹنگ میں \"Add eSIM\" لکھا ہو تو چلتی ہے۔ *#06# ڈائل کرنے پر EID نمبر نظر آئے، تب بھی چلتی ہے۔"
+    },
+    {
+      "q": "سم آنے میں کتنا وقت لگتا ہے؟",
+      "a": "کمپنی اور شہر پر منحصر ہے۔ Mobily 1 کاروباری دن بتاتی ہے۔ دور کی جگہوں پر دیر ہو سکتی ہے، وہاں eSIM آسان ہے۔"
+    },
+    {
+      "q": "ایپ کہتی ہے اور سم نہیں مل سکتی",
+      "a": "ایک اقامہ پر سم کی حد ہے۔ ⚠️ خبروں کے مطابق (سرکاری صفحے پر ابھی تصدیق نہیں): سب کمپنیوں کی ملا کر 2 پری پیڈ۔ پرانے یا انجان نمبر ہوں تو پہلے انہیں بند کروائیں۔"
+    },
+    {
+      "q": "کیا اپنے ملک سے سعودی سم لے سکتا ہوں؟",
+      "a": "Zain کے مطابق سعودیہ سے باہر Nafath سے تصدیق نہیں ہو سکتی۔ سعودیہ میں رہتے ہوئے ہی لیں۔"
+    },
+    {
+      "q": "کیا نیا نمبر Absher میں لگ جائے گا؟",
+      "a": "نہیں، Absher میں پرانا نمبر ہی رہتا ہے۔ اسے بدلنے سے پہلے پرانی سم بند نہ کریں۔"
+    }
+  ],
+  "source": "https://www.stc.com.sa/en/personal/lifestyle/mystc.html",
+  "verified": false,
+  "last_checked": "2026-12-24"
+}
