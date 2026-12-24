@@ -7,7 +7,7 @@
     "web"
   ],
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "title": "How to check your final exit visa and the date you must leave",
   "summary": "Your employer issues the final exit visa, but you can check it yourself in Absher — and see how many days you have to leave Saudi Arabia.",
   "where": "Absher app (or the HRSD inquiry page)",
@@ -20,7 +20,7 @@
   ],
   "steps": [
     "Before your employer applies, make sure: passport valid for at least 60 days, no car in your name (sell or transfer it — see [Manage vehicle ownership](/en/guides/vehicle-ownership/)), no unpaid traffic fines and no court case — see [Court case check](/en/guides/check-court-case/).",
-    "Your employer issues the final exit in Absher Business or Muqeem. The visa must normally be used within 60 days — Absher shows your exact last date. ⚠️ Reported (not yet confirmed on an official page): if your iqama has less than 30 days left it must be renewed first, and with 30–60 days left the visa lasts only until the iqama ends. Check in the official Absher app.",
+    "Your employer issues the final exit in Absher Business or Muqeem; it is free. **Your iqama must have at least 30 days left** (Jawazat rule, January 2025); with less, it must be renewed first. With 30 to 60 days left, the visa lasts only until the iqama ends. With 60 days or more, it lasts 60 days. Absher shows your exact last date.",
     {
       "text": "Log in to Absher (see [How to log in to Absher](/en/guides/login-absher/)) and open your visas — the same place as in [Check your exit/re-entry visa](/en/guides/check-exit-reentry-visa/).",
       "art": {
@@ -75,5 +75,5 @@
       "a": "Common reasons: car in your name, unpaid fines or dues, passport under 60 days, an old unused visa, or huroob. Fix the reason first."
     }
   ],
-  "source": "http://absher.sa/wps/vanityurl/en/guide/Issuance-of-exit-reentry-final-exit-visa"
+  "source": "https://www.spa.gov.sa/N2240049"
 }

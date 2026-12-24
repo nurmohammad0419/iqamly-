@@ -3,10 +3,10 @@
   "order": 20,
   "icon": "🆘",
   "title": "Lost your iqama? What to do",
-  "summary": "If your iqama card is lost or stolen, tell your employer quickly. The loss is reported online, a fine may apply, and you get a new card from Jawazat.",
+  "summary": "If your iqama card is lost or stolen, report it within 24 hours: the Interior Ministry fines late reporting. The loss is reported online, and you get a new card from Jawazat.",
   "where": "Employer (Muqeem) / Absher / Jawazat",
   "time": 60,
-  "fee": "A fine may apply (reported as SAR 1,000 for a first loss, more for repeats; the exact amount shows in SADAD). A replacement fee may apply",
+  "fee": "Fine for not reporting within 24 hours: SAR 1,000 the first time, 2,000 the second, 3,000 the third (Interior Ministry list, checked Dec 2026). A new card is reported to cost SAR 500 if the lost one had one year or less left. The exact amount shows in SADAD",
   "channels": [
     "web",
     "store"
@@ -17,10 +17,10 @@
     "Recent photos if asked"
   ],
   "steps": [
-    "Search everywhere first. If it was stolen, report it to the police at once and keep the police report.",
-    "Tell your employer at once. For workers, the employer reports the loss online (usually in the Muqeem portal). For family members, the head of the family reports it (usually in Absher). The exact menu names may differ.",
+    "Search quickly, but do not wait: the loss must be reported **within 24 hours**. If it was stolen, report it to the police at once and keep the police report.",
+    "Tell your employer the same day, in writing (WhatsApp is fine), so you can show when you told them. For workers, the employer reports the loss online (usually in the Muqeem portal). For family members, the head of the family reports it (usually in Absher). The exact menu names may differ.",
     {
-      "text": "Pay the lost-iqama fine through SADAD when it appears (reported: SAR 1,000 for the first loss, more for a second or third). If the card has one year or less left, a renewal fee may also be needed.",
+      "text": "If a fine or a new-card fee appears in SADAD, pay it there (see the amounts above). If the card has one year or less left, a renewal fee may also be needed.",
       "art": {
         "kind": "pay",
         "app": "Bank app",
@@ -43,10 +43,10 @@
     },
     {
       "q": "It was stolen. Do I still pay the fine?",
-      "a": "⚠️ Reported (not yet confirmed on an official page): if a theft is reported to the police within 24 hours (with a letter from your sponsor), the lost-iqama fine may not apply. Check in the official Absher app or ask Jawazat."
+      "a": "The Interior Ministry's list fines people who do not report the loss within 24 hours. So report the theft to the police and your employer the same day and keep the papers. If a fine still appears, show them to Jawazat and ask."
     }
   ],
-  "source": "https://www.absher.sa",
+  "source": "https://www.moi.gov.sa",
   "verified": false,
-  "last_checked": "2026-12-17"
+  "last_checked": "2026-12-24"
 }

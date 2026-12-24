@@ -1,6 +1,6 @@
 {
   "verified": false,
-  "last_checked": "2026-12-20",
+  "last_checked": "2026-12-24",
   "order": 84,
   "slug": "change-job-without-employer-approval",
   "icon": "🚪",
@@ -12,17 +12,17 @@
   "channels": [
     "web"
   ],
-  "source": "https://qiwa.sa",
+  "source": "https://www.hrsd.gov.sa/sites/default/files/2021-03/13032021.pdf",
   "needs": [
     "A new employer who agrees to hire you",
     "Your Qiwa account (Nafath)",
     "Your contract details (see them in Qiwa)"
   ],
   "steps": [
-    "Open **Qiwa** and check your contract: its **end date** and status. Transfers without consent are mainly allowed **when the contract has ended** (and in some other cases set by the Ministry).",
+    "Open **Qiwa** and check your contract: its **end date** and status. When the contract has **ended**, you can move without your employer's consent. While it is still running, you can move if you have worked **12 months** for this employer since first entering Saudi Arabia and you complete the **notice period** in your contract.",
     "Find a new employer. **The new employer sends the transfer request** in Qiwa Business.",
     "Accept the request in your Qiwa account — see [how to accept a transfer in Qiwa](/en/guides/qiwa-accept-transfer/).",
-    "⚠️ Reported (not yet confirmed on an official page): Qiwa may also allow a transfer without consent if your salary was **not paid for 3 months in a row**, or after **12 months** in Saudi Arabia in some cases. Check what Qiwa shows for you, or call **19911**.",
+    "The Ministry's guide (March 2021) lets you move **without the 12 months or notice** in these cases: no documented contract in Qiwa, wages **not paid for 3 months in a row**, no work permit within **90 days** of entering, an **expired iqama or work permit**, or your employer agrees. Check what Qiwa shows for you, or call **19911**.",
     "**Do not stop working or leave your job before the transfer is approved.** If you disappear, your employer can report you as absent (huroob) — see [how to check huroob](/en/guides/check-huroob/).",
     "If your employer is not paying you, also file a complaint — see [how to file a labour complaint](/en/guides/labor-complaint/)."
   ],

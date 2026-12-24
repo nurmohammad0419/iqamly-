@@ -1,6 +1,6 @@
 {
   "verified": false,
-  "last_checked": "2026-12-20",
+  "last_checked": "2026-12-24",
   "order": 82,
   "slug": "summer-midday-work-ban",
   "icon": "☀️",
@@ -13,12 +13,12 @@
     "app",
     "web"
   ],
-  "source": "https://hrsd.gov.sa",
+  "source": "https://my.gov.sa/en/content/employment",
   "needs": [
     "Nothing — this rule protects every private-sector worker who works outdoors"
   ],
   "steps": [
-    "⚠️ Reported (not yet confirmed on an official page): The ban runs every year from **15 June to 15 September**, from **12:00 noon to 3:00 pm**.",
+    "The ban runs every year from **15 June to 15 September**, from **12:00 noon to 3:00 pm** (Ministry decision no. 3337; the 2026 ban used the same dates).",
     "During those hours, a private-sector company **must not make you work outdoors under direct sun** (construction sites, roads, farms, loading). Work in shade or indoors is allowed.",
     "Your company can move your hours earlier or later, but your total daily hours stay within the legal limit — see [your basic rights](/en/guides/labor-rights-basics/).",
     "If your company makes you work in the sun during those hours, report it to the Ministry of Human Resources on **19911**. Give the company name, place and time.",

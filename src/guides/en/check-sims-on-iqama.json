@@ -7,7 +7,7 @@
     "app"
   ],
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "title": "How to check which SIM numbers are on your iqama",
   "summary": "See every mobile number and data SIM registered to your iqama with the official CST \"My Numbers\" service — free. If you see a number you don't know, cancel it fast.",
   "where": "CST website or CST app",
@@ -86,7 +86,7 @@
     },
     {
       "q": "The company did not cancel the number",
-      "a": "⚠️ Reported (not yet confirmed on an official page): if the company does not solve your complaint within 5 working days, you can complain to CST. Check this on the official CST website or app."
+      "a": "If the company does not solve your complaint within 5 working days, or closes it without solving it, you can escalate it to CST: open **Telecom complaints escalation** on the CST site and log in with Nafath. Do this within 180 days. Keep your complaint number. CST's phone number is 19966."
     }
   ],
   "source": "https://www.cst.gov.sa/en/services/inquire-about-my-numbers"

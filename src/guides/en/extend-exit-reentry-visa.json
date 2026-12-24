@@ -7,7 +7,7 @@
     "web"
   ],
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "title": "How to extend your exit re-entry visa while you are outside Saudi",
   "summary": "If you are on vacation and need to come back later, the visa must be extended before it expires. Your sponsor or company applies, not you.",
   "where": "Company: Muqeem or Absher Business · Family and domestic workers: the head of family's Absher",
@@ -15,7 +15,7 @@
   "fee": "Shown in Absher/Muqeem before you pay (reported: about SAR 200 a month for a single visa and SAR 400 for a multiple visa, when extended from outside Saudi)",
   "needs": [
     "The visa still valid (not yet expired)",
-    "Enough iqama validity: the new return date must be at least 7 days before the iqama ends",
+    "Enough iqama validity: the new return date must be at least 7 days before the iqama ends. If you extend by a number of days, Absher asks for an iqama valid for 90 days or more, counting the extra days",
     "A way to reach your company (WhatsApp or phone)",
     "Money for the fee (paid through SADAD)"
   ],
