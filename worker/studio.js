@@ -246,6 +246,24 @@ export async function newRateVideo(env) {
   return json({ ok: true, n: i.number });
 }
 
+const riyadhDay = () => { const t = new Date(Date.now() + 3 * 3600e3); return `${bnNum(t.getUTCDate())} ${BN_M[t.getUTCMonth()]} ${bnNum(t.getUTCFullYear())}`; };
+
+// Friday: the weekly rate video, one per date (rates.yml makes the weekly kind when the title says সাপ্তাহিক)
+export async function newWeekVideo(env) {
+  const title = `রেট: সাপ্তাহিক — ${riyadhDay()}`;
+  const all = await ghJson(env, "/issues?state=all&per_page=40&sort=created&direction=desc");
+  if (all.some((i) => i.title === title)) return;
+  await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title, body: "এই সপ্তাহের রিয়াল রেট আর স্বর্ণের দামের ভিডিও (প্রতি শুক্রবার)" }) });
+}
+
+// Every day: a Short from the next guide. guide-short.yml picks the guide and puts its real title on this issue.
+export async function newGuideShort(env) {
+  const all = await ghJson(env, "/issues?state=all&per_page=40&sort=created&direction=desc");
+  const today = new Date().toISOString().slice(0, 10);
+  if (all.some((i) => /guide-short:/.test(i.body || "") && String(i.created_at).startsWith(today))) return;
+  await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title: "ভিডিও: আজকের গাইড (গাইড Short)", body: "guide-short: auto\nmode: short" }) });
+}
+
 async function update(env, n, body) {
   const lines = [];
   if (body.captions) {

@@ -10,7 +10,7 @@
 // Everything else is the normal website (site/).
 // No names, iqama numbers, phone numbers or IP addresses are stored.
 
-import { handleStudio, newRateVideo } from "./studio.js";
+import { handleStudio, newRateVideo, newGuideShort, newWeekVideo } from "./studio.js";
 import { handleRates } from "./rates.js";
 
 const SLUG = /^[a-z0-9-]{1,80}$/;
@@ -149,8 +149,11 @@ export default {
     if (url.pathname.startsWith("/api/")) return json({ ok: false }, 404);
     return env.ASSETS.fetch(request);
   },
-  // Every day at 10:00 Riyadh (07:00 UTC): start today's riyal-rate and gold-price videos, with the bank and app rates typed in Studio.
+  // The video bot's timers (see "triggers" in wrangler): 10:00 Riyadh today's rate videos, with the bank and app rates typed
+  // in Studio · 16:30 a Short from the next guide · Friday 12:30 the weekly rate video.
   async scheduled(event, env, ctx) {
-    if (env.GITHUB_TOKEN) ctx.waitUntil(newRateVideo(env).catch((e) => console.log("rate videos:", e.message)));
+    if (!env.GITHUB_TOKEN) return;
+    const start = event.cron.startsWith("30 13") ? newGuideShort : event.cron.startsWith("30 9") ? newWeekVideo : newRateVideo;
+    ctx.waitUntil(start(env).catch((e) => console.log(start.name + ":", e.message)));
   },
 };
