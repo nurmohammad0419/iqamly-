@@ -14,53 +14,19 @@
   "steps": [
     {
       "text": "qiwa.sa پر جائیں اور Individuals لاگ اِن منتخب کریں۔",
-      "art": {
-        "kind": "login",
-        "app": "Qiwa"
-      }
+      "img": "qiwa-contract/login.webp"
     },
-    "Login دبائیں اور Nafath سے سائن اِن کریں: اقامہ نمبر ڈالیں، پھر Nafath ایپ میں نظر آنے والے نمبر کی تصدیق کریں۔",
     {
-      "text": "ملازمت کے کنٹریکٹ (employment contracts) والا حصہ کھولیں۔",
-      "art": {
-        "kind": "menu",
-        "app": "Qiwa",
-        "title": "My services",
-        "items": [
-          "Employment contracts",
-          "Work permit",
-          "Salary certificate"
-        ],
-        "pick": 0
-      }
+      "text": "Login دبائیں اور Nafath سے سائن اِن کریں: اقامہ نمبر ڈالیں، پھر Nafath ایپ میں نظر آنے والے نمبر کی تصدیق کریں۔",
+      "img": "qiwa-contract/nafath.webp"
+    },
+    {
+      "text": "\"Services\" میں \"Employment Contracts\" کھولیں۔ جاری معاہدہ نیچے \"Your current contracts\" میں ہوتا ہے۔",
+      "img": "qiwa-contract/contracts.webp"
     },
     {
       "text": "ہر سطر پڑھیں: عہدہ، بنیادی تنخواہ، الاؤنسز، شروع ہونے کی تاریخ اور کنٹریکٹ کی مدت۔",
-      "art": {
-        "kind": "result",
-        "app": "Qiwa",
-        "title": "Employment contract",
-        "rows": [
-          [
-            "Job title",
-            "Your job"
-          ],
-          [
-            "Basic salary",
-            "•••• SAR"
-          ],
-          [
-            "Allowances",
-            "•••• SAR"
-          ],
-          [
-            "Start date",
-            "dd/mm/yyyy"
-          ]
-        ],
-        "pick": 1,
-        "button": "Approve"
-      }
+      "img": "qiwa-contract/contract-details.webp"
     },
     "سب درست ہو تو منظور کریں۔ کچھ غلط ہو تو **request amendment** (ترمیم کی درخواست) یا مسترد چنیں اور کمپنی سے بات کریں۔ منظور کرنے پر کنٹریکٹ دستاویزی (documented) کنٹریکٹ بن جاتا ہے، جسے قانونی طور پر نافذ کروایا جا سکتا ہے۔"
   ],
