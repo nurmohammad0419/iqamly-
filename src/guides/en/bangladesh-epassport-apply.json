@@ -92,6 +92,10 @@
     {
       "q": "The application shows a passport office in Bangladesh",
       "a": "Check your present address — it must be in Saudi Arabia so that the Bangladesh Mission can be chosen."
+    },
+    {
+      "q": "My old passport has a wrong name or date of birth. Can I correct it?",
+      "a": "The Bangladesh government lets citizens abroad get a new passport with corrected details under a special order that runs **until 31 December 2026** (Home Ministry notice, July 2026). Apply before then if you need it. Ask the embassy which papers are needed (usually NID or birth certificate) and whether the date has been extended."
     }
   ],
   "source": "https://www.epassport.gov.bd"

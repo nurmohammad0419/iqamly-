@@ -1,6 +1,6 @@
 {
   "verified": false,
-  "last_checked": "2026-12-20",
+  "last_checked": "2026-12-24",
   "order": 80,
   "slug": "labor-rights-basics",
   "icon": "⚖️",
@@ -12,7 +12,7 @@
   "channels": [
     "web"
   ],
-  "source": "https://hrsd.gov.sa",
+  "source": "https://my.gov.sa/en/content/employment",
   "needs": [
     "Your work contract (see it in Qiwa)",
     "Your basic salary amount"
@@ -22,8 +22,8 @@
     "**Weekly rest:** you get at least **one full paid day off every week** (usually Friday).",
     "**Overtime:** every extra hour must be paid as your hourly wage **plus 50% of your basic hourly wage**. Work on Eid and official holidays also counts as overtime. Use the overtime calculator to check your pay.",
     "**Yearly leave:** at least **21 days paid leave** a year, and **30 days** after **5 years** with the same employer. Your employer may choose the dates, but cannot cancel your leave.",
-    "⚠️ Reported (not yet confirmed on an official page): **Sick leave** (with a medical report): the first **30 days** in a year on full pay, the next **60 days** on three-quarters pay, then **30 days** unpaid.",
-    "⚠️ Reported (not yet confirmed on an official page): **Public holidays** on full pay include about **4 days for Eid al-Fitr**, **4 days for Eid al-Adha**, **Founding Day** (22 February) and **National Day** (23 September).",
+    "**Sick leave** (with a medical report): the first **30 days** in a year on full pay, the next **60 days** on three-quarters pay, then **30 days** unpaid.",
+    "**Public holidays** on full pay: **4 days for Eid al-Fitr**, **4 days for Eid al-Adha**, **Founding Day** (22 February) and **National Day** (23 September). If you work on these days, it counts as overtime.",
     "Your salary must be paid **into your bank account** on time every month (wage protection). Check it with [the salary-check guide](/en/guides/check-salary-wage-protection/).",
     "If these rights are not given, first talk to your employer, then file a complaint — see [how to file a labour complaint](/en/guides/labor-complaint/)."
   ],

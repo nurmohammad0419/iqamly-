@@ -6,7 +6,7 @@
   "summary": "Pay the government fee for iqama renewal through SADAD in your bank app.",
   "where": "Your bank app (SADAD government payments)",
   "time": 5,
-  "fee": "Shown in the app before you pay",
+  "fee": "The app shows the amount before you pay. Absher lists SAR 500 for a family member aged 18 or over and SAR 600 for a domestic worker (checked Dec 2026). The dependent fee is separate",
   "needs": [
     "Your iqama number",
     "A Saudi bank account with mobile banking",
@@ -67,5 +67,5 @@
   ],
   "source": "https://www.hrsd.gov.sa/en/knowledge-centre/articles/64434",
   "verified": false,
-  "last_checked": "2026-12-17"
+  "last_checked": "2026-12-24"
 }

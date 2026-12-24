@@ -1,6 +1,6 @@
 {
   "verified": false,
-  "last_checked": "2026-12-20",
+  "last_checked": "2026-12-24",
   "order": 87,
   "slug": "public-transport-saudi",
   "icon": "🚇",
@@ -20,7 +20,7 @@
     "A bank card or cash for tickets"
   ],
   "steps": [
-    "⚠️ Reported (not yet confirmed on an official page): **Riyadh Metro:** a 2-hour ticket is **SAR 4**. Buy a reusable **Darb card** (about **SAR 10**) at a station machine and top it up. Use the same card to enter and exit.",
+    "**Riyadh Metro and bus:** a 2-hour ticket is **SAR 4**, 3 days **20**, 7 days **40**, 30 days **140** (official fares, checked Dec 2026). Buy a reusable **Darb card** (**SAR 10**) at a station machine, or buy the ticket in the Darb app. Use the same card to enter and exit.",
     "The same **Darb card** also works on **Riyadh city buses**. Plan your trip in the official metro/bus app or at the station map.",
     "**Haramain train** (Jeddah, King Abdullah Economic City, Makkah, Madinah): buy tickets on the official site **sar.hhr.sa** or the **HHR Train** app. Book early — prices go up near the date. Only Muslims may travel to or from Makkah.",
     "**Intercity buses:** SAPTCO runs buses between most cities. Book in its app or at the bus station.",

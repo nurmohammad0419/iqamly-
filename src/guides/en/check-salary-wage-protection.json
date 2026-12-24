@@ -7,7 +7,7 @@
     "web"
   ],
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "title": "How to check your salary is being paid properly (Mudad wage protection)",
   "summary": "Companies must report every month's salary in the Mudad system. You can match GOSI, Qiwa and your bank app to see if your salary is right.",
   "where": "GOSI app, Qiwa, your bank app",
@@ -24,7 +24,7 @@
     "In your bank or wallet app, check when and how much salary arrived each month. Salary should come to a bank or wallet, not as cash. Save the statements.",
     "If the company pays late, Mudad flags it and asks the company for a reason. You may get a notice in Qiwa to accept or reject the company's explanation. Answer quickly (reported: within 3 days); if you do nothing, the explanation may be accepted. So keep Qiwa and bank notifications on.",
     "If salary is missing or short, first ask the company for the reason in writing. If that fails, file a complaint — see the [labour complaint guide](/en/guides/labor-complaint/) or call 19911.",
-    "⚠️ Reported (not yet confirmed on an official page): since 2025, an approved contract in Qiwa counts as a documented contract that can be enforced. For unpaid salary you can ask for enforcement (through Qiwa or Najiz); the company then has 5 days to object or pay. Check in the official Qiwa app before you rely on it."
+    "If your contract is documented in Qiwa and has an **execution number**, you can claim unpaid wages without a labour case: log in to **Najiz** and send an execution request when the full wage is not paid within **30 days** of the due date, or part of it is still unpaid after **90 days**. The company then has 5 days to object. New and updated contracts are covered since October 2025, renewed fixed-term contracts since 2026, and open-ended contracts from August 2026."
   ],
   "problems": [
     {

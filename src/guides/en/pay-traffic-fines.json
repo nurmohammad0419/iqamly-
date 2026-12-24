@@ -7,7 +7,7 @@
     "web"
   ],
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "title": "How to pay traffic fines from your bank app (SADAD)",
   "summary": "Pay your traffic violations yourself in a minute through any Saudi bank app using SADAD — with just your iqama number.",
   "where": "Your bank app (SADAD → Government Payments) or Absher",
@@ -72,7 +72,7 @@
   "problems": [
     {
       "q": "Should I pay quickly?",
-      "a": "Yes. Unpaid fines block iqama renewal, exit re-entry and final exit visas, and license renewal. Many fines get a **25% reduction** if you pay within the period shown on the violation. The 50% discount campaign ended in April 2025."
+      "a": "Yes. Unpaid fines block iqama renewal, exit re-entry and final exit visas, and license renewal. You have 30 days to object, then **15 days to pay**. Pay within that time and you can get the **25% reduction**; after it, the money can be taken directly from your bank account. You can ask for up to 90 more days, but the 25% then ends after the first 30 of them. The 50% discount campaign ended in April 2025."
     },
     {
       "q": "I think a fine is wrong",

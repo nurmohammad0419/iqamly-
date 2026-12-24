@@ -1,6 +1,6 @@
 {
   "verified": false,
-  "last_checked": "2026-12-20",
+  "last_checked": "2026-12-24",
   "order": 86,
   "slug": "health-insurance-coverage-complaint",
   "icon": "🩺",
@@ -13,7 +13,7 @@
     "web",
     "app"
   ],
-  "source": "https://www.cchi.gov.sa",
+  "source": "https://www.chi.gov.sa/en/ServicesDirectory/Pages/ComplaintAgaistEmployerFInsured.aspx",
   "needs": [
     "Your iqama number",
     "Your insurance card or policy number (shown in the insurer's app)",
@@ -21,11 +21,11 @@
   ],
   "steps": [
     "Your employer **must provide health insurance** for you. Check that it is active — see [how to check health insurance](/en/guides/check-health-insurance/).",
-    "⚠️ Reported (not yet confirmed on an official page): The insurance cost is the employer's duty and should **not be cut from your salary**.",
+    "The employer must pay for the insurance. It must **not be cut from your salary**; if it is, you can complain to the insurance council.",
     "Download your **insurance company's app**: it shows your card, your class, which hospitals are in your network and approvals for treatment.",
     "At the hospital, show your iqama or insurance card. For tests or operations the hospital asks the insurer for **approval** — ask the hospital's insurance desk to follow it up.",
     "If treatment is refused or delayed, **complain to the insurance company first** (its app, website or phone) and keep the complaint number.",
-    "⚠️ Reported (not yet confirmed on an official page): If it is not solved, complain to the **Council of Health Insurance (CCHI)** through its website, or call **920001177**."
+    "If it is not solved, complain to the **Council of Health Insurance (CHI)** on [chi.gov.sa](https://www.chi.gov.sa) (\"File complaint against an employer\"), or call **920001177**. CHI says it does not tell the employer who complained."
   ],
   "problems": [
     {

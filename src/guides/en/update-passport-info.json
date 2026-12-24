@@ -7,7 +7,7 @@
     "app"
   ],
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "title": "How to update your new passport on your iqama (Absher)",
   "summary": "After you renew your passport, the new passport number must be added to your iqama record. This is now done online through your employer's Absher account; the fee is shown in Absher before paying.",
   "where": "Employer's Absher account (Absher Business), not your personal account",
@@ -80,7 +80,7 @@
     },
     {
       "q": "Are there other conditions?",
-      "a": "⚠️ Reported (not yet confirmed on an official page): the online update is allowed only once every 5 years, only when your old passport has less than 12 months left, your iqama is valid and you are inside Saudi, and you are 18 or older. Check the conditions shown in the official Absher app."
+      "a": "Yes. Absher says: it can be done only once every 5 years, only when the old passport has 12 months or less left, and the iqama must be valid. The person must be inside Saudi Arabia, with no unpaid traffic fines and no huroob report. The new passport must be stamped by your embassy."
     }
   ],
   "source": "https://www.absher.sa"
