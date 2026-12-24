@@ -1,0 +1,88 @@
+{
+  "slug": "object-traffic-fine",
+  "order": 95,
+  "icon": "⚖️",
+  "title": "How to object to a wrong traffic fine",
+  "summary": "If a camera (Saher) fine looks wrong, you can object in Absher for free within 30 days. If you pay first, you cannot object online any more.",
+  "where": "Absher (absher.sa) → My Services → Traffic",
+  "time": 10,
+  "fee": "Free",
+  "channels": [
+    "web",
+    "app"
+  ],
+  "needs": [
+    "An Absher account (see: [Absher login](/en/guides/login-absher/))",
+    "The fine is less than 30 days old and you have not paid it",
+    "Proof, if you have it (photos, car sale papers, proof you were in another city)"
+  ],
+  "steps": [
+    "First read the details of the fine: date, place, plate number and reason. See [checking your fines](/en/guides/check-traffic-violations/).",
+    "If it looks wrong, **do not pay it**. Absher does not accept an objection to a paid fine; you would have to visit the traffic office.",
+    {
+      "text": "Log in to Absher and open \"My Services\" → \"Traffic\" → \"Objection to Traffic Violations\" (الاعتراض على المخالفات المرورية).",
+      "art": {
+        "kind": "menu",
+        "app": "Absher",
+        "title": "Traffic",
+        "items": [
+          "Objection to Violations",
+          "Query Traffic Violations",
+          "Extend payment deadline"
+        ],
+        "pick": 0
+      }
+    },
+    "Choose the fine you want to object to.",
+    {
+      "text": "Choose the true reason and press \"Submit an objection\". Do not give a false reason.",
+      "art": {
+        "kind": "result",
+        "app": "Absher",
+        "title": "Objection",
+        "rows": [
+          [
+            "Violation",
+            "Selected"
+          ],
+          [
+            "Reason",
+            "Your reason"
+          ],
+          [
+            "Status",
+            "Submitted"
+          ]
+        ],
+        "pick": 2
+      }
+    },
+    "You get a message on your registered mobile. Check Absher from time to time until there is a result.",
+    "If the objection is refused, pay on time: see [paying traffic fines](/en/guides/pay-traffic-fines/). The last date and any discount period are shown in the fine's details."
+  ],
+  "problems": [
+    {
+      "q": "More than 30 days have passed",
+      "a": "Online objections are no longer accepted. Absher has a service called Extending the Deadline for Paying Traffic Violations; use it if you meet its conditions."
+    },
+    {
+      "q": "A police officer gave the fine, not a camera",
+      "a": "The Ministry of Interior page says online objection is only for Saher camera fines. For others, visit the traffic office (Muroor)."
+    },
+    {
+      "q": "Can I object to two fines at once?",
+      "a": "No. Absher says you can object to the second one after the first is decided."
+    },
+    {
+      "q": "It is a company car but the fine is on me",
+      "a": "Ask the company in writing who had the car at that time, and check who was authorized to drive it."
+    },
+    {
+      "q": "Someone offers to delete the fine for money",
+      "a": "That is a scam. Objecting is free, and only through Absher or the traffic office."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false,
+  "last_checked": "2026-12-24"
+}

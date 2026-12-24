@@ -1,0 +1,55 @@
+{
+  "slug": "new-in-saudi-first-90-days",
+  "order": 94,
+  "icon": "🌱",
+  "title": "New in Saudi Arabia? What to do in your first 90 days, in order",
+  "summary": "Medical test and iqama, SIM, Absher, Nafath, bank, Qiwa contract: a step-by-step list for new workers.",
+  "where": "Your company, mobile shop, Absher, Qiwa",
+  "time": 5,
+  "fee": "Iqama and work permit fees are the employer's cost (Labor Law, Article 40)",
+  "channels": [
+    "app",
+    "web",
+    "store"
+  ],
+  "needs": [
+    "Copies of your passport and visa (keep photos on your phone too)",
+    "A copy of your job contract",
+    "The number of your HR or supervisor"
+  ],
+  "steps": [
+    "**Day one:** take photos of your passport, visa and contract, and send a copy to your family. Save the [emergency numbers](/en/guides/emergency-numbers-hospital/).",
+    "**First week:** get a SIM, see [buying your first SIM](/en/guides/get-sim-card/). When the company takes you for the medical test, ask for a copy of the report.",
+    "**Iqama:** the company should get your iqama within 90 days. A late iqama brings a fine, and that is the company's responsibility. If they ask you to pay for the iqama, remember that by law it is their cost.",
+    "**After you get the iqama, keep a SIM in your own name** and [open an Absher account](/en/guides/open-absher-account/). All government codes come to this number, so do not lose it.",
+    "[Set up the Nafath app](/en/guides/setup-nafath/). You need it to log in to banks, Qiwa and most government services.",
+    "**Open a bank account** so your salary is paid into it: [open a bank or wallet account](/en/guides/open-bank-wallet-account/). Send money home only through a bank or a licensed app.",
+    "**Check your contract in Qiwa:** approve it only if the job, salary and allowances are right. See [the Qiwa contract guide](/en/guides/qiwa-contract/).",
+    "**Check that everything is in place:** [iqama expiry](/en/guides/check-iqama-expiry/), [health insurance](/en/guides/check-health-insurance/), [national address](/en/guides/national-address/) and [SIMs in your name](/en/guides/check-sims-on-iqama/)."
+  ],
+  "problems": [
+    {
+      "q": "90 days have passed and I have no iqama",
+      "a": "Ask the company in writing and keep the messages. If nothing happens, call the Ministry of Human Resources on 19911."
+    },
+    {
+      "q": "The company wants to keep my passport",
+      "a": "Your passport should stay with you. See [employer kept your passport](/en/guides/employer-kept-passport/)."
+    },
+    {
+      "q": "The salary in Qiwa is lower than in my contract",
+      "a": "Do not approve it. Choose \"request amendment\" and talk to the company."
+    },
+    {
+      "q": "Someone calls and asks for a code",
+      "a": "Never give it. Banks, Absher and the police do not ask for OTP or Nafath codes by phone."
+    },
+    {
+      "q": "They ask me to work somewhere else",
+      "a": "Working outside your contract company can bring fines and deportation. See [rules to know](/en/guides/rules-to-avoid-fines/)."
+    }
+  ],
+  "source": "https://www.hrsd.gov.sa/en/knowledge-centre/articles/64434-0",
+  "verified": false,
+  "last_checked": "2026-12-24"
+}

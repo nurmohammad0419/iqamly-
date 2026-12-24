@@ -266,12 +266,12 @@ HERO_ART = """<svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg"><rec
 
 
 CATS = [
-    ("start", "🚀", ["get-sim-card", "open-absher-account", "setup-nafath", "login-absher", "reset-absher-password", "change-absher-mobile-number", "tawakkalna-app", "national-address", "check-sims-on-iqama"]),
-    ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "update-passport-info", "check-exit-reentry-visa", "check-final-exit", "digital-documents",
-                     "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "pay-iqama-renewal-fee", "pay-dependent-fee", "family-exit-reentry-visa", "extend-exit-reentry-visa", "newborn-birth-registration-iqama"]),
-    ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "check-professional-verification", "balady-health-certificate", "musaned-domestic-worker", "check-salary-wage-protection", "claim-end-of-service", "labor-rights-basics", "employer-kept-passport", "summer-midday-work-ban", "change-iqama-profession", "change-job-without-employer-approval"]),
-    ("vehicle", "🚗", ["get-driving-license", "book-driving-school-appointment", "prepare-driving-computer-test", "check-driving-license", "renew-driving-license", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "najm-accident-report", "vehicle-ownership", "vehicle-driving-authorization", "international-driving-permit", "book-fahas", "renew-istimara"]),
-    ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive", "bangladesh-nid-from-abroad", "bangladesh-birth-registration-abroad", "embassy-power-of-attorney", "probashi-kallyan-bank-loan"]),
+    ("start", "🚀", ["new-in-saudi-first-90-days", "get-sim-card", "open-absher-account", "setup-nafath", "login-absher", "reset-absher-password", "change-absher-mobile-number", "tawakkalna-app", "national-address", "check-sims-on-iqama"]),
+    ("absher", "🪪", ["check-iqama-expiry", "check-passport", "check-personal-details", "update-passport-info", "check-exit-reentry-visa", "request-own-exit-reentry-visa", "check-final-exit", "leaving-saudi-checklist", "digital-documents",
+                     "update-resident-photo", "check-health-insurance", "absher-appointment", "report-lost-iqama", "report-lost-passport", "pay-iqama-renewal-fee", "pay-dependent-fee", "family-exit-reentry-visa", "extend-exit-reentry-visa", "newborn-birth-registration-iqama"]),
+    ("work", "💼", ["check-huroob", "check-court-case", "check-company-nitaqat", "qiwa-contract", "qiwa-accept-transfer", "qiwa-employment-certificate", "check-gosi", "labor-complaint", "check-professional-verification", "balady-health-certificate", "musaned-domestic-worker", "check-salary-wage-protection", "claim-end-of-service", "sick-leave-sehhaty", "labor-rights-basics", "employer-kept-passport", "summer-midday-work-ban", "change-iqama-profession", "change-job-without-employer-approval"]),
+    ("vehicle", "🚗", ["get-driving-license", "book-driving-school-appointment", "prepare-driving-computer-test", "check-driving-license", "renew-driving-license", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "object-traffic-fine", "najm-accident-report", "vehicle-ownership", "vehicle-driving-authorization", "international-driving-permit", "book-fahas", "renew-istimara"]),
+    ("bd", "🇧🇩", ["bangladesh-epassport-apply", "bangladesh-embassy-appointment", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive", "bangladesh-nid-from-abroad", "bangladesh-birth-registration-abroad", "embassy-power-of-attorney", "probashi-kallyan-bank-loan", "probash-pension-scheme"]),
     ("in", "🇮🇳", INDIA_GUIDES),
     ("pk", "🇵🇰", PAK_GUIDES),
     ("life", "🏠", ["family-visit-visa", "extend-family-visit-visa", "open-bank-wallet-account", "nusuk-umrah-permit", "hajj-for-residents", "ejar-rent-contract", "sehhaty-appointment", "report-scam-kollona-amn", "pay-electricity-bill", "pay-mobile-internet-bill", "shopping-deals-saudi", "emergency-numbers-hospital", "health-insurance-coverage-complaint", "public-transport-saudi", "rules-to-avoid-fines", "permanent-family-visa", "expat-death-repatriation"]),
@@ -421,7 +421,7 @@ RELATED = {   # hand-picked links; the rest comes from the same category
     "shopping-deals-saudi": ["report-scam-kollona-amn", "hisab", "open-bank-wallet-account"],
     "get-sim-card": ["sim-balance-recharge-codes", "internet-apn-settings"],
     "remittance-incentive": ["tool:riyal-rate", "remittance-apps-comparison", "hisab"],
-    "check-final-exit": ["tool:end-of-service", "claim-end-of-service"],
+    "check-final-exit": ["leaving-saudi-checklist", "tool:end-of-service", "claim-end-of-service"],
     "india-passport-renewal-saudi": ["india-embassy-appointment", "india-emigrate-ecr", "update-passport-info"],
     "pakistan-passport-renewal-saudi": ["pakistan-embassy-appointment", "nicop-pak-id", "update-passport-info"],
     "roshan-digital-account": ["nicop-pak-id", "tool:remit-rates"],
@@ -437,7 +437,13 @@ RELATED = {   # hand-picked links; the rest comes from the same category
     "najm-accident-report": ["emergency-what-to-do"],
     "report-lost-iqama": ["emergency-what-to-do"],
     "family-visit-visa": ["visa-check-fake-visa", "extend-family-visit-visa"],
-    "check-exit-reentry-visa": ["extend-exit-reentry-visa"],
+    "check-exit-reentry-visa": ["request-own-exit-reentry-visa", "extend-exit-reentry-visa"],
+    "request-own-exit-reentry-visa": ["check-exit-reentry-visa", "airport-travel-checklist", "extend-exit-reentry-visa"],
+    "leaving-saudi-checklist": ["check-final-exit", "tool:end-of-service", "claim-end-of-service"],
+    "report-lost-passport": ["report-lost-iqama", "bangladesh-epassport-apply", "emergency-what-to-do"],
+    "object-traffic-fine": ["traffic-fines-chart", "check-traffic-violations", "pay-traffic-fines"],
+    "sick-leave-sehhaty": ["sehhaty-appointment", "worker-rights", "health-insurance-coverage-complaint"],
+    "probash-pension-scheme": ["welfare-board-benefits", "remittance-incentive"],
     "check-salary-wage-protection": ["labor-complaint", "tool:overtime", "worker-rights"],
     "open-bank-wallet-account": ["remittance-apps-comparison", "hisab"],
 }
@@ -882,15 +888,15 @@ document.getElementById('h2g').addEventListener('submit',function(ev){{
     pages.append("tools/hijri-date/")
 
     # "Find my guide" — situations mapped to guides in order
-    HELP = [("help_new", "👋", ["get-sim-card", "setup-nafath", "open-absher-account", "login-absher", "tawakkalna-app", "national-address", "check-health-insurance", "ejar-rent-contract"]),
+    HELP = [("help_new", "👋", ["new-in-saudi-first-90-days", "get-sim-card", "setup-nafath", "open-absher-account", "login-absher", "tawakkalna-app", "national-address", "check-health-insurance", "ejar-rent-contract"]),
             ("help_gohome", "✈️", ["check-iqama-expiry", "check-court-case", "check-huroob", "bangladesh-special-exit", "check-final-exit"]),
             ("help_huroob", "⚠️", ["check-huroob", "check-court-case", "labor-complaint", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive", "bangladesh-nid-from-abroad"]),
             ("help_salary", "💰", ["qiwa-contract", "check-gosi", "qiwa-employment-certificate", "labor-complaint", "musaned-domestic-worker", "report-scam-kollona-amn"]),
             ("help_jobchange", "🔁", ["qiwa-contract", "check-huroob", "check-company-nitaqat", "qiwa-accept-transfer", "qiwa-employment-certificate"]),
-            ("help_vacation", "🧳", ["check-passport", "check-court-case", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "check-exit-reentry-visa"]),
+            ("help_vacation", "🧳", ["check-passport", "check-court-case", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "request-own-exit-reentry-visa", "check-exit-reentry-visa"]),
             ("help_passport", "🛂", ["check-passport", "bangladesh-epassport-apply", "bangladesh-embassy-appointment", "update-passport-info"]),
             ("help_car", "🚗", ["get-driving-license", "book-driving-school-appointment", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "renew-driving-license", "book-fahas", "renew-istimara", "najm-accident-report", "vehicle-ownership"]),
-            ("help_lost", "🔎", ["report-lost-iqama", "absher-appointment", "bangladesh-embassy-appointment"]),
+            ("help_lost", "🔎", ["report-lost-iqama", "report-lost-passport", "absher-appointment", "bangladesh-embassy-appointment"]),
             ("help_family", "👨‍👩‍👧", ["family-visit-visa", "nusuk-umrah-permit"])]
     items = ""
     for key, ic, slugs in HELP:

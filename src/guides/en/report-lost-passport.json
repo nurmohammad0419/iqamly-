@@ -1,0 +1,50 @@
+{
+  "slug": "report-lost-passport",
+  "order": 93,
+  "icon": "📕",
+  "title": "Lost your passport in Saudi Arabia? What to do",
+  "summary": "First a loss report at Jawazat, then a new passport at your embassy, then add the new passport to your iqama. If you must go home urgently, ask for a travel permit.",
+  "where": "Jawazat office, police, your country's embassy",
+  "time": 60,
+  "fee": "Ask about any fee for the report; the embassy charges for the new passport",
+  "channels": [
+    "web",
+    "store"
+  ],
+  "needs": [
+    "Your iqama (or the digital iqama in Absher)",
+    "A copy or the number of the lost passport",
+    "Your national ID or birth registration",
+    "Passport-size photos"
+  ],
+  "steps": [
+    "Search well, and ask your company if they have it. If the company is keeping it, it is not lost: see [employer kept your passport](/en/guides/employer-kept-passport/).",
+    "Tell your company at once, in writing. If it was stolen, report it to the police.",
+    "Book and visit Jawazat (see [appointments](/en/guides/absher-appointment/)) and get a loss report with its printout. Jawazat says you should then contact your country's embassy.",
+    "Check that the report has your name and the lost passport's number. Bangladesh missions ask for both in the police report. Call your embassy to ask if a separate police report is needed.",
+    "Apply for a new passport online and give \"lost\" as the reason for the old one. Bangladeshis: see [e-passport application](/en/guides/bangladesh-epassport-apply/). Never say you had no earlier passport.",
+    "Go to your embassy with an appointment, the original report and copies, iqama, national ID and photos. Bangladeshis: see [embassy appointment](/en/guides/bangladesh-embassy-appointment/).",
+    "When you get the new passport, visit Jawazat to add it to your iqama. The online update does not work if the old passport was lost."
+  ],
+  "problems": [
+    {
+      "q": "I must go home now and cannot wait",
+      "a": "The embassy may give a travel permit. For Bangladeshis it is for one trip home only and is usually valid for 3 months. You cannot come back to Saudi Arabia on it. Ask Jawazat about your exit visa first."
+    },
+    {
+      "q": "I found the passport after reporting it",
+      "a": "A passport reported lost may be cancelled. Do not travel on it. Tell Jawazat and the embassy first."
+    },
+    {
+      "q": "I have no copy and do not remember the number",
+      "a": "You can see the passport number in Absher. See [checking your passport details](/en/guides/check-passport/)."
+    },
+    {
+      "q": "Someone offers to do it fast for money",
+      "a": "Do not pay. Only Jawazat or the police give the report, and only the embassy gives the passport."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false,
+  "last_checked": "2026-12-24"
+}

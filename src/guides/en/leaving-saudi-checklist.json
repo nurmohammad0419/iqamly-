@@ -1,0 +1,73 @@
+{
+  "slug": "leaving-saudi-checklist",
+  "order": 92,
+  "icon": "🧳",
+  "title": "Leaving Saudi Arabia for good: what to do first (final exit checklist)",
+  "summary": "Your dues, bank, SIM, car, home and papers: what to do, in which order, before you leave, so your money does not get stuck.",
+  "where": "Your company, Absher, bank, mobile company, Ejar",
+  "time": 30,
+  "fee": "The checklist is free",
+  "channels": [
+    "app",
+    "web",
+    "store"
+  ],
+  "needs": [
+    "A passport valid for at least 60 days",
+    "A valid iqama",
+    "Details of your own bank account back home"
+  ],
+  "steps": [
+    "**Work out what you are owed:** last salary, unused leave and end-of-service pay. See the [end-of-service calculator](/en/tools/end-of-service/) and [claiming your dues](/en/guides/claim-end-of-service/). Do not sign a paper saying \"received in full\" before you get the money.",
+    "**Check fines and cases:** a final exit is not issued with unpaid traffic fines. See [traffic fines](/en/guides/check-traffic-violations/) and [court cases](/en/guides/check-court-case/).",
+    "**Car:** if a car is in your name, sell it or transfer it first. See [vehicle ownership](/en/guides/vehicle-ownership/).",
+    "**Home and bills:** if an Ejar contract is in your name, agree with the landlord and end it. Pay the last electricity and internet bills, close the services, and keep the receipts.",
+    "**Collect your papers:** experience certificate, salary papers and GOSI record. Download them before Absher and Qiwa become hard to open. See [Qiwa certificate](/en/guides/qiwa-employment-certificate/) and [GOSI](/en/guides/check-gosi/).",
+    "**When your dues reach your account, send the money home**, then settle loans and cards and close the account at the bank. Saudi Central Bank (SAMA) rules say an expat's accounts are closed after final exit.",
+    {
+      "text": "**Check the visa:** in Absher, confirm it says \"FINAL\" and see the last date to leave. See [checking your final exit](/en/guides/check-final-exit/).",
+      "art": {
+        "kind": "result",
+        "app": "Absher",
+        "title": "Visa",
+        "rows": [
+          [
+            "Visa class",
+            "FINAL"
+          ],
+          [
+            "Leave before",
+            "dd/mm/yyyy"
+          ]
+        ],
+        "pick": 1
+      }
+    },
+    "**Cancel your SIM last**, because bank and Absher codes come to that number. Check how many SIMs are in your name and cancel all of them, so nobody can use them later. See [SIMs on your iqama](/en/guides/check-sims-on-iqama/)."
+  ],
+  "problems": [
+    {
+      "q": "The company gives me a ticket but not my dues",
+      "a": "Under Article 88, dues are paid within 1 week if the company ended the job, or 2 weeks if you left. Complain before you leave the country: [labor complaint guide](/en/guides/labor-complaint/)."
+    },
+    {
+      "q": "Who pays for the ticket?",
+      "a": "Article 40 says the employer pays the ticket home when the work relationship ends. If you choose to leave without a legitimate reason, you pay."
+    },
+    {
+      "q": "I left without closing my account",
+      "a": "The account will be frozen, but the money is not lost. Contact the bank on its official number. Under SAMA rules, if the balance is under SAR 50,000 the bank can check and transfer it to you."
+    },
+    {
+      "q": "My iqama is expired or I have huroob",
+      "a": "The process is different. See the [special exit guide](/en/guides/bangladesh-special-exit/)."
+    },
+    {
+      "q": "My family lives with me",
+      "a": "Everyone on your iqama also needs a final exit. First check their passports and the [dependent fee](/en/guides/pay-dependent-fee/)."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false,
+  "last_checked": "2026-12-24"
+}

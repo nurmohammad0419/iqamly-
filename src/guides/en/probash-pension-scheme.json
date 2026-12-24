@@ -1,0 +1,70 @@
+{
+  "slug": "probash-pension-scheme",
+  "order": 97,
+  "icon": "👴",
+  "title": "Bangladesh universal pension for expats (Probash scheme): registration and monthly payments",
+  "summary": "Bangladeshis abroad can pay Tk 1,000 to 10,000 a month and get a monthly pension later. How much you may get, and what to know before you pay.",
+  "where": "upension.gov.bd (National Pension Authority)",
+  "time": 20,
+  "fee": "The first payment is due at registration: Tk 1,000 / 2,000 / 5,000 / 7,500 / 10,000 a month",
+  "channels": [
+    "web"
+  ],
+  "needs": [
+    "Bangladeshi NID (without one you can register with your passport and give the NID later)",
+    "Age 18 to 50 (different conditions above that)",
+    "Your own bank account number",
+    "Your nominee's NID and details"
+  ],
+  "steps": [
+    "First decide how much you can pay **every** month. Starting small is safer, because missed payments bring late fees.",
+    "See the possible pension (figures from the official page, for Tk 5,000 a month): about Tk 7,651 a month after 10 years of payments, Tk 24,634 after 20 years, Tk 62,330 after 30 years. These are estimates, not a guarantee.",
+    {
+      "text": "Open only the official site [upension.gov.bd](https://www.upension.gov.bd) and press pensioner registration.",
+      "art": {
+        "kind": "menu",
+        "app": "upension.gov.bd",
+        "title": "Registration",
+        "items": [
+          "Pensioner registration",
+          "Login",
+          "Packages"
+        ],
+        "pick": 0
+      }
+    },
+    "Enter your NID number, date of birth and mobile number, and confirm with the code. Type the code only on this site.",
+    "Choose the \"Probash\" scheme and the monthly amount. Then add your bank account and nominee.",
+    "Make the first payment. In this scheme you pay in foreign currency: by card or through a legal banking channel. Keep the receipt and your pensioner ID safe.",
+    "Pay on time every month, and log in now and then to see that the money was received."
+  ],
+  "problems": [
+    {
+      "q": "What if I miss a payment?",
+      "a": "Reported: no fee for up to 1 month, then a 1% late fee per day. After 3 missed payments in a row the account is suspended until you pay what is due."
+    },
+    {
+      "q": "What if I go back to Bangladesh for good?",
+      "a": "You can continue by paying the same amount in taka, and you can change the scheme."
+    },
+    {
+      "q": "What happens to the money if I die?",
+      "a": "Reported: before the pension starts, the nominee gets the savings with profit. If you die before 75 while receiving it, the nominee gets the pension for the remaining time."
+    },
+    {
+      "q": "Can I take the money out early?",
+      "a": "This is long-term saving; you cannot withdraw it freely. If you meet the conditions you can borrow up to 50% of your savings. Keep separate savings for emergencies."
+    },
+    {
+      "q": "Who can I ask?",
+      "a": "Pension Authority helpline 16131, email support@upension.gov.bd. If the number does not work from abroad, send an email."
+    },
+    {
+      "q": "Someone offers to open it for me",
+      "a": "Do not give anyone money or codes. You can register yourself, and you pay only through the official site."
+    }
+  ],
+  "source": "https://www.upension.gov.bd/Public/Packages",
+  "verified": false,
+  "last_checked": "2026-12-24"
+}

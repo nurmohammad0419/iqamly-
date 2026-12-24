@@ -1,0 +1,64 @@
+{
+  "slug": "sick-leave-sehhaty",
+  "order": 96,
+  "icon": "🤒",
+  "title": "How to get sick leave and how much you are paid",
+  "summary": "The doctor issues the leave online; you open it in the Sehhaty app and send it to your company. The law gives up to 120 days a year: 30 on full pay, 60 on 75%, 30 without pay.",
+  "where": "Sehhaty app (صحتي) → Medical Reports",
+  "time": 5,
+  "fee": "Viewing the leave is free; the doctor's fee is separate",
+  "channels": [
+    "app"
+  ],
+  "needs": [
+    "The Sehhaty app and login (see: [Sehhaty](/en/guides/sehhaty-appointment/))",
+    "A visit to a doctor at a licensed hospital or clinic",
+    "Your iqama and health insurance"
+  ],
+  "steps": [
+    "If you are sick, message your supervisor the same day so you have it in writing.",
+    "Go to a licensed hospital or clinic with your iqama. To see where your insurance works, see [health insurance](/en/guides/check-health-insurance/).",
+    "If the doctor thinks you need it, the leave is issued online (in the Seha system). Before you go, ask if it has been entered.",
+    {
+      "text": "Open the Sehhaty app and press \"Medical Reports\" at the bottom.",
+      "art": {
+        "kind": "menu",
+        "app": "Sehhaty",
+        "title": "Medical Reports",
+        "items": [
+          "Sick leaves",
+          "Medical reports"
+        ],
+        "pick": 0
+      }
+    },
+    "Open the leave from the list. Check your name and the dates.",
+    "Use the share button to send the report to HR or your supervisor, and keep a copy.",
+    "Check your salary at the end of the month. The first 30 days of sick leave are on full pay (Labor Law, Article 117)."
+  ],
+  "problems": [
+    {
+      "q": "How is the year counted?",
+      "a": "One year from the first day of sick leave. All days count, whether together or separate."
+    },
+    {
+      "q": "Can the company fire me while I am on sick leave?",
+      "a": "Article 82 says it cannot end your job because of illness before these leave days are used up. If it does, see [the labor complaint guide](/en/guides/labor-complaint/)."
+    },
+    {
+      "q": "I was injured at work",
+      "a": "A different rule applies: full pay for the first 60 days, then 75% until you recover. Tell the company in writing at once, and tell the hospital it is a work injury."
+    },
+    {
+      "q": "The leave does not show in the app",
+      "a": "Ask the hospital if it was entered and if your iqama number is right. If it still does not show, call the Ministry of Health on 937."
+    },
+    {
+      "q": "Someone offers a sick-leave paper for money",
+      "a": "Never take it. The company can check it online. Reports say a fake sick leave can bring a fine of up to SAR 100,000 and jail."
+    }
+  ],
+  "source": "https://www.moh.gov.sa/en/eServices/Sehhaty/Pages/Sick-Leaves.aspx",
+  "verified": false,
+  "last_checked": "2026-12-24"
+}

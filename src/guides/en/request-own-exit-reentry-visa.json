@@ -1,0 +1,93 @@
+{
+  "slug": "request-own-exit-reentry-visa",
+  "order": 91,
+  "icon": "🛂",
+  "title": "How to request your own exit re-entry (vacation) visa",
+  "summary": "If your company delays your vacation visa, private-sector workers can apply from their own Absher. The company's permission is not needed, but it is told, and you wait 10 days.",
+  "where": "Absher (absher.sa) → My Services → Passports → Visa Requests",
+  "time": 10,
+  "fee": "Single visa from SAR 200; Absher shows the exact amount before you pay",
+  "channels": [
+    "app",
+    "web"
+  ],
+  "needs": [
+    "An Absher account (see: [Absher login](/en/guides/login-absher/))",
+    "A documented, active contract in Qiwa (see: [Qiwa contract](/en/guides/qiwa-contract/))",
+    "A valid iqama, and a passport valid for at least 90 days",
+    "No unpaid traffic fines, no huroob, and you are inside Saudi Arabia"
+  ],
+  "steps": [
+    "First ask your company for the visa in writing (message or email). If they issue it, that is easier: it can be longer and can be extended later.",
+    "Before buying a ticket, check your [passport validity](/en/guides/check-passport/), [traffic fines](/en/guides/check-traffic-violations/) and [huroob status](/en/guides/check-huroob/).",
+    {
+      "text": "Log in to Absher and open \"My Services\" → \"Passports\" → \"Visa Requests\".",
+      "art": {
+        "kind": "menu",
+        "app": "Absher",
+        "title": "Passports",
+        "items": [
+          "Visa Requests",
+          "Passport information",
+          "Appointments"
+        ],
+        "pick": 0
+      }
+    },
+    "Start a new request and choose \"Exit and Re-Entry\". Read the conditions and confirm.",
+    {
+      "text": "Your company gets a message that you applied. Wait 10 days. In that time it can object to the Ministry of Human Resources (HRSD). You can also cancel the request yourself.",
+      "art": {
+        "kind": "result",
+        "app": "Absher",
+        "title": "Visa request",
+        "rows": [
+          [
+            "Type",
+            "Exit / re-entry"
+          ],
+          [
+            "Employer",
+            "Notified"
+          ],
+          [
+            "Wait",
+            "10 days"
+          ]
+        ],
+        "pick": 2
+      }
+    },
+    "If the ministry does not stop it, pay the fee and issue the visa after the 10 days. You have only 5 days to do this, or the request is cancelled by itself.",
+    "This visa is single-use and valid for only 30 days from the day it is issued. You must leave and come back within that time. See the dates in [how to check your visa](/en/guides/check-exit-reentry-visa/)."
+  ],
+  "problems": [
+    {
+      "q": "Can the company cancel this visa?",
+      "a": "Under the 2021 rules, the company cannot cancel a visa the worker issued. If it objects, it must tell the ministry within the 10 days."
+    },
+    {
+      "q": "Can I extend it from home?",
+      "a": "Not by yourself; only the company can. If you need more than 30 days, agree with the company first. See [extending the visa](/en/guides/extend-exit-reentry-visa/)."
+    },
+    {
+      "q": "I issued the visa but will not travel",
+      "a": "Cancel it in Absher before it expires, or you may be fined. The fee is not refunded."
+    },
+    {
+      "q": "Who pays the fee?",
+      "a": "On this route you pay first. But Article 40 of the Labor Law says exit re-entry fees are the employer's cost. Keep the receipt and ask the company for it."
+    },
+    {
+      "q": "I am a house driver or domestic worker",
+      "a": "This rule does not cover domestic workers. Your sponsor issues the visa from their Absher."
+    },
+    {
+      "q": "My contract has ended",
+      "a": "Then you cannot request a re-entry visa. You can request a final exit in the same place, but that visa is valid for only 15 days. See the [checklist before leaving for good](/en/guides/leaving-saudi-checklist/)."
+    }
+  ],
+  "source": "https://www.absher.sa",
+  "verified": false,
+  "last_checked": "2026-12-24"
+}
