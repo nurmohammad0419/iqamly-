@@ -104,7 +104,7 @@
     },
     {
       "q": "The app says I cannot get another SIM",
-      "a": "There is a limit per iqama. ⚠️ Reported (not yet confirmed on an official page): 2 prepaid SIMs across all companies. If you have old or unknown numbers, cancel them first."
+      "a": "One iqama can have at most **2 prepaid SIMs** across all companies, counting voice and data SIMs together (telecom regulator's 2017 rule, reported by Saudi Gazette). Postpaid lines are not part of these 2. If you already have 2, cancel one first, especially an old or unknown number."
     },
     {
       "q": "Can I buy a Saudi SIM from my home country?",
