@@ -12,7 +12,7 @@
   "summary": "If you are on vacation and need to come back later, the visa must be extended before it expires. Your sponsor or company applies, not you.",
   "where": "Company: Muqeem or Absher Business · Family and domestic workers: the head of family's Absher",
   "time": 10,
-  "fee": "Shown in Absher/Muqeem before you pay (reported: about SAR 200 a month for a single visa and SAR 400 for a multiple visa, when extended from outside Saudi)",
+  "fee": "From outside Saudi: SAR 200 for each month added on a single visa, SAR 400 on a multiple visa. This is double the monthly rate inside Saudi (Cabinet decision reported from the official gazette, checked Dec 2026). Absher or Muqeem shows the exact amount",
   "needs": [
     "The visa still valid (not yet expired)",
     "Enough iqama validity: the new return date must be at least 7 days before the iqama ends. If you extend by a number of days, Absher asks for an iqama valid for 90 days or more, counting the extra days",
@@ -38,7 +38,7 @@
     },
     {
       "q": "How much is the fee?",
-      "a": "From outside Saudi it is reported as 200 SAR per month for a single visa and 400 SAR for a multiple visa. The exact fee shows on the Absher or Muqeem payment screen; go by that."
+      "a": "Example, single visa: 1 month added = SAR 200, 2 months = 400, 3 months = 600. For a multiple visa it is 400 a month. This is different from the fee for a new visa: SAR 200 for up to 2 months, then 100 for each extra month. Go by the amount on the Absher or Muqeem payment screen."
     },
     {
       "q": "Can it be extended for someone with a huroob report?",

@@ -1,6 +1,6 @@
 {
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-24",
   "order": 23,
   "slug": "family-exit-reentry-visa",
   "icon": "🧳",
@@ -8,7 +8,7 @@
   "summary": "Issue the vacation (exit re-entry) visa for your family members yourself in Absher, without an agent.",
   "where": "Absher app or absher.sa → Family Members",
   "time": 10,
-  "fee": "Shown in Absher before you pay. Single visa from SAR 200 (up to 2 months). Reported (not yet confirmed on an official page): SAR 100 per extra month; multiple visa SAR 500 for up to 3 months + SAR 200 per extra month",
+  "fee": "Single visa: SAR 200 for up to 2 months, then SAR 100 for each extra month (3 months = 300, 6 months = 600). Multiple visa: SAR 500 for up to 3 months, then SAR 200 for each extra month. Interior Ministry rates, checked Dec 2026. Absher shows the amount before you pay",
   "channels": [
     "app",
     "web"

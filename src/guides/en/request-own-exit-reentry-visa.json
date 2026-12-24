@@ -6,7 +6,7 @@
   "summary": "If your company delays your vacation visa, private-sector workers can apply from their own Absher. The company's permission is not needed, but it is told, and you wait 10 days.",
   "where": "Absher (absher.sa) → My Services → Passports → Visa Requests",
   "time": 10,
-  "fee": "Single visa from SAR 200; Absher shows the exact amount before you pay",
+  "fee": "Single visa: SAR 200 for up to 2 months, then SAR 100 for each extra month (3 months = 300, 6 months = 600). Multiple visa: SAR 500 for up to 3 months, then SAR 200 for each extra month. Interior Ministry rates, checked Dec 2026. Absher shows the amount before you pay",
   "channels": [
     "app",
     "web"
