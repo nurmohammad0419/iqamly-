@@ -37,7 +37,7 @@ self.addEventListener("fetch", function (ev) {
   var req = ev.request;
   var u = new URL(req.url);
   if (req.method !== "GET" || u.origin !== self.location.origin || u.pathname.indexOf(BASE + "api/") === 0 ||
-      u.pathname.indexOf(BASE + "studio") === 0) return;
+      u.pathname.indexOf(BASE + "studio") === 0 || u.pathname.indexOf(BASE + "assets/ocr/") === 0) return;
 
   if (isStatic(u)) {
     // saved copy first; fetch only what we don't have yet

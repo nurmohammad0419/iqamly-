@@ -5,15 +5,17 @@ body{font-family:system-ui,"Noto Sans Bengali",sans-serif;margin:0;background:#e
 .w{max-width:640px;margin:0 auto;padding:16px}h1{font-size:22px;margin:8px 0 4px}p.s{color:#475569;margin:0 0 14px;font-size:14px}
 .card{background:#fff;border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 1px 3px #0001}
 label{display:block;font-size:14px;margin:8px 0 4px;color:#334155}
-input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+input{width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tabs button{flex:1;padding:10px;border:1px solid #0f766e;background:#fff;color:#0f766e;border-radius:10px;font-size:15px}
 .tabs button.on{background:#0f766e;color:#fff}
 .row{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid #f1f5f9}
 .row b{font-size:15px}.row small{display:block;color:#64748b;font-size:12px}
 .btn{width:100%;padding:14px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-size:17px;margin-top:10px}
-.btn.light{background:#e6f4f1;color:#0f766e;display:block;text-align:center;box-sizing:border-box;margin-top:0;cursor:pointer}
+.btn:disabled{opacity:.6}.btn.light{background:#e6f4f1;color:#0f766e;display:block;text-align:center;box-sizing:border-box;margin-top:0;cursor:pointer}
 .shot{padding:10px 0;border-top:1px solid #f1f5f9;margin-top:10px}.shot .t{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.shot .t>div{flex:1}.shot img{width:52px;height:84px;object-fit:cover;object-position:top;border:1px solid #e2e8f0;border-radius:8px;cursor:zoom-in}.shot img.big{width:100%;height:auto;cursor:zoom-out}
 .shot img.cut{width:100%;height:auto;object-fit:contain;cursor:default}.shot select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff}.shot .g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.shot .msg{margin:0 0 6px}
+#when{-webkit-appearance:none;appearance:none;background:#fff;color:#0b1220;text-align:left;min-height:46px}#when::-webkit-date-and-time-value{text-align:left}
+.pb{height:10px;border-radius:5px;background:#e2e8f0;overflow:hidden;margin-top:8px}.pb i{display:block;height:100%;width:0;background:#0f766e;transition:width .3s}.pb.wait i{background:#d97706}
 .msg{margin-top:10px;font-size:15px}.ok{color:#047857}.bad{color:#b91c1c}[hidden]{display:none}
 </style></head><body><div class="w">
 <h1>💸 আজকের রেট বসান</h1><p class="s">অ্যাপ খুলে ১ রিয়ালে কত পাওয়া যাচ্ছে সেটা লিখুন। খালি রাখলে সেই অ্যাপ বাদ যাবে। সাইটে ৩ দিনের পুরনো রেট আর দেখায় না।</p>
@@ -24,7 +26,7 @@ input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;bor
 <div id="main" hidden>
 <div class="card"><label>কখন দেখেছেন (সৌদি সময়)</label><input id="when" type="datetime-local"></div>
 <div class="card"><label class="btn light" for="shots">📸 স্ক্রিনশট থেকে রেট নিন</label><input id="shots" type="file" accept="image/*" multiple hidden>
-<div class="msg" id="shm"></div><div id="shl"></div></div>
+<div class="msg" id="shm" role="status"></div><div class="pb" id="pb" hidden><i></i></div><div id="shl"></div></div>
 <div class="card"><div class="tabs" id="tabs"></div><div id="rows"></div>
 <label>অন্য অ্যাপ যোগ করুন (নাম)</label><input id="newp" placeholder="যেমন: Fawri"></div>
 <button class="btn" id="save">সেভ করুন</button><div class="msg" id="sm"></div>
@@ -51,18 +53,28 @@ $('lg').onclick=function(){fetch('/api/studio/login',{method:'POST',credentials:
 $('newp').onchange=function(){var n=$('newp').value.trim();if(n&&P.indexOf(n)<0){P.push(n);draw();}$('newp').value='';};
 $('save').onclick=function(){keep();var rows=[];P.forEach(function(p){C.forEach(function(c){var k=p+'|'+c,r=vals[k+'|r'];if(r&&+r>0)rows.push({provider:p,currency:c,rate:+r,fee:vals[k+'|f']||''});});});
  if(!rows.length){$('sm').className='msg bad';$('sm').textContent='কোনো রেট লেখা হয়নি।';return;}
+ var sb=$('save');sb.disabled=true;sb.textContent='সেভ হচ্ছে…';$('sm').textContent='';var stop=new AbortController(),tm=setTimeout(function(){stop.abort()},30000),fin=function(){clearTimeout(tm);sb.disabled=false;sb.textContent='সেভ করুন';};
  var w=$('when').value?new Date($('when').value+':00+03:00').toISOString():'';
- fetch('/api/studio/rates',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({rows:rows,checked_at:w})})
- .then(function(r){return r.json()}).then(function(d){if(d.ok){$('sm').className='msg ok';$('sm').textContent='✅ '+d.saved+'টা রেট সেভ হয়েছে। সাইটে ৫ মিনিটের মধ্যে দেখাবে।';vals={};SH=[];shots();load();}
-  else{$('sm').className='msg bad';$('sm').textContent='সেভ হয়নি ('+(d.error||'')+')। আবার লগইন করে চেষ্টা করুন।';}}).catch(function(){$('sm').className='msg bad';$('sm').textContent='ইন্টারনেট সমস্যা, আবার চেষ্টা করুন।';});};
+ fetch('/api/studio/rates',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({rows:rows,checked_at:w}),signal:stop.signal})
+ .then(function(r){return r.json()}).then(function(d){fin();if(d.ok){$('sm').className='msg ok';$('sm').textContent='✅ '+d.saved+'টা রেট সেভ হয়েছে। সাইটে ৫ মিনিটের মধ্যে দেখাবে।';vals={};SH=[];shots();load();}
+  else{$('sm').className='msg bad';$('sm').textContent='সেভ হয়নি ('+(d.error||'')+')। আবার লগইন করে চেষ্টা করুন।';}}).catch(function(){fin();$('sm').className='msg bad';$('sm').textContent='নেট সমস্যা, সেভ হয়নি। লেখা ঠিক আছে, আবার সেভ চাপুন।';});};
 // ---- rates from screenshots: read on this phone (nothing is uploaded), shown for checking, saved only with the save button
 var SH=[],market=null,ocr=null;
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
-function script(u){return new Promise(function(ok,no){var e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e);});}
-function ready(){if(ocr)return ocr;var B=location.origin+'/assets/ocr/';
- ocr=Promise.all([script(B+'tesseract.min.js?v=6'),script(B+'rate-read.js?v=2'),fetch('https://open.er-api.com/v6/latest/SAR').then(function(r){return r.json()}).then(function(d){market=d.rates;})])
- .then(function(){if(!market||!market.BDT)throw 0;return Tesseract.createWorker('eng',1,{workerPath:B+'worker.min.js',corePath:B+'tesseract-core-simd-lstm.wasm.js',langPath:B.slice(0,-1),gzip:true}).then(function(w){return w.setParameters({tessedit_pageseg_mode:'3'}).then(function(){return w;});});})
- .catch(function(e){ocr=null;throw e;});return ocr;}
+function script(u){return new Promise(function(ok,no){var e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=function(){e.remove();no()};document.head.appendChild(e);});}
+function need(u){return script(u).catch(function(){bar(null,OFF,1);return new Promise(function(r){setTimeout(r,3000)}).then(function(){return need(u)});});}
+var OFF='নেট নেই বা ধীর, আবার চেষ্টা হচ্ছে',step=null,waiting=false;
+var bn=function(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})},mb=function(n){return bn((n/1048576).toFixed(1))};
+function bar(p,t,slow){$('pb').hidden=p===null&&!slow&&!t;$('pb').className='pb'+(slow?' wait':'');if(p!==null)$('pb').firstChild.style.width=Math.round(p*100)+'%';$('shm').className='msg'+(slow?' bad':'');$('shm').textContent=t;}
+function down(d){var p=d.done/d.total;bar(p,(d.offline?OFF+' · ':'নামছে · ')+mb(d.done)+' / '+mb(d.total)+' MB ('+bn(Math.floor(p*100))+'%)',d.offline);}
+// today's market rate only tells which number is a rate, so the last one seen is good enough when the internet is slow
+function rates(){var old={};try{old=JSON.parse(localStorage.getItem('iq_mkt'))||{}}catch(e){}Object.keys(last).forEach(function(k){var c=k.split('|')[1];if(!old[c])old[c]=last[k].rate;});
+ var stop=new AbortController(),t=setTimeout(function(){stop.abort()},8000);
+ return fetch('https://open.er-api.com/v6/latest/SAR',{signal:stop.signal}).then(function(r){return r.json()}).then(function(d){clearTimeout(t);market={};C.forEach(function(c){market[c]=d.rates[c]});try{localStorage.setItem('iq_mkt',JSON.stringify(market))}catch(e){}})
+ .catch(function(){market=old;if(!old.BDT)throw 0;});}
+function ready(){if(ocr)return ocr;var B=location.origin+'/assets/ocr/';bar(0,'শুরু হচ্ছে…');
+ ocr=need(B+'load.js?v=1').then(function(){return need(B+'rate-read.js?v=2')}).then(function(){return Promise.all([RateOcr.start(function(d){down(d);if(d.done>=d.total)bar(1,'চালু হচ্ছে…');},function(p){if(step)step(p)}),rates()])})
+ .then(function(x){if(!waiting)bar(1,'প্রস্তুত, স্ক্রিনশট দিন');return x[0];}).catch(function(e){ocr=null;throw e;});return ocr;}
 // bigger, grey, dark text on white: small or dark-mode screens are then read far better
 function prep(img){var k=Math.min(3,Math.max(1,1500/img.naturalWidth)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
  var x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);var d=x.getImageData(0,0,c.width,c.height),a=d.data,sum=0,i,g;
@@ -88,9 +100,10 @@ function shots(){$('shl').innerHTML=SH.map(function(s,i){var opt=function(l,v,n)
  '<div><label>১ রিয়াল =</label><input type="number" step="any" inputmode="decimal" data-i="'+i+'" data-f="rate" value="'+(s.rate||'')+'"></div>'+
  '<div><label>ফি (SAR)</label><input type="number" step="any" inputmode="decimal" data-i="'+i+'" data-f="fee" value="'+(s.fee==null?'':s.fee)+'"></div></div></div>'}).join('');
  [].forEach.call(document.querySelectorAll('#shl [data-i]'),function(e){e.onchange=function(){var s=SH[+e.dataset.i];s[e.dataset.f]=e.value;s.unsure=false;fill();if(e.tagName==='SELECT')shots();};});}
-$('shots').onchange=async function(){var fs=[].slice.call(this.files);this.value='';if(!fs.length)return;var m=$('shm');m.className='msg';
- try{m.textContent='তৈরি হচ্ছে…';var w=await ready();
-  for(var i=0;i<fs.length;i++){m.textContent='ছবি পড়া হচ্ছে… '+(i+1)+'/'+fs.length;var img;try{img=await picture(fs[i]);}catch(e){continue;}
+document.querySelector('label[for=shots]').onclick=function(){ready().catch(function(){})};   // starts while the picture is being chosen
+$('shots').onchange=async function(){var fs=[].slice.call(this.files);this.value='';if(!fs.length)return;var m=$('shm');waiting=true;
+ try{var w=await ready();
+  for(var i=0;i<fs.length;i++){var say='ছবি পড়া হচ্ছে · '+bn(i+1)+' / '+bn(fs.length);bar(i/fs.length,say);step=function(p){bar((i+p)/fs.length,say)};var img;try{img=await picture(fs[i]);}catch(e){continue;}
    var d=(await w.recognize(fs[i],{},{text:true,blocks:true})).data,L=[];
    (d.blocks||[]).forEach(function(b){b.paragraphs.forEach(function(p){p.lines.forEach(function(l){L.push({text:l.text,bbox:l.bbox});});});});
    var list=RateRead.readList(L,market,function(b){return tint(img,b)});
@@ -101,8 +114,8 @@ $('shots').onchange=async function(){var fs=[].slice.call(this.files);this.value
     if(!r.provider)r.provider=q.provider;if(r.fee==null)r.fee=q.fee;}
    r.src=img.src;r.key='';
    if(r.provider&&P.indexOf(r.provider)<0)P.push(r.provider);SH.push(r);shots();fill();}
-  m.textContent='';}
- catch(e){m.className='msg bad';m.textContent='ছবি পড়া যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন, বা নিচে হাতে লিখুন।';}};
+  step=null;bar(null,'');$('pb').hidden=true;}
+ catch(e){step=null;$('pb').hidden=true;m.className='msg bad';m.textContent='ছবি পড়া যায়নি। আবার চেষ্টা করুন, বা নিচে হাতে লিখুন। ['+String(e&&e.message||e||'?').slice(0,80)+']';}waiting=false;};
 load();
 })();
 </script></body></html>
