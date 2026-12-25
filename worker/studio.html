@@ -418,6 +418,13 @@ function newsView(n, j, f, busy) {
 const fileUrl = (f, name) => f ? `/api/studio/file/${f.id}?t=${f.t}` + (name ? `&name=${name}` : "") : "";
 
 // the two daily rate videos: watch, download, copy the post text, make again
+// YouTube title, description and tags under one rate video; the copy buttons use the same handler as the post text
+function ytRate(key, m) {
+  if (!m) return "";
+  return [["title", "টাইটেল (YouTube)"], ["description", "বিবরণ (Description)"], ["tags", "ট্যাগ (Tags)"]].filter(([k]) => m[k])
+    .map(([k, label]) => `<div class="ytf"><b>${label}</b><pre id="pt-${key}-${k}">${esc(m[k])}</pre><button class="btn light ptcp" data-k="${key}-${k}">কপি</button></div>`).join("");
+}
+
 function rateView(n, j, f, busy) {
   const posts = {}; let cur = null;
   for (const l of (j.post || "").split("\n")) { const m = l.match(/^## (\w+)/); if (m) { cur = m[1]; posts[cur] = []; } else if (cur) posts[cur].push(l); }
@@ -432,7 +439,7 @@ function rateView(n, j, f, busy) {
     h += `<div class="card"><h2>${label}</h2><video controls playsinline preload="metadata" src="${fileUrl(v)}"></video>
       <a class="btn" href="${fileUrl(v, `iqamly-${key}-${day}.mp4`)}">⬇ ভিডিও ডাউনলোড</a>
       ${f[`rate-${key}.jpg`] ? `<a class="btn light" href="${fileUrl(f[`rate-${key}.jpg`], `iqamly-${key}-${day}.jpg`)}">🖼️ কভার ছবি</a>` : ""}
-      ${posts[key] ? `<div class="ytf"><b>পোস্টের লেখা</b><pre id="pt-${key}">${esc(posts[key].join("\n").trim())}</pre><button class="btn light ptcp" data-k="${key}">কপি</button></div>` : ""}</div>`;
+      ${posts[key] ? `<div class="ytf"><b>পোস্টের লেখা</b><pre id="pt-${key}">${esc(posts[key].join("\n").trim())}</pre><button class="btn light ptcp" data-k="${key}">কপি</button></div>` : ""}${ytRate(key, (j.rateYt || {})[key])}</div>`;
   }
   h += `<div class="card"><h2>আরও</h2><button class="btn light" id="again">↻ নতুন রেট দিয়ে আবার বানান</button>
     <div class="hint">ভিডিও কোথাও নিজে থেকে পোস্ট হয় না — ডাউনলোড করে Facebook, TikTok, YouTube Shorts-এ দিন।</div></div>

@@ -182,7 +182,8 @@ async function job(env, n) {
     files,
     captions: captions.split("\n").filter((l) => /^\s*\d+\s*\|/.test(l)).join("\n"),
     script: script.split("\n").slice(2).join("\n").trim(),
-    youtube: yt && { title: String(yt.title || ""), shorts_title: String(yt.shorts_title || ""), description: String(yt.description || ""), tags: String(yt.tags || "") },
+    rateYt: isRate(issue) ? yt : null,
+    youtube: yt && !isRate(issue) && { title: String(yt.title || ""), shorts_title: String(yt.shorts_title || ""), description: String(yt.description || ""), tags: String(yt.tags || "") },
     failLink: fail ? (fail.body.match(/https:\/\/github\.com\/\S+/) || [""])[0] : "",
     shorts: news ? await newsShorts(env, n) : [],
   };
