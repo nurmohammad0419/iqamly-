@@ -9,6 +9,7 @@
 // The token never reaches the browser. Optional: BOT_REPO, SITE_REPO (defaults below).
 
 import PAGE from "./studio.html";
+import { TAGS, rateText, withTopic } from "./tags.js";
 import { latest } from "./rates.js";
 
 const REPO_DEFAULT = "nurmohammad0419/iqamly-video-bot";
@@ -182,8 +183,8 @@ async function job(env, n) {
     files,
     captions: captions.split("\n").filter((l) => /^\s*\d+\s*\|/.test(l)).join("\n"),
     script: script.split("\n").slice(2).join("\n").trim(),
-    rateYt: isRate(issue) ? yt : null,
-    youtube: yt && !isRate(issue) && { title: String(yt.title || ""), shorts_title: String(yt.shorts_title || ""), description: String(yt.description || ""), tags: String(yt.tags || "") },
+    rateYt: isRate(issue) ? yt || rateText(postText, titleOf(issue), files) : null,
+    youtube: yt && !isRate(issue) && { title: String(yt.title || ""), shorts_title: String(yt.shorts_title || ""), description: String(yt.description || ""), tags: withTopic(titleOf(issue), String(yt.tags || "")) },
     failLink: fail ? (fail.body.match(/https:\/\/github\.com\/\S+/) || [""])[0] : "",
     shorts: news ? await newsShorts(env, n) : [],
   };
@@ -426,7 +427,7 @@ async function unpublish(env, n) {
 export async function handleStudio(request, env, url) {
   const p = url.pathname;
   if (p === "/studio" || p === "/studio/") {
-    return new Response(PAGE, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+    return new Response(PAGE.replace("[/*TAGS*/]", () => JSON.stringify(TAGS)), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
   }
   if (p === "/studio.webmanifest") {
     return json({
