@@ -16,7 +16,7 @@ These protect readers who act on what the site says. They outrank any other requ
 `src/` (content) → `python3 build.py` → `site/` (the built site, committed). Push to `main` deploys to Cloudflare (`.github/workflows/deploy.yml` rebuilds first).
 
 - Edit `src/`, `static/`, or the Python builders; `site/` is output. Commit `src/` and the rebuilt `site/` together.
-- Done = `python3 build.py` runs clean, `node --test tests/calc.test.js` is green, and `git status` shows only the `site/` files you expect to change.
+- Done = `python3 build.py` runs clean, `node --test tests/*.test.js` is green, and `git status` shows only the `site/` files you expect to change.
 - Work on a branch; `main` is live.
 
 ## Guides

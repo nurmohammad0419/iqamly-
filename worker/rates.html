@@ -11,6 +11,9 @@ input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;bor
 .row{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid #f1f5f9}
 .row b{font-size:15px}.row small{display:block;color:#64748b;font-size:12px}
 .btn{width:100%;padding:14px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-size:17px;margin-top:10px}
+.btn.light{background:#e6f4f1;color:#0f766e;display:block;text-align:center;box-sizing:border-box;margin-top:0;cursor:pointer}
+.shot{padding:10px 0;border-top:1px solid #f1f5f9;margin-top:10px}.shot .t{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.shot .t>div{flex:1}.shot img{width:52px;height:84px;object-fit:cover;object-position:top;border:1px solid #e2e8f0;border-radius:8px;cursor:zoom-in}.shot img.big{width:100%;height:auto;cursor:zoom-out}
+.shot select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff}.shot .g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.shot .msg{margin:0 0 6px}
 .msg{margin-top:10px;font-size:15px}.ok{color:#047857}.bad{color:#b91c1c}[hidden]{display:none}
 </style></head><body><div class="w">
 <h1>💸 আজকের রেট বসান</h1><p class="s">অ্যাপ খুলে ১ রিয়ালে কত পাওয়া যাচ্ছে সেটা লিখুন। খালি রাখলে সেই অ্যাপ বাদ যাবে। সাইটে ৩ দিনের পুরনো রেট আর দেখায় না।</p>
@@ -20,6 +23,8 @@ input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;bor
 
 <div id="main" hidden>
 <div class="card"><label>কখন দেখেছেন (সৌদি সময়)</label><input id="when" type="datetime-local"></div>
+<div class="card"><label class="btn light" for="shots">📸 স্ক্রিনশট থেকে রেট নিন</label><input id="shots" type="file" accept="image/*" multiple hidden>
+<div class="msg" id="shm"></div><div id="shl"></div></div>
 <div class="card"><div class="tabs" id="tabs"></div><div id="rows"></div>
 <label>অন্য অ্যাপ যোগ করুন (নাম)</label><input id="newp" placeholder="যেমন: Fawri"></div>
 <button class="btn" id="save">সেভ করুন</button><div class="msg" id="sm"></div>
@@ -48,8 +53,45 @@ $('save').onclick=function(){keep();var rows=[];P.forEach(function(p){C.forEach(
  if(!rows.length){$('sm').className='msg bad';$('sm').textContent='কোনো রেট লেখা হয়নি।';return;}
  var w=$('when').value?new Date($('when').value+':00+03:00').toISOString():'';
  fetch('/api/studio/rates',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({rows:rows,checked_at:w})})
- .then(function(r){return r.json()}).then(function(d){if(d.ok){$('sm').className='msg ok';$('sm').textContent='✅ '+d.saved+'টা রেট সেভ হয়েছে। সাইটে ৫ মিনিটের মধ্যে দেখাবে।';vals={};load();}
+ .then(function(r){return r.json()}).then(function(d){if(d.ok){$('sm').className='msg ok';$('sm').textContent='✅ '+d.saved+'টা রেট সেভ হয়েছে। সাইটে ৫ মিনিটের মধ্যে দেখাবে।';vals={};SH=[];shots();load();}
   else{$('sm').className='msg bad';$('sm').textContent='সেভ হয়নি ('+(d.error||'')+')। আবার লগইন করে চেষ্টা করুন।';}}).catch(function(){$('sm').className='msg bad';$('sm').textContent='ইন্টারনেট সমস্যা, আবার চেষ্টা করুন।';});};
+// ---- rates from screenshots: read on this phone (nothing is uploaded), shown for checking, saved only with the save button
+var SH=[],market=null,ocr=null;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
+function script(u){return new Promise(function(ok,no){var e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e);});}
+function ready(){if(ocr)return ocr;var B=location.origin+'/assets/ocr/';
+ ocr=Promise.all([script(B+'tesseract.min.js?v=6'),script(B+'rate-read.js?v=1'),fetch('https://open.er-api.com/v6/latest/SAR').then(function(r){return r.json()}).then(function(d){market=d.rates;})])
+ .then(function(){if(!market||!market.BDT)throw 0;return Tesseract.createWorker('eng',1,{workerPath:B+'worker.min.js',corePath:B+'tesseract-core-simd-lstm.wasm.js',langPath:B.slice(0,-1),gzip:true}).then(function(w){return w.setParameters({tessedit_pageseg_mode:'3'}).then(function(){return w;});});})
+ .catch(function(e){ocr=null;throw e;});return ocr;}
+// bigger, grey, dark text on white: small or dark-mode screens are then read far better
+function prep(img){var k=Math.min(3,Math.max(1,1500/img.naturalWidth)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+ var x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);var d=x.getImageData(0,0,c.width,c.height),a=d.data,sum=0,i,g;
+ for(i=0;i<a.length;i+=4){g=a[i]*.3+a[i+1]*.59+a[i+2]*.11;a[i]=a[i+1]=a[i+2]=g;sum+=g;}
+ if(sum/(a.length/4)<110)for(i=0;i<a.length;i+=4)a[i]=a[i+1]=a[i+2]=255-a[i];
+ x.putImageData(d,0,0);return c;}
+function picture(f){return new Promise(function(ok,no){var m=new Image();m.onload=function(){ok(m)};m.onerror=no;m.src=URL.createObjectURL(f);});}
+// what is written in a screenshot's boxes goes into the big form below
+function put(s){if(s.key){delete vals[s.key+'|r'];delete vals[s.key+'|f'];s.key='';}
+ if(s.provider&&s.currency&&+s.rate>0){s.key=s.provider+'|'+s.currency;if(P.indexOf(s.provider)<0)P.push(s.provider);vals[s.key+'|r']=String(s.rate);vals[s.key+'|f']=s.fee===''||s.fee==null?'':String(s.fee);}}
+function fill(){keep();$('rows').innerHTML='';SH.forEach(put);draw();}
+function shots(){$('shl').innerHTML=SH.map(function(s,i){var opt=function(l,v,n){return '<option value="">—</option>'+l.map(function(p){return '<option value="'+esc(p)+'"'+(p===v?' selected':'')+'>'+esc(n?n[p]:p)+'</option>'}).join('')};
+ var m=!s.rate?['bad','রেট পড়া যায়নি, নিচে লিখুন']:!s.provider?['bad','কোন কোম্পানি, বেছে নিন']:s.unsure?['bad','ছবিতে একাধিক রেট আছে, মিলিয়ে দেখুন']:['ok','পড়া হয়েছে, মিলিয়ে দেখুন'];
+ return '<div class="shot"><div class="t"><img src="'+s.src+'" alt="" onclick="this.classList.toggle(\'big\')"><div><div class="msg '+m[0]+'">'+m[1]+'</div><select data-i="'+i+'" data-f="provider">'+opt(P,s.provider)+'</select></div></div>'+
+ '<div class="g"><div><label>টাকা</label><select data-i="'+i+'" data-f="currency">'+opt(C,s.currency,NAMES)+'</select></div>'+
+ '<div><label>১ রিয়াল =</label><input type="number" step="any" inputmode="decimal" data-i="'+i+'" data-f="rate" value="'+(s.rate||'')+'"></div>'+
+ '<div><label>ফি (SAR)</label><input type="number" step="any" inputmode="decimal" data-i="'+i+'" data-f="fee" value="'+(s.fee==null?'':s.fee)+'"></div></div></div>'}).join('');
+ [].forEach.call(document.querySelectorAll('#shl [data-i]'),function(e){e.onchange=function(){var s=SH[+e.dataset.i];s[e.dataset.f]=e.value;s.unsure=false;fill();if(e.tagName==='SELECT')shots();};});}
+$('shots').onchange=async function(){var fs=[].slice.call(this.files);this.value='';if(!fs.length)return;var m=$('shm');m.className='msg';
+ try{m.textContent='তৈরি হচ্ছে…';var w=await ready();
+  for(var i=0;i<fs.length;i++){m.textContent='ছবি পড়া হচ্ছে… '+(i+1)+'/'+fs.length;var img;try{img=await picture(fs[i]);}catch(e){continue;}
+   var r=RateRead.read((await w.recognize(fs[i])).data.text,market);
+   if(!r.rate||!r.provider||r.fee==null){var q=RateRead.read((await w.recognize(prep(img))).data.text,market);   // second look, only to fill what is missing
+    if(!r.rate&&q.rate){r.rate=q.rate;r.currency=q.currency;r.unsure=q.unsure;}
+    if(!r.provider)r.provider=q.provider;if(r.fee==null)r.fee=q.fee;}
+   r.src=img.src;r.key='';
+   if(r.provider&&P.indexOf(r.provider)<0)P.push(r.provider);SH.push(r);shots();fill();}
+  m.textContent='';}
+ catch(e){m.className='msg bad';m.textContent='ছবি পড়া যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন, বা নিচে হাতে লিখুন।';}};
 load();
 })();
 </script></body></html>
