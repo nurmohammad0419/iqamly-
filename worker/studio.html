@@ -202,7 +202,8 @@ async function section(sec) {
     try { const d = await api("rates-video/new", { method: "POST", body: "{}" }); JOBS = null; toast("বানানো শুরু হয়েছে — ৫–১০ মিনিট লাগবে।"); location.hash = "#/job/" + d.n; }
     catch (err) { if (err.message !== "login") toast("শুরু করা যায়নি, আবার চেষ্টা করুন।"); b.disabled = false; }
   };
-  const jobs = (await loadJobs()).filter((j) => sectionOf(j) === sec);
+  let jobs = (await loadJobs()).filter((j) => sectionOf(j) === sec);
+  if (location.hash !== "#/" + sec) return;
   const draw = () => {
     let list = jobs;
     if (sec === "rates") list = jobs.filter((j) => (seg.rates === "week") === !!j.week);
@@ -220,7 +221,20 @@ async function section(sec) {
     seg[sec] = b.dataset.g; $("#seg").querySelectorAll("[data-g]").forEach((x) => x.classList.toggle("on", x === b)); draw();
   });
   draw();
-  if (jobs.some(busyJob)) timer = setInterval(() => location.hash === "#/" + sec && !document.hidden ? loadJobs(true).then(() => section(sec)) : 0, 30000);
+  // only the list is drawn again, and only when a job changed
+  if (jobs.some(busyJob)) {
+    clearInterval(timer);
+    const mine = setInterval(async () => {
+      if (location.hash !== "#/" + sec) return clearInterval(mine);
+      if (document.hidden) return;
+      const all = await loadJobs(true).catch(() => null);
+      if (!all || timer !== mine) return;
+      const now = all.filter((j) => sectionOf(j) === sec), sig = (l) => JSON.stringify(l.map((j) => [j.n, j.status, j.title]));
+      if (sig(now) !== sig(jobs)) { jobs = now; draw(); }
+      if (!now.some(busyJob)) clearInterval(mine);
+    }, 30000);
+    timer = mine;
+  }
 }
 
 // 🏷️ tab: the search terms by topic, ready to copy into YouTube
@@ -422,7 +436,7 @@ function newsView(n, j, f, busy) {
       catch (err) { if (err.message !== "login") toast("সরানো যায়নি"); e.target.disabled = false; }
     });
   }
-  if (busy) timer = setInterval(() => location.hash === "#/job/" + n && !document.hidden ? jobView(n) : 0, 20000);
+  if (busy) watchJob(n, j, 20000);
 }
 
 const fileUrl = (f, name) => f ? `/api/studio/file/${f.id}?t=${f.t}` + (name ? `&name=${name}` : "") : "";
@@ -461,13 +475,33 @@ function rateView(n, j, f, busy) {
     try { await api(`job/${n}/update`, { method: "POST", body: "{}" }); toast("আবার বানানো শুরু হচ্ছে।"); setTimeout(() => jobView(n), 1500); }
     catch (err) { if (err.message !== "login") toast("পাঠানো যায়নি, আবার চেষ্টা করুন।"); e.target.disabled = false; }
   };
-  if (busy) timer = setInterval(() => location.hash === "#/job/" + n && !document.hidden ? jobView(n) : 0, 20000);
+  if (busy) watchJob(n, j, 20000);
 }
 
-async function jobView(n) {
-  app.innerHTML = `<div class="card"><div class="empty"><span class="spin"></span></div></div>`;
+// While a job is being made: ask quietly in the background and draw the page again only when something really changed,
+// at the same scroll place, and never while a video is playing or something is being typed. One timer at a time.
+const jobSig = (j) => JSON.stringify([j.status, j.made, j.failLink, j.noVoice, j.published, j.shorts, Object.keys(j.files || {}).length]);
+const inUse = () => /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "") || [...document.querySelectorAll("video")].some((v) => !v.paused && !v.ended);
+function watchJob(n, j, ms) {
+  clearInterval(timer);
+  const was = jobSig(j), mine = setInterval(async () => {
+    if (location.hash !== "#/job/" + n) return clearInterval(mine);
+    if (document.hidden || inUse()) return;
+    const d = await api("job/" + n).catch(() => null);
+    if (!d || timer !== mine || jobSig(d.job) === was || inUse() || location.hash !== "#/job/" + n) return;
+    const y = window.scrollY;
+    await jobView(n, d.job); window.scrollTo(0, y);
+  }, ms);
+  timer = mine;
+}
+
+async function jobView(n, ready) {
+  clearInterval(timer);
+  if (!ready) app.innerHTML = `<div class="card"><div class="empty"><span class="spin"></span></div></div>`;
   JOBS = null;   // the lists reload after looking at (or starting) a job
-  const { job: j } = await api("job/" + n);
+  const j = ready || (await api("job/" + n)).job;
+  if (location.hash !== "#/job/" + n) return;   // left the page while it was loading
+  clearInterval(timer);
   j.week = /সাপ্তাহিক/.test(j.title || "");
   const sec = sectionOf(j); chrome(sec, SECTIONS[sec].icon + " " + SECTIONS[sec].name, "#/" + sec);
   const f = j.files; for (const k in f) f[k].t = k.split(".").pop();
@@ -541,7 +575,7 @@ async function jobView(n) {
   });
   $("#again").onclick = (e) => send({}, e.target);
   $("#fresh") && ($("#fresh").onclick = (e) => confirm("AI পুরো ভিডিও নতুন করে এডিট করবে। ঠিক আছে?") && send({ fresh: true }, e.target));
-  if (busy) timer = setInterval(() => location.hash === "#/job/" + n && !document.hidden ? jobView(n) : 0, 30000);
+  if (busy) watchJob(n, j, 30000);
 }
 
 async function route() {
