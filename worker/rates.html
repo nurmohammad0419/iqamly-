@@ -13,7 +13,7 @@ input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;bor
 .btn{width:100%;padding:14px;border:0;border-radius:12px;background:#0f766e;color:#fff;font-size:17px;margin-top:10px}
 .btn.light{background:#e6f4f1;color:#0f766e;display:block;text-align:center;box-sizing:border-box;margin-top:0;cursor:pointer}
 .shot{padding:10px 0;border-top:1px solid #f1f5f9;margin-top:10px}.shot .t{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.shot .t>div{flex:1}.shot img{width:52px;height:84px;object-fit:cover;object-position:top;border:1px solid #e2e8f0;border-radius:8px;cursor:zoom-in}.shot img.big{width:100%;height:auto;cursor:zoom-out}
-.shot select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff}.shot .g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.shot .msg{margin:0 0 6px}
+.shot img.cut{width:100%;height:auto;object-fit:contain;cursor:default}.shot select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff}.shot .g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.shot .msg{margin:0 0 6px}
 .msg{margin-top:10px;font-size:15px}.ok{color:#047857}.bad{color:#b91c1c}[hidden]{display:none}
 </style></head><body><div class="w">
 <h1>💸 আজকের রেট বসান</h1><p class="s">অ্যাপ খুলে ১ রিয়ালে কত পাওয়া যাচ্ছে সেটা লিখুন। খালি রাখলে সেই অ্যাপ বাদ যাবে। সাইটে ৩ দিনের পুরনো রেট আর দেখায় না।</p>
@@ -60,7 +60,7 @@ var SH=[],market=null,ocr=null;
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
 function script(u){return new Promise(function(ok,no){var e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e);});}
 function ready(){if(ocr)return ocr;var B=location.origin+'/assets/ocr/';
- ocr=Promise.all([script(B+'tesseract.min.js?v=6'),script(B+'rate-read.js?v=1'),fetch('https://open.er-api.com/v6/latest/SAR').then(function(r){return r.json()}).then(function(d){market=d.rates;})])
+ ocr=Promise.all([script(B+'tesseract.min.js?v=6'),script(B+'rate-read.js?v=2'),fetch('https://open.er-api.com/v6/latest/SAR').then(function(r){return r.json()}).then(function(d){market=d.rates;})])
  .then(function(){if(!market||!market.BDT)throw 0;return Tesseract.createWorker('eng',1,{workerPath:B+'worker.min.js',corePath:B+'tesseract-core-simd-lstm.wasm.js',langPath:B.slice(0,-1),gzip:true}).then(function(w){return w.setParameters({tessedit_pageseg_mode:'3'}).then(function(){return w;});});})
  .catch(function(e){ocr=null;throw e;});return ocr;}
 // bigger, grey, dark text on white: small or dark-mode screens are then read far better
@@ -69,6 +69,13 @@ function prep(img){var k=Math.min(3,Math.max(1,1500/img.naturalWidth)),c=documen
  for(i=0;i<a.length;i+=4){g=a[i]*.3+a[i+1]*.59+a[i+2]*.11;a[i]=a[i+1]=a[i+2]=g;sum+=g;}
  if(sum/(a.length/4)<110)for(i=0;i<a.length;i+=4)a[i]=a[i+1]=a[i+2]=255-a[i];
  x.putImageData(d,0,0);return c;}
+// main colour of a logo: hue of the strongly coloured pixels and how much of the box they fill
+function tint(img,b){var c=document.createElement('canvas');c.width=c.height=40;var x=c.getContext('2d');x.drawImage(img,b.x0,b.y0,b.x1-b.x0,b.y1-b.y0,0,0,40,40);
+ var a=x.getImageData(0,0,40,40).data,n={},t=0,i;for(i=0;i<a.length;i+=4){var r=a[i],g=a[i+1],l=a[i+2],hi=Math.max(r,g,l),lo=Math.min(r,g,l),q=hi-lo;if(hi<76||q/hi<.35)continue;
+  var h=60*(hi===r?((g-l)/q+6)%6:hi===g?(l-r)/q+2:(r-g)/q+4);h=Math.round(h/5)*5%360;n[h]=(n[h]||0)+1;t++;}
+ var top=Object.keys(n).sort(function(p,q){return n[q]-n[p]})[0];return top==null?null:{hue:+top,share:t/1600};}
+function cut(img,b){var y=Math.max(0,b.y0),h=Math.min(img.naturalHeight,b.y1)-y,c=document.createElement('canvas');c.width=640;c.height=Math.round(h*640/img.naturalWidth);
+ c.getContext('2d').drawImage(img,0,y,img.naturalWidth,h,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85);}
 function picture(f){return new Promise(function(ok,no){var m=new Image();m.onload=function(){ok(m)};m.onerror=no;m.src=URL.createObjectURL(f);});}
 // what is written in a screenshot's boxes goes into the big form below
 function put(s){if(s.key){delete vals[s.key+'|r'];delete vals[s.key+'|f'];s.key='';}
@@ -76,7 +83,7 @@ function put(s){if(s.key){delete vals[s.key+'|r'];delete vals[s.key+'|f'];s.key=
 function fill(){keep();$('rows').innerHTML='';SH.forEach(put);draw();}
 function shots(){$('shl').innerHTML=SH.map(function(s,i){var opt=function(l,v,n){return '<option value="">—</option>'+l.map(function(p){return '<option value="'+esc(p)+'"'+(p===v?' selected':'')+'>'+esc(n?n[p]:p)+'</option>'}).join('')};
  var m=!s.rate?['bad','রেট পড়া যায়নি, নিচে লিখুন']:!s.provider?['bad','কোন কোম্পানি, বেছে নিন']:s.unsure?['bad','ছবিতে একাধিক রেট আছে, মিলিয়ে দেখুন']:['ok','পড়া হয়েছে, মিলিয়ে দেখুন'];
- return '<div class="shot"><div class="t"><img src="'+s.src+'" alt="" onclick="this.classList.toggle(\'big\')"><div><div class="msg '+m[0]+'">'+m[1]+'</div><select data-i="'+i+'" data-f="provider">'+opt(P,s.provider)+'</select></div></div>'+
+ return '<div class="shot"><div class="t"><img src="'+s.src+'" alt=""'+(s.cut?' class="cut"':' onclick="this.classList.toggle(\'big\')"')+'><div><div class="msg '+m[0]+'">'+m[1]+'</div><select data-i="'+i+'" data-f="provider">'+opt(P,s.provider)+'</select></div></div>'+
  '<div class="g"><div><label>টাকা</label><select data-i="'+i+'" data-f="currency">'+opt(C,s.currency,NAMES)+'</select></div>'+
  '<div><label>১ রিয়াল =</label><input type="number" step="any" inputmode="decimal" data-i="'+i+'" data-f="rate" value="'+(s.rate||'')+'"></div>'+
  '<div><label>ফি (SAR)</label><input type="number" step="any" inputmode="decimal" data-i="'+i+'" data-f="fee" value="'+(s.fee==null?'':s.fee)+'"></div></div></div>'}).join('');
@@ -84,7 +91,11 @@ function shots(){$('shl').innerHTML=SH.map(function(s,i){var opt=function(l,v,n)
 $('shots').onchange=async function(){var fs=[].slice.call(this.files);this.value='';if(!fs.length)return;var m=$('shm');m.className='msg';
  try{m.textContent='তৈরি হচ্ছে…';var w=await ready();
   for(var i=0;i<fs.length;i++){m.textContent='ছবি পড়া হচ্ছে… '+(i+1)+'/'+fs.length;var img;try{img=await picture(fs[i]);}catch(e){continue;}
-   var r=RateRead.read((await w.recognize(fs[i])).data.text,market);
+   var d=(await w.recognize(fs[i],{},{text:true,blocks:true})).data,L=[];
+   (d.blocks||[]).forEach(function(b){b.paragraphs.forEach(function(p){p.lines.forEach(function(l){L.push({text:l.text,bbox:l.bbox});});});});
+   var list=RateRead.readList(L,market,function(b){return tint(img,b)});
+   if(list.length){list.forEach(function(r){r.src=cut(img,r.box);r.cut=true;r.key='';SH.push(r);});shots();fill();continue;}
+   var r=RateRead.read(d.text,market);
    if(!r.rate||!r.provider||r.fee==null){var q=RateRead.read((await w.recognize(prep(img))).data.text,market);   // second look, only to fill what is missing
     if(!r.rate&&q.rate){r.rate=q.rate;r.currency=q.currency;r.unsure=q.unsure;}
     if(!r.provider)r.provider=q.provider;if(r.fee==null)r.fee=q.fee;}
