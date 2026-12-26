@@ -304,6 +304,26 @@ async function file(request, env, id, url) {
   return new Response(s.body, { status: s.status, headers: h });
 }
 
+// A public link to ONE finished bot video, so a posting service (Uplika) can fetch it:
+//   /api/studio/v/<asset id>-<first 16+ hex of the file's sha256>.mp4
+// No login. The link only works with the file's own checksum, which only someone who can read the
+// private bot repo knows, so other videos cannot be guessed. Only .mp4 files of the bot repo's releases.
+async function publicVideo(request, env, id, sha) {
+  const meta = await gh(env, `/releases/assets/${id}`);
+  if (!meta.ok) return new Response("Not found", { status: 404 });
+  const a = await meta.json();
+  if (!/\.mp4$/i.test(a.name || "") || !String(a.digest || "").startsWith("sha256:" + sha)) return new Response("Not found", { status: 404 });
+  const r = await gh(env, `/releases/assets/${id}`, { headers: { accept: "application/octet-stream" }, redirect: "manual" });
+  const loc = r.headers.get("location");
+  if (!loc) return new Response("Not found", { status: 404 });
+  const range = request.headers.get("range");
+  const s = await fetch(loc, { headers: range ? { range } : {} });
+  const h = new Headers({ "content-type": "video/mp4", "accept-ranges": "bytes", "cache-control": "public, max-age=3600", "x-robots-tag": "noindex" });
+  for (const k of ["content-length", "content-range"]) if (s.headers.get(k)) h.set(k, s.headers.get(k));
+  h.set("content-disposition", `inline; filename="${String(a.name).replace(/[^\w.-]/g, "")}"`);
+  return new Response(request.method === "HEAD" ? null : s.body, { status: s.status, headers: h });
+}
+
 // voice (or a small video) straight from the phone → kept in the bot repo's "uploads" release
 async function upload(request, env, url) {
   const len = Number(request.headers.get("content-length") || 0);
@@ -445,6 +465,9 @@ export async function handleStudio(request, env, url) {
   }
   const route = p.slice("/api/studio/".length);
   try {
+    let v;
+    if ((v = route.match(/^v\/(\d{1,12})-([0-9a-f]{16,64})\.mp4$/)) && (request.method === "GET" || request.method === "HEAD"))
+      return await publicVideo(request, env, v[1], v[2]);
     if (route === "login" && request.method === "POST") return await login(request, env);
     if (!(await loggedIn(request, env))) return json({ ok: false, error: "login" }, 401);
     if (route === "logout") return json({ ok: true }, 200, { "set-cookie": "st=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict" });
