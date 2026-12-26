@@ -17,6 +17,8 @@ const API = "https://api.uplika.com/v1";
 const STATE_BRANCH = "studio-state";
 const STATE_FILE = "posting.json";
 const FB_MAX_SECONDS = 90;          // a Facebook reel runs 3–90 seconds; longer videos go to YouTube only
+import * as direct from "./direct.js";
+export { direct };
 const TAGS_MAX = 480;               // YouTube allows 500 characters of tags, counted its way
 
 export const DEFAULTS = {
@@ -188,40 +190,81 @@ export async function preview(env, cfg, state, video, edits = {}) {
   else ({ tags, fresh } = await pickTags({ base: meta.tags, title, hl: cfg.hl, gl: cfg.gl, brand: cfg.brand, block: cfg.block || [] }));
   const want = { ...state.channels, ...(edits.channels || {}) };
   const ch = await channels(env, state).catch((e) => ({ ok: false, error: e.message, list: [] }));
+  // YouTube and Facebook go straight to Nur's own channel and page once they are signed in here (📤 tab);
+  // otherwise, and always for TikTok, through Uplika
+  const ds = direct.status(env, state);
   const targets = [];
-  for (const a of ch.list || []) {
-    if (!want[a.platform] || !a.active) continue;
-    if (video.wide && a.platform !== "youtube") continue;                       // long 16:9 videos: YouTube only
-    if (a.platform === "facebook" && video.seconds && video.seconds > FB_MAX_SECONDS) continue;
-    targets.push({ id: a.id, platform: a.platform, handle: a.handle });
+  for (const platform of ["youtube", "facebook", "tiktok"]) {
+    if (!want[platform]) continue;
+    if (video.wide && platform !== "youtube") continue;                         // long 16:9 videos: YouTube only
+    if (platform === "facebook" && video.seconds && video.seconds > FB_MAX_SECONDS) continue;
+    const d = ds[platform];
+    if (d && d.ready && d.connected) { targets.push({ id: `direct:${platform}`, platform, handle: d.name, via: "direct" }); continue; }
+    const a = (ch.list || []).find((x) => x.platform === platform && x.active);
+    if (a) targets.push({ id: a.id, platform, handle: a.handle, via: "uplika" });
   }
+  const viaUp = targets.filter((t) => t.via === "uplika");
   const link = (f) => `${cfg.publicBase}/v/${f.id}-${f.sha}.${(f.name.split(".").pop() || "mp4").toLowerCase()}`;
   const social = cutChars(`${title}\n\n${description}`, 2200);
   const options = {};
-  if (targets.some((t) => t.platform === "youtube")) {
+  if (viaUp.some((t) => t.platform === "youtube")) {
     options.youtube = { title, content: cutBytes(description, 4990), tags, privacyStatus: "public" };
     if (cfg.categoryId) options.youtube.categoryId = cfg.categoryId;
   }
-  if (targets.some((t) => t.platform === "facebook")) options.facebook = { contentType: "reel", title: cutChars(title, 255), content: social };
-  if (targets.some((t) => t.platform === "tiktok")) options.tiktok = { privacyLevel: state.tiktokPrivacy || DEFAULTS.tiktokPrivacy, content: social };
+  if (viaUp.some((t) => t.platform === "facebook")) options.facebook = { contentType: "reel", title: cutChars(title, 255), content: social };
+  if (viaUp.some((t) => t.platform === "tiktok")) options.tiktok = { privacyLevel: state.tiktokPrivacy || DEFAULTS.tiktokPrivacy, content: social };
+  // what goes straight to YouTube and Facebook (the same words Uplika would get)
+  const straight = {};
+  if (targets.some((t) => t.via === "direct" && t.platform === "youtube"))
+    straight.youtube = { title, description: cutBytes(description, 4990), tags, categoryId: cfg.categoryId || "22", language: cfg.hl };
+  if (targets.some((t) => t.via === "direct" && t.platform === "facebook")) straight.facebook = { title: cutChars(title, 255), description: social };
   return {
     key: video.key, label: video.label, wide: !!video.wide, tiktokPrivacy: state.tiktokPrivacy || DEFAULTS.tiktokPrivacy,
     video: link(video.asset), thumbnail: video.wide && video.thumb ? link(video.thumb) : null,
     title, description, tags, fresh, tagChars: tagLength(tags),
-    targets, skipped: (ch.list || []).filter((a) => !targets.some((t) => t.id === a.id)).map((a) => a.platform),
-    keyMissing: !env.UPLIKA_KEY, channelError: ch.ok ? "" : ch.error,
-    body: { content: description, accountIds: targets.map((t) => t.id), options, wait: true },
+    targets, skipped: ["youtube", "facebook", "tiktok"].filter((k) => !targets.some((t) => t.platform === k) &&
+      ((ds[k] && ds[k].ready && ds[k].connected) || (ch.list || []).some((a) => a.platform === k))),
+    keyMissing: !env.UPLIKA_KEY, needsKey: viaUp.length > 0 && !env.UPLIKA_KEY, channelError: ch.ok ? "" : ch.error, direct: ds,
+    straight, body: { content: description, accountIds: viaUp.map((t) => t.id), options, wait: true },
   };
 }
 
 // Sends one video. jobKey = "<job>:<key>". Returns the record that Studio shows.
+const FB_LONG = "ভিডিও ৯০ সেকেন্ডের বেশি, Facebook Reel নেয় না";
 export async function send(env, cfg, gh, jobKey, video, edits = {}, by = "manual") {
-  if (!env.UPLIKA_KEY) throw new Error("key");
   const { state } = await loadState(gh);
+  const was = state.posted[jobKey];
+  if (was && was.status === "sending" && Date.now() - Date.parse(was.at) < 30 * 60e3) throw new Error("already sending");
   const p = await preview(env, cfg, state, video, edits);
-  if (!p.targets.length) throw new Error("no channel");
+  if (!p.targets.length) throw new Error(env.UPLIKA_KEY ? "no channel" : "key");
+  if (p.needsKey && !p.targets.some((t) => t.via === "direct")) throw new Error("key");
+  let dir = p.targets.filter((t) => t.via === "direct"), viaUp = p.targets.filter((t) => t.via === "uplika");
+  const out = [];
+  // Facebook takes Reels of 90 seconds at most
+  if (dir.some((t) => t.platform === "facebook") && !video.seconds) {
+    const sec = await direct.seconds(gh, video.asset.id, video.asset.size);
+    if (sec && sec > FB_MAX_SECONDS) { dir = dir.filter((t) => t.platform !== "facebook"); out.push({ p: "facebook", s: "skipped", via: "direct", url: "", err: FB_LONG }); }
+  }
+  // mark it first, so the next 5-minute run (or a second press) doesn't send the same video again while it uploads
+  if (dir.length) await remember(gh, jobKey, { at: new Date().toISOString(), by, asset: video.asset.id, title: p.title, tags: p.tags.length, status: "sending", targets: [] });
+  for (const t of dir) {
+    try { out.push(await direct[t.platform](env, gh, state, video, p.straight[t.platform])); }
+    catch (e) { out.push({ p: t.platform, s: "failed", via: "direct", url: "", err: String(e.message || e).slice(0, 160) }); }
+  }
+  let post = null;
+  if (viaUp.length && !env.UPLIKA_KEY) for (const t of viaUp) out.push({ p: t.platform, s: "failed", via: "uplika", url: "", err: "Uplika-র key বসানো নেই" });
+  else if (viaUp.length) {
+    try { post = await viaUplika(env, cfg, video, p, out); }
+    catch (e) { for (const t of viaUp) out.push({ p: t.platform, s: "failed", via: "uplika", url: "", err: String(e.message || e).slice(0, 160) }); }
+  }
+  const rec = record(post, video, p, by, out);
+  await remember(gh, jobKey, rec);
+  return rec;
+}
+
+async function viaUplika(env, cfg, video, p, out) {
   // TikTok: the privacy level must be one this account may use today
-  for (const t of p.targets.filter((t) => t.platform === "tiktok")) {
+  for (const t of p.targets.filter((t) => t.via === "uplika" && t.platform === "tiktok")) {
     const o = await up(env, `/channels/publish-options?accountId=${encodeURIComponent(t.id)}`).catch(() => null);
     if (o && Array.isArray(o.privacyLevelOptions) && !o.privacyLevelOptions.includes(p.body.options.tiktok.privacyLevel))
       throw new Error(`TikTok privacy ${p.body.options.tiktok.privacyLevel} not allowed now`);
@@ -229,32 +272,32 @@ export async function send(env, cfg, gh, jobKey, video, edits = {}, by = "manual
   }
   const media = await up(env, "/media/from-url", { method: "POST", body: JSON.stringify({ url: p.video }) });
   const body = { ...p.body, mediaIds: [media.id], options: { ...p.body.options } };
-  const skipped = [];
   if (Number(media.durationMs) > FB_MAX_SECONDS * 1000 && body.options.facebook) {   // too long for a Facebook reel
-    const fb = p.targets.filter((t) => t.platform === "facebook").map((t) => t.id);
+    const fb = p.targets.filter((t) => t.via === "uplika" && t.platform === "facebook").map((t) => t.id);
     body.accountIds = body.accountIds.filter((id) => !fb.includes(id));
-    delete body.options.facebook; skipped.push({ p: "facebook", s: "skipped", url: "", err: "ভিডিও ৯০ সেকেন্ডের বেশি, Facebook Reel নেয় না" });
+    delete body.options.facebook; out.push({ p: "facebook", s: "skipped", via: "uplika", url: "", err: FB_LONG });
   }
-  if (!body.accountIds.length) throw new Error("no channel");
+  if (!body.accountIds.length) return null;
   if (p.thumbnail && body.options.youtube) {
     const th = await up(env, "/media/from-url", { method: "POST", body: JSON.stringify({ url: p.thumbnail }) }).catch(() => null);
     if (th && th.id) body.options.youtube.thumbnailMediaId = th.id;
   }
   const idem = `${cfg.brand}-${video.asset.id}-${await shortHash(JSON.stringify(p.body))}`;
-  const post = await up(env, "/posts", { method: "POST", body: JSON.stringify(body), headers: { "Idempotency-Key": idem } });
-  const rec = record(post, video, p, by);
-  rec.targets.push(...skipped);
-  await remember(gh, jobKey, rec);
-  return rec;
+  return up(env, "/posts", { method: "POST", body: JSON.stringify(body), headers: { "Idempotency-Key": idem } });
 }
 
-function record(post, video, p, by) {
-  const targets = (post && (post.targets || [])) || [];
-  return {
-    at: new Date().toISOString(), by, asset: video.asset.id, post: post && post.id, title: p.title, tags: p.tags.length,
-    status: post && post.status,
-    targets: targets.map((t) => ({ p: t.platform, s: t.status, url: t.permalink || t.url || "", err: String(t.error || "").slice(0, 160) })),
-  };
+const upTargets = (post) => ((post && post.targets) || []).map((t) => ({ p: t.platform, s: t.status, via: "uplika", url: t.permalink || t.url || "", err: String(t.error || "").slice(0, 160) }));
+function overall(targets) {
+  const real = targets.filter((t) => t.s !== "skipped");
+  if (!real.length) return "failed";
+  if (real.every((t) => t.s === "published")) return "published";
+  if (real.every((t) => t.s === "failed")) return "failed";
+  if (real.some((t) => t.s === "failed")) return "partial";
+  return "publishing";
+}
+function record(post, video, p, by, extra = []) {
+  const targets = [...extra.filter((t) => t.s !== "skipped"), ...upTargets(post), ...extra.filter((t) => t.s === "skipped")];
+  return { at: new Date().toISOString(), by, asset: video.asset.id, post: post && post.id, title: p.title, tags: p.tags.length, status: overall(targets), targets };
 }
 async function remember(gh, jobKey, rec) {
   for (let i = 0; i < 3; i++) {
@@ -264,28 +307,60 @@ async function remember(gh, jobKey, rec) {
   }
 }
 
-// a post whose channels were still being sent, or failed (e.g. Uplika's shared YouTube upload budget ran out):
-// read it again and, once, ask Uplika to send the failed channels again
-export async function refresh(env, gh, jobKey, retry) {
-  const { state, sha } = await loadState(gh);
+// read a post again (Uplika's channels may still be on their way) and, with retry, send once more what failed:
+// Uplika's channels through Uplika's retry, YouTube and Facebook straight (needs `video`)
+export async function refresh(env, cfg, gh, jobKey, retry, video) {
+  const { state } = await loadState(gh);
   const rec = state.posted[jobKey];
-  if (!rec || !rec.post) throw new Error("not posted");
-  if (retry) await up(env, `/posts/${rec.post}/retry`, { method: "POST", body: "{}" });
-  const post = await up(env, `/posts/${rec.post}`);
-  rec.status = post.status;
-  rec.targets = (post.targets || []).map((t) => ({ p: t.platform, s: t.status, url: t.permalink || t.url || "", err: String(t.error || "").slice(0, 160) }));
-  if (retry) rec.retried = (rec.retried || 0) + 1;
-  state.posted[jobKey] = rec;
-  await saveState(gh, state, sha, `Studio: checked ${jobKey}`);
-  return rec;
+  if (!rec || !(rec.targets || []).length) throw new Error("not posted");
+  let targets = rec.targets.filter((t) => t.via === "direct");
+  if (rec.post && env.UPLIKA_KEY) {
+    if (retry && rec.targets.some((t) => t.via !== "direct" && t.s === "failed")) await up(env, `/posts/${rec.post}/retry`, { method: "POST", body: "{}" });
+    targets.push(...upTargets(await up(env, `/posts/${rec.post}`)), ...rec.targets.filter((t) => t.via !== "direct" && t.s === "skipped"));
+  } else targets.push(...rec.targets.filter((t) => t.via !== "direct"));
+  if (retry && video) {
+    const p = await preview(env, cfg, state, video, { title: rec.title });
+    for (const [i, t] of targets.entries()) {
+      if (t.via !== "direct" || t.s !== "failed" || !p.straight[t.p] || !state.direct || !state.direct[t.p]) continue;
+      try { targets[i] = await direct[t.p](env, gh, state, video, p.straight[t.p]); }
+      catch (e) { targets[i] = { ...t, err: String(e.message || e).slice(0, 160) }; }
+    }
+  }
+  const cur = await loadState(gh);
+  const now = { ...(cur.state.posted[jobKey] || rec), targets, status: overall(targets) };
+  if (retry) now.retried = (now.retried || 0) + 1;
+  cur.state.posted[jobKey] = now;
+  await saveState(gh, cur.state, cur.sha, `Studio: checked ${jobKey}`);
+  return now;
+}
+
+// ---------- signing in to YouTube and Facebook (📤 tab) ----------
+export async function connect(env, cfg, gh, provider, url) {
+  const { key, value } = await direct.finish(env, cfg, provider, url);
+  for (let i = 0; i < 3; i++) {
+    const { state, sha } = await loadState(gh);
+    state.direct = { ...(state.direct || {}), [key]: value };
+    try { await saveState(gh, state, sha, `Studio: ${key} signed in`); return value.name; } catch (e) { if (e.message !== "busy") throw e; }
+  }
+  throw new Error("busy");
+}
+export async function disconnect(gh, key) {
+  for (let i = 0; i < 3; i++) {
+    const { state, sha } = await loadState(gh);
+    if (!state.direct || !state.direct[key]) return;
+    delete state.direct[key];
+    try { await saveState(gh, state, sha, `Studio: ${key} signed out`); return; } catch (e) { if (e.message !== "busy") throw e; }
+  }
+  throw new Error("busy");
 }
 
 // ---------- ⚡ Auto: run by the worker's 5-minute timer ----------
 // recent() → [{ n, newest }] of jobs with a finished video (newest = upload time of its newest .mp4); videosOf(n) → that job's videos (see preview()).
 // Posts at most one video per run (Cloudflare's free plan allows 50 requests per run); the next run takes the next one.
 export async function autoRun(env, cfg, gh, recent, videosOf) {
-  if (!env.UPLIKA_KEY) return "no key";
   const { state } = await loadState(gh);
+  const ds = direct.status(env, state);
+  if (!env.UPLIKA_KEY && !Object.values(ds).some((d) => d.ready && d.connected)) return "no key";
   if (state.mode !== "auto" || !state.autoSince) return "manual";
   const since = Date.parse(state.autoSince);
   state.done = state.done || {};
@@ -313,9 +388,11 @@ export async function autoRun(env, cfg, gh, recent, videosOf) {
   }
   // look again, once, at a post where a channel failed more than an hour ago (Uplika keeps the video 7 days)
   for (const [k, rec] of Object.entries(state.posted)) {
-    if (rec.by !== "auto" || !rec.post || (rec.retried || 0) >= 1) continue;
+    if (rec.by !== "auto" || (rec.retried || 0) >= 1 || !(rec.targets || []).length) continue;
     if (!rec.targets.some((t) => t.s === "failed") || Date.now() - Date.parse(rec.at) < 3600e3) continue;
-    await refresh(env, gh, k, true).catch(() => null);
+    const [n, key] = k.split(":");
+    const v = (await videosOf(n).catch(() => [])).find((x) => x.key === key && x.asset.id === rec.asset);
+    await refresh(env, cfg, gh, k, true, v).catch(() => null);
     return `retried ${k}`;
   }
   return "nothing new";

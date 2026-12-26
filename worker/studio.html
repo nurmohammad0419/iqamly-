@@ -591,11 +591,13 @@ const KIND_NAMES = { rate: "💱 প্রতিদিনের রেট (র�
 const PLAT = { youtube: "▶️ YouTube", facebook: "📘 Facebook", tiktok: "🎵 TikTok" };
 const TIKTOK_PRIV = [["PUBLIC_TO_EVERYONE", "সবাই দেখবে"], ["MUTUAL_FOLLOW_FRIENDS", "শুধু বন্ধুরা"], ["SELF_ONLY", "শুধু আমি"]];
 const TSTATE = { published: "✅ পোস্ট হয়েছে", publishing: "⏳ যাচ্ছে", failed: "❌ যায়নি", partial: "⚠️ কিছু গেছে", scheduled: "🕒 সময় ঠিক করা", skipped: "— বাদ" };
+const VIA = (t) => (t.via === "direct" ? " <span class=\"cnt\">(সরাসরি)</span>" : t.via === "uplika" ? " <span class=\"cnt\">(Uplika)</span>" : "");
 function postedLines(rec) {
   if (!rec) return "";
+  if (rec.status === "sending" && !(rec.targets || []).length) return `<div class="ok">⏳ পাঠানো চলছে · ${ago(rec.at)}। কয়েক মিনিট পরে আবার দেখুন।</div>`;
   if (!rec.targets || !rec.targets.length) return `<div class="warn">❌ ${rec.by === "auto" ? "অটো পোস্ট" : "পোস্ট"} হয়নি${rec.error ? ` (${esc(rec.error)})` : ""}। নিচে আবার পোস্ট করতে পারেন।</div>`;
   return `<div class="ok">${rec.by === "auto" ? "⚡ অটো" : "✋ আপনি"} পোস্ট করেছেন · ${ago(rec.at)}<br>` + rec.targets.map((t) =>
-    `${PLAT[t.p] || t.p}: ${TSTATE[t.s] || esc(t.s)}${t.url ? ` · <a class="small" href="${esc(t.url)}" target="_blank" rel="noopener">দেখুন</a>` : ""}${t.err ? `<br><small>${esc(t.err)}</small>` : ""}`).join("<br>") + `</div>`;
+    `${PLAT[t.p] || t.p}${VIA(t)}: ${TSTATE[t.s] || esc(t.s)}${t.url ? ` · <a class="small" href="${esc(t.url)}" target="_blank" rel="noopener">দেখুন</a>` : ""}${t.err ? `<br><small>${esc(t.err)}</small>` : ""}`).join("<br>") + `</div>`;
 }
 // the 📤 box under each finished video: shows exactly what will go out, and only a press sends it
 const postBox = (n, key, label) => `<div class="card pb" data-n="${n}" data-k="${key}"><h2>📤 ${esc(label)} পোস্ট</h2><div class="pbody"><button class="btn light pbopen">পোস্টের লেখা, ট্যাগ আর চ্যানেল দেখুন</button></div></div>`;
@@ -609,10 +611,12 @@ async function openPost(box, edits = {}) {
   const p = d.preview, all = [...p.targets.map((t) => t.platform), ...p.skipped];
   const chans = ["youtube", "facebook", "tiktok"].map((k) => {
     const on = p.targets.some((t) => t.platform === k), why = p.wide && k !== "youtube" ? " (লম্বা ভিডিও শুধু YouTube-এ)" : !all.includes(k) ? " (সংযোগ নেই)" : "";
-    return `<label class="chk"><input type="checkbox" data-c="${k}" ${on ? "checked" : ""} ${why ? "disabled" : ""}> ${PLAT[k]}${why}</label>`;
+    const t = p.targets.find((x) => x.platform === k);
+    return `<label class="chk"><input type="checkbox" data-c="${k}" ${on ? "checked" : ""} ${why ? "disabled" : ""}> ${PLAT[k]}${why}${t ? VIA(t) : ""}</label>`;
   }).join("");
   body.innerHTML = `${postedLines(d.posted)}
-    ${p.keyMissing ? `<div class="warn">Uplika-র API key এখনো বসানো হয়নি, তাই পোস্ট করা যাবে না। নিচের লেখাগুলো শুধু দেখার জন্য।</div>` : ""}
+    ${!p.targets.length ? `<div class="warn">কোনো চ্যানেল সংযোগ নেই। 📤 পোস্ট ট্যাবে YouTube আর Facebook সংযোগ করুন, বা Uplika-র key বসান। নিচের লেখাগুলো শুধু দেখার জন্য।</div>`
+      : p.needsKey ? `<div class="warn">${esc(p.targets.filter((t) => t.via === "uplika").map((t) => PLAT[t.platform]).join(", "))} Uplika দিয়ে যায়, কিন্তু Uplika-র key বসানো নেই, তাই সেখানে যাবে না।</div>` : ""}
     <label>টাইটেল</label><input type="text" class="pt" maxlength="100" value="${esc(p.title)}">
     <label>বিবরণ</label><textarea class="pd">${esc(p.description)}</textarea>
     <label>ট্যাগ <span class="cnt">(${bn(p.tags.length)}টা, ${bn(p.tagChars)}/৫০০ অক্ষর)</span></label><textarea class="pg" style="min-height:110px">${esc(p.tags.join(", "))}</textarea>
@@ -620,8 +624,8 @@ async function openPost(box, edits = {}) {
     <button class="btn light pbtags">🔍 সার্চ দেখে ট্যাগ আবার বাছুন</button>
     <label>কোথায় যাবে</label>${chans}
     <div class="hint">Facebook-এ শুধু ৯০ সেকেন্ডের ছোট ভিডিও যায় (Reel)। TikTok: ${esc((TIKTOK_PRIV.find((x) => x[0] === p.tiktokPrivacy) || TIKTOK_PRIV[0])[1])}।</div>
-    <button class="btn pbsend" ${p.keyMissing ? "disabled" : ""}>📤 ${d.posted ? "আবার পোস্ট করুন" : "এখনই পোস্ট করুন"}</button>
-    ${d.posted && d.posted.post ? `<div class="row"><button class="btn light pbcheck">↻ অবস্থা দেখুন</button>${d.posted.targets.some((t) => t.s === "failed") ? `<button class="btn light pbretry">যেটা যায়নি আবার পাঠান</button>` : ""}</div>` : ""}`;
+    <button class="btn pbsend" ${!p.targets.length || (p.needsKey && !p.targets.some((t) => t.via === "direct")) ? "disabled" : ""}>📤 ${d.posted ? "আবার পোস্ট করুন" : "এখনই পোস্ট করুন"}</button>
+    ${d.posted && (d.posted.targets || []).length ? `<div class="row"><button class="btn light pbcheck">↻ অবস্থা দেখুন</button>${d.posted.targets.some((t) => t.s === "failed") ? `<button class="btn light pbretry">যেটা যায়নি আবার পাঠান</button>` : ""}</div>` : ""}`;
   const read = () => ({ title: $(".pt", box).value, description: $(".pd", box).value,
     tags: $(".pg", box).value.split(",").map((t) => t.trim()).filter(Boolean),
     channels: Object.fromEntries([...box.querySelectorAll("[data-c]")].map((c) => [c.dataset.c, c.checked])) });
@@ -650,15 +654,26 @@ async function postingView() {
   app.innerHTML = `<div class="card"><div class="empty"><span class="spin"></span></div></div>`;
   const d = POSTING = await api("posting");
   if (location.hash !== "#/posting") return;
+  const dir = d.direct || {};
   const accs = ["youtube", "facebook", "tiktok"].map((k) => {
-    const a = d.accounts.find((x) => x.platform === k);
-    return `<label class="chk"><input type="checkbox" data-c="${k}" ${d.channels[k] ? "checked" : ""} ${a && a.active ? "" : "disabled"}> ${PLAT[k]} ${a ? `<span class="cnt">@${esc(a.handle)}${a.active ? "" : " · আবার সংযোগ দরকার"}</span>` : `<span class="cnt">সংযোগ নেই</span>`}</label>`;
+    const a = d.accounts.find((x) => x.platform === k), s = dir[k] && dir[k].ready && dir[k].connected;
+    const note = s ? `সরাসরি: ${esc(dir[k].name)}` : a ? `Uplika: @${esc(a.handle)}${a.active ? "" : " · আবার সংযোগ দরকার"}` : "সংযোগ নেই";
+    return `<label class="chk"><input type="checkbox" data-c="${k}" ${d.channels[k] ? "checked" : ""} ${s || (a && a.active) ? "" : "disabled"}> ${PLAT[k]} <span class="cnt">${note}</span></label>`;
+  }).join("");
+  const SETUP = { youtube: ["Google", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "google"], facebook: ["Meta", "META_APP_ID", "META_APP_SECRET", "facebook"] };
+  const directCard = ["youtube", "facebook"].map((k) => {
+    const x = dir[k] || {}, [who, id, secret, prov] = SETUP[k];
+    if (!x.ready) return `<p><b>${PLAT[k]}</b>: ${who}-এর key এখনো Cloudflare-এ বসানো হয়নি (${id}, ${secret})।<br><span class="cnt">ফেরার ঠিকানা (Redirect URI): ${esc((d.callbacks || {})[prov] || "")}</span></p>`;
+    if (!x.connected) return `<p><b>${PLAT[k]}</b>: সংযোগ নেই।</p><a class="btn" href="/api/studio/oauth/${prov}/start">${PLAT[k]} সংযোগ করুন</a>`;
+    return `<p><b>${PLAT[k]}</b>: ✅ ${esc(x.name)} <span class="cnt">· ${ago(x.at)}</span></p><button class="btn light pdis" data-k="${k}">সংযোগ বাদ দিন</button>`;
   }).join("");
   const kinds = Object.keys(d.kinds).map((k) => `<label class="chk"><input type="checkbox" data-k="${k}" ${d.kinds[k] ? "checked" : ""}> ${esc(KIND_NAMES[k] || k)}</label>`).join("");
   app.innerHTML = `<div class="card"><h2>নতুন ভিডিও কীভাবে পোস্ট হবে</h2>
       <div class="seg" id="pm"><button data-m="manual" class="${d.mode === "manual" ? "on" : ""}">✋ ম্যানুয়াল</button><button data-m="auto" class="${d.mode === "auto" ? "on" : ""}">⚡ অটো</button></div>
       <div class="hint" id="pmh"></div>
-      ${d.keyMissing ? `<div class="warn">Uplika-র API key বসানো হয়নি। key ছাড়া পোস্ট হবে না, অটোও চলবে না।</div>` : d.channelError ? `<div class="warn">Uplika থেকে চ্যানেল পড়া যায়নি (${esc(d.channelError)})।</div>` : ""}</div>
+      ${d.keyMissing ? `<div class="hint">Uplika-র key বসানো নেই: TikTok যাবে না। YouTube আর Facebook নিচে সরাসরি সংযোগ করলে সেখানে যাবে।</div>` : d.channelError ? `<div class="warn">Uplika থেকে চ্যানেল পড়া যায়নি (${esc(d.channelError)})।</div>` : ""}</div>
+    <div class="card"><h2>সরাসরি সংযোগ (Uplika ছাড়া)</h2>${directCard}
+      <div class="hint">সরাসরি গেলে YouTube দিনে ১০০টা আর Facebook পেজ দিনে ৩০টা Reel নেয়। TikTok সবসময় Uplika দিয়ে যায়।</div></div>
     <div class="card"><h2>চ্যানেল</h2>${accs}
       <label for="tp">TikTok-এ কে দেখবে</label><select id="tp" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);font:inherit">${TIKTOK_PRIV.map(([v, t]) => `<option value="${v}" ${d.tiktokPrivacy === v ? "selected" : ""}>${t}</option>`).join("")}</select>
       <div class="hint">লম্বা (১৬:৯) ভিডিও শুধু YouTube-এ যায়। Facebook-এ ৯০ সেকেন্ডের বেশি ভিডিও যায় না।</div></div>
@@ -667,6 +682,11 @@ async function postingView() {
       <div class="hint">টিক না দিলে সেই ভিডিও অটোতে যাবে না — ভিডিওর পেজে “এখনই পোস্ট করুন” চেপে নিজে দিতে পারবেন।</div></div>
     <button class="btn" id="psave">সেভ করুন</button>
     <div class="card" style="margin-top:14px"><h2>সর্বশেষ পোস্ট</h2>${d.recent.length ? d.recent.map((r) => `<div style="margin-bottom:10px"><a class="small" href="#/job/${esc(r.k.split(":")[0])}">#${bn(r.k.split(":")[0])} ${esc(r.title || "")}</a>${postedLines(r)}</div>`).join("") : `<div class="empty">এখনো কিছু পোস্ট হয়নি।</div>`}</div>`;
+  app.querySelectorAll(".pdis").forEach((b) => (b.onclick = async () => {
+    if (!confirm(`${PLAT[b.dataset.k]}-এর সংযোগ বাদ দেবেন? তারপর সেখানে সরাসরি পোস্ট হবে না।`)) return;
+    b.disabled = true;
+    try { await api("posting/disconnect", { method: "POST", body: JSON.stringify({ key: b.dataset.k }) }); postingView(); } catch { b.disabled = false; toast("হয়নি, আবার চেষ্টা করুন"); }
+  }));
   let mode = d.mode;
   const hint = () => ($("#pmh").innerHTML = mode === "auto"
     ? "⚡ বট নতুন ভিডিও বানালেই ৫ মিনিটের মধ্যে নিজে পোস্ট হবে, নিচে বাছাই করা চ্যানেলে — টাইটেল, বিবরণ আর সার্চ দেখে বাছাই করা ট্যাগসহ। অটো চালুর আগের ভিডিও কখনো নিজে যাবে না।" + (d.mode === "auto" && d.autoSince ? `<br>চালু হয়েছে: ${ago(d.autoSince)}` : "")

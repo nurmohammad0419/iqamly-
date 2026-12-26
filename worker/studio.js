@@ -447,13 +447,14 @@ async function unpublish(env, n) {
 
 // ---------- 📤 posting to YouTube, Facebook and TikTok (poster.js) ----------
 // block: search suggestions with these words are for other countries' viewers, not Iqamly's (Bangladeshis in Saudi Arabia)
-const POST_CFG = { brand: "Iqamly", hl: "bn", gl: "SA", publicBase: `${SITE_URL}/api/studio`,
+const POST_CFG = { brand: "Iqamly", hl: "bn", gl: "SA", publicBase: `${SITE_URL}/api/studio`, fbPage: "Iqamly",
+  callback: (provider) => `${SITE_URL}/api/studio/oauth/${provider}/callback`,
   block: ["india", "indian", "pakistan", "pakistani", "rupee", "rupees", "inr", "pkr", "nepal", "philippines", "ka", "kaise", "tarika"] };
 // what Auto may post, and whether it is on at first (edited recordings often get a voice or new captions afterwards)
 export const KINDS = { rate: true, week: true, guide: true, newsShort: true, video: false };
 const ghp = (env) => (path, opts) => gh(env, path, opts);
 const asList = (t) => (Array.isArray(t) ? t : String(t || "").split(",")).map((x) => String(x).trim()).filter(Boolean);
-const fileOf = (f, name) => f && f.sha && { id: f.id, sha: f.sha, name, at: f.at };
+const fileOf = (f, name) => f && f.sha && { id: f.id, size: f.size, sha: f.sha, name, at: f.at };
 
 // the videos of one job that can be posted, with their title, description and tags from the bot
 export function videosOf(j) {
@@ -481,7 +482,8 @@ async function postingGet(env) {
   const ch = await poster.channels(env, state).catch((e) => ({ ok: false, error: e.message, list: [] }));
   const recent = Object.entries(state.posted).sort((a, b) => String(b[1].at).localeCompare(String(a[1].at))).slice(0, 15).map(([k, r]) => ({ k, ...r }));
   return json({ ok: true, mode: state.mode, channels: state.channels, tiktokPrivacy: state.tiktokPrivacy, wide: !!state.wide,
-    kinds: { ...KINDS, ...state.kinds }, autoSince: state.autoSince, accounts: ch.list, keyMissing: !env.UPLIKA_KEY, channelError: ch.ok ? "" : ch.error, recent });
+    kinds: { ...KINDS, ...state.kinds }, autoSince: state.autoSince, accounts: ch.list, keyMissing: !env.UPLIKA_KEY, channelError: ch.ok ? "" : ch.error, recent,
+    direct: poster.direct.status(env, state), callbacks: { google: POST_CFG.callback("google"), facebook: POST_CFG.callback("facebook") } });
 }
 async function postingSave(env, body) {
   const g = ghp(env);
@@ -522,7 +524,8 @@ async function postNow(env, n, body) {
   return json({ ok: true, posted: rec });
 }
 async function postCheck(env, n, body) {
-  const rec = await poster.refresh(env, ghp(env), `${n}:${String(body.key || "")}`, !!body.retry);
+  const v = body.retry ? await pickVideo(env, n, String(body.key || "")).catch(() => null) : null;
+  const rec = await poster.refresh(env, POST_CFG, ghp(env), `${n}:${String(body.key || "")}`, !!body.retry, v);
   return json({ ok: true, posted: rec });
 }
 // ⚡ Auto, every 5 minutes from the worker's timer
@@ -539,6 +542,17 @@ export async function autoPost(env) {
     return ns.slice(0, 6);
   };
   return poster.autoRun(env, POST_CFG, g, recent, async (n) => videosOf(await job(env, n)));
+}
+
+// signing in to YouTube (Google) and the Facebook page, once, from the 📤 tab
+const SIGNIN_PAGE = (ok, text) => new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iqamly Studio</title><body style="font-family:system-ui,sans-serif;max-width:480px;margin:40px auto;padding:0 18px;line-height:1.6">
+<h2>${ok ? "✅" : "❌"} ${text.replace(/[<>&]/g, "")}</h2><p><a href="/studio#/posting" style="font-size:18px">Studio-তে ফিরুন</a></p></body>`,
+  { status: ok ? 200 : 400, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+async function signInDone(env, provider, url) {
+  const what = provider === "google" ? "YouTube" : "Facebook";
+  try { return SIGNIN_PAGE(true, `${what} সংযোগ হয়েছে: ${await poster.connect(env, POST_CFG, ghp(env), provider, url)}`); }
+  catch (e) { return SIGNIN_PAGE(false, `${what} সংযোগ হয়নি (${String(e.message || e).slice(0, 140)})`); }
 }
 
 // ---------- router ----------
@@ -566,6 +580,7 @@ export async function handleStudio(request, env, url) {
     let v;
     if ((v = route.match(/^v\/(\d{1,12})-([0-9a-f]{16,64})\.(mp4|jpg|png)$/)) && (request.method === "GET" || request.method === "HEAD"))
       return await publicVideo(request, env, v[1], v[2], v[3]);
+    if ((v = route.match(/^oauth\/(google|facebook)\/callback$/)) && request.method === "GET") return await signInDone(env, v[1], url);
     if (route === "login" && request.method === "POST") return await login(request, env);
     if (!(await loggedIn(request, env))) return json({ ok: false, error: "login" }, 401);
     if (route === "logout") return json({ ok: true }, 200, { "set-cookie": "st=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict" });
@@ -583,6 +598,15 @@ export async function handleStudio(request, env, url) {
     if ((m = route.match(/^file\/(\d{1,12})$/)) && request.method === "GET") return await file(request, env, m[1], url);
     if (route === "posting" && request.method === "GET") return await postingGet(env);
     if (route === "posting" && request.method === "POST") return await postingSave(env, await request.json());
+    if ((m = route.match(/^oauth\/(google|facebook)\/start$/)) && request.method === "GET") {
+      try { return Response.redirect(await poster.direct.startUrl(env, POST_CFG, m[1]), 302); }
+      catch { return SIGNIN_PAGE(false, `${m[1] === "google" ? "Google" : "Meta"}-এর key এখনো Cloudflare-এ বসানো হয়নি`); }
+    }
+    if (route === "posting/disconnect" && request.method === "POST") {
+      const k = (await request.json()).key;
+      if (!["youtube", "facebook"].includes(k)) return json({ ok: false }, 400);
+      await poster.disconnect(ghp(env), k); return json({ ok: true });
+    }
     if ((m = route.match(/^job\/(\d{1,6})\/post-preview$/)) && request.method === "POST") return await postPreview(env, m[1], await request.json());
     if ((m = route.match(/^job\/(\d{1,6})\/post$/)) && request.method === "POST") return await postNow(env, m[1], await request.json());
     if ((m = route.match(/^job\/(\d{1,6})\/post-check$/)) && request.method === "POST") return await postCheck(env, m[1], await request.json());
