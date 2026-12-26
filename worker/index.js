@@ -149,13 +149,18 @@ export default {
     if (url.pathname.startsWith("/api/")) return json({ ok: false }, 404);
     return env.ASSETS.fetch(request);
   },
-  // The video bot's timers (see "triggers" in wrangler): 10:00 Riyadh today's rate videos, with the bank and app rates typed
-  // in Studio · 16:30 a Short from the next guide · Friday 12:30 the weekly rate video.
+  // The video bot's timers. Cloudflare's free plan allows only 5 timers per account, so one timer runs every 5 minutes
+  // (see "triggers" in wrangler) and starts each job at its own time (UTC): 07:00 = 10:00 Riyadh today's rate videos, with
+  // the bank and app rates typed in Studio · 13:30 = 16:30 a Short from the next guide · Friday 09:30 = 12:30 the weekly
+  // rate video · and every time: Studio's ⚡ Auto posting of new bot videos (does nothing while the 📤 switch is on Manual).
   async scheduled(event, env, ctx) {
     if (!env.GITHUB_TOKEN) return;
-    // every 5 minutes: ⚡ Auto posting of new bot videos (does nothing while Studio's 📤 switch is on Manual)
-    if (event.cron === "*/5 * * * *") return ctx.waitUntil(autoPost(env).then((r) => console.log("autoPost:", r)).catch((e) => console.log("autoPost:", e.message)));
-    const start = event.cron.startsWith("30 13") ? newGuideShort : event.cron.startsWith("30 9") ? newWeekVideo : newRateVideo;
-    ctx.waitUntil(start(env).catch((e) => console.log(start.name + ":", e.message)));
+    const t = new Date(Math.round(event.scheduledTime / 60000) * 60000), hm = t.getUTCHours() * 60 + t.getUTCMinutes();
+    const start = [];
+    if (hm === 7 * 60) start.push(newRateVideo);
+    if (hm === 13 * 60 + 30) start.push(newGuideShort);
+    if (hm === 9 * 60 + 30 && t.getUTCDay() === 5) start.push(newWeekVideo);
+    for (const f of start) ctx.waitUntil(f(env).catch((e) => console.log(f.name + ":", e.message)));
+    ctx.waitUntil(autoPost(env).then((r) => console.log("autoPost:", r)).catch((e) => console.log("autoPost:", e.message)));
   },
 };

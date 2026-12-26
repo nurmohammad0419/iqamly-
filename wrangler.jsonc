@@ -16,10 +16,10 @@
   // If Cloudflare asks for an id instead: create a D1 database named "iqamly-db"
   // in the dashboard (Storage & Databases → D1) and add its id here as "database_id".
   // The video bot's timers (worker/index.js → scheduled), because GitHub's own schedule runs 6-9 hours late.
-  // UTC: 07:00 = 10:00 Riyadh daily rates · 13:30 = 16:30 guide Short · Friday 09:30 = 12:30 weekly rates.
-  // Every 5 minutes: Studio's ⚡ Auto posting (does nothing while the 📤 switch is on Manual).
-  // Cloudflare counts weekdays from Sunday = 1, so write FRI, not 5.
-  "triggers": { "crons": ["0 7 * * *", "30 13 * * *", "30 9 * * FRI", "*/5 * * * *"] },
+  // One timer every 5 minutes (Cloudflare's free plan allows 5 timers per account, and GoSpotGuide Studio needs one too):
+  // it starts the daily rates at 07:00 UTC (10:00 Riyadh), the guide Short at 13:30, Friday's weekly rates at 09:30,
+  // and Studio's ⚡ Auto posting every time (does nothing while the 📤 switch is on Manual).
+  "triggers": { "crons": ["*/5 * * * *"] },
   "d1_databases": [
     { "binding": "DB", "database_name": "iqamly-db" }
   ]
