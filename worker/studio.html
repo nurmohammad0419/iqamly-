@@ -107,6 +107,7 @@ details.help summary{font-weight:700;cursor:pointer}details.help ol{padding-inli
   <a href="#/rates" data-s="rates"><span class="i">💱</span>রেট<span class="n" hidden></span></a>
   <a href="#/shorts" data-s="shorts"><span class="i">📱</span>Shorts<span class="n" hidden></span></a>
   <a href="#/tags" data-s="tags"><span class="i">🏷️</span>ট্যাগ<span class="n" hidden></span></a>
+  <a href="#/posting" data-s="posting"><span class="i">📤</span>পোস্ট<span class="n" hidden></span></a>
 </nav>
 <div class="toast" id="toast"></div>
 <script>
@@ -464,11 +465,13 @@ function rateView(n, j, f, busy) {
       <a class="btn" href="${fileUrl(v, `iqamly-${key}-${day}.mp4`)}">⬇ ভিডিও ডাউনলোড</a>
       ${f[`rate-${key}.jpg`] ? `<a class="btn light" href="${fileUrl(f[`rate-${key}.jpg`], `iqamly-${key}-${day}.jpg`)}">🖼️ কভার ছবি</a>` : ""}
       ${posts[key] ? `<div class="ytf"><b>পোস্টের লেখা</b><pre id="pt-${key}">${esc(posts[key].join("\n").trim())}</pre><button class="btn light ptcp" data-k="${key}">কপি</button></div>` : ""}${ytRate(key, (j.rateYt || {})[key])}</div>`;
+    if (!busy && (j.rateYt || {})[key]) h += postBox(n, key, label.replace(/ভিডিও$/, "ভিডিও"));
   }
   h += `<div class="card"><h2>আরও</h2><button class="btn light" id="again">↻ নতুন রেট দিয়ে আবার বানান</button>
-    <div class="hint">ভিডিও কোথাও নিজে থেকে পোস্ট হয় না — ডাউনলোড করে Facebook, TikTok, YouTube Shorts-এ দিন।</div></div>
+    <div class="hint">📤 পোস্ট ট্যাবে ✋ ম্যানুয়াল থাকলে ভিডিও নিজে থেকে কোথাও যায় না — উপরের “এখনই পোস্ট করুন” চাপলে যায়। ⚡ অটো থাকলে নতুন ভিডিও নিজে পোস্ট হয়।</div></div>
 `;
   app.innerHTML = h;
+  bindPostBoxes();
   document.querySelectorAll(".ptcp").forEach((b) => (b.onclick = () => navigator.clipboard.writeText($("#pt-" + b.dataset.k).textContent).then(() => toast("কপি হয়েছে"))));
   $("#again").onclick = async (e) => {
     e.target.disabled = true;
@@ -526,6 +529,10 @@ async function jobView(n, ready) {
       h += `<div class="card"><h2>📺 YouTube-এর জন্য</h2><div class="hint" style="margin-bottom:8px">প্রতিটা অংশ কপি করে YouTube-এ আপলোডের সময় বসান।</div>` +
         yt.map(([k, label]) => `<div class="ytf"><b>${label}</b><pre id="yt-${k}">${esc(j.youtube[k])}</pre><button class="btn light ytcp" data-k="${k}">কপি</button></div>`).join("") + `</div>`;
     }
+    if (j.youtube && !busy) {
+      if (f["iqamly-vertical.mp4"]) h += postBox(n, "short", "📱 Short");
+      if (f["iqamly-wide.mp4"]) h += postBox(n, "wide", "🖥️ YouTube ভিডিও");
+    }
     if (j.auto) h += `<div class="card"><h2>${j.auto === "guide" ? "📘 গাইড থেকে বানানো" : "🗞️ খবর থেকে বানানো"}</h2><div class="hint">বট নিজে ${j.auto === "guide" ? "সাইটের গাইডের ছবি আর লেখা" : "খবরের লেখা"} থেকে বানিয়েছে। পছন্দ না হলে নিচে “আবার বানান” চাপুন।</div></div>`;
     if (j.script && !j.auto) h += `<div class="card"><h2>🎙️ ভয়েস স্ক্রিপ্ট</h2><div class="hint" style="margin-bottom:8px">সব লাইন এক রেকর্ডিং-এ পড়ুন, প্রতি লাইনের পর ১ সেকেন্ড থামুন।</div>
       <pre id="sc">${esc(j.script)}</pre><button class="btn light" id="cp">কপি করুন</button></div>`;
@@ -544,6 +551,7 @@ async function jobView(n, ready) {
     <div class="hint">“নতুন করে এডিট” দিলে AI পুরো ভিডিও আবার দেখে নতুনভাবে কাটবে।</div></div>`;
 
   app.innerHTML = h;
+  bindPostBoxes();
 
   const send = async (body, btn) => {
     btn.disabled = true;
@@ -578,6 +586,104 @@ async function jobView(n, ready) {
   if (busy) watchJob(n, j, 30000);
 }
 
+const KIND_NAMES = { rate: "💱 প্রতিদিনের রেট (রিয়াল আর স্বর্ণ)", week: "📈 সাপ্তাহিক রেট", guide: "📘 গাইড থেকে Short", newsShort: "🗞️ খবর থেকে Short", video: "🎬 এডিট করা ভিডিও (পরে ভয়েস বা ক্যাপশন বদলালে আবার বানানো হয়, তাই শুরুতে বন্ধ)" };
+// ---------- 📤 posting (YouTube, Facebook page, TikTok through Uplika) ----------
+const PLAT = { youtube: "▶️ YouTube", facebook: "📘 Facebook", tiktok: "🎵 TikTok" };
+const TIKTOK_PRIV = [["PUBLIC_TO_EVERYONE", "সবাই দেখবে"], ["MUTUAL_FOLLOW_FRIENDS", "শুধু বন্ধুরা"], ["SELF_ONLY", "শুধু আমি"]];
+const TSTATE = { published: "✅ পোস্ট হয়েছে", publishing: "⏳ যাচ্ছে", failed: "❌ যায়নি", partial: "⚠️ কিছু গেছে", scheduled: "🕒 সময় ঠিক করা", skipped: "— বাদ" };
+function postedLines(rec) {
+  if (!rec) return "";
+  if (!rec.targets || !rec.targets.length) return `<div class="warn">❌ ${rec.by === "auto" ? "অটো পোস্ট" : "পোস্ট"} হয়নি${rec.error ? ` (${esc(rec.error)})` : ""}। নিচে আবার পোস্ট করতে পারেন।</div>`;
+  return `<div class="ok">${rec.by === "auto" ? "⚡ অটো" : "✋ আপনি"} পোস্ট করেছেন · ${ago(rec.at)}<br>` + rec.targets.map((t) =>
+    `${PLAT[t.p] || t.p}: ${TSTATE[t.s] || esc(t.s)}${t.url ? ` · <a class="small" href="${esc(t.url)}" target="_blank" rel="noopener">দেখুন</a>` : ""}${t.err ? `<br><small>${esc(t.err)}</small>` : ""}`).join("<br>") + `</div>`;
+}
+// the 📤 box under each finished video: shows exactly what will go out, and only a press sends it
+const postBox = (n, key, label) => `<div class="card pb" data-n="${n}" data-k="${key}"><h2>📤 ${esc(label)} পোস্ট</h2><div class="pbody"><button class="btn light pbopen">পোস্টের লেখা, ট্যাগ আর চ্যানেল দেখুন</button></div></div>`;
+function bindPostBoxes() { document.querySelectorAll(".pb .pbopen").forEach((b) => (b.onclick = () => openPost(b.closest(".pb")))); }
+async function openPost(box, edits = {}) {
+  const n = box.dataset.n, key = box.dataset.k, body = $(".pbody", box);
+  body.innerHTML = `<div class="empty"><span class="spin"></span> সার্চ দেখে ট্যাগ বাছাই হচ্ছে…</div>`;
+  let d;
+  try { d = await api(`job/${n}/post-preview`, { method: "POST", body: JSON.stringify({ key, ...edits }) }); }
+  catch (e) { body.innerHTML = `<div class="err">দেখানো যায়নি (${esc(e.message)})</div><button class="btn light pbopen">আবার চেষ্টা</button>`; bindPostBoxes(); return; }
+  const p = d.preview, all = [...p.targets.map((t) => t.platform), ...p.skipped];
+  const chans = ["youtube", "facebook", "tiktok"].map((k) => {
+    const on = p.targets.some((t) => t.platform === k), why = p.wide && k !== "youtube" ? " (লম্বা ভিডিও শুধু YouTube-এ)" : !all.includes(k) ? " (সংযোগ নেই)" : "";
+    return `<label class="chk"><input type="checkbox" data-c="${k}" ${on ? "checked" : ""} ${why ? "disabled" : ""}> ${PLAT[k]}${why}</label>`;
+  }).join("");
+  body.innerHTML = `${postedLines(d.posted)}
+    ${p.keyMissing ? `<div class="warn">Uplika-র API key এখনো বসানো হয়নি, তাই পোস্ট করা যাবে না। নিচের লেখাগুলো শুধু দেখার জন্য।</div>` : ""}
+    <label>টাইটেল</label><input type="text" class="pt" maxlength="100" value="${esc(p.title)}">
+    <label>বিবরণ</label><textarea class="pd">${esc(p.description)}</textarea>
+    <label>ট্যাগ <span class="cnt">(${bn(p.tags.length)}টা, ${bn(p.tagChars)}/৫০০ অক্ষর)</span></label><textarea class="pg" style="min-height:110px">${esc(p.tags.join(", "))}</textarea>
+    ${p.fresh.length ? `<div class="hint">🔍 আজ YouTube-এ মানুষ যা সার্চ করছে, সেখান থেকে নতুন: <b>${esc(p.fresh.join(" · "))}</b></div>` : `<div class="hint">🔍 আজকের সার্চে নতুন কিছু মেলেনি — আপনার YouTube Studio-র সার্চের শব্দগুলোই আছে।</div>`}
+    <button class="btn light pbtags">🔍 সার্চ দেখে ট্যাগ আবার বাছুন</button>
+    <label>কোথায় যাবে</label>${chans}
+    <div class="hint">Facebook-এ শুধু ৯০ সেকেন্ডের ছোট ভিডিও যায় (Reel)। TikTok: ${esc((TIKTOK_PRIV.find((x) => x[0] === p.tiktokPrivacy) || TIKTOK_PRIV[0])[1])}।</div>
+    <button class="btn pbsend" ${p.keyMissing ? "disabled" : ""}>📤 ${d.posted ? "আবার পোস্ট করুন" : "এখনই পোস্ট করুন"}</button>
+    ${d.posted && d.posted.post ? `<div class="row"><button class="btn light pbcheck">↻ অবস্থা দেখুন</button>${d.posted.targets.some((t) => t.s === "failed") ? `<button class="btn light pbretry">যেটা যায়নি আবার পাঠান</button>` : ""}</div>` : ""}`;
+  const read = () => ({ title: $(".pt", box).value, description: $(".pd", box).value,
+    tags: $(".pg", box).value.split(",").map((t) => t.trim()).filter(Boolean),
+    channels: Object.fromEntries([...box.querySelectorAll("[data-c]")].map((c) => [c.dataset.c, c.checked])) });
+  $(".pbtags", box).onclick = () => { const r = read(); delete r.tags; openPost(box, r); };
+  $(".pbsend", box).onclick = async (e) => {
+    const r = read(), to = Object.entries(r.channels).filter(([, v]) => v).map(([k]) => PLAT[k]);
+    if (!to.length) return toast("অন্তত একটা চ্যানেল বাছুন");
+    if (!confirm(`${d.posted ? "এই ভিডিও আগেই পোস্ট হয়েছে। আবার " : ""}“${r.title}” এখনই সবার জন্য পোস্ট হবে: ${to.join(", ")}। পাঠাবেন?`)) return;
+    e.target.disabled = true; e.target.innerHTML = `<span class="spin"></span> পাঠানো হচ্ছে (১–২ মিনিট)…`;
+    try { const x = await api(`job/${n}/post`, { method: "POST", body: JSON.stringify({ key, ...r }) }); toast("পাঠানো হয়েছে"); body.innerHTML = postedLines(x.posted) + `<button class="btn light pbopen">আবার দেখুন</button>`; bindPostBoxes(); }
+    catch (err) { if (err.message !== "login") toast("পাঠানো যায়নি: " + err.message); e.target.disabled = false; e.target.textContent = "📤 আবার চেষ্টা করুন"; }
+  };
+  const chk = (retry) => async (e) => {
+    e.target.disabled = true;
+    try { const x = await api(`job/${n}/post-check`, { method: "POST", body: JSON.stringify({ key, retry }) }); body.innerHTML = postedLines(x.posted) + `<button class="btn light pbopen">আবার দেখুন</button>`; bindPostBoxes(); }
+    catch (err) { toast("দেখা যায়নি: " + err.message); e.target.disabled = false; }
+  };
+  if ($(".pbcheck", box)) $(".pbcheck", box).onclick = chk(false);
+  if ($(".pbretry", box)) $(".pbretry", box).onclick = chk(true);
+}
+
+// 📤 tab: the Auto / Manual switch
+let POSTING = null;
+async function postingView() {
+  chrome("posting", "📤 পোস্ট");
+  app.innerHTML = `<div class="card"><div class="empty"><span class="spin"></span></div></div>`;
+  const d = POSTING = await api("posting");
+  if (location.hash !== "#/posting") return;
+  const accs = ["youtube", "facebook", "tiktok"].map((k) => {
+    const a = d.accounts.find((x) => x.platform === k);
+    return `<label class="chk"><input type="checkbox" data-c="${k}" ${d.channels[k] ? "checked" : ""} ${a && a.active ? "" : "disabled"}> ${PLAT[k]} ${a ? `<span class="cnt">@${esc(a.handle)}${a.active ? "" : " · আবার সংযোগ দরকার"}</span>` : `<span class="cnt">সংযোগ নেই</span>`}</label>`;
+  }).join("");
+  const kinds = Object.keys(d.kinds).map((k) => `<label class="chk"><input type="checkbox" data-k="${k}" ${d.kinds[k] ? "checked" : ""}> ${esc(KIND_NAMES[k] || k)}</label>`).join("");
+  app.innerHTML = `<div class="card"><h2>নতুন ভিডিও কীভাবে পোস্ট হবে</h2>
+      <div class="seg" id="pm"><button data-m="manual" class="${d.mode === "manual" ? "on" : ""}">✋ ম্যানুয়াল</button><button data-m="auto" class="${d.mode === "auto" ? "on" : ""}">⚡ অটো</button></div>
+      <div class="hint" id="pmh"></div>
+      ${d.keyMissing ? `<div class="warn">Uplika-র API key বসানো হয়নি। key ছাড়া পোস্ট হবে না, অটোও চলবে না।</div>` : d.channelError ? `<div class="warn">Uplika থেকে চ্যানেল পড়া যায়নি (${esc(d.channelError)})।</div>` : ""}</div>
+    <div class="card"><h2>চ্যানেল</h2>${accs}
+      <label for="tp">TikTok-এ কে দেখবে</label><select id="tp" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);font:inherit">${TIKTOK_PRIV.map(([v, t]) => `<option value="${v}" ${d.tiktokPrivacy === v ? "selected" : ""}>${t}</option>`).join("")}</select>
+      <div class="hint">লম্বা (১৬:৯) ভিডিও শুধু YouTube-এ যায়। Facebook-এ ৯০ সেকেন্ডের বেশি ভিডিও যায় না।</div></div>
+    <div class="card"><h2>অটোতে কোন ভিডিও যাবে</h2>${kinds}
+      <label class="chk"><input type="checkbox" id="pwide" ${d.wide ? "checked" : ""}> 🖥️ লম্বা YouTube ভিডিও (থাম্বনেইলসহ)</label>
+      <div class="hint">টিক না দিলে সেই ভিডিও অটোতে যাবে না — ভিডিওর পেজে “এখনই পোস্ট করুন” চেপে নিজে দিতে পারবেন।</div></div>
+    <button class="btn" id="psave">সেভ করুন</button>
+    <div class="card" style="margin-top:14px"><h2>সর্বশেষ পোস্ট</h2>${d.recent.length ? d.recent.map((r) => `<div style="margin-bottom:10px"><a class="small" href="#/job/${esc(r.k.split(":")[0])}">#${bn(r.k.split(":")[0])} ${esc(r.title || "")}</a>${postedLines(r)}</div>`).join("") : `<div class="empty">এখনো কিছু পোস্ট হয়নি।</div>`}</div>`;
+  let mode = d.mode;
+  const hint = () => ($("#pmh").innerHTML = mode === "auto"
+    ? "⚡ বট নতুন ভিডিও বানালেই ৫ মিনিটের মধ্যে নিজে পোস্ট হবে, নিচে বাছাই করা চ্যানেলে — টাইটেল, বিবরণ আর সার্চ দেখে বাছাই করা ট্যাগসহ। অটো চালুর আগের ভিডিও কখনো নিজে যাবে না।" + (d.mode === "auto" && d.autoSince ? `<br>চালু হয়েছে: ${ago(d.autoSince)}` : "")
+    : "✋ কিছুই নিজে থেকে যাবে না। প্রতিটা ভিডিওর পেজে লেখা আর ট্যাগ দেখে আপনি “এখনই পোস্ট করুন” চাপলে তবেই যাবে।");
+  hint();
+  $("#pm").querySelectorAll("button").forEach((b) => (b.onclick = () => { mode = b.dataset.m; $("#pm").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); hint(); }));
+  $("#psave").onclick = async (e) => {
+    if (mode === "auto" && d.mode !== "auto" && !confirm("অটো চালু হবে: এখন থেকে বটের প্রতিটা নতুন ভিডিও নিজে নিজে সবার জন্য পোস্ট হবে। চালু করবেন?")) return;
+    e.target.disabled = true;
+    const body = { mode, tiktokPrivacy: $("#tp").value, wide: $("#pwide").checked,
+      channels: Object.fromEntries([...app.querySelectorAll("[data-c]")].map((c) => [c.dataset.c, c.checked])),
+      kinds: Object.fromEntries([...app.querySelectorAll("[data-k]")].map((c) => [c.dataset.k, c.checked])) };
+    try { await api("posting", { method: "POST", body: JSON.stringify(body) }); toast(mode === "auto" ? "⚡ অটো চালু হয়েছে" : "✋ ম্যানুয়াল — সেভ হয়েছে"); postingView(); }
+    catch (err) { if (err.message !== "login") toast("সেভ হয়নি, আবার চেষ্টা করুন"); e.target.disabled = false; }
+  };
+}
+
 async function route() {
   clearInterval(timer);
   const h = location.hash;
@@ -586,6 +692,7 @@ async function route() {
     if (h === "#/new") newForm();
     else if (h === "#/news") newsForm();
     else if (h === "#/tags") tagsView();
+    else if (h === "#/posting") await postingView();
     else if ((m = h.match(/^#\/job\/(\d+)$/))) await jobView(m[1]);
     else if ((m = h.match(/^#\/(videos|newslist|rates|shorts)$/))) await section(m[1]);
     else location.replace("#/videos");

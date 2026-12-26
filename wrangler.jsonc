@@ -17,8 +17,9 @@
   // in the dashboard (Storage & Databases → D1) and add its id here as "database_id".
   // The video bot's timers (worker/index.js → scheduled), because GitHub's own schedule runs 6-9 hours late.
   // UTC: 07:00 = 10:00 Riyadh daily rates · 13:30 = 16:30 guide Short · Friday 09:30 = 12:30 weekly rates.
+  // Every 5 minutes: Studio's ⚡ Auto posting (does nothing while the 📤 switch is on Manual).
   // Cloudflare counts weekdays from Sunday = 1, so write FRI, not 5.
-  "triggers": { "crons": ["0 7 * * *", "30 13 * * *", "30 9 * * FRI"] },
+  "triggers": { "crons": ["0 7 * * *", "30 13 * * *", "30 9 * * FRI", "*/5 * * * *"] },
   "d1_databases": [
     { "binding": "DB", "database_name": "iqamly-db" }
   ]

@@ -11,6 +11,7 @@
 import PAGE from "./studio.html";
 import { TAGS, rateText, withTopic } from "./tags.js";
 import { latest } from "./rates.js";
+import * as poster from "./poster.js";
 
 const REPO_DEFAULT = "nurmohammad0419/iqamly-video-bot";
 const SITE_DEFAULT = "nurmohammad0419/iqamly-";
@@ -157,7 +158,7 @@ async function job(env, n) {
   const files = {};
   let captions = "", script = "", yt = null, post = null, postText = "";
   if (rel) {
-    for (const a of rel.assets) files[a.name] = { id: a.id, size: a.size };
+    for (const a of rel.assets) files[a.name] = { id: a.id, size: a.size, sha: String(a.digest || "").slice(7, 23), at: a.created_at };
     const tasks = [];
     if (files["captions.txt"]) tasks.push(assetText(env, files["captions.txt"].id).then((t) => (captions = t)));
     if (files["voice-script.txt"]) tasks.push(assetText(env, files["voice-script.txt"].id).then((t) => (script = t)));
@@ -307,18 +308,19 @@ async function file(request, env, id, url) {
 // A public link to ONE finished bot video, so a posting service (Uplika) can fetch it:
 //   /api/studio/v/<asset id>-<first 16+ hex of the file's sha256>.mp4
 // No login. The link only works with the file's own checksum, which only someone who can read the
-// private bot repo knows, so other videos cannot be guessed. Only .mp4 files of the bot repo's releases.
-async function publicVideo(request, env, id, sha) {
+// private bot repo knows, so other videos cannot be guessed. Only the .mp4 videos and .jpg/.png covers of the bot repo's releases.
+async function publicVideo(request, env, id, sha, want = "mp4") {
   const meta = await gh(env, `/releases/assets/${id}`);
   if (!meta.ok) return new Response("Not found", { status: 404 });
   const a = await meta.json();
-  if (!/\.mp4$/i.test(a.name || "") || !String(a.digest || "").startsWith("sha256:" + sha)) return new Response("Not found", { status: 404 });
+  const ext = (String(a.name || "").match(/\.(mp4|jpg|png)$/i) || [])[1];
+  if (!ext || ext.toLowerCase() !== want || !String(a.digest || "").startsWith("sha256:" + sha)) return new Response("Not found", { status: 404 });
   const r = await gh(env, `/releases/assets/${id}`, { headers: { accept: "application/octet-stream" }, redirect: "manual" });
   const loc = r.headers.get("location");
   if (!loc) return new Response("Not found", { status: 404 });
   const range = request.headers.get("range");
   const s = await fetch(loc, { headers: range ? { range } : {} });
-  const h = new Headers({ "content-type": "video/mp4", "accept-ranges": "bytes", "cache-control": "public, max-age=3600", "x-robots-tag": "noindex" });
+  const h = new Headers({ "content-type": TYPES[want], "accept-ranges": "bytes", "cache-control": "public, max-age=3600", "x-robots-tag": "noindex" });
   for (const k of ["content-length", "content-range"]) if (s.headers.get(k)) h.set(k, s.headers.get(k));
   h.set("content-disposition", `inline; filename="${String(a.name).replace(/[^\w.-]/g, "")}"`);
   return new Response(request.method === "HEAD" ? null : s.body, { status: s.status, headers: h });
@@ -443,6 +445,102 @@ async function unpublish(env, n) {
   return json({ ok: true });
 }
 
+// ---------- 📤 posting to YouTube, Facebook and TikTok (poster.js) ----------
+// block: search suggestions with these words are for other countries' viewers, not Iqamly's (Bangladeshis in Saudi Arabia)
+const POST_CFG = { brand: "Iqamly", hl: "bn", gl: "SA", publicBase: `${SITE_URL}/api/studio`,
+  block: ["india", "indian", "pakistan", "pakistani", "rupee", "rupees", "inr", "pkr", "nepal", "philippines", "ka", "kaise", "tarika"] };
+// what Auto may post, and whether it is on at first (edited recordings often get a voice or new captions afterwards)
+export const KINDS = { rate: true, week: true, guide: true, newsShort: true, video: false };
+const ghp = (env) => (path, opts) => gh(env, path, opts);
+const asList = (t) => (Array.isArray(t) ? t : String(t || "").split(",")).map((x) => String(x).trim()).filter(Boolean);
+const fileOf = (f, name) => f && f.sha && { id: f.id, sha: f.sha, name, at: f.at };
+
+// the videos of one job that can be posted, with their title, description and tags from the bot
+export function videosOf(j) {
+  const f = j.files || {}, out = [];
+  if (j.kind === "rate") {
+    for (const [key, label] of [["remit", "💸 রিয়াল রেট"], ["gold", "🪙 স্বর্ণের দাম"], ["week", "📈 সাপ্তাহিক রেট"]]) {
+      const v = fileOf(f[`rate-${key}.mp4`], `rate-${key}.mp4`), m = (j.rateYt || {})[key];
+      if (v && m) out.push({ key, label, kind: key === "week" ? "week" : "rate", asset: v, wide: false,
+        meta: { title: m.title, description: m.description, tags: asList(m.tags) } });
+    }
+    return out;
+  }
+  if (j.kind !== "video" || !j.youtube) return out;
+  const kind = j.auto === "guide" ? "guide" : j.auto === "news" ? "newsShort" : "video";
+  const y = j.youtube, v = fileOf(f["iqamly-vertical.mp4"], "iqamly-vertical.mp4"), w = fileOf(f["iqamly-wide.mp4"], "iqamly-wide.mp4");
+  if (v) out.push({ key: "short", label: "📱 Short", kind, asset: v, wide: false,
+    meta: { title: y.shorts_title || y.title, description: y.description, tags: asList(y.tags) } });
+  if (w) out.push({ key: "wide", label: "🖥️ YouTube ভিডিও", kind, asset: w, wide: true, thumb: fileOf(f["thumbnail.png"], "thumbnail.png"),
+    meta: { title: y.title, description: y.description, tags: asList(y.tags) } });
+  return out;
+}
+
+async function postingGet(env) {
+  const { state } = await poster.loadState(ghp(env));
+  const ch = await poster.channels(env, state).catch((e) => ({ ok: false, error: e.message, list: [] }));
+  const recent = Object.entries(state.posted).sort((a, b) => String(b[1].at).localeCompare(String(a[1].at))).slice(0, 15).map(([k, r]) => ({ k, ...r }));
+  return json({ ok: true, mode: state.mode, channels: state.channels, tiktokPrivacy: state.tiktokPrivacy, wide: !!state.wide,
+    kinds: { ...KINDS, ...state.kinds }, autoSince: state.autoSince, accounts: ch.list, keyMissing: !env.UPLIKA_KEY, channelError: ch.ok ? "" : ch.error, recent });
+}
+async function postingSave(env, body) {
+  const g = ghp(env);
+  for (let i = 0; i < 3; i++) {
+    const { state, sha } = await poster.loadState(g);
+    const mode = body.mode === "auto" ? "auto" : "manual";
+    if (mode === "auto" && state.mode !== "auto") state.autoSince = new Date().toISOString();   // only videos made from now on
+    if (mode === "manual") state.autoSince = null;
+    state.mode = mode;
+    for (const k of ["youtube", "facebook", "tiktok"]) if (body.channels && k in body.channels) state.channels[k] = !!body.channels[k];
+    if (["PUBLIC_TO_EVERYONE", "MUTUAL_FOLLOW_FRIENDS", "FOLLOWER_OF_CREATOR", "SELF_ONLY"].includes(body.tiktokPrivacy)) state.tiktokPrivacy = body.tiktokPrivacy;
+    if ("wide" in body) state.wide = !!body.wide;
+    if (body.kinds) for (const k of Object.keys(KINDS)) if (k in body.kinds) state.kinds[k] = !!body.kinds[k];
+    try { await poster.saveState(g, state, sha, `Studio: posting ${mode}`); return json({ ok: true, mode, autoSince: state.autoSince }); }
+    catch (e) { if (e.message !== "busy") throw e; }
+  }
+  return json({ ok: false, error: "busy" }, 409);
+}
+async function pickVideo(env, n, key) {
+  const j = await job(env, n), v = videosOf(j).find((x) => x.key === key);
+  if (!v) throw new Error("no video");
+  return v;
+}
+const editsOf = (b) => ({
+  title: b.title == null ? null : String(b.title).slice(0, 100), description: b.description == null ? null : String(b.description).slice(0, 5000),
+  tags: Array.isArray(b.tags) ? b.tags.map((t) => String(t).slice(0, 100)).slice(0, 60) : null,
+  channels: b.channels && typeof b.channels === "object" ? Object.fromEntries(["youtube", "facebook", "tiktok"].filter((k) => k in b.channels).map((k) => [k, !!b.channels[k]])) : null,
+});
+async function postPreview(env, n, body) {
+  const v = await pickVideo(env, n, String(body.key || ""));
+  const { state } = await poster.loadState(ghp(env));
+  const p = await poster.preview(env, POST_CFG, state, v, editsOf(body));
+  return json({ ok: true, preview: { ...p, body: undefined }, posted: state.posted[`${n}:${v.key}`] || null });
+}
+async function postNow(env, n, body) {
+  const v = await pickVideo(env, n, String(body.key || ""));
+  const rec = await poster.send(env, POST_CFG, ghp(env), `${n}:${v.key}`, v, editsOf(body), "manual");
+  return json({ ok: true, posted: rec });
+}
+async function postCheck(env, n, body) {
+  const rec = await poster.refresh(env, ghp(env), `${n}:${String(body.key || "")}`, !!body.retry);
+  return json({ ok: true, posted: rec });
+}
+// ⚡ Auto, every 5 minutes from the worker's timer
+export async function autoPost(env) {
+  const g = ghp(env);
+  const recent = async () => {
+    const rel = await ghJson(env, "/releases?per_page=20");
+    const ns = [];
+    for (const r of rel.sort((a, b) => Date.parse(b.published_at || b.created_at) - Date.parse(a.published_at || a.created_at))) {
+      const m = r.tag_name.match(/^video-(\d+)-/);
+      const mp4 = r.assets.filter((a) => /\.mp4$/.test(a.name)).map((a) => a.created_at).sort();
+      if (m && mp4.length && !ns.some((x) => x.n === m[1])) ns.push({ n: m[1], newest: mp4[mp4.length - 1] });
+    }
+    return ns.slice(0, 6);
+  };
+  return poster.autoRun(env, POST_CFG, g, recent, async (n) => videosOf(await job(env, n)));
+}
+
 // ---------- router ----------
 export async function handleStudio(request, env, url) {
   const p = url.pathname;
@@ -466,8 +564,8 @@ export async function handleStudio(request, env, url) {
   const route = p.slice("/api/studio/".length);
   try {
     let v;
-    if ((v = route.match(/^v\/(\d{1,12})-([0-9a-f]{16,64})\.mp4$/)) && (request.method === "GET" || request.method === "HEAD"))
-      return await publicVideo(request, env, v[1], v[2]);
+    if ((v = route.match(/^v\/(\d{1,12})-([0-9a-f]{16,64})\.(mp4|jpg|png)$/)) && (request.method === "GET" || request.method === "HEAD"))
+      return await publicVideo(request, env, v[1], v[2], v[3]);
     if (route === "login" && request.method === "POST") return await login(request, env);
     if (!(await loggedIn(request, env))) return json({ ok: false, error: "login" }, 401);
     if (route === "logout") return json({ ok: true }, 200, { "set-cookie": "st=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict" });
@@ -483,6 +581,11 @@ export async function handleStudio(request, env, url) {
     if ((m = route.match(/^job\/(\d{1,6})\/unpublish$/)) && request.method === "POST") return await unpublish(env, m[1]);
     if ((m = route.match(/^job\/(\d{1,6})\/news-video$/)) && request.method === "POST") return await newsVideo(env, m[1]);
     if ((m = route.match(/^file\/(\d{1,12})$/)) && request.method === "GET") return await file(request, env, m[1], url);
+    if (route === "posting" && request.method === "GET") return await postingGet(env);
+    if (route === "posting" && request.method === "POST") return await postingSave(env, await request.json());
+    if ((m = route.match(/^job\/(\d{1,6})\/post-preview$/)) && request.method === "POST") return await postPreview(env, m[1], await request.json());
+    if ((m = route.match(/^job\/(\d{1,6})\/post$/)) && request.method === "POST") return await postNow(env, m[1], await request.json());
+    if ((m = route.match(/^job\/(\d{1,6})\/post-check$/)) && request.method === "POST") return await postCheck(env, m[1], await request.json());
   } catch (e) {
     return json({ ok: false, error: String(e.message || e).slice(0, 100) }, 502);
   }
