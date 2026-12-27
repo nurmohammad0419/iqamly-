@@ -8,6 +8,7 @@
 //                    For news publishing the token also needs the iqamly- site repo: Contents = Read and write
 // The token never reaches the browser. Optional: BOT_REPO, SITE_REPO (defaults below).
 
+import GUIDES from "./guides.gen.json";   // Studio's guide Short list, written by build.py (same order as the bot picks)
 import PAGE from "./studio.html";
 import { TAGS, rateText, withTopic } from "./tags.js";
 import { latest } from "./rates.js";
@@ -267,9 +268,8 @@ async function guideShortsDone(env) {
   for (const i of all) for (const m of String(i.body || "").matchAll(/guide-short: ([a-z0-9-]+)/g)) done.add(m[1]);
   return { all, done };
 }
-async function guideList(env, url) {
-  const [r, { done }] = await Promise.all([env.ASSETS.fetch(new Request(new URL("/studio/guides.json", url))), guideShortsDone(env)]);
-  const guides = r.ok ? await r.json() : [];
+async function guideList(env) {
+  const { done } = await guideShortsDone(env), guides = GUIDES;
   return json({ ok: true, guides: guides.filter((g) => !done.has(g.slug)), made: guides.length - guides.filter((g) => !done.has(g.slug)).length });
 }
 async function newGuideShort(env, body) {
@@ -628,7 +628,7 @@ export async function handleStudio(request, env, url, ctx) {
     if (route === "upload" && request.method === "POST") return await upload(request, env, url);
     if (route === "news/new" && request.method === "POST") return await newNews(env, await request.json());
     if (route === "rates-video/new" && request.method === "POST") return await newRateVideo(env);
-    if (route === "guide-short/list" && request.method === "GET") return await guideList(env, url);
+    if (route === "guide-short/list" && request.method === "GET") return await guideList(env);
     if (route === "guide-short/new" && request.method === "POST") return await newGuideShort(env, await request.json());
     let m;
     if ((m = route.match(/^job\/(\d{1,6})$/)) && request.method === "GET") return json({ ok: true, job: await job(env, m[1]) });

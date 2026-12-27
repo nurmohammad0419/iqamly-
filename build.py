@@ -1212,7 +1212,8 @@ def main():
             if pp and pp.exists(): pics.append(pp.suffix != ".svg")
         if len(pics) >= 2: sg.append({"slug": g["slug"], "title": g["title"], "real": sum(pics), "order": g.get("order", 999)})
     sg.sort(key=lambda x: (-x["real"] // 3, x["order"], x["slug"]))
-    write(OUT / "studio" / "guides.json", json.dumps([{"slug": x["slug"], "title": x["title"]} for x in sg], ensure_ascii=False))
+    # bundled into the worker (worker/studio.js imports it), so it is not a public file
+    write(ROOT / "worker" / "guides.gen.json", json.dumps([{"slug": x["slug"], "title": x["title"]} for x in sg], ensure_ascii=False, indent=0) + "\n")
     print(f"Built {len(urls)} pages into {OUT}")
 
 
