@@ -319,6 +319,8 @@ P["apply-jobs-online-cv"] = {
 
 P["visa-check-fake-visa"] = {
  "icon": "🛂",
+ "p": "visa check online ভিসা চেক অনলাইন অনলাইনে वीज़ा चेक ऑनलाइन ویزا چیک آن لائن",   # comes first in the search for these words
+ "k": "visa status validity fake real dubai abu dhabi uae emirates bahrain jordan iraq korea romania italy croatia work visa",
  "bn": {"title": "অনলাইনে ভিসা চেক: সৌদি, কাতার, দুবাই, ওমান, কুয়েত, বাহরাইন, মালয়েশিয়া, সিঙ্গাপুর ও ইউরোপের ভিসা আসল না ভুয়া",
         "summary": "দালালকে টাকা দেওয়ার আগে নিজেই সরকারি ওয়েবসাইটে ভিসা চেক করুন: ১৪টা দেশের লিংক, কী লাগবে, আর ভুয়া ভিসা চেনার উপায়।",
         "intro": "দালালের দেওয়া ভিসার কাগজ দেখতে আসল মনে হলেও ভুয়া হতে পারে। টাকা দেওয়ার আগে নিচের সরকারি সাইটে নিজে চেক করুন। সাইটে যদি \"No record\" বা কিছু না আসে, সেই ভিসায় টাকা দেবেন না।",

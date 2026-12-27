@@ -45,7 +45,7 @@
     ["ইন্স্যুরেন্স", "ইন্সুরেন্স", "ইনসুরেন্স", "ইন্সুরান্স", "বীমা", "insurance"], ["কাফালা", "কফিল", "স্পন্সর", "kafala", "sponsor", "ট্রান্সফার", "transfer"],
     ["বেতন", "স্যালারি", "সেলারি", "মজুরি", "salary"], ["ছুটি", "ভ্যাকেশন", "vacation", "রি-এন্ট্রি", "রিএন্ট্রি", "reentry"], ["জরিমানা", "মুখালাফা", "fine", "violation"],
     ["tawakkalna", "তাওয়াক্কালনা", "তাওয়াকালনা", "তাওকালনা"], ["জাওয়াজাত", "জাওয়াজাত", "jawazat"], ["সিম", "sim", "নম্বর"], ["লাইসেন্স", "লাইসেন্স", "license", "licence"],
-    ["রেট", "rate", "টাকা পাঠা", "রেমিট্যান্স", "remit"], ["দেশে যা", "দেশে ফের", "এক্সিট", "exit"], ["হিসাব", "hisab", "খরচ"]];
+    ["রেট", "rate", "টাকা পাঠা", "রেমিট্যান্স", "remit"], ["দেশে যা", "দেশে ফের", "এক্সিট", "exit"], ["হিসাব", "hisab", "খরচ"], ["ভিসা", "visa", "viza", "वीज़ा", "वीज़ा", "वीजा", "ویزا"]];
   var STOP = " না নাই নেই কি কী কিভাবে কীভাবে কেমনে কেমন আমার আমি আমাকে করব করবো করতে করে করি পাচ্ছি পাই পাইনি হবে হয় কোথায় দিয়ে জন্য এর ও আর চাই লাগবে দেখব দেখবো দেখতে যাব যাবো একটা কোন কোনো দেব দেবো দিব নেব নেবো নিব how to do i my the a of for in is can what ";
   function alts(w) {
     for (var i = 0; i < SYN.length; i++) for (var j = 0; j < SYN[i].length; j++) if (w.indexOf(SYN[i][j]) !== -1 || (w.length > 2 && SYN[i][j].indexOf(w) === 0)) return SYN[i];
@@ -61,10 +61,12 @@
         if (al.some(function (a) { return title.indexOf(a) !== -1; })) sc += 3;
         else if (al.some(function (a) { return all.indexOf(a) !== -1; })) sc += 1;
       });
+      // the main page for a word (g.p) comes first when the search is only about it: "visa" → visa check
+      if (g.p && groups.every(function (al) { return al.some(function (a) { return g.p.indexOf(a) !== -1; }); })) sc += 0.5;
       return { g: g, sc: sc, i: i };
     }).filter(function (x) { return x.sc > 0; })
       .sort(function (a, b) { return b.sc - a.sc || a.i - b.i; })
-      .slice(0, 8).map(function (x) { return x.g; });
+      .slice(0, 20).map(function (x) { return x.g; });
   }
 
   // Help page: a link like /bn/help/#help_salary opens that situation

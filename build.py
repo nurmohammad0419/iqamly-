@@ -717,6 +717,10 @@ def build_lang(lang):
     for g in gj:
         path = g["url"].split(f"/{lang}", 1)[-1]
         g["k"] = (g.get("k", "") + " " + path.replace("/", " ").replace("-", " ") + " " + en_title.get(path, "")).strip().lower()
+    for g in gj:   # main page for a word ("p") and extra search words ("k") of the reference pages
+        rp = REFP.get(g["url"].rstrip("/").rsplit("/", 1)[-1], {})
+        if rp.get("k"): g["k"] = (g.get("k", "") + " " + rp["k"]).strip()
+        if rp.get("p"): g["p"] = rp["p"].lower()
     write(base / "guides.json", json.dumps(gj, ensure_ascii=False))
     ref_sec = f'<section id="refs" class="cat"><h2><span class="cic">📌</span>{e(t["ref_title"])}<small>{dg(len(refs), lang)}</small></h2><div class="glist">{ref_cards}</div></section>'
     ref_chip = f'<a href="#refs">📌 {e(t["ref_title"])}</a>'
@@ -1098,6 +1102,10 @@ def build_light(lang):
     gj += [{"title": ti_, "summary": su_, "where": "", "icon": ic_, "url": f"/{lang}/guides/{s_}/",
             "k": re.sub(r"\s*(and )?bangladesh\w*( missions)?", "", (s_.replace("-", " ") + " " + REFP[s_]["en"].get("title", "") + " emergency").lower())}
            for s_, ic_, ti_, su_ in refs]
+    for g in gj:   # main page for a word ("p") and extra search words ("k") of the reference pages
+        rp = REFP.get(g["url"].rstrip("/").rsplit("/", 1)[-1], {})
+        if rp.get("k"): g["k"] = (g.get("k", "") + " " + rp["k"]).strip()
+        if rp.get("p"): g["p"] = rp["p"].lower()
     write(base / "guides.json", json.dumps(gj, ensure_ascii=False))
     search = (f'<form class="search{{cls}}" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t["search_placeholder"])}" '
               f'data-empty="{e(t["search_empty"])}" data-req="{e(t["req_btn"])}" data-reqdone="{e(t["req_done"])}" aria-label="{e(t["search_placeholder"])}">'
