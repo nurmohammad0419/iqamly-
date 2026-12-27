@@ -197,7 +197,7 @@ export async function preview(env, cfg, state, video, edits = {}) {
   const ch = await channels(env, state).catch((e) => ({ ok: false, error: e.message, list: [] }));
   // YouTube and Facebook go straight to Nur's own channel and page once they are signed in here (📤 tab);
   // otherwise, and always for TikTok, through Uplika
-  const ds = direct.status(env, state);
+  const ds = direct.status(env, state, cfg);
   const targets = [];
   for (const platform of ["youtube", "facebook", "tiktok"]) {
     if (!want[platform]) continue;
@@ -257,7 +257,7 @@ export async function send(env, cfg, gh, jobKey, video, edits = {}, by = "manual
   if (dir.length) await remember(gh, jobKey, { at: new Date().toISOString(), by, asset: video.asset.id, title: p.title, tags: p.tags.length, status: "sending", targets: [] });
   for (const t of dir) {
     on({ t: "start", p: t.platform });
-    try { out.push(await direct[t.platform](env, gh, state, video, p.straight[t.platform], (sent, total) => on({ t: "progress", p: t.platform, sent, total }))); }
+    try { out.push(await direct[t.platform](env, gh, state, video, p.straight[t.platform], (sent, total) => on({ t: "progress", p: t.platform, sent, total }), cfg.fbPage)); }
     catch (e) { out.push({ p: t.platform, s: "failed", via: "direct", url: "", err: String(e.message || e).slice(0, 160) }); }
     on({ t: "target", target: out[out.length - 1] });
   }
@@ -336,7 +336,7 @@ export async function refresh(env, cfg, gh, jobKey, retry, video) {
     const p = await preview(env, cfg, state, video, { title: rec.title });
     for (const [i, t] of targets.entries()) {
       if (t.via !== "direct" || t.s !== "failed" || !p.straight[t.p] || !state.direct || !state.direct[t.p]) continue;
-      try { targets[i] = await direct[t.p](env, gh, state, video, p.straight[t.p]); }
+      try { targets[i] = await direct[t.p](env, gh, state, video, p.straight[t.p], undefined, cfg.fbPage); }
       catch (e) { targets[i] = { ...t, err: String(e.message || e).slice(0, 160) }; }
     }
   }
@@ -373,7 +373,7 @@ export async function disconnect(gh, key) {
 // Posts at most one video per run (Cloudflare's free plan allows 50 requests per run); the next run takes the next one.
 export async function autoRun(env, cfg, gh, recent, videosOf) {
   const { state } = await loadState(gh);
-  const ds = direct.status(env, state);
+  const ds = direct.status(env, state, cfg);
   if (!env.UPLIKA_KEY && !Object.values(ds).some((d) => d.ready && d.connected)) return "no key";
   if (state.mode !== "auto" || !state.autoSince) return "manual";
   const since = Date.parse(state.autoSince);
@@ -415,8 +415,8 @@ export async function autoRun(env, cfg, gh, recent, videosOf) {
 // ---------- the 📤 tab's "post from here" list ----------
 // Every finished video of the newest jobs (newest first), and for each platform whether it can go there and how.
 // releases: the bot repo's GitHub releases · titles: job number → title · fileKeys: [[file name pattern, key, label]]
-export function postable({ env, state, ch, releases, titles, fileKeys, jobs = 8 }) {
-  const ds = direct.status(env, state);
+export function postable({ env, cfg = {}, state, ch, releases, titles, fileKeys, jobs = 8 }) {
+  const ds = direct.status(env, state, cfg);
   const latest = new Map();                                     // job → its newest release (the bot makes a new one when a video is made again)
   for (const r of releases) {
     const m = r.tag_name.match(/^video-(\d+)-/);

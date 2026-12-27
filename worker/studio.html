@@ -795,7 +795,8 @@ async function postingView() {
   const directCard = ["youtube", "facebook"].map((k) => {
     const x = dir[k] || {}, [who, id, secret, prov] = SETUP[k];
     if (!x.ready) return `<p><b>${PLAT[k]}</b>: ${who}-এর key এখনো Cloudflare-এ বসানো হয়নি (${id}, ${secret})।<br><span class="cnt">ফেরার ঠিকানা (Redirect URI): ${esc((d.callbacks || {})[prov] || "")}</span></p>`;
-    if (!x.connected) return `<p><b>${PLAT[k]}</b>: সংযোগ নেই।</p><a class="btn" href="/api/studio/oauth/${prov}/start">${PLAT[k]} সংযোগ করুন</a>`;
+    if (x.wrong) return `<p><b>${PLAT[k]}</b>: ⚠️ ভুল Page সংযুক্ত: ${esc(x.name)}। এই Studio শুধু ${esc(x.want)} Page-এ পোস্ট করবে, তাই এখন Facebook-এ কিছু যাবে না।</p><button class="btn light pdis" data-k="${k}">এই সংযোগ বাদ দিন</button>`;
+    if (!x.connected) return `<p><b>${PLAT[k]}</b>: সংযোগ নেই।${k === "facebook" && x.want ? ` সংযোগের সময় Facebook-এ ${esc(x.want)} Page-এ টিক দিন।` : ""}</p><a class="btn" href="/api/studio/oauth/${prov}/start">${PLAT[k]} সংযোগ করুন</a>`;
     return `<p><b>${PLAT[k]}</b>: ✅ ${esc(x.name)} <span class="cnt">· ${ago(x.at)}</span></p><button class="btn light pdis" data-k="${k}">সংযোগ বাদ দিন</button>`;
   }).join("");
   const kinds = Object.keys(d.kinds).map((k) => `<label class="chk"><input type="checkbox" data-k="${k}" ${d.kinds[k] ? "checked" : ""}> ${esc(KIND_NAMES[k] || k)}</label>`).join("");

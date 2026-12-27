@@ -58,12 +58,18 @@ async function jsonOf(r, what) {
 const form = (o) => new URLSearchParams(Object.entries(o).filter(([, v]) => v != null)).toString();
 const FORM = { "content-type": "application/x-www-form-urlencoded" };
 
-// which direct channels are set up (secrets in Cloudflare) and connected (signed in)
-export function status(env, state) {
+// Page names compared without case, spaces or signs ("Go Spot Guide" = "GoSpotGuide")
+const pageKey = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, "");
+export const rightPage = (name, want) => !want || (pageKey(name) && (pageKey(name) === pageKey(want) || pageKey(name).includes(pageKey(want))));
+// which direct channels are set up (secrets in Cloudflare) and connected (signed in).
+// cfg.fbPage: this Studio's own Facebook Page. A different Page counts as not connected (Dec 27 2026: a GoSpotGuide
+// video went to the Iqamly Page because only the Iqamly Page was shared at sign-in).
+export function status(env, state, cfg = {}) {
   const d = state.direct || {};
+  const fbWrong = !!(d.facebook && d.facebook.sealed && !rightPage(d.facebook.name, cfg.fbPage));
   return {
     youtube: { ready: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET), connected: !!(d.youtube && d.youtube.sealed), name: d.youtube ? d.youtube.name : "", at: d.youtube ? d.youtube.at : null },
-    facebook: { ready: !!(env.META_APP_ID && env.META_APP_SECRET), connected: !!(d.facebook && d.facebook.sealed), name: d.facebook ? d.facebook.name : "", at: d.facebook ? d.facebook.at : null },
+    facebook: { ready: !!(env.META_APP_ID && env.META_APP_SECRET), connected: !!(d.facebook && d.facebook.sealed) && !fbWrong, wrong: fbWrong, want: cfg.fbPage || "", name: d.facebook ? d.facebook.name : "", at: d.facebook ? d.facebook.at : null },
   };
 }
 
@@ -76,7 +82,7 @@ export async function startUrl(env, cfg, provider) {
       access_type: "offline", prompt: "consent", include_granted_scopes: "true", state })}`;
   }
   if (!env.META_APP_ID) throw new Error("meta-setup");
-  return `https://www.facebook.com/${FBV}/dialog/oauth?${form({ client_id: env.META_APP_ID, redirect_uri: cfg.callback("facebook"), scope: FB_SCOPES, response_type: "code", state })}`;
+  return `https://www.facebook.com/${FBV}/dialog/oauth?${form({ client_id: env.META_APP_ID, redirect_uri: cfg.callback("facebook"), scope: FB_SCOPES, response_type: "code", auth_type: "rerequest", state })}`;
 }
 
 // returns { key: "youtube"|"facebook", value: what to keep in state.direct[key] }
@@ -99,9 +105,9 @@ export async function finish(env, cfg, provider, url) {
   // a page token made from a long-lived sign-in does not run out
   const pages = await jsonOf(await fetch(`${G}/me/accounts?${form({ fields: "id,name,access_token,tasks", limit: "100", access_token: long.access_token })}`), "Facebook");
   const list = (pages.data || []).filter((p) => p.access_token);
-  const want = String(cfg.fbPage || "").toLowerCase();
-  const page = list.find((p) => String(p.name).toLowerCase() === want) || list.find((p) => String(p.name).toLowerCase().includes(want)) || (list.length === 1 ? list[0] : null);
-  if (!page) throw new Error(list.length ? `no page named ${cfg.fbPage} (found: ${list.map((p) => p.name).join(", ")})` : "no Facebook page was shared with the app");
+  // only this Studio's own Page: never "the only Page that was shared" (that sent a GoSpotGuide video to the Iqamly Page)
+  const page = list.find((p) => pageKey(p.name) === pageKey(cfg.fbPage)) || list.find((p) => rightPage(p.name, cfg.fbPage));
+  if (!page) throw new Error(list.length ? `${cfg.fbPage} Page পাওয়া যায়নি, শুধু এগুলো দেওয়া হয়েছে: ${list.map((p) => p.name).join(", ")}। আবার “Facebook সংযোগ করুন” চাপুন, Facebook-এ “Edit access / Edit settings” থেকে ${cfg.fbPage} Page-এ টিক দিন` : "Facebook কোনো Page দেয়নি: আবার সংযোগ করে Page-এ টিক দিন");
   return { key: "facebook", value: { name: page.name, id: page.id, at: new Date().toISOString(), sealed: await seal(env.META_APP_SECRET, { token: page.access_token }) } };
 }
 
@@ -186,7 +192,8 @@ export async function youtube(env, gh, state, video, meta, on) {
 }
 
 // ---------- Facebook page Reel ----------
-export async function facebook(env, gh, state, video, meta, on) {
+export async function facebook(env, gh, state, video, meta, on, want) {
+  if (want && !rightPage(state.direct.facebook.name, want)) throw new Error(`Facebook: ভুল Page সংযুক্ত (${state.direct.facebook.name}), ${want} Page দিয়ে আবার সংযোগ করুন`);
   const d = await unseal(env.META_APP_SECRET, state.direct.facebook.sealed);
   if (!d) throw new Error("Facebook: sign in again (📤 tab)");
   const G = `https://graph.facebook.com/${FBV}`, page = state.direct.facebook.id, token = d.token;
