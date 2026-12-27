@@ -1,0 +1,39 @@
+# Looks after the live content; never changes the site. Results go into two issues that are
+# updated in place (and closed by themselves when nothing is left to do):
+#   every Sunday      outside links that no longer open
+#   1st of the month  guides last checked too long ago
+name: Site check
+on:
+  schedule:
+    - cron: "23 5 * * 0"
+    - cron: "41 5 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: site-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      WHEN: ${{ github.event.schedule }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check and report
+        run: |
+          report() {  # mode, issue title
+            n=$(python3 tools/site_check.py "$1" "$1.md")
+            echo "$1: $n to look at"
+            cat "$1.md" >> "$GITHUB_STEP_SUMMARY"
+            id=$(gh issue list --state open --limit 200 --json number,title --jq "map(select(.title == \"$2\"))[0].number // empty")
+            if [ "$n" -gt 0 ] && [ -n "$id" ]; then gh issue edit "$id" --body-file "$1.md"
+            elif [ "$n" -gt 0 ]; then gh issue create --title "$2" --body-file "$1.md" --assignee "$GITHUB_REPOSITORY_OWNER"
+            elif [ -n "$id" ]; then gh issue close "$id" --comment "এখন সব ঠিক আছে ✅"
+            fi
+          }
+          # a run by hand does both
+          if [ "$WHEN" != "41 5 1 * *" ]; then report links "🔗 লিংক চেক"; fi
+          if [ "$WHEN" != "23 5 * * 0" ]; then report old "📅 আবার চেক করার গাইড"; fi
