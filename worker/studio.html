@@ -96,6 +96,14 @@ details.help summary{font-weight:700;cursor:pointer}details.help ol{padding-inli
 .seg{display:flex;background:#e3f2ef;border-radius:12px;padding:4px;margin:0 0 10px}.seg button{flex:1;border:0;background:none;padding:9px;border-radius:9px;font:inherit;font-size:14px;color:var(--teal)}.seg button.on{background:#fff;font-weight:700}
 .cnt{color:var(--mut);font-size:13px;font-weight:400}
 .ytf{margin:12px 0}.ytf b{display:block;margin-bottom:6px}.ytf .btn{margin-top:6px}
+.pick{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+.ptop{display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:400}.ptop input{width:22px;height:22px;margin-top:2px;flex:none}
+.pplat{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-inline-start:32px}
+.pchip{display:flex;align-items:center;gap:5px;margin:0;border:1.5px solid var(--line);border-radius:99px;padding:5px 10px;font-size:14px;font-weight:600}
+.pchip input{width:16px;height:16px}.pchip small{color:var(--mut);font-weight:400}.pchip.off{opacity:.55}
+.pl{margin-top:8px;padding-inline-start:32px}.plh{display:flex;justify-content:space-between;font-size:14px;font-weight:600}.pls{font-weight:400;color:var(--mut)}
+.pbar{height:9px;background:#e3f2ef;border-radius:9px;overflow:hidden;margin-top:4px}.pbar i{display:block;height:100%;width:0;background:var(--teal2);transition:width .3s}
+.pl.ok .pbar i{background:#16a34a}.pl.bad .pbar i{background:var(--red)}.pl.ok .pls{color:#166534}.pl.bad .pls{color:var(--red)}
 </style>
 </head>
 <body>
@@ -586,7 +594,7 @@ async function jobView(n, ready) {
   if (busy) watchJob(n, j, 30000);
 }
 
-const KIND_NAMES = { rate: "💱 প্রতিদিনের রেট (রিয়াল আর স্বর্ণ)", week: "📈 সাপ্তাহিক রেট", guide: "📘 গাইড থেকে Short", newsShort: "🗞️ খবর থেকে Short", video: "🎬 এডিট করা ভিডিও (পরে ভয়েস বা ক্যাপশন বদলালে আবার বানানো হয়, তাই শুরুতে বন্ধ)" };
+const KIND_NAMES = { remit: "💸 রিয়াল রেট", gold: "🪙 স্বর্ণের দাম", week: "📈 সাপ্তাহিক রেট", guide: "📘 গাইড থেকে Short", newsShort: "🗞️ খবর থেকে Short", video: "🎬 এডিট করা ভিডিও (পরে ভয়েস বা ক্যাপশন বদলালে আবার বানানো হয়, তাই শুরুতে বন্ধ)" };
 // ---------- 📤 posting (YouTube, Facebook page, TikTok through Uplika) ----------
 const PLAT = { youtube: "▶️ YouTube", facebook: "📘 Facebook", tiktok: "🎵 TikTok" };
 const TIKTOK_PRIV = [["PUBLIC_TO_EVERYONE", "সবাই দেখবে"], ["MUTUAL_FOLLOW_FRIENDS", "শুধু বন্ধুরা"], ["SELF_ONLY", "শুধু আমি"]];
@@ -647,6 +655,106 @@ async function openPost(box, edits = {}) {
   if ($(".pbretry", box)) $(".pbretry", box).onclick = chk(true);
 }
 
+// a POST whose answer comes line by line (the 📤 tab's upload progress)
+async function apiStream(path, body, on) {
+  let r;
+  try { r = await fetch("/api/studio/" + path, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); }
+  catch { throw new Error("ইন্টারনেট নেই"); }
+  if (r.status === 401) { showLogin(); throw new Error("login"); }
+  if (!r.ok || !r.body) { const d = await r.json().catch(() => ({})); throw new Error(d.error || String(r.status)); }
+  const rd = r.body.getReader(), dec = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    let x;
+    try { x = await rd.read(); } catch { throw new Error("ইন্টারনেট কেটে গেছে"); }
+    if (x.done) break;
+    buf += dec.decode(x.value, { stream: true });
+    let i;
+    while ((i = buf.indexOf("\n")) >= 0) { const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (line) on(JSON.parse(line)); }
+  }
+}
+// ---------- 📤 tab: tick videos, pick platforms, post them, watch the upload ----------
+// GET posting/videos → { videos: [{ n, key, label, title, made, wide, posted, platforms: { youtube: { ok, via, why }, ... } }] }
+// POST job/N/post with { key, channels, progress: true } → lines of JSON as the upload goes:
+//   { t: "start", p } · { t: "progress", p, sent, total } · { t: "step", p, text } · { t: "target", target } · { t: "done", posted } · { t: "error", error }
+const MB = (b) => bn((b / 1048576).toFixed(1));
+const PCT = (a, b) => (b ? Math.min(100, Math.round((a / b) * 100)) : 0);
+function pickRow(v) {
+  const chips = ["youtube", "facebook", "tiktok"].map((k) => {
+    const x = v.platforms[k] || { ok: false, why: "সংযোগ নেই" };
+    return `<label class="pchip ${x.ok ? "" : "off"}"><input type="checkbox" data-p="${k}" ${x.ok ? "checked" : "disabled"}> ${PLAT[k]}${x.ok ? (x.via === "direct" ? " <small>সরাসরি</small>" : " <small>Uplika</small>") : ` <small>${esc(x.why || "")}</small>`}</label>`;
+  }).join("");
+  const done = v.posted && (v.posted.targets || []).some((t) => t.s === "published");
+  return `<div class="pick" data-n="${v.n}" data-key="${v.key}">
+    <label class="ptop"><input type="checkbox" class="psel"> <span><b>${esc(v.label)}</b> · ${esc(v.title)}<br><small class="cnt">#${bn(v.n)} · ${ago(v.made)}${done ? " · ✅ আগে পোস্ট হয়েছে" : ""}</small></span></label>
+    <div class="pplat">${chips}</div><div class="pprog"></div></div>`;
+}
+function progLines(box, plats) {
+  box.innerHTML = plats.map((p) => `<div class="pl" data-p="${p}"><div class="plh"><span>${PLAT[p]}</span><span class="pls">অপেক্ষায়…</span></div><div class="pbar"><i></i></div></div>`).join("");
+}
+function setLine(box, p, pct, text, cls) {
+  const el = box.querySelector(`.pl[data-p="${p}"]`);
+  if (!el) return;
+  if (pct != null) el.querySelector(".pbar i").style.width = pct + "%";
+  if (text != null) el.querySelector(".pls").innerHTML = text;
+  if (cls) el.className = "pl " + cls;
+}
+async function postOne(row) {
+  const n = row.dataset.n, key = row.dataset.key;
+  const plats = [...row.querySelectorAll(".pplat input:checked")].map((c) => c.dataset.p);
+  const box = row.querySelector(".pprog");
+  progLines(box, plats);
+  const channels = Object.fromEntries(["youtube", "facebook", "tiktok"].map((k) => [k, plats.includes(k)]));
+  let posted = null;
+  await apiStream(`job/${n}/post`, { key, channels, progress: true }, (m) => {
+    if (m.t === "start") setLine(box, m.p, 2, "শুরু হচ্ছে…");
+    else if (m.t === "progress") setLine(box, m.p, PCT(m.sent, m.total), `${bn(PCT(m.sent, m.total))}% · ${MB(m.sent)}/${MB(m.total)} MB`);
+    else if (m.t === "step") setLine(box, m.p, null, esc(m.text));
+    else if (m.t === "target") {
+      const t = m.target;
+      if (t.s === "published") setLine(box, t.p, 100, `✅ পোস্ট হয়েছে${t.url ? ` · <a class="small" href="${esc(t.url)}" target="_blank" rel="noopener">দেখুন</a>` : ""}`, "ok");
+      else if (t.s === "skipped") setLine(box, t.p, 0, `— বাদ: ${esc(t.err || "")}`, "skip");
+      else if (t.s === "publishing") setLine(box, t.p, 100, "⏳ পাঠানো হয়েছে, প্ল্যাটফর্ম এখনো প্রসেস করছে");
+      else setLine(box, t.p, null, `❌ যায়নি${t.err ? `: ${esc(t.err)}` : ""}`, "bad");
+    } else if (m.t === "done") posted = m.posted;
+    else if (m.t === "error") throw new Error(m.error);
+  });
+  return posted;
+}
+async function batchCard(el) {
+  el.innerHTML = `<h2>এখান থেকে পোস্ট করুন</h2><div class="empty"><span class="spin"></span></div>`;
+  let d;
+  try { d = await api("posting/videos"); } catch (e) { el.innerHTML = `<h2>এখান থেকে পোস্ট করুন</h2><div class="err">ভিডিওর তালিকা আসেনি (${esc(e.message)})</div>`; return; }
+  if (!d.videos.length) { el.innerHTML = `<h2>এখান থেকে পোস্ট করুন</h2><div class="empty">পোস্ট করার মতো নতুন ভিডিও নেই।</div>`; return; }
+  el.innerHTML = `<h2>এখান থেকে পোস্ট করুন</h2>
+    <div class="hint">যে ভিডিও পোস্ট করবেন টিক দিন, নিচে কোন প্ল্যাটফর্মে যাবে বেছে নিন। টাইটেল, বিবরণ আর সার্চ দেখে বাছাই করা ট্যাগ বট থেকে যাবে।</div>
+    ${d.videos.map(pickRow).join("")}
+    <button class="btn" id="bgo" disabled>ভিডিও বাছুন</button>
+    <div class="hint">ভিডিও আপনার ফোন থেকে যায় না, আমাদের সার্ভার থেকে সরাসরি যায়। নেট কেটে গেলেও আপলোড চলতে থাকে, পরে এই পেজ খুললে ফলাফল দেখবেন।</div>`;
+  const go = $("#bgo", el);
+  const picked = () => [...el.querySelectorAll(".pick")].filter((r) => r.querySelector(".psel").checked);
+  const refresh = () => {
+    const rows = picked(), ok = rows.length && rows.every((r) => r.querySelector(".pplat input:checked"));
+    go.disabled = !ok;
+    go.textContent = rows.length ? `নির্বাচিত ${bn(rows.length)}টা ভিডিও পোস্ট করুন` : "ভিডিও বাছুন";
+  };
+  el.querySelectorAll("input").forEach((c) => (c.onchange = refresh));
+  go.onclick = async () => {
+    const rows = picked();
+    const list = rows.map((r) => `• ${r.querySelector(".ptop b").textContent} → ${[...r.querySelectorAll(".pplat input:checked")].map((c) => PLAT[c.dataset.p]).join(", ")}`).join("\n");
+    if (!confirm(`এগুলো এখনই সবার জন্য পোস্ট হবে:\n${list}\n\nপাঠাবেন?`)) return;
+    go.disabled = true; el.querySelectorAll("input").forEach((c) => (c.disabled = true));
+    let okN = 0;
+    for (const [i, r] of rows.entries()) {
+      go.innerHTML = `<span class="spin"></span> ${bn(i + 1)}/${bn(rows.length)} পাঠানো হচ্ছে…`;
+      try { const p = await postOne(r); if (p && (p.targets || []).some((t) => t.s === "published")) okN++; }
+      catch (e) { if (e.message === "login") return; r.querySelector(".pprog").insertAdjacentHTML("beforeend", `<div class="err">থেমে গেছে: ${esc(e.message)}। পেজ আবার খুলে দেখুন, সার্ভারে হয়তো শেষ হয়েছে।</div>`); }
+    }
+    go.textContent = `শেষ: ${bn(okN)}/${bn(rows.length)}টা ভিডিও পোস্ট হয়েছে`;
+    toast("পোস্ট শেষ");
+  };
+}
+
 // 📤 tab: the Auto / Manual switch
 let POSTING = null;
 async function postingView() {
@@ -668,7 +776,7 @@ async function postingView() {
     return `<p><b>${PLAT[k]}</b>: ✅ ${esc(x.name)} <span class="cnt">· ${ago(x.at)}</span></p><button class="btn light pdis" data-k="${k}">সংযোগ বাদ দিন</button>`;
   }).join("");
   const kinds = Object.keys(d.kinds).map((k) => `<label class="chk"><input type="checkbox" data-k="${k}" ${d.kinds[k] ? "checked" : ""}> ${esc(KIND_NAMES[k] || k)}</label>`).join("");
-  app.innerHTML = `<div class="card"><h2>নতুন ভিডিও কীভাবে পোস্ট হবে</h2>
+  app.innerHTML = `<div class="card" id="batch"></div><div class="card"><h2>নতুন ভিডিও কীভাবে পোস্ট হবে</h2>
       <div class="seg" id="pm"><button data-m="manual" class="${d.mode === "manual" ? "on" : ""}">✋ ম্যানুয়াল</button><button data-m="auto" class="${d.mode === "auto" ? "on" : ""}">⚡ অটো</button></div>
       <div class="hint" id="pmh"></div>
       ${d.keyMissing ? `<div class="hint">Uplika-র key বসানো নেই: TikTok যাবে না। YouTube আর Facebook নিচে সরাসরি সংযোগ করলে সেখানে যাবে।</div>` : d.channelError ? `<div class="warn">Uplika থেকে চ্যানেল পড়া যায়নি (${esc(d.channelError)})।</div>` : ""}</div>
@@ -682,6 +790,7 @@ async function postingView() {
       <div class="hint">টিক না দিলে সেই ভিডিও অটোতে যাবে না — ভিডিওর পেজে “এখনই পোস্ট করুন” চেপে নিজে দিতে পারবেন।</div></div>
     <button class="btn" id="psave">সেভ করুন</button>
     <div class="card" style="margin-top:14px"><h2>সর্বশেষ পোস্ট</h2>${d.recent.length ? d.recent.map((r) => `<div style="margin-bottom:10px"><a class="small" href="#/job/${esc(r.k.split(":")[0])}">#${bn(r.k.split(":")[0])} ${esc(r.title || "")}</a>${postedLines(r)}</div>`).join("") : `<div class="empty">এখনো কিছু পোস্ট হয়নি।</div>`}</div>`;
+  batchCard($("#batch"));
   app.querySelectorAll(".pdis").forEach((b) => (b.onclick = async () => {
     if (!confirm(`${PLAT[b.dataset.k]}-এর সংযোগ বাদ দেবেন? তারপর সেখানে সরাসরি পোস্ট হবে না।`)) return;
     b.disabled = true;

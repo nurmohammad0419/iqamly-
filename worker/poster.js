@@ -60,6 +60,11 @@ export async function loadState(gh) {
   const f = await r.json();
   let s = {};
   try { s = JSON.parse(unb64(f.content)); } catch { s = {}; }
+  // the daily riyal rate and gold price had one tick ("rate") until Dec 27; now each has its own
+  if (s.kinds && "rate" in s.kinds) {
+    for (const k of ["remit", "gold"]) if (!(k in s.kinds)) s.kinds[k] = s.kinds.rate;
+    delete s.kinds.rate;
+  }
   return { state: { ...structuredClone(DEFAULTS), ...s, channels: { ...DEFAULTS.channels, ...(s.channels || {}) } }, sha: f.sha };
 }
 export async function saveState(gh, state, sha, message) {
@@ -231,7 +236,9 @@ export async function preview(env, cfg, state, video, edits = {}) {
 
 // Sends one video. jobKey = "<job>:<key>". Returns the record that Studio shows.
 const FB_LONG = "ভিডিও ৯০ সেকেন্ডের বেশি, Facebook Reel নেয় না";
-export async function send(env, cfg, gh, jobKey, video, edits = {}, by = "manual") {
+// on (optional) hears how it goes, for the 📤 tab's progress bars:
+//   { t: "start", p } · { t: "progress", p, sent, total } · { t: "step", p, text } · { t: "target", target }
+export async function send(env, cfg, gh, jobKey, video, edits = {}, by = "manual", on = () => {}) {
   const { state } = await loadState(gh);
   const was = state.posted[jobKey];
   if (was && was.status === "sending" && Date.now() - Date.parse(was.at) < 30 * 60e3) throw new Error("already sending");
@@ -243,20 +250,26 @@ export async function send(env, cfg, gh, jobKey, video, edits = {}, by = "manual
   // Facebook takes Reels of 90 seconds at most
   if (dir.some((t) => t.platform === "facebook") && !video.seconds) {
     const sec = await direct.seconds(gh, video.asset.id, video.asset.size);
-    if (sec && sec > FB_MAX_SECONDS) { dir = dir.filter((t) => t.platform !== "facebook"); out.push({ p: "facebook", s: "skipped", via: "direct", url: "", err: FB_LONG }); }
+    if (sec && sec > FB_MAX_SECONDS) { dir = dir.filter((t) => t.platform !== "facebook"); out.push({ p: "facebook", s: "skipped", via: "direct", url: "", err: FB_LONG }); on({ t: "target", target: out[out.length - 1] }); }
   }
   // mark it first, so the next 5-minute run (or a second press) doesn't send the same video again while it uploads
   if (dir.length) await remember(gh, jobKey, { at: new Date().toISOString(), by, asset: video.asset.id, title: p.title, tags: p.tags.length, status: "sending", targets: [] });
   for (const t of dir) {
-    try { out.push(await direct[t.platform](env, gh, state, video, p.straight[t.platform])); }
+    on({ t: "start", p: t.platform });
+    try { out.push(await direct[t.platform](env, gh, state, video, p.straight[t.platform], (sent, total) => on({ t: "progress", p: t.platform, sent, total }))); }
     catch (e) { out.push({ p: t.platform, s: "failed", via: "direct", url: "", err: String(e.message || e).slice(0, 160) }); }
+    on({ t: "target", target: out[out.length - 1] });
   }
   let post = null;
-  if (viaUp.length && !env.UPLIKA_KEY) for (const t of viaUp) out.push({ p: t.platform, s: "failed", via: "uplika", url: "", err: "Uplika-র key বসানো নেই" });
+  const upOut = [];
+  if (viaUp.length && !env.UPLIKA_KEY) for (const t of viaUp) upOut.push({ p: t.platform, s: "failed", via: "uplika", url: "", err: "Uplika-র key বসানো নেই" });
   else if (viaUp.length) {
-    try { post = await viaUplika(env, cfg, video, p, out); }
-    catch (e) { for (const t of viaUp) out.push({ p: t.platform, s: "failed", via: "uplika", url: "", err: String(e.message || e).slice(0, 160) }); }
+    for (const t of viaUp) { on({ t: "start", p: t.platform }); on({ t: "step", p: t.platform, text: "Uplika ভিডিও নিচ্ছে…" }); }
+    try { post = await viaUplika(env, cfg, video, p, upOut); }
+    catch (e) { for (const t of viaUp) upOut.push({ p: t.platform, s: "failed", via: "uplika", url: "", err: String(e.message || e).slice(0, 160) }); }
   }
+  out.push(...upOut);
+  for (const t of [...upOut, ...upTargets(post)]) on({ t: "target", target: t });
   const rec = record(post, video, p, by, out);
   await remember(gh, jobKey, rec);
   return rec;
@@ -396,4 +409,37 @@ export async function autoRun(env, cfg, gh, recent, videosOf) {
     return `retried ${k}`;
   }
   return "nothing new";
+}
+
+// ---------- the 📤 tab's "post from here" list ----------
+// Every finished video of the newest jobs (newest first), and for each platform whether it can go there and how.
+// releases: the bot repo's GitHub releases · titles: job number → title · fileKeys: [[file name pattern, key, label]]
+export function postable({ env, state, ch, releases, titles, fileKeys, jobs = 8 }) {
+  const ds = direct.status(env, state);
+  const latest = new Map();                                     // job → its newest release (the bot makes a new one when a video is made again)
+  for (const r of releases) {
+    const m = r.tag_name.match(/^video-(\d+)-/);
+    const mp4 = r.assets.filter((a) => /\.mp4$/i.test(a.name));
+    if (!m || !mp4.length) continue;
+    const at = mp4.map((a) => a.created_at).sort().pop();
+    const cur = latest.get(m[1]);
+    if (!cur || at > cur.at) latest.set(m[1], { r, at });
+  }
+  const out = [];
+  for (const [n, { r }] of [...latest.entries()].sort((a, b) => b[1].at.localeCompare(a[1].at)).slice(0, jobs)) {
+    for (const [re, key, label] of fileKeys) {
+      const a = r.assets.find((x) => re.test(x.name));
+      if (!a) continue;
+      const wide = key === "wide", platforms = {};
+      for (const p of ["youtube", "facebook", "tiktok"]) {
+        if (wide && p !== "youtube") { platforms[p] = { ok: false, why: "লম্বা ভিডিও নেয় না" }; continue; }
+        const d = ds[p];
+        if (d && d.ready && d.connected) { platforms[p] = { ok: true, via: "direct", name: d.name }; continue; }
+        const acc = (ch.list || []).find((x) => x.platform === p && x.active);
+        platforms[p] = acc ? { ok: true, via: "uplika", name: acc.handle } : { ok: false, why: p === "tiktok" && !env.UPLIKA_KEY ? "Uplika key নেই" : "সংযোগ নেই" };
+      }
+      out.push({ n: Number(n), key, label, wide, title: titles.get(n) || `#${n}`, made: a.created_at, size: a.size, posted: state.posted[`${n}:${key}`] || null, platforms });
+    }
+  }
+  return out;
 }

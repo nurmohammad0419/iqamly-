@@ -115,10 +115,20 @@ async function asset(gh, id, range) {
   return s;
 }
 // a body of exactly `size` bytes, streamed from GitHub without holding the video in memory
-async function body(gh, id, size) {
+// on(sent, total) hears how much has gone, about 40 times per file
+async function body(gh, id, size, on) {
   const s = await asset(gh, id);
   const { readable, writable } = new FixedLengthStream(size);
-  s.body.pipeTo(writable).catch(() => {});
+  let src = s.body;
+  if (on) {
+    let sent = 0, last = 0;
+    src = src.pipeThrough(new TransformStream({ transform(c, ctl) {
+      sent += c.byteLength;
+      if (sent - last >= size / 40 || sent >= size) { last = sent; try { on(sent, size); } catch {} }
+      ctl.enqueue(c);
+    } }));
+  }
+  src.pipeTo(writable).catch(() => {});
   return readable;
 }
 // the video's length in seconds, from the mp4 header (first 256 KB, or the last 1 MB when the header is at the end)
@@ -150,7 +160,7 @@ async function googleToken(env, d) {
   return (await jsonOf(r, "Google")).access_token;
 }
 // meta = { title, description, tags[] }, video = { asset:{id,size}, wide, thumb? }
-export async function youtube(env, gh, state, video, meta) {
+export async function youtube(env, gh, state, video, meta, on) {
   const at = await googleToken(env, state.direct.youtube);
   const snippet = { title: meta.title, description: meta.description, tags: meta.tags, categoryId: meta.categoryId || "22" };
   if (meta.language) snippet.defaultLanguage = snippet.defaultAudioLanguage = meta.language;
@@ -162,7 +172,7 @@ export async function youtube(env, gh, state, video, meta) {
   if (!init.ok) await jsonOf(init, "YouTube");
   const loc = init.headers.get("location");
   if (!loc) throw new Error("YouTube gave no upload address");
-  const put = await fetch(loc, { method: "PUT", headers: { authorization: `Bearer ${at}`, "content-type": "video/mp4", "content-length": String(video.asset.size) }, body: await body(gh, video.asset.id, video.asset.size) });
+  const put = await fetch(loc, { method: "PUT", headers: { authorization: `Bearer ${at}`, "content-type": "video/mp4", "content-length": String(video.asset.size) }, body: await body(gh, video.asset.id, video.asset.size, on) });
   const v = await jsonOf(put, "YouTube upload");
   const out = { p: "youtube", s: "published", via: "direct", url: video.wide ? `https://www.youtube.com/watch?v=${v.id}` : `https://www.youtube.com/shorts/${v.id}`, err: "" };
   // a cover picture: long videos only (YouTube takes none on Shorts) and only on a verified channel
@@ -176,7 +186,7 @@ export async function youtube(env, gh, state, video, meta) {
 }
 
 // ---------- Facebook page Reel ----------
-export async function facebook(env, gh, state, video, meta) {
+export async function facebook(env, gh, state, video, meta, on) {
   const d = await unseal(env.META_APP_SECRET, state.direct.facebook.sealed);
   if (!d) throw new Error("Facebook: sign in again (📤 tab)");
   const G = `https://graph.facebook.com/${FBV}`, page = state.direct.facebook.id, token = d.token;
@@ -184,7 +194,7 @@ export async function facebook(env, gh, state, video, meta) {
   if (!start.video_id) throw new Error("Facebook gave no video id");
   const up = await fetch(start.upload_url || `https://rupload.facebook.com/video-upload/${FBV}/${start.video_id}`, {
     method: "POST", headers: { authorization: `OAuth ${token}`, offset: "0", file_size: String(video.asset.size), "content-type": "application/octet-stream", "content-length": String(video.asset.size) },
-    body: await body(gh, video.asset.id, video.asset.size) });
+    body: await body(gh, video.asset.id, video.asset.size, on) });
   await jsonOf(up, "Facebook upload");
   await jsonOf(await fetch(`${G}/${page}/video_reels`, { method: "POST", headers: FORM,
     body: form({ access_token: token, video_id: start.video_id, upload_phase: "finish", video_state: "PUBLISHED", description: meta.description, title: meta.title }) }), "Facebook publish");

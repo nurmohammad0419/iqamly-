@@ -451,7 +451,7 @@ const POST_CFG = { brand: "Iqamly", hl: "bn", gl: "SA", publicBase: `${SITE_URL}
   callback: (provider) => `${SITE_URL}/api/studio/oauth/${provider}/callback`,
   block: ["india", "indian", "pakistan", "pakistani", "rupee", "rupees", "inr", "pkr", "nepal", "philippines", "ka", "kaise", "tarika"] };
 // what Auto may post, and whether it is on at first (edited recordings often get a voice or new captions afterwards)
-export const KINDS = { rate: true, week: true, guide: true, newsShort: true, video: false };
+export const KINDS = { remit: true, gold: true, week: true, guide: true, newsShort: true, video: false };
 const ghp = (env) => (path, opts) => gh(env, path, opts);
 const asList = (t) => (Array.isArray(t) ? t : String(t || "").split(",")).map((x) => String(x).trim()).filter(Boolean);
 const fileOf = (f, name) => f && f.sha && { id: f.id, size: f.size, sha: f.sha, name, at: f.at };
@@ -462,7 +462,7 @@ export function videosOf(j) {
   if (j.kind === "rate") {
     for (const [key, label] of [["remit", "💸 রিয়াল রেট"], ["gold", "🪙 স্বর্ণের দাম"], ["week", "📈 সাপ্তাহিক রেট"]]) {
       const v = fileOf(f[`rate-${key}.mp4`], `rate-${key}.mp4`), m = (j.rateYt || {})[key];
-      if (v && m) out.push({ key, label, kind: key === "week" ? "week" : "rate", asset: v, wide: false,
+      if (v && m) out.push({ key, label, kind: key, asset: v, wide: false,
         meta: { title: m.title, description: m.description, tags: asList(m.tags) } });
     }
     return out;
@@ -518,10 +518,31 @@ async function postPreview(env, n, body) {
   const p = await poster.preview(env, POST_CFG, state, v, editsOf(body));
   return json({ ok: true, preview: { ...p, body: undefined }, posted: state.posted[`${n}:${v.key}`] || null });
 }
-async function postNow(env, n, body) {
+async function postNow(env, n, body, ctx) {
   const v = await pickVideo(env, n, String(body.key || ""));
-  const rec = await poster.send(env, POST_CFG, ghp(env), `${n}:${v.key}`, v, editsOf(body), "manual");
-  return json({ ok: true, posted: rec });
+  if (!body.progress) return json({ ok: true, posted: await poster.send(env, POST_CFG, ghp(env), `${n}:${v.key}`, v, editsOf(body), "manual") });
+  return progressStream(ctx, (say) => poster.send(env, POST_CFG, ghp(env), `${n}:${v.key}`, v, editsOf(body), "manual", say));
+}
+// the 📤 tab's progress bars: one line of JSON per step while the video goes out. The upload runs on Cloudflare,
+// not on the phone, and keeps going (ctx.waitUntil) if the phone's connection drops.
+function progressStream(ctx, run) {
+  const { readable, writable } = new TransformStream();
+  const w = writable.getWriter(), te = new TextEncoder();
+  let open = true;
+  const say = (m) => { if (open) w.write(te.encode(JSON.stringify(m) + "\n")).catch(() => { open = false; }); };
+  const work = run(say)
+    .then((rec) => say({ t: "done", posted: rec }), (e) => say({ t: "error", error: String(e.message || e).slice(0, 140) }))
+    .finally(() => { if (open) w.close().catch(() => {}); });
+  if (ctx && ctx.waitUntil) ctx.waitUntil(work);
+  return new Response(readable, { headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store, no-transform" } });
+}
+// the 📤 tab's "post from here" list: every finished video of the 8 newest jobs, newest first, and where each can go
+const FILE_KEYS = [[/^rate-remit\.mp4$/, "remit", "💸 রিয়াল রেট"], [/^rate-gold\.mp4$/, "gold", "🪙 স্বর্ণের দাম"], [/^rate-week\.mp4$/, "week", "📈 সাপ্তাহিক রেট"],
+  [/^iqamly-vertical\.mp4$/, "short", "📱 Short"], [/^iqamly-wide\.mp4$/, "wide", "🖥️ YouTube ভিডিও"]];
+async function postingVideos(env) {
+  const [rel, issues, { state }] = await Promise.all([ghJson(env, "/releases?per_page=40"), ghJson(env, "/issues?state=all&per_page=50&sort=created&direction=desc"), poster.loadState(ghp(env))]);
+  const ch = await poster.channels(env, state).catch(() => ({ list: [] }));
+  return json({ ok: true, videos: poster.postable({ env, state, ch, releases: rel, titles: new Map(issues.map((i) => [String(i.number), titleOf(i)])), fileKeys: FILE_KEYS }) });
 }
 async function postCheck(env, n, body) {
   const v = body.retry ? await pickVideo(env, n, String(body.key || "")).catch(() => null) : null;
@@ -556,7 +577,7 @@ async function signInDone(env, provider, url) {
 }
 
 // ---------- router ----------
-export async function handleStudio(request, env, url) {
+export async function handleStudio(request, env, url, ctx) {
   const p = url.pathname;
   if (p === "/studio" || p === "/studio/") {
     return new Response(PAGE.replace("[/*TAGS*/]", () => JSON.stringify(TAGS)), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
@@ -597,6 +618,7 @@ export async function handleStudio(request, env, url) {
     if ((m = route.match(/^job\/(\d{1,6})\/news-video$/)) && request.method === "POST") return await newsVideo(env, m[1]);
     if ((m = route.match(/^file\/(\d{1,12})$/)) && request.method === "GET") return await file(request, env, m[1], url);
     if (route === "posting" && request.method === "GET") return await postingGet(env);
+    if (route === "posting/videos" && request.method === "GET") return await postingVideos(env);
     if (route === "posting" && request.method === "POST") return await postingSave(env, await request.json());
     if ((m = route.match(/^oauth\/(google|facebook)\/start$/)) && request.method === "GET") {
       try { return Response.redirect(await poster.direct.startUrl(env, POST_CFG, m[1]), 302); }
@@ -608,7 +630,7 @@ export async function handleStudio(request, env, url) {
       await poster.disconnect(ghp(env), k); return json({ ok: true });
     }
     if ((m = route.match(/^job\/(\d{1,6})\/post-preview$/)) && request.method === "POST") return await postPreview(env, m[1], await request.json());
-    if ((m = route.match(/^job\/(\d{1,6})\/post$/)) && request.method === "POST") return await postNow(env, m[1], await request.json());
+    if ((m = route.match(/^job\/(\d{1,6})\/post$/)) && request.method === "POST") return await postNow(env, m[1], await request.json(), ctx);
     if ((m = route.match(/^job\/(\d{1,6})\/post-check$/)) && request.method === "POST") return await postCheck(env, m[1], await request.json());
   } catch (e) {
     return json({ ok: false, error: String(e.message || e).slice(0, 100) }, 502);

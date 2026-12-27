@@ -127,7 +127,7 @@ td,th{border-bottom:1px solid #e3e8ef;padding:8px;text-align:left;font-size:14px
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/feedback" && request.method === "POST") {
       try { return await saveFeedback(request, env); } catch { return json({ ok: false }, 500); }
@@ -143,7 +143,7 @@ export default {
       if (r) return r;
     }
     if (url.pathname.startsWith("/studio") || url.pathname.startsWith("/api/studio/")) {
-      const r = await handleStudio(request, env, url);
+      const r = await handleStudio(request, env, url, ctx);
       if (r) return r;
     }
     if (url.pathname.startsWith("/api/")) return json({ ok: false }, 404);
