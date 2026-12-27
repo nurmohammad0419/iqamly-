@@ -1200,6 +1200,19 @@ def main():
 <title>Offline | Iqamly</title><meta name="robots" content="noindex"><link rel="stylesheet" href="assets/style.css"></head><body><div class="wrap"><div class="page" style="margin-top:40px">
 <h1>📴 {e(t['offline_title'])}</h1><p>{e(t['offline_text'])}</p><hr><h2 lang="bn">{e(tb['offline_title'])}</h2><p lang="bn">{e(tb['offline_text'])}</p>
 <p><a class="btn btn-main" href="javascript:history.back()">←</a></p></div></div></body></html>""")
+    # Studio's "🎬 এই গাইডের Short বানান" list: Bangla guides with at least 2 step pictures, in the order the video bot's
+    # guide_short.py picks them (real screenshots first, then drawings; site order inside). Same picture rule as the bot.
+    sg = []
+    for f in sorted((SRC / "guides" / "bn").glob("*.json")):
+        g = load(f)
+        pics = []
+        for i, st in enumerate(g.get("steps", []), 1):
+            if not isinstance(st, dict): continue
+            pp = ROOT / "static" / "guides" / st["img"] if st.get("img") else ROOT / "static" / "guides" / g["slug"] / f"{i}.svg" if st.get("art") else None
+            if pp and pp.exists(): pics.append(pp.suffix != ".svg")
+        if len(pics) >= 2: sg.append({"slug": g["slug"], "title": g["title"], "real": sum(pics), "order": g.get("order", 999)})
+    sg.sort(key=lambda x: (-x["real"] // 3, x["order"], x["slug"]))
+    write(OUT / "studio" / "guides.json", json.dumps([{"slug": x["slug"], "title": x["title"]} for x in sg], ensure_ascii=False))
     print(f"Built {len(urls)} pages into {OUT}")
 
 

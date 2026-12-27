@@ -202,6 +202,7 @@ export async function preview(env, cfg, state, video, edits = {}) {
   for (const platform of ["youtube", "facebook", "tiktok"]) {
     if (!want[platform]) continue;
     if (video.wide && platform !== "youtube") continue;                         // long 16:9 videos: YouTube only
+    if (video.long && platform === "facebook") continue;                        // long vertical videos: Facebook Reels take 90 s at most
     if (platform === "facebook" && video.seconds && video.seconds > FB_MAX_SECONDS) continue;
     const d = ds[platform];
     if (d && d.ready && d.connected) { targets.push({ id: `direct:${platform}`, platform, handle: d.name, via: "direct" }); continue; }
@@ -225,7 +226,7 @@ export async function preview(env, cfg, state, video, edits = {}) {
   if (targets.some((t) => t.via === "direct" && t.platform === "facebook")) straight.facebook = { title: cutChars(title, 255), description: social };
   return {
     key: video.key, label: video.label, wide: !!video.wide, tiktokPrivacy: state.tiktokPrivacy || DEFAULTS.tiktokPrivacy,
-    video: link(video.asset), thumbnail: video.wide && video.thumb ? link(video.thumb) : null,
+    video: link(video.asset), thumbnail: (video.wide || video.long) && video.thumb ? link(video.thumb) : null,
     title, description, tags, fresh, tagChars: tagLength(tags),
     targets, skipped: ["youtube", "facebook", "tiktok"].filter((k) => !targets.some((t) => t.platform === k) &&
       ((ds[k] && ds[k].ready && ds[k].connected) || (ch.list || []).some((a) => a.platform === k))),
@@ -385,7 +386,7 @@ export async function autoRun(env, cfg, gh, recent, videosOf) {
       const k = `${r.n}:${v.key}`;
       if (state.posted[k]) continue;                                   // once per video, also when the bot makes it again
       if (!(Date.parse(v.asset.at) > since)) continue;                 // made before Auto was switched on: never
-      if (v.wide && !state.wide) continue;
+      if ((v.wide || v.long) && !state.wide) continue;
       if (state.kinds && state.kinds[v.kind] === false) continue;
       try { await send(env, cfg, gh, k, v, {}, "auto"); return `posted ${k}`; }
       catch (e) { await remember(gh, k, { at: new Date().toISOString(), by: "auto", asset: v.asset.id, status: "failed", error: e.message.slice(0, 200), targets: [] }); return `failed ${k}: ${e.message}`; }
@@ -427,12 +428,14 @@ export function postable({ env, state, ch, releases, titles, fileKeys, jobs = 8 
   }
   const out = [];
   for (const [n, { r }] of [...latest.entries()].sort((a, b) => b[1].at.localeCompare(a[1].at)).slice(0, jobs)) {
-    for (const [re, key, label] of fileKeys) {
+    for (const [re, key, label0, opt = {}] of fileKeys) {
       const a = r.assets.find((x) => re.test(x.name));
       if (!a) continue;
-      const wide = key === "wide", platforms = {};
+      const tall = !!(opt.tall && opt.tall(a.created_at)), label = tall ? opt.tallLabel || label0 : label0;
+      const wide = key === "wide" && !tall, long = key === "wide", platforms = {};
       for (const p of ["youtube", "facebook", "tiktok"]) {
         if (wide && p !== "youtube") { platforms[p] = { ok: false, why: "লম্বা ভিডিও নেয় না" }; continue; }
+        if (long && p === "facebook") { platforms[p] = { ok: false, why: "Reel ৯০ সেকেন্ডের বেশি নেয় না" }; continue; }
         const d = ds[p];
         if (d && d.ready && d.connected) { platforms[p] = { ok: true, via: "direct", name: d.name }; continue; }
         const acc = (ch.list || []).find((x) => x.platform === p && x.active);

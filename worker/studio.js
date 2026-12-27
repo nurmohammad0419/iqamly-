@@ -220,7 +220,7 @@ async function newJob(env, body) {
   const video = clean(body.video, 2000).split(/\s+/).filter(isLink).slice(0, 10).join(" ");
   const images = (Array.isArray(body.images) ? body.images : []).map((x) => clean(x, 200)).filter(isLink).slice(0, 40);
   if (!title || (!video && !images.length)) return json({ ok: false, error: "title and video or screenshots needed" }, 400);
-  const mode = ["wide", "short", "both"].includes(body.mode) ? body.mode : "both";
+  const mode = ["wide", "short", "both"].includes(body.mode) ? body.mode : "wide";   // Dec 27 2026: only the full (vertical) video by default
   const text = (images.length ? `title: ${title}\nimages: ${images.join(" ")}\n` : `title: ${title}\nvideo: ${video}\ncut: ${cut}\n`) + `mode: ${mode}\n`;
   const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title: `ভিডিও: ${title}`, body: text }) });
   return json({ ok: true, n: i.number });
@@ -259,12 +259,26 @@ export async function newWeekVideo(env) {
   await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title, body: "এই সপ্তাহের রিয়াল রেট আর স্বর্ণের দামের ভিডিও (প্রতি শুক্রবার)" }) });
 }
 
-// Every day: a Short from the next guide. guide-short.yml picks the guide and puts its real title on this issue.
-export async function newGuideShort(env) {
-  const all = await ghJson(env, "/issues?state=all&per_page=40&sort=created&direction=desc");
-  const today = new Date().toISOString().slice(0, 10);
-  if (all.some((i) => /guide-short:/.test(i.body || "") && String(i.created_at).startsWith(today))) return;
-  await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title: "ভিডিও: আজকের গাইড (গাইড Short)", body: "guide-short: auto\nmode: short" }) });
+// "🎬 এই গাইডের Short বানান": a Short from one guide, only on Nur's command (Dec 27 2026: no more daily Short by itself).
+// guide-short.yml in the bot repo makes it and puts the guide's real title on this issue. slug "" = the next guide.
+async function guideShortsDone(env) {
+  const all = await ghJson(env, "/issues?state=all&per_page=100&sort=created&direction=desc");
+  const done = new Set();
+  for (const i of all) for (const m of String(i.body || "").matchAll(/guide-short: ([a-z0-9-]+)/g)) done.add(m[1]);
+  return { all, done };
+}
+async function guideList(env, url) {
+  const [r, { done }] = await Promise.all([env.ASSETS.fetch(new Request(new URL("/studio/guides.json", url))), guideShortsDone(env)]);
+  const guides = r.ok ? await r.json() : [];
+  return json({ ok: true, guides: guides.filter((g) => !done.has(g.slug)), made: guides.length - guides.filter((g) => !done.has(g.slug)).length });
+}
+async function newGuideShort(env, body) {
+  const slug = /^[a-z0-9-]{2,80}$/.test(String(body.slug || "")) ? body.slug : "auto";
+  const { all } = await guideShortsDone(env);
+  const busy = all.find((i) => i.state === "open" && /guide-short:/.test(i.body || "") && Date.now() - Date.parse(i.created_at) < 20 * 60000 && !(i.comments > 1));
+  if (busy) return json({ ok: false, error: "একটা গাইড Short এখন তৈরি হচ্ছে, শেষ হলে আবার চাপুন।", n: busy.number }, 409);
+  const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title: "ভিডিও: গাইড Short (তৈরি হচ্ছে)", body: `guide-short: ${slug}\nmode: short\n\nIqamly Studio থেকে চাওয়া` }) });
+  return json({ ok: true, n: i.number });
 }
 
 async function update(env, n, body) {
@@ -456,6 +470,9 @@ const ghp = (env) => (path, opts) => gh(env, path, opts);
 const asList = (t) => (Array.isArray(t) ? t : String(t || "").split(",")).map((x) => String(x).trim()).filter(Boolean);
 const fileOf = (f, name) => f && f.sha && { id: f.id, size: f.size, sha: f.sha, name, at: f.at };
 
+// The bot's long video (iqamly-wide.mp4) is vertical 1080x1920 since Dec 26 2026 (first one 09:40 UTC); older ones are 16:9.
+const TALL_SINCE = "2026-12-26T09:30:00Z";
+const isTall = (at) => String(at || "") >= TALL_SINCE;
 // the videos of one job that can be posted, with their title, description and tags from the bot
 export function videosOf(j) {
   const f = j.files || {}, out = [];
@@ -472,7 +489,8 @@ export function videosOf(j) {
   const y = j.youtube, v = fileOf(f["iqamly-vertical.mp4"], "iqamly-vertical.mp4"), w = fileOf(f["iqamly-wide.mp4"], "iqamly-wide.mp4");
   if (v) out.push({ key: "short", label: "📱 Short", kind, asset: v, wide: false,
     meta: { title: y.shorts_title || y.title, description: y.description, tags: asList(y.tags) } });
-  if (w) out.push({ key: "wide", label: "🖥️ YouTube ভিডিও", kind, asset: w, wide: true, thumb: fileOf(f["thumbnail.png"], "thumbnail.png"),
+  const tall = w && isTall(w.at);
+  if (w) out.push({ key: "wide", label: tall ? "📺 পুরো ভিডিও (খাড়া)" : "🖥️ YouTube ভিডিও", kind, asset: w, wide: !tall, long: true, thumb: fileOf(f["thumbnail.png"], "thumbnail.png"),
     meta: { title: y.title, description: y.description, tags: asList(y.tags) } });
   return out;
 }
@@ -538,7 +556,7 @@ function progressStream(ctx, run) {
 }
 // the 📤 tab's "post from here" list: every finished video of the 8 newest jobs, newest first, and where each can go
 const FILE_KEYS = [[/^rate-remit\.mp4$/, "remit", "💸 রিয়াল রেট"], [/^rate-gold\.mp4$/, "gold", "🪙 স্বর্ণের দাম"], [/^rate-week\.mp4$/, "week", "📈 সাপ্তাহিক রেট"],
-  [/^iqamly-vertical\.mp4$/, "short", "📱 Short"], [/^iqamly-wide\.mp4$/, "wide", "🖥️ YouTube ভিডিও"]];
+  [/^iqamly-vertical\.mp4$/, "short", "📱 Short"], [/^iqamly-wide\.mp4$/, "wide", "🖥️ YouTube ভিডিও", { tall: isTall, tallLabel: "📺 পুরো ভিডিও (খাড়া)" }]];
 async function postingVideos(env) {
   const [rel, issues, { state }] = await Promise.all([ghJson(env, "/releases?per_page=40"), ghJson(env, "/issues?state=all&per_page=50&sort=created&direction=desc"), poster.loadState(ghp(env))]);
   const ch = await poster.channels(env, state).catch(() => ({ list: [] }));
@@ -610,6 +628,8 @@ export async function handleStudio(request, env, url, ctx) {
     if (route === "upload" && request.method === "POST") return await upload(request, env, url);
     if (route === "news/new" && request.method === "POST") return await newNews(env, await request.json());
     if (route === "rates-video/new" && request.method === "POST") return await newRateVideo(env);
+    if (route === "guide-short/list" && request.method === "GET") return await guideList(env, url);
+    if (route === "guide-short/new" && request.method === "POST") return await newGuideShort(env, await request.json());
     let m;
     if ((m = route.match(/^job\/(\d{1,6})$/)) && request.method === "GET") return json({ ok: true, job: await job(env, m[1]) });
     if ((m = route.match(/^job\/(\d{1,6})\/update$/)) && request.method === "POST") return await update(env, m[1], await request.json());
