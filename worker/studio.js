@@ -503,10 +503,12 @@ export function videosOf(j) {
 async function postingGet(env) {
   const { state } = await poster.loadState(ghp(env));
   const ch = await poster.channels(env, state).catch((e) => ({ ok: false, error: e.message, list: [] }));
+  const direct = poster.direct.status(env, state, POST_CFG);
+  if (direct.facebook.connected && await poster.direct.fbLost(env, state)) direct.facebook.lost = true;   // the 📤 tab then asks to connect again
   const recent = Object.entries(state.posted).sort((a, b) => String(b[1].at).localeCompare(String(a[1].at))).slice(0, 15).map(([k, r]) => ({ k, ...r }));
   return json({ ok: true, mode: state.mode, channels: state.channels, tiktokPrivacy: state.tiktokPrivacy, wide: !!state.wide,
     kinds: { ...KINDS, ...state.kinds }, autoSince: state.autoSince, accounts: ch.list, keyMissing: !env.UPLIKA_KEY, channelError: ch.ok ? "" : ch.error, recent,
-    direct: poster.direct.status(env, state, POST_CFG), callbacks: { google: POST_CFG.callback("google"), facebook: POST_CFG.callback("facebook") } });
+    direct, callbacks: { google: POST_CFG.callback("google"), facebook: POST_CFG.callback("facebook") } });
 }
 async function postingSave(env, body) {
   const g = ghp(env);

@@ -47,10 +47,13 @@ async function checkState(env, provider, state) {
   if (p.length !== 4 || p[0] !== provider || Date.now() - Number(p[1]) > 15 * 60e3) return false;
   return (await hmac(env.STUDIO_PASSWORD, "oauth:" + p.slice(0, 3).join("."))) === p[3];
 }
+const FB_LOST = "Facebook অনুমতি তুলে নিয়েছে। 📤 পোস্ট ট্যাবে Facebook আবার সংযোগ করুন, দুটো Page-এই টিক রেখে";
 async function jsonOf(r, what) {
   let j = null; try { j = await r.json(); } catch {}
   if (!r.ok || (j && j.error)) {
     const e = (j && j.error) || {};
+    // Facebook took the permission back: usually a later sign-in to the same Meta app (GoSpotGuide Studio) without this Page ticked
+    if (/^Facebook/.test(what) && (Number(e.code) === 190 || /impersonating a user's page|must be granted/i.test(e.message || ""))) throw new Error(FB_LOST);
     throw new Error(`${what} ${r.status} ${typeof e === "string" ? e : (e.message || e.status || "")}`.slice(0, 200).trim());
   }
   return j || {};
@@ -102,6 +105,11 @@ export async function finish(env, cfg, provider, url) {
   const G = `https://graph.facebook.com/${FBV}`;
   const short = await jsonOf(await fetch(`${G}/oauth/access_token?${form({ client_id: env.META_APP_ID, client_secret: env.META_APP_SECRET, redirect_uri: cfg.callback("facebook"), code })}`), "Facebook");
   const long = await jsonOf(await fetch(`${G}/oauth/access_token?${form({ grant_type: "fb_exchange_token", client_id: env.META_APP_ID, client_secret: env.META_APP_SECRET, fb_exchange_token: short.access_token })}`), "Facebook");
+  // every permission must really be granted, or posting fails later
+  const perm = await jsonOf(await fetch(`${G}/me/permissions?${form({ access_token: long.access_token })}`), "Facebook");
+  const has = (perm.data || []).filter((x) => x.status === "granted").map((x) => x.permission);
+  const lack = FB_SCOPES.split(",").filter((x) => !has.includes(x));
+  if (lack.length) throw new Error(`Facebook-এ সব অনুমতি দেওয়া হয়নি (${lack.join(", ")})। আবার “Facebook সংযোগ করুন” চেপে সবগুলো অনুমতি দিন`);
   // a page token made from a long-lived sign-in does not run out
   const pages = await jsonOf(await fetch(`${G}/me/accounts?${form({ fields: "id,name,access_token,tasks", limit: "100", access_token: long.access_token })}`), "Facebook");
   const list = (pages.data || []).filter((p) => p.access_token);
@@ -192,6 +200,15 @@ export async function youtube(env, gh, state, video, meta, on) {
 }
 
 // ---------- Facebook page Reel ----------
+// Does the kept Page sign-in still work? Only a clear "no permission" from Facebook counts as lost.
+export async function fbLost(env, state) {
+  const f = state.direct && state.direct.facebook;
+  if (!f || !f.sealed || !env.META_APP_SECRET) return false;
+  const d = await unseal(env.META_APP_SECRET, f.sealed);
+  if (!d) return true;
+  try { await jsonOf(await fetch(`https://graph.facebook.com/${FBV}/${f.id}?${form({ fields: "id,name", access_token: d.token })}`, { signal: AbortSignal.timeout(5000) }), "Facebook"); return false; }
+  catch (e) { return e.message === FB_LOST; }
+}
 export async function facebook(env, gh, state, video, meta, on, want) {
   if (want && !rightPage(state.direct.facebook.name, want)) throw new Error(`Facebook: ভুল Page সংযুক্ত (${state.direct.facebook.name}), ${want} Page দিয়ে আবার সংযোগ করুন`);
   const d = await unseal(env.META_APP_SECRET, state.direct.facebook.sealed);
