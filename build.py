@@ -682,7 +682,8 @@ def guide_pages(guides, by, t, lang, base, pages):
                 {"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": plain(q["a"])}} for q in g["problems"]]})
         LASTMOD[f"{DOMAIN}/{lang}/{path}"] = isodate(g.get("last_checked")) or gdate(SRC / "guides" / lang / f"{g['slug']}.json")
         seo = g["title"] if YEAR in g["title"] or YEAR.translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")) in g["title"] else f"{g['title']} ({YEAR})"
-        write(base / path / "index.html", layout(t, lang, g["title"], body, path, "guides", g["summary"], img, ld, seo_title=seo))
+        # optional: seo_title / seo_desc are what Google shows; the page itself keeps title and summary
+        write(base / path / "index.html", layout(t, lang, g["title"], body, path, "guides", g.get("seo_desc") or g["summary"], img, ld, seo_title=g.get("seo_title") or seo))
         pages.append(path)
 
 

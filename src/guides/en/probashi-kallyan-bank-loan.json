@@ -6,12 +6,14 @@
     "web"
   ],
   "verified": false,
-  "last_checked": "2026-12-17",
+  "last_checked": "2026-12-28",
   "title": "How to get a Probashi Kallyan Bank loan (to go abroad, or to start a business back home)",
-  "summary": "A migration loan of up to Tk 3 lakh without collateral to go abroad, and a rehabilitation loan of up to Tk 50 lakh to start a business after you return. Both have charged 9% simple interest a year; ask the bank for the current rate.",
+  "summary": "A migration loan of up to Tk 3 lakh without collateral to go abroad, and a rehabilitation loan of up to Tk 50 lakh to start a business after you return. Both are listed at 9% simple interest a year (bank's website, checked 28 December 2026).",
+  "seo_title": "Probashi Kallyan Bank Loan 2026: Amount, Interest, Fees and Papers",
+  "seo_desc": "Migration loan up to Tk 3 lakh without collateral, rehabilitation loan up to Tk 50 lakh, 9% simple interest. Fees, papers, guarantors, how many days it takes and the number to call from abroad.",
   "where": "A Probashi Kallyan Bank branch in Bangladesh · pkb.gov.bd",
   "time": 20,
-  "fee": "Processing and documentation fees, plus VAT, follow the bank's policy. Ask the branch for the current fees and any risk-cover charge",
+  "fee": "Processing 0.50% + documentation 0.50%, plus VAT. Migration loan: also risk cover, Tk 900 per lakh (checked 28 Dec 2026; confirm at the branch)",
   "needs": [
     "Copies of your NID and passport, 3 photos",
     "For a migration loan: a visa copy and your BMET (manpower) card (not needed for a re-entry visa)",
@@ -20,13 +22,13 @@
     "For a business loan: trade licence, project details and collateral papers"
   ],
   "steps": [
-    "Migration loan: to pay the cost of going abroad, or of going back on a re-entry visa. Up to Tk 3 lakh, no collateral, but guarantors are needed. Up to 3 years including the grace period, then equal monthly instalments. Age 18 to 60. There is also a women's migration loan on the same terms. ⚠️ Reported (not yet confirmed on an official page): for a re-entry visa the term is only up to 2 years, including the grace period. Check on the official site or at the branch.",
-    "Rehabilitation loan: to start any legal business after coming home. Up to Tk 50 lakh for up to 10 years. Up to Tk 3 lakh needs no collateral, Tk 3 to 5 lakh needs simple collateral, and above Tk 5 lakh land or a house must be mortgaged to the bank.",
-    "Both loans have charged 9% simple interest a year. Interest rates can change, so ask the branch for the current rate. Late instalments add penal interest under Bangladesh Bank rules. There are also loans for migrants' families, farming and small businesses. See their terms in the loan services section of [pkb.gov.bd](https://pkb.gov.bd).",
-    "For a migration loan, you and your guarantors must be permanent residents in that branch's area. For a rehabilitation loan, apply at the branch where the business will be. Forms are free at the branch. There may also be an online \"e-loan application\" (on mygov.bd) for migration loans; check on pkb.gov.bd.",
+    "Migration loan: to pay the cost of going abroad, or of going back on a re-entry visa. Up to Tk 3 lakh, no collateral, but guarantors are needed. Up to 3 years including the grace period, then equal monthly instalments. Age 18 to 60. There is also a women's migration loan on the same terms. For a re-entry visa, ask the branch about the term: some reports say 2 years, but the [bank's own page](https://pkb.gov.bd/pages/static-pages/6922dca4933eb65569e11660) gives only the 3-year limit.",
+    "Rehabilitation loan: to start any legal business after coming home. Up to Tk 50 lakh for up to 10 years. Up to Tk 3 lakh needs no collateral, Tk 3 to 5 lakh needs simple collateral, and above Tk 5 lakh land or a house must be mortgaged to the bank. The [bank's page](https://pkb.gov.bd/pages/static-pages/6922dc54933eb65569e0fc0d) describes this loan for workers who came home because of trouble abroad (political, social or with the employer), so ask the branch if your case fits.",
+    "Both loans are listed at 9% simple interest a year (checked 28 December 2026). Rates can change, so confirm at the branch. Fees are 0.50% for processing and 0.50% for documents, plus VAT. For the rehabilitation loan each fee is at most Tk 15,000. The migration loan also has risk cover of Tk 900 per lakh. Late instalments add penal interest under Bangladesh Bank rules. There are also loans for migrants' families, farming and small businesses. See their terms in the loan services section of [pkb.gov.bd](https://pkb.gov.bd).",
+    "For a migration loan, you and your guarantors must be permanent residents in that branch's area. For a rehabilitation loan, apply at the branch where the business will be. Forms are free at the branch. The bank's website also links to an online [e-loan application on mygov.bd](https://www.mygov.bd/services/info?id=BDGS-1726556874) for migration loans.",
     "A migration loan needs at least 2 guarantors: one financially sound person (who gives 3 signed MICR cheques, a bank statement and proof of income) and one family member or close relative. For a rehabilitation loan, the guarantor needs a clean CIB (credit) report.",
     "For a migration loan on a re-entry visa, you also show proof that you sent money home through legal channels and proof of your job abroad, such as your contract, iqama or payslips. Before the loan is paid out, you open a savings account at the branch with at least Tk 500.",
-    "With all papers in order, ask the branch how many working days the payout takes. Helpline: 16238 in Bangladesh. From abroad, find the current number on [pkb.gov.bd](https://pkb.gov.bd)."
+    "With all papers in order, the bank gives its service time as 7 working days for a migration loan and 15 working days for a rehabilitation loan. Helpline: 16238 in Bangladesh, or +880 9677-787878 from abroad."
   ],
   "problems": [
     {
