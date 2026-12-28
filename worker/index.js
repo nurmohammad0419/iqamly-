@@ -10,7 +10,7 @@
 // Everything else is the normal website (site/).
 // No names, iqama numbers, phone numbers or IP addresses are stored.
 
-import { handleStudio, newRateVideo, newWeekVideo, autoPost } from "./studio.js";
+import { handleStudio, autoPost } from "./studio.js";
 import { handleRates } from "./rates.js";
 
 const SLUG = /^[a-z0-9-]{1,80}$/;
@@ -149,17 +149,11 @@ export default {
     if (url.pathname.startsWith("/api/")) return json({ ok: false }, 404);
     return env.ASSETS.fetch(request);
   },
-  // The video bot's timers. Cloudflare's free plan allows only 5 timers per account, so one timer runs every 5 minutes
-  // (see "triggers" in wrangler) and starts each job at its own time (UTC): 07:00 = 10:00 Riyadh today's rate videos, with
-  // the bank and app rates typed in Studio · Friday 09:30 = 12:30 the weekly (guide Shorts: only from Studio's button since Dec 27)
-  // rate video · and every time: Studio's ⚡ Auto posting of new bot videos (does nothing while the 📤 switch is on Manual).
+  // One timer every 5 minutes (see "triggers" in wrangler): Studio's ⚡ Auto posting of new bot videos (does nothing while
+  // the 📤 switch is on Manual). No video is made by a timer: guide Shorts (since Dec 27 2026) and the daily and weekly
+  // rate videos (since Dec 28 2026) start only from Studio's buttons.
   async scheduled(event, env, ctx) {
     if (!env.GITHUB_TOKEN) return;
-    const t = new Date(Math.round(event.scheduledTime / 60000) * 60000), hm = t.getUTCHours() * 60 + t.getUTCMinutes();
-    const start = [];
-    if (hm === 7 * 60) start.push(newRateVideo);
-    if (hm === 9 * 60 + 30 && t.getUTCDay() === 5) start.push(newWeekVideo);
-    for (const f of start) ctx.waitUntil(f(env).catch((e) => console.log(f.name + ":", e.message)));
     ctx.waitUntil(autoPost(env).then((r) => console.log("autoPost:", r)).catch((e) => console.log("autoPost:", e.message)));
   },
 };

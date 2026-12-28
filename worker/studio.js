@@ -96,7 +96,7 @@ async function ghJson(env, path, opts) {
 const titleOf = (i) => ((i.body || "").match(/^[ \t]*(?:title|টাইটেল|শিরোনাম)[ \t]*[:：][ \t]*(\S.*)$/im) || [])[1]?.trim()
   || i.title.replace(/^(ভিডিও|খবর|রেট):\s*/, "") || `ভিডিও #${i.number}`;
 const isNews = (i) => /^খবর:/.test(i.title || "");
-const isRate = (i) => /^রেট:/.test(i.title || "");   // daily rate videos (riyal rate + gold), made by the bot's rates.yml
+const isRate = (i) => /^রেট:/.test(i.title || "");   // rate videos (riyal rate + gold, or weekly), made by the bot's rates.yml
 const isNote = (c) => /^📢/.test((c.body || "").trim()); // "published" notes written by Studio itself
 const isBot = (c) => c.user && c.user.type === "Bot";
 // Shorts the bot makes from a guide (every day) or from a news post (only when asked here)
@@ -237,7 +237,7 @@ async function ratesBlock(env) {
   return "\n\n```iqamly-rates\n" + JSON.stringify(rows) + "\n```";
 }
 
-export async function newRateVideo(env) {
+async function newRateVideo(env) {
   const t = new Date(Date.now() + 3 * 3600e3);   // Riyadh date
   const title = `রেট: ${bnNum(t.getUTCDate())} ${BN_M[t.getUTCMonth()]} ${bnNum(t.getUTCFullYear())}`;
   const open = await ghJson(env, "/issues?state=all&per_page=40&sort=created&direction=desc");
@@ -252,12 +252,17 @@ export async function newRateVideo(env) {
 
 const riyadhDay = () => { const t = new Date(Date.now() + 3 * 3600e3); return `${bnNum(t.getUTCDate())} ${BN_M[t.getUTCMonth()]} ${bnNum(t.getUTCFullYear())}`; };
 
-// Friday: the weekly rate video, one per date (rates.yml makes the weekly kind when the title says সাপ্তাহিক)
-export async function newWeekVideo(env) {
+// The weekly rate video, from Studio's button; one job per date (rates.yml makes the weekly kind when the title says সাপ্তাহিক)
+async function newWeekVideo(env) {
   const title = `রেট: সাপ্তাহিক — ${riyadhDay()}`;
   const all = await ghJson(env, "/issues?state=all&per_page=40&sort=created&direction=desc");
-  if (all.some((i) => i.title === title)) return;
-  await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title, body: "এই সপ্তাহের রিয়াল রেট আর স্বর্ণের দামের ভিডিও (প্রতি শুক্রবার)" }) });
+  const same = all.find((i) => !i.pull_request && i.title === title);
+  if (same) {
+    await ghJson(env, `/issues/${same.number}/comments`, { method: "POST", body: JSON.stringify({ body: "আবার (again)" }) });
+    return json({ ok: true, n: same.number });
+  }
+  const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title, body: "গত ৭ দিনের রিয়াল রেট আর স্বর্ণের দামের ভিডিও (Iqamly Studio)" }) });
+  return json({ ok: true, n: i.number });
 }
 
 // "🎬 এই গাইডের Short বানান": a Short from one guide, only on Nur's command (Dec 27 2026: no more daily Short by itself).
@@ -628,6 +633,7 @@ export async function handleStudio(request, env, url, ctx) {
     if (route === "upload" && request.method === "POST") return await upload(request, env, url);
     if (route === "news/new" && request.method === "POST") return await newNews(env, await request.json());
     if (route === "rates-video/new" && request.method === "POST") return await newRateVideo(env);
+    if (route === "rates-video/week" && request.method === "POST") return await newWeekVideo(env);
     if (route === "guide-short/list" && request.method === "GET") return await guideList(env);
     if (route === "guide-short/new" && request.method === "POST") return await newGuideShort(env, await request.json());
     let m;
