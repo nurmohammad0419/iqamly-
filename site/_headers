@@ -1,3 +1,9 @@
+# Safety, on every page: always https, no guessing of file types, no other site may put Iqamly inside its own page.
+/*
+  Strict-Transport-Security: max-age=15552000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+
 # Browser cache. CSS/JS links carry ?v=<hash>, so a change always loads fresh.
 /assets/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
