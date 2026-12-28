@@ -246,7 +246,7 @@
     [
       "What we never collect",
       [
-        "We do not ask for, collect or store your iqama number, passport, passwords, OTP or Nafath codes, name, phone number, email, contacts, photos, location or device identifiers. There is no sign-up and no account. We show no ads and we never sell or share data for advertising."
+        "We do not ask for, collect or store your iqama number, passport, passwords, OTP or Nafath codes, name, phone number, email, contacts, photos, location or device identifiers. There is no sign-up and no account. We never sell your data, and nothing you type on Iqamly is given to advertisers."
       ]
     ],
     [
@@ -260,7 +260,7 @@
       [
         "\"Did this guide help you?\": the guide, the language, yes or no, and a short note only if you write one.",
         "\"Request a guide\": the text you type. Please do not write personal details in it.",
-        "Visit statistics: we use Cloudflare Web Analytics, which counts page visits without cookies and without building a profile of you.",
+        "Visit statistics: we use Cloudflare Web Analytics, which counts page visits without cookies of its own and without building a profile of you.",
         "We do not store your IP address, name or phone number with any of these."
       ]
     ],
@@ -274,9 +274,20 @@
       ]
     ],
     [
+      "Ads and cookies",
+      [
+        "Iqamly is free for you. To pay for running it, the website may show ads from Google AdSense.",
+        "Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this website or other websites.",
+        "Google's advertising cookies let Google and its partners show you ads based on your visits to this site and other sites on the internet. To do this Google may receive your IP address, browser details and the page you are on. [How Google uses this data](https://policies.google.com/technologies/partner-sites).",
+        "You can turn off personalised ads in [Google Ads Settings](https://adssettings.google.com), or those of other vendors at [aboutads.info](https://www.aboutads.info/choices/).",
+        "We do not put ads on emergency pages, or on guides about passwords, Nafath, huroob, court cases and complaints.",
+        "Advertisers choose and write their own ads. An ad on Iqamly is not our advice. Never give your password, OTP or Nafath code to anyone from an ad."
+      ]
+    ],
+    [
       "The Android app",
       [
-        "The Iqamly app opens the same pages as iqamly.com. It asks for only one permission, Internet. It does not use the camera, microphone, contacts, location or files, and it has no tracking or advertising SDKs."
+        "The Iqamly app opens the same pages as iqamly.com. It asks for only one permission, Internet. It does not use the camera, microphone, contacts, location or files, and it has no tracking or advertising SDKs. No ads are shown inside the app."
       ]
     ],
     [
@@ -298,7 +309,7 @@
       ]
     ]
   ],
-  "privacy_updated": "Last updated: 21 December 2026",
+  "privacy_updated": "Last updated: 28 December 2026",
   "comm_fb": "Follow us on Facebook",
   "comm_tt": "Follow us on TikTok"
 }

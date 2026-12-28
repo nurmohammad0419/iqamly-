@@ -148,6 +148,28 @@ def og_card(lang, slug, title, icon):
     return f"{DOMAIN}/{rel}"
 
 
+# Google AdSense (Dec 28 2026; the same account as dailypdflife.com; static/ads.txt carries the ID too).
+# Set ADSENSE = "" to take every ad off the site. Where the ads go is chosen in AdSense (Auto ads).
+ADSENSE = "ca-pub-3528972294042151"
+# No ads where a reader is in trouble, handles a password or OTP, types personal details, or could take a fake agent's ad for our advice
+NO_ADS = {"404", "about/", "privacy/", "help/", "tools/letter-maker/", "tools/reminders/"} | {f"guides/{x}/" for x in (
+    "emergency-what-to-do", "helplines-directory", "emergency-numbers-hospital", "expat-death-repatriation", "check-huroob", "check-court-case",
+    "labor-complaint", "employer-kept-passport", "report-scam-kollona-amn", "health-insurance-coverage-complaint", "bangladesh-special-exit",
+    "open-absher-account", "login-absher", "reset-absher-password", "change-absher-mobile-number", "setup-nafath", "visa-check-fake-visa")}
+
+
+def adsense(path):
+    """The account tag on every page; the ad script only where ads are fine, and never inside the Android app
+    (AdSense is not allowed in apps; the app opens the site with ?source=app)."""
+    if not ADSENSE: return ""
+    tag = f'<meta name="google-adsense-account" content="{ADSENSE}">'
+    if path in NO_ADS: return tag
+    return tag + ('\n<script>(function(){var a=!!window.Capacitor||/[?&]source=app(&|$)/.test(location.search);'
+                  'try{if(a)localStorage.setItem("iq-app","1");a=a||localStorage.getItem("iq-app")==="1"}catch(_){}'
+                  'if(a)return;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";'
+                  f's.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}";document.head.appendChild(s)}})();</script>')
+
+
 def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None, seo_title=None):
     desc = desc or t["tagline"]
     image = image or f"{DOMAIN}/assets/og-default.png"
@@ -214,6 +236,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 <link rel="stylesheet" href="/assets/style.css?v={ASSET_V}">
 <meta name="color-scheme" content="light dark">
 <script>try{{var th=localStorage.getItem("iq-theme");if(th)document.documentElement.dataset.theme=th;}}catch(_){{}}</script>
+{adsense(path)}
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -1065,7 +1088,7 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
 <p>{e(t['about_p3'])}</p>
 {lang_chips(lang)}</div></div>"""
     write(base / "about" / "index.html", layout(t, lang, t["about_title"], about, "about/", "about"))
-    secs = "".join(f"<h2>{e(h)}</h2>" + ("".join(f"<p>{e(x)}</p>" for x in ps) if len(ps) == 1 else "<ul>" + "".join(f"<li>{e(x)}</li>" for x in ps) + "</ul>")
+    secs = "".join(f"<h2>{e(h)}</h2>" + ("".join(f"<p>{rich(x)}</p>" for x in ps) if len(ps) == 1 else "<ul>" + "".join(f"<li>{rich(x)}</li>" for x in ps) + "</ul>")
                    for h, ps in t.get("privacy_sections", []))
     privacy = f"""<div class="wrap"><div class="page"><h1>{e(t['privacy_title'])}</h1>
 <p><small>{e(t.get('privacy_updated', ''))}</small></p>
