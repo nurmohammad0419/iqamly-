@@ -8,6 +8,7 @@
 //                    For news publishing the token also needs the iqamly- site repo: Contents = Read and write
 // The token never reaches the browser. Optional: BOT_REPO, SITE_REPO (defaults below).
 
+import HIUR_GUIDES from "./guides-hiur.gen.json";   // the guides translated to Hindi (and Urdu), also written by build.py
 import GUIDES from "./guides.gen.json";   // Studio's guide Short list, written by build.py (same order as the bot picks)
 import PAGE from "./studio.html";
 import { TAGS, rateText, withTopic } from "./tags.js";
@@ -100,7 +101,7 @@ const isRate = (i) => /^রেট:/.test(i.title || "");   // rate videos (riyal
 const isNote = (c) => /^📢/.test((c.body || "").trim()); // "published" notes written by Studio itself
 const isBot = (c) => c.user && c.user.type === "Bot";
 // Shorts the bot makes from a guide (every day) or from a news post (only when asked here)
-const autoOf = (i) => /guide-short:/.test(i.body || "") ? "guide" : /news-short:/.test(i.body || "") ? "news" : "";
+const autoOf = (i) => /guide-short:/.test(i.body || "") ? "guide" : /guide-hiur:/.test(i.body || "") ? "hiur" : /news-short:/.test(i.body || "") ? "news" : "";
 
 // what the bot's last message says
 function status(issue, comments) {
@@ -186,8 +187,8 @@ async function job(env, n) {
     files,
     captions: captions.split("\n").filter((l) => /^\s*\d+\s*\|/.test(l)).join("\n"),
     script: script.split("\n").slice(2).join("\n").trim(),
-    rateYt: isRate(issue) ? yt || rateText(postText, titleOf(issue), files) : null,
-    youtube: yt && !isRate(issue) && { title: String(yt.title || ""), shorts_title: String(yt.shorts_title || ""), description: String(yt.description || ""), tags: withTopic(titleOf(issue), String(yt.tags || "")) },
+    rateYt: isRate(issue) || autoOf(issue) === "hiur" ? yt || rateText(postText, titleOf(issue), files) : null,
+    youtube: yt && !isRate(issue) && autoOf(issue) !== "hiur" && { title: String(yt.title || ""), shorts_title: String(yt.shorts_title || ""), description: String(yt.description || ""), tags: withTopic(titleOf(issue), String(yt.tags || "")) },
     failLink: fail ? (fail.body.match(/https:\/\/github\.com\/\S+/) || [""])[0] : "",
     shorts: news ? await newsShorts(env, n) : [],
   };
@@ -284,13 +285,27 @@ async function newHiurVideo(env) {
 // guide-short.yml in the bot repo makes it and puts the guide's real title on this issue. slug "" = the next guide.
 async function guideShortsDone(env) {
   const all = await ghJson(env, "/issues?state=all&per_page=100&sort=created&direction=desc");
-  const done = new Set();
+  const done = new Set(), hiur = new Set();
   for (const i of all) for (const m of String(i.body || "").matchAll(/guide-short: ([a-z0-9-]+)/g)) done.add(m[1]);
-  return { all, done };
+  for (const i of all) for (const m of String(i.body || "").matchAll(/guide-hiur: ([a-z0-9-]+)/g)) hiur.add(m[1]);
+  return { all, done, hiur };
 }
 async function guideList(env) {
-  const { done } = await guideShortsDone(env), guides = GUIDES;
-  return json({ ok: true, guides: guides.filter((g) => !done.has(g.slug)), made: guides.length - guides.filter((g) => !done.has(g.slug)).length });
+  const { done, hiur } = await guideShortsDone(env), guides = GUIDES;
+  return json({ ok: true, hiur: HIUR_GUIDES.map((g) => ({ ...g, made: hiur.has(g.slug) })), guides: guides.filter((g) => !done.has(g.slug)), made: guides.length - guides.filter((g) => !done.has(g.slug)).length });
+}
+// The Hindi-Urdu Short of a guide (guide-hiur.yml in the bot repo): from its own list, or together with the Bangla one
+async function newGuideHiur(env, slug) {
+  const g = HIUR_GUIDES.find((x) => x.slug === slug);
+  if (!g) return json({ ok: false, error: "এই গাইডের হিন্দি লেখা এখনো নেই" }, 400);
+  const { all } = await guideShortsDone(env);
+  const same = all.find((i) => !i.pull_request && new RegExp(`guide-hiur: ${slug}(?![a-z0-9-])`).test(i.body || ""));
+  if (same) {
+    await ghJson(env, `/issues/${same.number}/comments`, { method: "POST", body: JSON.stringify({ body: "আবার (again)" }) });
+    return json({ ok: true, n: same.number });
+  }
+  const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title: `ভিডিও: ${g.title} (হিন্দি-উর্দু Short)`, body: `guide-hiur: ${slug}\n\nIqamly Studio থেকে চাওয়া` }) });
+  return json({ ok: true, n: i.number });
 }
 async function newGuideShort(env, body) {
   const slug = /^[a-z0-9-]{2,80}$/.test(String(body.slug || "")) ? body.slug : "auto";
@@ -298,7 +313,8 @@ async function newGuideShort(env, body) {
   const busy = all.find((i) => i.state === "open" && /guide-short:/.test(i.body || "") && Date.now() - Date.parse(i.created_at) < 20 * 60000 && !(i.comments > 1));
   if (busy) return json({ ok: false, error: "একটা গাইড Short এখন তৈরি হচ্ছে, শেষ হলে আবার চাপুন।", n: busy.number }, 409);
   const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title: "ভিডিও: গাইড Short (তৈরি হচ্ছে)", body: `guide-short: ${slug}\nmode: short\n\nIqamly Studio থেকে চাওয়া` }) });
-  return json({ ok: true, n: i.number });
+  const both = body.hiur && slug !== "auto" ? await newGuideHiur(env, slug).then((r) => r.ok).catch(() => false) : null;   // null: not asked
+  return json({ ok: true, n: i.number, hiur: both });
 }
 
 async function update(env, n, body) {
@@ -527,8 +543,8 @@ export function videosOf(j) {
 
 // the Hindi-Urdu videos of a job: kept out of videosOf(), which is what Auto posts from
 function hiurOf(j) {
-  if (j.kind !== "rate") return [];
-  return [["hiur", "🌏 হিন্দি-উর্দু রিয়াল রেট"], ["hiurgold", "🌏 হিন্দি-উর্দু স্বর্ণের দাম"]].flatMap(([key, label]) => {
+  if (j.kind !== "rate" && j.auto !== "hiur") return [];
+  return [["hiurguide", "🌏 হিন্দি-উর্দু গাইড Short"], ["hiur", "🌏 হিন্দি-উর্দু রিয়াল রেট"], ["hiurgold", "🌏 হিন্দি-উর্দু স্বর্ণের দাম"]].flatMap(([key, label]) => {
     const v = fileOf((j.files || {})[`rate-${key}.mp4`], `rate-${key}.mp4`), m = (j.rateYt || {})[key];
     return v && m ? [{ key, label, kind: key, asset: v, wide: false, meta: { title: m.title, description: m.description, tags: asList(m.tags) } }] : [];
   });
@@ -601,13 +617,13 @@ function progressStream(ctx, run) {
 // the 📤 tab's "post from here" list: every finished video of the 8 newest jobs, newest first, and where each can go
 const FILE_KEYS = [[/^rate-remit\.mp4$/, "remit", "💸 রিয়াল রেট"], [/^rate-gold\.mp4$/, "gold", "🪙 স্বর্ণের দাম"], [/^rate-week\.mp4$/, "week", "📈 সাপ্তাহিক রেট"],
   [/^iqamly-vertical\.mp4$/, "short", "📱 Short"], [/^iqamly-wide\.mp4$/, "wide", "🖥️ YouTube ভিডিও", { tall: isTall, tallLabel: "📺 পুরো ভিডিও (খাড়া)" }]];
-const HIUR_KEYS = [[/^rate-hiur\.mp4$/, "hiur", "🌏 হিন্দি-উর্দু রিয়াল রেট"], [/^rate-hiurgold\.mp4$/, "hiurgold", "🌏 হিন্দি-উর্দু স্বর্ণের দাম"]];
+const HIUR_KEYS = [[/^rate-hiurguide\.mp4$/, "hiurguide", "🌏 হিন্দি-উর্দু গাইড Short"], [/^rate-hiur\.mp4$/, "hiur", "🌏 হিন্দি-উর্দু রিয়াল রেট"], [/^rate-hiurgold\.mp4$/, "hiurgold", "🌏 হিন্দি-উর্দু স্বর্ণের দাম"]];
 async function postingVideos(env) {
   const [rel, issues, { state }] = await Promise.all([ghJson(env, "/releases?per_page=40"), ghJson(env, "/issues?state=all&per_page=50&sort=created&direction=desc"), poster.loadState(ghp(env))]);
   const ch = await poster.channels(env, state).catch(() => ({ list: [] }));
   const H = setOf(env, true), hs = (await poster.loadState(H.g)).state, titles = new Map(issues.map((i) => [String(i.number), titleOf(i)]));
-  const videos = [...poster.postable({ env, cfg: POST_CFG, state, ch, releases: rel, titles, fileKeys: FILE_KEYS }),
-    ...poster.postable({ env: H.env, cfg: H.cfg, state: hs, ch: { list: [] }, releases: rel.filter((r) => r.assets.some((a) => /^rate-hiur/.test(a.name))), titles, fileKeys: HIUR_KEYS, jobs: 3 })];
+  const videos = [...poster.postable({ env, cfg: POST_CFG, state, ch, releases: rel.filter((r) => !r.assets.some((a) => /^rate-hiur/.test(a.name))), titles, fileKeys: FILE_KEYS }),
+    ...poster.postable({ env: H.env, cfg: H.cfg, state: hs, ch: { list: [] }, releases: rel.filter((r) => r.assets.some((a) => /^rate-hiur/.test(a.name))), titles, fileKeys: HIUR_KEYS, jobs: 5 })];
   for (const v of videos) if (isHiur(v.key)) v.platforms.tiktok = { ok: false, why: "হিন্দি-উর্দু TikTok নেই" };
   return json({ ok: true, videos: videos.sort((a, b) => String(b.made).localeCompare(String(a.made))) });
 }
@@ -689,6 +705,7 @@ export async function handleStudio(request, env, url, ctx) {
     if (route === "rates-video/week" && request.method === "POST") return await newWeekVideo(env);
     if (route === "rates-video/hiur" && request.method === "POST") return await newHiurVideo(env);
     if (route === "guide-short/list" && request.method === "GET") return await guideList(env);
+    if (route === "guide-hiur/new" && request.method === "POST") return await newGuideHiur(env, String((await request.json()).slug || ""));
     if (route === "guide-short/new" && request.method === "POST") return await newGuideShort(env, await request.json());
     let m;
     if ((m = route.match(/^job\/(\d{1,6})$/)) && request.method === "GET") return json({ ok: true, job: await job(env, m[1]) });

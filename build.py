@@ -1253,6 +1253,13 @@ def main():
     sg.sort(key=lambda x: (-x["real"] // 3, x["order"], x["slug"]))
     # bundled into the worker (worker/studio.js imports it), so it is not a public file
     write(ROOT / "worker" / "guides.gen.json", json.dumps([{"slug": x["slug"], "title": x["title"]} for x in sg], ensure_ascii=False, indent=0) + "\n")
+    # the guides that can become a Hindi-Urdu Short (every translated one; the bot makes text cards for steps without a picture)
+    hg = []
+    for f in sorted((SRC / "guides" / "hi").glob("*.json")):
+        b_ = SRC / "guides" / "bn" / f.name
+        g = load(b_ if b_.exists() else f)
+        hg.append((next((i for i, x in enumerate(sg) if x["slug"] == g["slug"]), 999), g.get("order", 999), g["slug"], g["title"]))
+    write(ROOT / "worker" / "guides-hiur.gen.json", json.dumps([{"slug": s_, "title": ti_} for _, _, s_, ti_ in sorted(hg)], ensure_ascii=False, indent=0) + "\n")
     print(f"Built {len(urls)} pages into {OUT}")
 
 
