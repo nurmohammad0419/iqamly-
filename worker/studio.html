@@ -216,7 +216,7 @@ async function section(sec) {
   // one button for the open tab: today's riyal and gold videos, the weekly one, or the Hindi-Urdu one
   const RATE_BTN = { day: ["🎬 আজকের রিয়াল আর স্বর্ণের ভিডিও বানান", "আজকের রিয়াল রেট আর স্বর্ণের ভিডিও বানানো হবে (৫–১০ মিনিট)। বানাবেন?", "new"],
     week: ["🎬 সাপ্তাহিক ভিডিও বানান", "গত ৭ দিনের রিয়াল আর স্বর্ণের সাপ্তাহিক ভিডিও বানানো হবে (৫–১০ মিনিট)। এই ৭ দিনে অন্তত ৩ দিন রেটের ভিডিও বানানো থাকতে হবে। বানাবেন?", "week"],
-    hiur: ["🎬 হিন্দি-উর্দু ভিডিও বানান", "ভারত, পাকিস্তান আর নেপালের আজকের রিয়াল রেটের হিন্দি-উর্দু ভিডিও বানানো হবে (৫–১০ মিনিট)। বানাবেন?", "hiur"] };
+    hiur: ["🎬 হিন্দি-উর্দু ভিডিও বানান", "আজকের রিয়াল রেট (ভারত, পাকিস্তান, নেপাল) আর স্বর্ণের হিন্দি-উর্দু ভিডিও বানানো হবে (৫–১০ মিনিট)। বানাবেন?", "hiur"] };
   const rateBtn = () => { if ($("#ratevid")) $("#ratevid").textContent = RATE_BTN[seg.rates][0]; };
   rateBtn();
   if ($("#ratevid")) $("#ratevid").onclick = async (e) => {
@@ -499,14 +499,14 @@ function rateView(n, j, f, busy) {
     ${j.status === "failed" ? `<p>আজকের রেট পড়া যায়নি বা অন্য সমস্যা হয়েছে। একটু পরে “আবার বানান” চাপুন।</p>${j.failLink ? `<a class="small" href="${esc(j.failLink)}" target="_blank" rel="noopener">বিস্তারিত (GitHub)</a>` : ""}` : ""}
     ${j.noVoice ? `<p class="err">⚠️ এবার ভয়েস তৈরি হয়নি (ফ্রি ভয়েসের দিনের সীমা শেষ হতে পারে) — পরে “আবার বানান” চাপুন।</p>` : ""}
     ${busy && j.made ? `<p class="hint">নিচে আগের ভার্সন দেখাচ্ছে — নতুনটা তৈরি হলে বদলে যাবে।</p>` : ""}</div>`;
-  for (const [key, label] of [["week", "📈 সাপ্তাহিক রেটের ভিডিও"], ["hiur", "🌏 হিন্দি-উর্দু রিয়াল রেটের ভিডিও"], ["remit", "💸 রিয়াল রেটের ভিডিও"], ["gold", "🪙 স্বর্ণের দামের ভিডিও"]]) {
+  for (const [key, label] of [["week", "📈 সাপ্তাহিক রেটের ভিডিও"], ["hiur", "🌏 হিন্দি-উর্দু রিয়াল রেটের ভিডিও"], ["hiurgold", "🌏 হিন্দি-উর্দু স্বর্ণের দামের ভিডিও"], ["remit", "💸 রিয়াল রেটের ভিডিও"], ["gold", "🪙 স্বর্ণের দামের ভিডিও"]]) {
     const v = f[`rate-${key}.mp4`]; if (!v) continue;
     const day = (j.made || "").slice(0, 10);
     h += `<div class="card"><h2>${label}</h2><video controls playsinline preload="metadata" src="${fileUrl(v)}"></video>
       <a class="btn" href="${fileUrl(v, `iqamly-${key}-${day}.mp4`)}">⬇ ভিডিও ডাউনলোড</a>
       ${f[`rate-${key}.jpg`] ? `<a class="btn light" href="${fileUrl(f[`rate-${key}.jpg`], `iqamly-${key}-${day}.jpg`)}">🖼️ কভার ছবি</a>` : ""}
       ${posts[key] ? `<div class="ytf"><b>পোস্টের লেখা</b><pre id="pt-${key}">${esc(posts[key].join("\n").trim())}</pre><button class="btn light ptcp" data-k="${key}">কপি</button></div>` : ""}${ytRate(key, (j.rateYt || {})[key])}</div>`;
-    if (!busy && key !== "hiur" && (j.rateYt || {})[key]) h += postBox(n, key, label.replace(/ভিডিও$/, "ভিডিও"));
+    if (!busy && !key.startsWith("hiur") && (j.rateYt || {})[key]) h += postBox(n, key, label.replace(/ভিডিও$/, "ভিডিও"));
   }
   h += `<div class="card"><h2>আরও</h2><button class="btn light" id="again">↻ নতুন রেট দিয়ে আবার বানান</button>
     ${f["rate-hiur.mp4"] || j.hiur ? `<div class="hint">এই ভিডিও বাংলা পেজে বা চ্যানেলে যায় না। ডাউনলোড করে হিন্দি-উর্দু পেজে পোস্ট করুন।</div>` : `<div class="hint">📤 পোস্ট ট্যাবে ✋ ম্যানুয়াল থাকলে ভিডিও নিজে থেকে কোথাও যায় না — উপরের “এখনই পোস্ট করুন” চাপলে যায়। ⚡ অটো থাকলে নতুন ভিডিও নিজে পোস্ট হয়।</div>`}</div>

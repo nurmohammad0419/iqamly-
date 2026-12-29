@@ -266,8 +266,8 @@ async function newWeekVideo(env) {
   return json({ ok: true, n: i.number });
 }
 
-// The Hindi-Urdu riyal rate video (India, Pakistan, Nepal), Dec 29 2026; one job per date (rates.yml knows it by হিন্দি in the title).
-// It is only shown and downloaded here: videosOf() and FILE_KEYS leave it out, so it can never go to the Bangla page or channel.
+// The Hindi-Urdu riyal rate (India, Pakistan, Nepal) and gold videos, Dec 29 2026; one job per date (rates.yml knows it by হিন্দি in the title).
+// They are only shown and downloaded here: videosOf() and FILE_KEYS leave them out, so they can never go to the Bangla page or channel.
 async function newHiurVideo(env) {
   const title = `রেট: হিন্দি-উর্দু — ${riyadhDay()}`;
   const all = await ghJson(env, "/issues?state=all&per_page=40&sort=created&direction=desc");
@@ -276,7 +276,7 @@ async function newHiurVideo(env) {
     await ghJson(env, `/issues/${same.number}/comments`, { method: "POST", body: JSON.stringify({ body: "আবার (again)" + (await ratesBlock(env)) }) });
     return json({ ok: true, n: same.number });
   }
-  const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title, body: "আজকের রিয়াল রেটের হিন্দি-উর্দু ভিডিও (Iqamly Studio)" + (await ratesBlock(env)) }) });
+  const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title, body: "আজকের রিয়াল রেট আর স্বর্ণের দামের হিন্দি-উর্দু ভিডিও (Iqamly Studio)" + (await ratesBlock(env)) }) });
   return json({ ok: true, n: i.number });
 }
 
