@@ -129,9 +129,10 @@ async function asset(gh, id, range) {
   return s;
 }
 // a body of exactly `size` bytes, streamed from GitHub without holding the video in memory
-// on(sent, total) hears how much has gone, about 40 times per file
-async function body(gh, id, size, on) {
-  const s = await asset(gh, id);
+// on(sent, total) hears how much has gone, about 40 times per file. range: only that part of the file (size = its length)
+async function body(gh, id, size, on, range) {
+  const s = await asset(gh, id, range);
+  if (range && s.status !== 206) throw new Error(`GitHub part ${s.status}`);
   const { readable, writable } = new FixedLengthStream(size);
   let src = s.body;
   if (on) {
@@ -173,6 +174,33 @@ async function googleToken(env, d) {
   if (r.status === 400 || r.status === 401) throw new Error("YouTube: sign in again (📤 tab)");
   return (await jsonOf(r, "Google")).access_token;
 }
+// Cloudflare lets a Worker send at most 100 MB in one request (more gives 413), so the video goes in parts of 32 MB.
+// YouTube answers 308 after each part, with how much it has, and the finished video after the last one.
+const PART = 32 * 1024 * 1024;       // must be a multiple of 256 KB
+async function sendParts(gh, loc, at, { id, size }, on) {
+  const auth = { authorization: `Bearer ${at}` };
+  let from = 0, bad = 0;
+  for (;;) {
+    let r = null;
+    try {
+      const to = Math.min(size, from + PART), n = to - from, base = from;
+      r = await fetch(loc, { method: "PUT", redirect: "manual", headers: { ...auth, "content-type": "video/mp4", "content-length": String(n), "content-range": `bytes ${from}-${to - 1}/${size}` },
+        body: await body(gh, id, n, on && ((sent) => on(base + sent, size)), `bytes=${from}-${to - 1}`) });
+    } catch (e) { if (++bad > 4) throw e; }
+    if (r && r.status !== 308 && r.status < 500) return r;       // finished, or refused
+    if (!r || r.status >= 500) {                                 // broken off: ask how much arrived, go on from there
+      if (r && ++bad > 4) return r;
+      await new Promise((ok) => setTimeout(ok, 1500 * bad));
+      r = await fetch(loc, { method: "PUT", redirect: "manual", headers: { ...auth, "content-length": "0", "content-range": `bytes */${size}` } }).catch(() => null);
+      if (!r || r.status >= 500) continue;
+      if (r.status !== 308) return r;
+    }
+    const got = (r.headers.get("range") || "").match(/-(\d+)$/);
+    const next = got ? Number(got[1]) + 1 : 0;
+    if (next <= from && ++bad > 4) throw new Error("YouTube upload stopped");
+    from = next;
+  }
+}
 // meta = { title, description, tags[] }, video = { asset:{id,size}, wide, thumb? }
 export async function youtube(env, gh, state, video, meta, on) {
   const at = await googleToken(env, state.direct.youtube);
@@ -186,8 +214,7 @@ export async function youtube(env, gh, state, video, meta, on) {
   if (!init.ok) await jsonOf(init, "YouTube");
   const loc = init.headers.get("location");
   if (!loc) throw new Error("YouTube gave no upload address");
-  const put = await fetch(loc, { method: "PUT", headers: { authorization: `Bearer ${at}`, "content-type": "video/mp4", "content-length": String(video.asset.size) }, body: await body(gh, video.asset.id, video.asset.size, on) });
-  const v = await jsonOf(put, "YouTube upload");
+  const v = await jsonOf(await sendParts(gh, loc, at, video.asset, on), "YouTube upload");
   const out = { p: "youtube", s: "published", via: "direct", url: video.wide ? `https://www.youtube.com/watch?v=${v.id}` : `https://www.youtube.com/shorts/${v.id}`, err: "" };
   // a cover picture: long videos only (YouTube takes none on Shorts) and only on a verified channel
   if (video.wide && video.thumb && video.thumb.size && video.thumb.size < 2e6) {
