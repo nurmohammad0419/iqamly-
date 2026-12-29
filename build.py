@@ -346,7 +346,7 @@ SITE = json.loads((Path(__file__).parent / "src" / "site.json").read_text(encodi
 def community(t, where="guide"):
     """WhatsApp / Telegram channel join buttons — only shown when the links are set in src/site.json."""
     wa, tg = SITE.get("whatsapp_channel", "").strip(), SITE.get("telegram_channel", "").strip()
-    fb, tt = SITE.get("facebook_page", "").strip(), SITE.get("tiktok_page", "").strip()
+    fb, tt = (t.get("fb_page") or SITE.get("facebook_page", "")).strip(), SITE.get("tiktok_page", "").strip()
     if not (wa or tg or fb or tt): return ""
     b = ((f'<a class="btn cbtn cwa" href="{e(wa)}" target="_blank" rel="noopener">🟢 {e(t["comm_wa"])}</a>' if wa else "")
          + (f'<a class="btn cbtn ctg" href="{e(tg)}" target="_blank" rel="noopener">✈️ {e(t["comm_tg"])}</a>' if tg else "")
@@ -1116,7 +1116,7 @@ def build_light(lang):
     t.update({k: v for k, v in NEW_TX["en"].items() if isinstance(v, str)})
     t.update(load(SRC / "i18n" / f"{lang}.json"))
     t.update(LT_TX[lang])
-    t["yt_channel"] = YT_HIUR   # hi and ur readers get the Hindi-Urdu channel
+    t["yt_channel"], t["fb_page"] = YT_HIUR, SITE.get("facebook_page_hiur", "")   # hi and ur readers get the Hindi-Urdu channel and Page
     guides = sorted((load(SRC / "guides" / lang / f"{s_}.json") for s_ in LIGHT[lang]), key=lambda g: g["order"])
     by = {g["slug"]: g for g in guides}
     base = OUT / lang
