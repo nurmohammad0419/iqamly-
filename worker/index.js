@@ -6,12 +6,14 @@
 //
 //   /studio and /api/studio/...   the private video-bot page (see studio.js)
 //   /api/rates, /studio/rates      daily money-transfer rates typed in by hand (see rates.js)
+//   GET  /api/gold       the live gold price, SAR per gram (see gold.js)
 //
 // Everything else is the normal website (site/).
 // No names, iqama numbers, phone numbers or IP addresses are stored.
 
 import { handleStudio, autoPost } from "./studio.js";
 import { handleRates } from "./rates.js";
+import { handleGold } from "./gold.js";
 
 const SLUG = /^[a-z0-9-]{1,80}$/;
 const LANG = /^[a-z]{2}$/;
@@ -137,6 +139,9 @@ export default {
     }
     if (url.pathname === "/api/stats" && request.method === "GET") {
       return stats(request, env);
+    }
+    if (url.pathname === "/api/gold" && request.method === "GET") {
+      try { return await handleGold(request, ctx); } catch { return json({ ok: false }, 500); }
     }
     if (url.pathname === "/api/rates" || url.pathname.startsWith("/studio/rates") || url.pathname === "/api/studio/rates") {
       const r = await handleRates(request, env, url);

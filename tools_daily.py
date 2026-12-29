@@ -12,7 +12,7 @@ TX = {
   "rr_amount": "কত রিয়াল পাঠাবেন (SAR)", "rr_checked": "দেখা হয়েছে", "rr_none": "এই দেশের অ্যাপ রেট আজ এখনো বসানো হয়নি। বাজার রেট দেখে নিন, আর পাঠানোর আগে অ্যাপে মিলিয়ে নিন।",
   "rr_offline": "লাইভ রেট আনা যায়নি, শেষবার দেখা রেট দেখানো হচ্ছে।", "rr_updated": "আপডেট", "rr_free": "ফ্রি",
   "rr_note": "অ্যাপের রেট দিনে কয়েকবার বদলায়। এখানের রেট শুধু ধারণার জন্য, যে সময়ে দেখা হয়েছে সেটা পাশে লেখা। পাঠানোর আগে অ্যাপে যে রেট আর ফি দেখায় সেটাই চূড়ান্ত। Iqamly কোনো অ্যাপের অংশ নয়।",
-  "rr_gold": "আজকের সোনার (স্বর্ণের) দাম সৌদি আরবে, প্রতি গ্রাম", "rr_gold_k": "ক্যারেট", "rr_gold_help": "আন্তর্জাতিক বাজারের দাম থেকে হিসাব করা। দোকানে মজুরি আর ভ্যাট যোগ হয়, তাই গয়নার দাম এর চেয়ে বেশি হয়।", "rr_gold_off": "সোনার দাম এখন আনা যায়নি, পরে আবার দেখুন।",
+  "rr_gold": "আজকের সোনার (স্বর্ণের) দাম সৌদি আরবে, প্রতি গ্রাম", "rr_gold_k": "ক্যারেট", "rr_gold_help": "আন্তর্জাতিক বাজারের দাম থেকে হিসাব করা, বাজার খোলা থাকলে প্রায় ১০ মিনিট পর পর নতুন হয় (শনি-রবিবার বাজার বন্ধ)। দোকানে মজুরি আর ভ্যাট যোগ হয়, তাই গয়নার দাম এর চেয়ে বেশি হয়।", "rr_gold_off": "সোনার দাম এখন আনা যায়নি, পরে আবার দেখুন।",
   "rr_calc": "টাকা পৌঁছানোর হিসাব (২.৫% প্রণোদনাসহ)", "rr_home": "আজকের টাকার রেট ও সোনার দাম", "rr_home_more": "সব অ্যাপের রেট, হিসাব আর সোনার দাম দেখুন", "rr_home_gold": "সোনা (প্রতি গ্রাম)", "rr_about": "এই পেজে প্রতিদিন দেখা যায় ১ সৌদি রিয়াল সমান কত বাংলাদেশি টাকা (SAR to BDT), কত ভারতীয় রুপি (INR), কত পাকিস্তানি রুপি (PKR) আর কত নেপালি রুপি (NPR)। বাজার রেট আর সোনার দাম নিজে থেকেই আপডেট হয়। সৌদির রেমিট্যান্স অ্যাপগুলোর রেট আমরা অ্যাপ খুলে দেখে বসাই।", "rr_faq_t": "সাধারণ প্রশ্ন", "rr_faq": [["আজ ১ সৌদি রিয়াল সমান কত টাকা?", "এই পেজের ওপরে বাংলাদেশ বেছে নিলে আজকের বাজার রেট দেখাবে, যা দিনে কয়েকবার নিজে আপডেট হয়। অ্যাপে টাকা পাঠালে রেট সাধারণত এর চেয়ে একটু কম হয়, তাই নিচের অ্যাপের রেটও দেখুন।"], ["সৌদি আরবে আজ সোনার দাম কত?", "পেজের সোনার অংশে ২৪, ২২, ২১ ও ১৮ ক্যারেট সোনার প্রতি গ্রামের দাম রিয়ালে দেখানো হয়। এটা আন্তর্জাতিক বাজারের দাম থেকে হিসাব করা। দোকানে মজুরি আর ভ্যাট যোগ হয়, তাই গয়নার দাম বেশি পড়ে।"], ["কোন অ্যাপে টাকা পাঠালে বেশি টাকা পাওয়া যায়?", "অ্যাপের তালিকায় যে অ্যাপের পাশে সেরা লেখা, সেই সময়ে সেটাতে সবচেয়ে বেশি পাওয়া যাচ্ছিল। রেট দিনে কয়েকবার বদলায়, পাঠানোর আগে অ্যাপে রেট আর ফি মিলিয়ে নিন।"], ["বাংলাদেশে টাকা পাঠালে প্রণোদনা কত?", "বৈধ পথে, মানে ব্যাংক বা লাইসেন্সধারী অ্যাপে পাঠালে বাংলাদেশ সরকার ২.৫% প্রণোদনা দেয়। রিয়াল থেকে টাকার হিসাবের পেজে প্রণোদনাসহ কত টাকা পৌঁছাবে দেখতে পারবেন।"]], "rr_cmp": "কোন অ্যাপে কী সুবিধা: তুলনা দেখুন",
   "rate_title": "রিয়াল থেকে টাকা রেট ও রেমিট্যান্স হিসাব", "rate_desc": "আজকের SAR→BDT রেট দেখে দেশে কত টাকা পৌঁছাবে হিসাব করুন — ২.৫% সরকারি প্রণোদনাসহ।",
   "rate_intro": "কত রিয়াল পাঠাবেন লিখুন। আজকের বাজার রেট আর ২.৫% সরকারি প্রণোদনা (বৈধ পথে পাঠালে) যোগ করে মোট টাকা দেখাবে।",
@@ -55,7 +55,7 @@ TX = {
   "rr_amount": "How many riyals you send (SAR)", "rr_checked": "Checked", "rr_none": "No app rates for this country yet today. See the market rate, and check in your app before you send.",
   "rr_offline": "Couldn't load live rates; showing the last ones seen.", "rr_updated": "Updated", "rr_free": "free",
   "rr_note": "App rates change several times a day. These are a guide only, with the time each was checked. The rate and fee your app shows before you send are final. Iqamly is not part of any app.",
-  "rr_gold": "Today's gold price in Saudi Arabia, per gram", "rr_gold_k": "Karat", "rr_gold_help": "Worked out from the world market price. Shops add making charges and VAT, so jewellery costs more.", "rr_gold_off": "Couldn't load the gold price right now; try again later.",
+  "rr_gold": "Today's gold price in Saudi Arabia, per gram", "rr_gold_k": "Karat", "rr_gold_help": "Worked out from the world market price, renewed about every 10 minutes while the market is open (closed Saturday and Sunday). Shops add making charges and VAT, so jewellery costs more.", "rr_gold_off": "Couldn't load the gold price right now; try again later.",
   "rr_calc": "How much reaches home (with the 2.5% incentive)", "rr_home": "Today's riyal rate and gold price", "rr_home_more": "See every app's rate, the calculator and gold prices", "rr_home_gold": "Gold (per gram)", "rr_about": "This page shows every day how much 1 Saudi riyal is worth in Bangladeshi taka (SAR to BDT), Indian rupees (INR), Pakistani rupees (PKR) and Nepali rupees (NPR). The market rate and gold price update by themselves. Saudi remittance app rates are checked in each app and added by hand.", "rr_faq_t": "Common questions", "rr_faq": [["How many taka is 1 Saudi riyal today?", "Pick Bangladesh at the top of this page to see today's market rate, which updates by itself several times a day. Apps usually pay a little less, so also check the app rates below."], ["What is the gold price in Saudi Arabia today?", "The gold section shows the price per gram in riyals for 24, 22, 21 and 18 karat gold, worked out from the world market price. Shops add making charges and VAT, so jewellery costs more."], ["Which app gives the most money for remittance?", "In the app list, the app marked Best was paying the most when it was checked. Rates change several times a day, so check the rate and fee in the app before you send."], ["What is the remittance incentive for Bangladesh?", "When you send through a bank or a licensed app, the Bangladesh government adds a 2.5% incentive. The riyal to taka calculator shows how much reaches home with it."]], "rr_cmp": "What each app offers: comparison",
   "rate_title": "SAR to BDT rate & remittance calculator", "rate_desc": "Today's riyal-to-taka rate and how much reaches home — with the 2.5% Bangladesh incentive.",
   "rate_intro": "Enter how many riyals you send. It adds today's market rate and the 2.5% government incentive (for legal channels) and shows the total in taka.",
@@ -194,10 +194,9 @@ fetch('https://open.er-api.com/v6/latest/SAR').then(function(x){{return x.json()
 fetch('/api/rates').then(function(x){{return x.json()}}).then(function(d){{if(d&&d.ok){{AP=d.rates||[];keep();draw();}}}}).catch(function(){{}});
 function gold(g,w){{if(!(g>0)){{$('gd').innerHTML='<p class="meta">⚠️ '+T.rr_gold_off+'</p>';return;}}
  $('gd').innerHTML='<table class="rrt"><tr><th>'+T.rr_gold_k+'</th><th>SAR / g</th></tr>'+[24,22,21,18].map(function(k){{return '<tr><td><b>'+NF.format(k)+'K</b></td><td><b>'+NF.format(Math.round(g*k/24*100)/100)+'</b></td></tr>'}}).join('')+'</table>'+(w?'<p class="meta">'+T.rr_updated+': '+esc(w)+'</p>':'');}}
-var GK='iq-gold',gc=null;try{{gc=JSON.parse(localStorage.getItem(GK)||'null')}}catch(_){{}}if(gc)gold(gc.g,gc.w);
-fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json').then(function(x){{return x.json()}}).then(function(d){{
- var x=d&&d.sar&&d.sar.xau;if(!(x>0))throw 0;var g=1/x/31.1034768;try{{localStorage.setItem(GK,JSON.stringify({{g:g,w:d.date||''}}))}}catch(_){{}}gold(g,d.date||'');}})
- .catch(function(){{if(!gc)gold(0);}});""", after=rr_after, jsonld=faq_ld, seo_title=X["rr_seo"])
+var GK='iq-gold2',gc=null;try{{gc=JSON.parse(localStorage.getItem(GK)||'null')}}catch(_){{}}if(gc)gold(gc.g,gc.w);
+{GOLD_JS}iqGold(bn,function(g,w,src){{if(!(g>0)){{if(!gc)gold(0);return;}}
+ gc={{g:g,w:w+(src?' · '+src:'')}};try{{localStorage.setItem(GK,JSON.stringify(gc))}}catch(_){{}}gold(gc.g,gc.w);}});""", after=rr_after, jsonld=faq_ld, seo_title=X["rr_seo"])
 
     # 1) SAR → BDT
     page("riyal-rate", "💱", X["rate_title"], X["rate_desc"], f"""<p class="lead">{e(X['rate_intro'])}</p>
@@ -301,19 +300,32 @@ DAILY_TOOLS = [("remit-rates", "💸", "rr_title", "rr_desc"), ("riyal-rate", "�
                ("arabic-phrases", "🗣️", "ar_title", "ar_desc")]
 
 
+# iqGold(cb): the live gold price from our server (/api/gold, new every 10 minutes); when that fails, the once-a-day price.
+# cb(SAR per gram of 24K, time or date to show, source name). Asks again every 10 minutes while the page is on screen.
+GOLD_JS = """function iqGold(bn,cb){var at=0;
+function when(s){return new Intl.DateTimeFormat(bn?'bn-BD':'en-GB',{timeZone:'Asia/Riyadh',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(s))}
+function day(s){var d=new Date(s+'T12:00:00Z');return isNaN(d)?'':new Intl.DateTimeFormat(bn?'bn-BD':'en-GB',{timeZone:'UTC',day:'numeric',month:'short'}).format(d)}
+function ask(){at=Date.now();fetch('/api/gold').then(function(x){return x.json()}).then(function(d){if(!d||!d.ok||!(d.g24>0))throw 0;cb(d.g24,when(d.at),d.source)})
+.catch(function(){fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json').then(function(x){return x.json()}).then(function(d){
+var x=d&&d.sar&&d.sar.xau;if(!(x>0))throw 0;cb(1/x/31.1034768,day(d.date||''),'')}).catch(function(){cb(0)})})}
+function due(){if(!document.hidden&&Date.now()-at>6e5)ask()}
+ask();setInterval(due,6e4);document.addEventListener('visibilitychange',due)}
+"""
+
+
 def home_rates(lang, e):
     """Small live box for the home page: today's market rate for 4 countries + gold 22K/24K, linking to the full page."""
     X = TX[lang]
     cells = "".join(f'<a class="hrc" href="/{lang}/tools/remit-rates/"><span>{e(n)}</span><b id="hr-{c}">…</b><small>1 SAR</small></a>'
                     for c, n in X["rr_tabs"].items())
-    gold = "".join(f'<a class="hrc" href="/{lang}/tools/remit-rates/#gold"><span>🥇 {k}K {e(X["rr_home_gold"])}</span><b id="hr-g{k}">…</b><small>SAR</small></a>' for k in (24, 22))
+    gold = "".join(f'<a class="hrc" href="/{lang}/tools/remit-rates/#gold"><span>🥇 {k}K {e(X["rr_home_gold"])}</span><b id="hr-g{k}">…</b><small id="hr-w{k}">SAR</small></a>' for k in (24, 22))
     nf = "bn-BD" if lang == "bn" else "en-US"
     js = ("(function(){var NF=new Intl.NumberFormat('" + nf + "',{maximumFractionDigits:2}),S={BDT:'৳',INR:'₹',PKR:'Rs',NPR:'Rs'},"
           "$=function(i){return document.getElementById(i)};"
           "function show(r){if(!r)return;['BDT','INR','PKR','NPR'].forEach(function(c){var v=r[c]||r[c.toLowerCase()];if(v>0)$('hr-'+c).textContent=NF.format(v)+' '+S[c];});"
-          "var x=r.xau;if(x>0){var g=1/x/31.1034768;$('hr-g24').textContent=NF.format(Math.round(g*100)/100);$('hr-g22').textContent=NF.format(Math.round(g*22/24*100)/100);}}"
-          "function gold(){fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json').then(function(x){return x.json()}).then(function(d){var s=d&&d.sar;if(s)show({xau:s.xau})}).catch(function(){})}"
-          "fetch('https://open.er-api.com/v6/latest/SAR').then(function(x){return x.json()}).then(function(d){if(!d||!d.rates)throw 0;show(d.rates);gold()})"
+          "}"
+          + GOLD_JS + "iqGold(" + ("true" if lang == "bn" else "false") + ",function(g,w){if(!(g>0))return;[24,22].forEach(function(k){$('hr-g'+k).textContent=NF.format(Math.round(g*k/24*100)/100);$('hr-w'+k).textContent='SAR · '+w})});"
+          "fetch('https://open.er-api.com/v6/latest/SAR').then(function(x){return x.json()}).then(function(d){if(!d||!d.rates)throw 0;show(d.rates)})"
           ".catch(function(){fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json').then(function(x){return x.json()}).then(function(d){show(d&&d.sar)}).catch(function(){})});})();")
     return (f'<section class="hrates"><h2><span class="cic">💸</span><a href="/{lang}/tools/remit-rates/">{e(X["rr_home"])}</a></h2>'
             f'<div class="hrgrid">{cells}{gold}</div><p><a class="btn btn-main" href="/{lang}/tools/remit-rates/">{e(X["rr_home_more"])} →</a></p></section>'
