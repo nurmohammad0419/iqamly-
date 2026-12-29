@@ -7,13 +7,14 @@
 //   /studio and /api/studio/...   the private video-bot page (see studio.js)
 //   /api/rates, /studio/rates      daily money-transfer rates typed in by hand (see rates.js)
 //   GET  /api/gold       the live gold price, SAR per gram (see gold.js)
+//   GET  /api/gold/day   the price of every hour of the day, written by the 5-minute timer
 //
 // Everything else is the normal website (site/).
 // No names, iqama numbers, phone numbers or IP addresses are stored.
 
 import { handleStudio, autoPost } from "./studio.js";
 import { handleRates } from "./rates.js";
-import { handleGold } from "./gold.js";
+import { handleGold, goldDay, saveHour } from "./gold.js";
 
 const SLUG = /^[a-z0-9-]{1,80}$/;
 const LANG = /^[a-z]{2}$/;
@@ -143,6 +144,9 @@ export default {
     if (url.pathname === "/api/gold" && request.method === "GET") {
       try { return await handleGold(request, ctx); } catch { return json({ ok: false }, 500); }
     }
+    if (url.pathname === "/api/gold/day" && request.method === "GET") {
+      try { return await goldDay(env); } catch { return json({ ok: false }, 500); }
+    }
     if (url.pathname === "/api/rates" || url.pathname.startsWith("/studio/rates") || url.pathname === "/api/studio/rates") {
       const r = await handleRates(request, env, url);
       if (r) return r;
@@ -158,6 +162,7 @@ export default {
   // the 📤 switch is on Manual). No video is made by a timer: guide Shorts (since Dec 27 2026) and the daily and weekly
   // rate videos (since Dec 28 2026) start only from Studio's buttons.
   async scheduled(event, env, ctx) {
+    ctx.waitUntil(saveHour(env).then((r) => console.log("gold hour:", r)).catch((e) => console.log("gold hour:", e.message)));   // the site's hourly gold price
     if (!env.GITHUB_TOKEN) return;
     ctx.waitUntil(autoPost(env).then((r) => console.log("autoPost:", r)).catch((e) => console.log("autoPost:", e.message)));
   },

@@ -21,3 +21,31 @@ test("a stale, old or empty answer is never shown as live", async () => {
 test("one source down: the other is used when it is near the day price", async () => {
   assert.strictEqual((await pick(null, G(3600), 430)).source, "gold-api.com");
 });
+
+// ---------- hourly prices, on a real SQLite database ----------
+const { DatabaseSync } = require("node:sqlite");
+const fakeEnv = () => {
+  const db = new DatabaseSync(":memory:");
+  const st = (q, a = []) => ({ bind: (...b) => st(q, b), run: async () => db.prepare(q).run(...a),
+    first: async () => db.prepare(q).get(...a) ?? null, all: async () => ({ results: db.prepare(q).all(...a) }) });
+  return { DB: { prepare: (q) => st(q) } };
+};
+test("each hour is written once, 8:00 to 22:00 Riyadh, and never from a closed market", async () => {
+  const { saveHour, goldDay } = await import("../worker/gold.js"), env = fakeEnv();
+  const today = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
+  const ms = (t, day = today) => Date.parse(`${day}T${t}:00+03:00`);
+  const save = (t, g, old = 0, day) => saveHour(env, ms(t, day), async () => g && { g24: g, at: new Date(ms(t, day) - old).toISOString() });
+  const yest = new Date(ms("12:00") - 86400e3).toISOString().slice(0, 10);
+  assert.strictEqual(await save("22:00", 430, 0, yest), "saved");
+  assert.strictEqual(await save("07:55", 433), "closed hours"); assert.strictEqual(await save("23:00", 433), "closed hours");
+  assert.strictEqual(await save("08:00", 0), "no fresh price");
+  assert.strictEqual(await save("08:25", 434), "saved"); assert.strictEqual(await save("08:30", 500), "have it");
+  assert.strictEqual(await save("09:05", 435.5), "saved");
+  assert.strictEqual(await save("10:00", 436, 30 * 3600e3), "no fresh price");
+  assert.deepStrictEqual(await (await goldDay(env)).json(),
+    { ok: true, day: today, rows: [{ h: 8, m: 25, g24: 434 }, { h: 9, m: 0, g24: 435.5 }], before: 430 });
+});
+test("no prices yet: ok is false", async () => {
+  const { goldDay } = await import("../worker/gold.js");
+  assert.strictEqual((await (await goldDay(fakeEnv())).json()).ok, false);
+});
