@@ -1,0 +1,82 @@
+{
+  "slug": "book-fahas",
+  "order": 46,
+  "icon": "🔧",
+  "title": "फ़हस (गाड़ी की जाँच) का अपॉइंटमेंट कैसे लें",
+  "summary": "हर गाड़ी के लिए समय-समय पर जाँच (Fahas / MVPI) ज़रूरी है। स्टेशन जाने से पहले ऑनलाइन बुकिंग करनी होती है।",
+  "where": "pti.saso.gov.sa (Vehicles Safety Center)",
+  "time": 10,
+  "fee": "निजी गाड़ी के लिए लगभग SAR 115 — \"Review and pay\" में ऑनलाइन या स्टेशन पर भरें",
+  "channels": [
+    "web"
+  ],
+  "needs": [
+    "आपका इक़ामा नंबर और आपके नाम का मोबाइल नंबर (या Nafath)",
+    "गाड़ी के मालिक का इक़ामा/ID नंबर (गाड़ी कंपनी या बैंक की हो तो कंपनी का नंबर)",
+    "गाड़ी का Sequence Number (الرقم التسلسلي)"
+  ],
+  "steps": [
+    {
+      "text": "सरकारी साइट [pti.saso.gov.sa](https://pti.saso.gov.sa) खोलें (पुरानी vi.vsafety.sa से भी यही खुलती है) और \"Book Appointment\" दबाएँ।",
+      "img": "book-fahas/home.webp"
+    },
+    {
+      "text": "सिर्फ़ पहली बार: अकाउंट बनाएँ (नाम, इक़ामा नंबर, मोबाइल, पासवर्ड) और \"Create A New Account\" दबाएँ। Nafath है तो यह छोड़कर Nafath से लॉगिन कर सकते हैं — देखें [Nafath कैसे चालू करें](/hi/guides/setup-nafath/)।",
+      "img": "book-fahas/register.webp"
+    },
+    {
+      "text": "लॉगिन के लिए \"Login — For individuals and vehicle owners\" चुनें।",
+      "img": "book-fahas/login.webp"
+    },
+    {
+      "text": "मोबाइल पर SMS से आया 4 अंकों का कोड डालें (3 मिनट तक चलता है) और \"Verify Code\" दबाएँ।",
+      "img": "book-fahas/verify.webp"
+    },
+    {
+      "text": "Appointments Management खुलेगा। \"Book A New Appointment\" दबाएँ।",
+      "img": "book-fahas/appointments.webp"
+    },
+    {
+      "text": "Step 1 \"Choose vehicle\": गाड़ी \"My Added Vehicles\" में न हो तो \"Reservation For Another Vehicle\" दबाएँ।",
+      "img": "book-fahas/choose.webp"
+    },
+    {
+      "text": "\"Inquiry method\" में \"Vehicle Registration Inquiry\" चुनें (सऊदी इस्तिमारा वाली गाड़ी के लिए)।",
+      "img": "book-fahas/inquiry.webp"
+    },
+    {
+      "text": "मालिक का प्रकार वही चुनें जो इस्तिमारा पर है — Individuals, या गाड़ी कंपनी/बैंक की हो तो Companies। मालिक का ID नंबर डालें (गाड़ी किसी और के नाम हो तो अपना नहीं) और गाड़ी का Sequence Number, फिर \"Vehicle Query\" दबाएँ। यह नंबर इस्तिमारा कार्ड पर छपा होता है, और Absher → My Vehicles → गाड़ी खोलने पर भी दिखता है।",
+      "img": "book-fahas/query.webp"
+    },
+    {
+      "text": "Step 2 \"Booking data\": इलाक़ा, जाँच स्टेशन, तारीख़ और समय चुनें। Step 3 \"Review and pay\": सब जाँचकर पैसे भरें। Step 4 \"Complete booking\": पुष्टि मिलती है (PDF भी) जिसमें रेफ़रेंस नंबर, QR कोड, स्टेशन, तारीख़, समय और प्लेट होती है। इसे सेव करें और स्टेशन पर दिखाएँ।",
+      "img": "book-fahas/confirmation.webp"
+    },
+    {
+      "text": "समय पर गाड़ी लेकर जाएँ। जाँच के बाद नतीजा (Pass या Fail) \"Previous Appointments\" में दिखता है। ऑनलाइन पैसे नहीं भरे तो \"Unpaid\" दिखता है और स्टेशन पर भरने होते हैं।",
+      "img": "book-fahas/previous.webp"
+    },
+    "गाड़ी फ़ेल हो तो कमी ठीक कराएँ और स्टेशन के दिए समय के अंदर दोबारा जाँच बुक करें (दोबारा जाँच की फ़ीस कम होती है)।"
+  ],
+  "problems": [
+    {
+      "q": "बिना बुकिंग जा सकते हैं?",
+      "a": "नहीं — हर गाड़ी के लिए ऑनलाइन अपॉइंटमेंट ज़रूरी है।"
+    },
+    {
+      "q": "फ़हस क्यों चाहिए?",
+      "a": "वैध फ़हस के बिना इस्तिमारा रिन्यू नहीं होता, Absher से गाड़ी नहीं बिकती, और जुर्माना लग सकता है।"
+    },
+    {
+      "q": "Vehicle Query में कुछ नहीं मिलता",
+      "a": "देखें कि मालिक का ID डाला है (ड्राइवर का नहीं), Sequence Number सही है, और गाड़ी कंपनी की हो तो Companies चुना है।"
+    },
+    {
+      "q": "कोई और मेरी गाड़ी ले जा सकता है?",
+      "a": "हाँ। कोई भी इस्तिमारा के साथ गाड़ी अपॉइंटमेंट पर ले जा सकता है।"
+    }
+  ],
+  "source": "https://vi.vsafety.sa/en",
+  "verified": true,
+  "last_checked": "2026-11-30"
+}

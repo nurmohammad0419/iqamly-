@@ -1,0 +1,90 @@
+{
+  "slug": "book-driving-school-appointment",
+  "order": 36,
+  "icon": "🚘",
+  "channels": [
+    "web"
+  ],
+  "verified": true,
+  "last_checked": "2026-12-05",
+  "title": "نئے ڈرائیونگ لائسنس کے لیے ڈرائیونگ اسکول کی اپائنٹمنٹ کیسے لیں (Absher)",
+  "summary": "absher.sa پر نئے سعودی ڈرائیونگ لائسنس کے لیے ڈرائیونگ اسکول کی اپائنٹمنٹ لیں — لاگ اِن کی ضرورت نہیں، صرف اقامہ نمبر اور تاریخ پیدائش۔",
+  "where": "absher.sa → Traffic Appointments (Issue Driving License)",
+  "time": 10,
+  "fee": "اپائنٹمنٹ مفت ہے۔ ڈرائیونگ اسکول کا کورس، میڈیکل ٹیسٹ اور لائسنس کی فیس الگ سے لگتی ہے۔",
+  "needs": [
+    "آپ کا اقامہ نمبر",
+    "آپ کی تاریخ پیدائش (ہجری یا عیسوی، جیسی اقامہ پر ہے)",
+    "انٹرنیٹ والا فون یا کمپیوٹر"
+  ],
+  "steps": [
+    {
+      "text": "Google پر **absher driving license appointment** تلاش کریں اور **absher.sa** کا **Issue Driving License** والا نتیجہ کھولیں۔ صرف اصلی absher.sa سائٹ ہی استعمال کریں۔",
+      "img": "book-driving-school-appointment/search.webp"
+    },
+    {
+      "text": "*Traffic Appointments – User Verification* پر اپنا **اقامہ نمبر** لکھیں، کیلنڈر (**Hijri** یا **Gregorian**) چنیں اور اپنی **تاریخ پیدائش** ڈالیں۔",
+      "img": "book-driving-school-appointment/form.webp"
+    },
+    {
+      "text": "تصویر میں نظر آنے والے نمبر **Enter Image code** میں لکھیں، پھر **Verify My Details** دبائیں۔ نمبر صاف نظر نہ آئیں تو ریفریش تیر دبائیں۔",
+      "img": "book-driving-school-appointment/verify.webp"
+    },
+    {
+      "text": "*Welcome in Issue Driving License Service* نظر آئے گا۔ **Proceed to service** دبائیں۔",
+      "img": "book-driving-school-appointment/proceed.webp"
+    },
+    {
+      "text": "*Appointments List* پر **Book New Appointment** دبائیں۔ ایک وقت میں صرف 1 اپائنٹمنٹ ہو سکتی ہے۔",
+      "img": "book-driving-school-appointment/book-new.webp"
+    },
+    {
+      "text": "Step 2 *Choosing Service*: فہرست کا کچھ حصہ عربی میں ہے۔ پڑھنے کے لیے **Google Lens** (یا فون کا ترجمہ) استعمال کریں۔ پہلی بار سیکھ رہے ہیں تو **Driving school training: Application for beginner driving training (30 hours)** چنیں۔ گاڑی چلانا آتا ہے تو *Driving assessment* پہلے آپ کی سطح جانچتا ہے۔",
+      "img": "book-driving-school-appointment/lens.webp"
+    },
+    {
+      "text": "اپنی سروس پر ٹک کریں، اپنا **Region** (جیسے Al-Riyad) چنیں اور **Next** دبائیں۔",
+      "img": "book-driving-school-appointment/service-region.webp"
+    },
+    {
+      "text": "Step 3 *Choosing Branch*: **Sorry, there are no appointment available…** نظر آئے تو اس اسکول میں جگہ نہیں ہے۔ نیچے کی فہرست میں دوسرے اسکول دیکھیں، یا بعد میں کوشش کریں۔",
+      "img": "book-driving-school-appointment/no-slot.webp"
+    },
+    {
+      "text": "اپنے شہر کا اسکول تلاش کریں اور اس کے آگے **Select** دبائیں۔",
+      "img": "book-driving-school-appointment/branch.webp"
+    },
+    {
+      "text": "Step 4: **سبز ٹک** والی تاریخیں خالی ہیں۔ اپنا وقت دبائیں (جیسے 4 PM)۔",
+      "img": "book-driving-school-appointment/time.webp"
+    },
+    {
+      "text": "Step 5 *Appointment Confirmation*: **Required Documents** پڑھیں — **اصلی اقامہ** اور **اپائنٹمنٹ کا پرنٹ** ساتھ لائیں۔",
+      "img": "book-driving-school-appointment/documents.webp"
+    },
+    {
+      "text": "اسکول کا پتہ، دن، تاریخ اور وقت جانچیں، پھر **Confirm Appointment Details** دبائیں۔ آخری صفحے سے اپائنٹمنٹ محفوظ یا پرنٹ کر لیں۔",
+      "img": "book-driving-school-appointment/confirm.webp"
+    },
+    "اس دن اقامہ اور پرنٹ لے کر اسکول جائیں۔ پھر میڈیکل، کورس اور ٹیسٹ مکمل کریں — دیکھیں [سعودی ڈرائیونگ لائسنس کیسے لیں](/ur/guides/get-driving-license/)۔"
+  ],
+  "problems": [
+    {
+      "q": "لکھا آتا ہے کہ اپائنٹمنٹ خالی نہیں ہے۔",
+      "a": "وہ اسکول ابھی بھرا ہوا ہے۔ اپنے علاقے کا دوسرا اسکول یا برانچ چنیں، یا بعد میں دیکھیں — نئے وقت اکثر کھلتے ہیں۔"
+    },
+    {
+      "q": "لکھا آتا ہے کہ صرف 1 اپائنٹمنٹ ہو سکتی ہے۔",
+      "a": "آپ کی ایک اپائنٹمنٹ پہلے سے ہے۔ Welcome صفحے پر اسے دیکھ، بدل یا منسوخ کر سکتے ہیں۔"
+    },
+    {
+      "q": "میں اپائنٹمنٹ پر نہیں جا سکا۔",
+      "a": "Absher پر لکھا ہے کہ نہ جانے پر نئی اپائنٹمنٹ پچھلی والی کے 30 دن بعد ہی مل سکتی ہے۔"
+    },
+    {
+      "q": "میری تاریخ پیدائش نہیں لی جا رہی۔",
+      "a": "اقامہ پر جو کیلنڈر ہے (ہجری یا عیسوی) وہی چنیں اور تاریخ دوبارہ ڈالیں۔"
+    }
+  ],
+  "source": "https://www.absher.sa"
+}

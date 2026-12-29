@@ -1,0 +1,90 @@
+{
+  "slug": "book-driving-school-appointment",
+  "order": 36,
+  "icon": "🚘",
+  "channels": [
+    "web"
+  ],
+  "verified": true,
+  "last_checked": "2026-12-05",
+  "title": "नए ड्राइविंग लाइसेंस के लिए ड्राइविंग स्कूल का अपॉइंटमेंट कैसे लें (Absher)",
+  "summary": "absher.sa पर नए सऊदी ड्राइविंग लाइसेंस के लिए ड्राइविंग स्कूल का अपॉइंटमेंट लें — लॉगिन की ज़रूरत नहीं, सिर्फ़ इक़ामा नंबर और जन्मतिथि।",
+  "where": "absher.sa → Traffic Appointments (Issue Driving License)",
+  "time": 10,
+  "fee": "अपॉइंटमेंट मुफ़्त है। ड्राइविंग स्कूल का कोर्स, मेडिकल टेस्ट और लाइसेंस की फ़ीस अलग से लगती है।",
+  "needs": [
+    "आपका इक़ामा नंबर",
+    "आपकी जन्मतिथि (हिजरी या अंग्रेज़ी, जैसी इक़ामा पर है)",
+    "इंटरनेट वाला फ़ोन या कंप्यूटर"
+  ],
+  "steps": [
+    {
+      "text": "Google पर **absher driving license appointment** खोजें और **absher.sa** का **Issue Driving License** वाला नतीजा खोलें। सिर्फ़ असली absher.sa साइट ही इस्तेमाल करें।",
+      "img": "book-driving-school-appointment/search.webp"
+    },
+    {
+      "text": "*Traffic Appointments – User Verification* पर अपना **इक़ामा नंबर** लिखें, कैलेंडर (**Hijri** या **Gregorian**) चुनें और अपनी **जन्मतिथि** डालें।",
+      "img": "book-driving-school-appointment/form.webp"
+    },
+    {
+      "text": "तस्वीर में दिखे अंक **Enter Image code** में लिखें, फिर **Verify My Details** दबाएँ। अंक साफ़ न दिखें तो रिफ़्रेश तीर दबाएँ।",
+      "img": "book-driving-school-appointment/verify.webp"
+    },
+    {
+      "text": "*Welcome in Issue Driving License Service* दिखेगा। **Proceed to service** दबाएँ।",
+      "img": "book-driving-school-appointment/proceed.webp"
+    },
+    {
+      "text": "*Appointments List* पर **Book New Appointment** दबाएँ। एक समय में सिर्फ़ 1 अपॉइंटमेंट हो सकता है।",
+      "img": "book-driving-school-appointment/book-new.webp"
+    },
+    {
+      "text": "Step 2 *Choosing Service*: सूची का कुछ हिस्सा अरबी में है। पढ़ने के लिए **Google Lens** (या फ़ोन का अनुवाद) इस्तेमाल करें। पहली बार सीख रहे हैं तो **Driving school training: Application for beginner driving training (30 hours)** चुनें। गाड़ी चलाना आता है तो *Driving assessment* पहले आपका स्तर जाँचता है।",
+      "img": "book-driving-school-appointment/lens.webp"
+    },
+    {
+      "text": "अपनी सेवा पर टिक करें, अपना **Region** (जैसे Al-Riyad) चुनें और **Next** दबाएँ।",
+      "img": "book-driving-school-appointment/service-region.webp"
+    },
+    {
+      "text": "Step 3 *Choosing Branch*: **Sorry, there are no appointment available…** दिखे तो उस स्कूल में जगह नहीं है। नीचे की सूची में दूसरे स्कूल देखें, या बाद में कोशिश करें।",
+      "img": "book-driving-school-appointment/no-slot.webp"
+    },
+    {
+      "text": "अपने शहर का स्कूल ढूँढें और उसके आगे **Select** दबाएँ।",
+      "img": "book-driving-school-appointment/branch.webp"
+    },
+    {
+      "text": "Step 4: **हरे टिक** वाली तारीख़ें ख़ाली हैं। अपना समय दबाएँ (जैसे 4 PM)।",
+      "img": "book-driving-school-appointment/time.webp"
+    },
+    {
+      "text": "Step 5 *Appointment Confirmation*: **Required Documents** पढ़ें — **असली इक़ामा** और **अपॉइंटमेंट का प्रिंट** साथ लाएँ।",
+      "img": "book-driving-school-appointment/documents.webp"
+    },
+    {
+      "text": "स्कूल का पता, दिन, तारीख़ और समय जाँचें, फिर **Confirm Appointment Details** दबाएँ। आख़िरी पेज से अपॉइंटमेंट सेव या प्रिंट कर लें।",
+      "img": "book-driving-school-appointment/confirm.webp"
+    },
+    "उस दिन इक़ामा और प्रिंट लेकर स्कूल जाएँ। फिर मेडिकल, कोर्स और टेस्ट पूरे करें — देखें [सऊदी ड्राइविंग लाइसेंस कैसे लें](/hi/guides/get-driving-license/)।"
+  ],
+  "problems": [
+    {
+      "q": "लिखा आता है कि अपॉइंटमेंट ख़ाली नहीं है।",
+      "a": "वह स्कूल अभी भरा है। अपने इलाक़े का दूसरा स्कूल या शाखा चुनें, या बाद में देखें — नए समय अक्सर खुलते हैं।"
+    },
+    {
+      "q": "लिखा आता है कि सिर्फ़ 1 अपॉइंटमेंट हो सकता है।",
+      "a": "आपका एक अपॉइंटमेंट पहले से है। Welcome पेज पर उसे देख, बदल या रद्द कर सकते हैं।"
+    },
+    {
+      "q": "मैं अपॉइंटमेंट पर नहीं जा पाया।",
+      "a": "Absher पर लिखा है कि न जाने पर नया अपॉइंटमेंट पिछले वाले के 30 दिन बाद ही मिल सकता है।"
+    },
+    {
+      "q": "मेरी जन्मतिथि नहीं ली जा रही।",
+      "a": "इक़ामा पर जो कैलेंडर है (हिजरी या अंग्रेज़ी) वही चुनें और तारीख़ फिर डालें।"
+    }
+  ],
+  "source": "https://www.absher.sa"
+}

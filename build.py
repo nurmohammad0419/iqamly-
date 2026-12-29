@@ -31,7 +31,8 @@ LIGHT_GUIDES = ("check-huroob check-iqama-expiry check-exit-reentry-visa check-f
                 "pay-dependent-fee extend-exit-reentry-visa get-driving-license pay-traffic-fines family-visit-visa shopping-deals-saudi international-driving-permit "
                 "labor-rights-basics employer-kept-passport summer-midday-work-ban change-iqama-profession change-job-without-employer-approval "
                 "emergency-numbers-hospital health-insurance-coverage-complaint public-transport-saudi rules-to-avoid-fines permanent-family-visa expat-death-repatriation "
-                "new-in-saudi-first-90-days request-own-exit-reentry-visa leaving-saudi-checklist report-lost-passport object-traffic-fine sick-leave-sehhaty buy-sim-online").split()
+                "new-in-saudi-first-90-days request-own-exit-reentry-visa leaving-saudi-checklist report-lost-passport object-traffic-fine sick-leave-sehhaty buy-sim-online "
+                "update-resident-photo book-driving-school-appointment book-fahas national-address check-personal-details check-passport digital-documents check-health-insurance check-driving-license vehicle-ownership").split()
 # guides for one country's people: shown only in that language (and English), never on the other light sites
 INDIA_GUIDES = ["india-passport-renewal-saudi", "india-embassy-appointment", "india-emigrate-ecr", "aadhaar-for-nri", "send-money-india"]
 PAK_GUIDES = ["pakistan-passport-renewal-saudi", "pakistan-embassy-appointment", "nicop-pak-id", "roshan-digital-account", "send-money-pakistan"]

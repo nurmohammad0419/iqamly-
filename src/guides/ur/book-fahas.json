@@ -1,0 +1,82 @@
+{
+  "slug": "book-fahas",
+  "order": 46,
+  "icon": "🔧",
+  "title": "فحص (گاڑی کی جانچ) کی اپائنٹمنٹ کیسے لیں",
+  "summary": "ہر گاڑی کے لیے وقتاً فوقتاً جانچ (Fahas / MVPI) ضروری ہے۔ اسٹیشن جانے سے پہلے آن لائن بکنگ کرنی ہوتی ہے۔",
+  "where": "pti.saso.gov.sa (Vehicles Safety Center)",
+  "time": 10,
+  "fee": "نجی گاڑی کے لیے تقریباً SAR 115 — \"Review and pay\" میں آن لائن یا اسٹیشن پر ادا کریں",
+  "channels": [
+    "web"
+  ],
+  "needs": [
+    "آپ کا اقامہ نمبر اور آپ کے نام کا موبائل نمبر (یا Nafath)",
+    "گاڑی کے مالک کا اقامہ/ID نمبر (گاڑی کمپنی یا بینک کی ہو تو کمپنی کا نمبر)",
+    "گاڑی کا Sequence Number (الرقم التسلسلي)"
+  ],
+  "steps": [
+    {
+      "text": "سرکاری سائٹ [pti.saso.gov.sa](https://pti.saso.gov.sa) کھولیں (پرانی vi.vsafety.sa سے بھی یہی کھلتی ہے) اور \"Book Appointment\" دبائیں۔",
+      "img": "book-fahas/home.webp"
+    },
+    {
+      "text": "صرف پہلی بار: اکاؤنٹ بنائیں (نام، اقامہ نمبر، موبائل، پاس ورڈ) اور \"Create A New Account\" دبائیں۔ Nafath ہے تو یہ چھوڑ کر Nafath سے لاگ اِن کر سکتے ہیں — دیکھیں [Nafath کیسے چالو کریں](/ur/guides/setup-nafath/)۔",
+      "img": "book-fahas/register.webp"
+    },
+    {
+      "text": "لاگ اِن کے لیے \"Login — For individuals and vehicle owners\" چنیں۔",
+      "img": "book-fahas/login.webp"
+    },
+    {
+      "text": "موبائل پر SMS سے آیا 4 ہندسوں کا کوڈ ڈالیں (3 منٹ تک چلتا ہے) اور \"Verify Code\" دبائیں۔",
+      "img": "book-fahas/verify.webp"
+    },
+    {
+      "text": "Appointments Management کھلے گا۔ \"Book A New Appointment\" دبائیں۔",
+      "img": "book-fahas/appointments.webp"
+    },
+    {
+      "text": "Step 1 \"Choose vehicle\": گاڑی \"My Added Vehicles\" میں نہ ہو تو \"Reservation For Another Vehicle\" دبائیں۔",
+      "img": "book-fahas/choose.webp"
+    },
+    {
+      "text": "\"Inquiry method\" میں \"Vehicle Registration Inquiry\" چنیں (سعودی استمارہ والی گاڑی کے لیے)۔",
+      "img": "book-fahas/inquiry.webp"
+    },
+    {
+      "text": "مالک کی قسم وہی چنیں جو استمارہ پر ہے — Individuals، یا گاڑی کمپنی/بینک کی ہو تو Companies۔ مالک کا ID نمبر ڈالیں (گاڑی کسی اور کے نام ہو تو اپنا نہیں) اور گاڑی کا Sequence Number، پھر \"Vehicle Query\" دبائیں۔ یہ نمبر استمارہ کارڈ پر چھپا ہوتا ہے، اور Absher → My Vehicles → گاڑی کھولنے پر بھی نظر آتا ہے۔",
+      "img": "book-fahas/query.webp"
+    },
+    {
+      "text": "Step 2 \"Booking data\": علاقہ، جانچ اسٹیشن، تاریخ اور وقت چنیں۔ Step 3 \"Review and pay\": سب جانچ کر پیسے ادا کریں۔ Step 4 \"Complete booking\": تصدیق ملتی ہے (PDF بھی) جس میں ریفرنس نمبر، QR کوڈ، اسٹیشن، تاریخ، وقت اور پلیٹ ہوتی ہے۔ اسے محفوظ کریں اور اسٹیشن پر دکھائیں۔",
+      "img": "book-fahas/confirmation.webp"
+    },
+    {
+      "text": "وقت پر گاڑی لے کر جائیں۔ جانچ کے بعد نتیجہ (Pass یا Fail) \"Previous Appointments\" میں نظر آتا ہے۔ آن لائن پیسے ادا نہیں کیے تو \"Unpaid\" نظر آتا ہے اور اسٹیشن پر دینے ہوتے ہیں۔",
+      "img": "book-fahas/previous.webp"
+    },
+    "گاڑی فیل ہو تو کمی ٹھیک کرائیں اور اسٹیشن کے دیے ہوئے وقت کے اندر دوبارہ جانچ بک کریں (دوبارہ جانچ کی فیس کم ہوتی ہے)۔"
+  ],
+  "problems": [
+    {
+      "q": "بغیر بکنگ جا سکتے ہیں؟",
+      "a": "نہیں — ہر گاڑی کے لیے آن لائن اپائنٹمنٹ ضروری ہے۔"
+    },
+    {
+      "q": "فحص کیوں چاہیے؟",
+      "a": "درست فحص کے بغیر استمارہ رینیو نہیں ہوتا، Absher سے گاڑی نہیں بکتی، اور جرمانہ لگ سکتا ہے۔"
+    },
+    {
+      "q": "Vehicle Query میں کچھ نہیں ملتا",
+      "a": "دیکھیں کہ مالک کا ID ڈالا ہے (ڈرائیور کا نہیں)، Sequence Number صحیح ہے، اور گاڑی کمپنی کی ہو تو Companies چنا ہے۔"
+    },
+    {
+      "q": "کوئی اور میری گاڑی لے جا سکتا ہے؟",
+      "a": "ہاں۔ کوئی بھی استمارہ کے ساتھ گاڑی اپائنٹمنٹ پر لے جا سکتا ہے۔"
+    }
+  ],
+  "source": "https://vi.vsafety.sa/en",
+  "verified": true,
+  "last_checked": "2026-11-30"
+}
