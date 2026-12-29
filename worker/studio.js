@@ -136,6 +136,7 @@ async function jobs(env) {
     kind: isNews(i) ? "news" : isRate(i) ? "rate" : "video",
     auto: autoOf(i),
     week: /সাপ্তাহিক/.test(i.title || ""),
+    hiur: /হিন্দি/.test(i.title || ""),
   }));
 }
 
@@ -233,7 +234,7 @@ const bnNum = (x) => String(x).replace(/\d/g, (d) => "০১২৩৪৫৬৭�
 // GitHub's servers can't read iqamly.com itself (Cloudflare's bot protection stops them), so the rates travel with the job.
 async function ratesBlock(env) {
   let rows = [];
-  try { rows = env.DB ? (await latest(env)).filter((r) => r.currency === "BDT") : []; } catch { rows = []; }
+  try { rows = env.DB ? await latest(env) : []; } catch { rows = []; }
   return "\n\n```iqamly-rates\n" + JSON.stringify(rows) + "\n```";
 }
 
@@ -262,6 +263,20 @@ async function newWeekVideo(env) {
     return json({ ok: true, n: same.number });
   }
   const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title, body: "গত ৭ দিনের রিয়াল রেট আর স্বর্ণের দামের ভিডিও (Iqamly Studio)" }) });
+  return json({ ok: true, n: i.number });
+}
+
+// The Hindi-Urdu riyal rate video (India, Pakistan, Nepal), Dec 29 2026; one job per date (rates.yml knows it by হিন্দি in the title).
+// It is only shown and downloaded here: videosOf() and FILE_KEYS leave it out, so it can never go to the Bangla page or channel.
+async function newHiurVideo(env) {
+  const title = `রেট: হিন্দি-উর্দু — ${riyadhDay()}`;
+  const all = await ghJson(env, "/issues?state=all&per_page=40&sort=created&direction=desc");
+  const same = all.find((i) => !i.pull_request && i.title === title);
+  if (same) {
+    await ghJson(env, `/issues/${same.number}/comments`, { method: "POST", body: JSON.stringify({ body: "আবার (again)" + (await ratesBlock(env)) }) });
+    return json({ ok: true, n: same.number });
+  }
+  const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title, body: "আজকের রিয়াল রেটের হিন্দি-উর্দু ভিডিও (Iqamly Studio)" + (await ratesBlock(env)) }) });
   return json({ ok: true, n: i.number });
 }
 
@@ -636,6 +651,7 @@ export async function handleStudio(request, env, url, ctx) {
     if (route === "news/new" && request.method === "POST") return await newNews(env, await request.json());
     if (route === "rates-video/new" && request.method === "POST") return await newRateVideo(env);
     if (route === "rates-video/week" && request.method === "POST") return await newWeekVideo(env);
+    if (route === "rates-video/hiur" && request.method === "POST") return await newHiurVideo(env);
     if (route === "guide-short/list" && request.method === "GET") return await guideList(env);
     if (route === "guide-short/new" && request.method === "POST") return await newGuideShort(env, await request.json());
     let m;

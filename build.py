@@ -46,7 +46,7 @@ def has_page(l, path):
         m_ = re.fullmatch(r"guides/([\w-]+)/", path)   # a guide only some full languages have (India / Pakistan guides: English only)
         return not (m_ and (SRC / "guides" / "en" / f"{m_[1]}.json").exists() and not (SRC / "guides" / l / f"{m_[1]}.json").exists())
     if l not in LIGHT: return False
-    return path in ("", "guides/", "tools/letter-maker/") or any(path == f"guides/{s_}/" for s_ in tuple(LIGHT[l]) + tuple(LIGHT_REF))
+    return path in ("", "guides/", "tools/letter-maker/", "tools/remit-rates/") or any(path == f"guides/{s_}/" for s_ in tuple(LIGHT[l]) + tuple(LIGHT_REF))
 
 
 def full_lang(lang):
@@ -1130,6 +1130,9 @@ def build_light(lang):
         rp = REFP.get(g["url"].rstrip("/").rsplit("/", 1)[-1], {})
         if rp.get("k"): g["k"] = (g.get("k", "") + " " + rp["k"]).strip()
         if rp.get("p"): g["p"] = rp["p"].lower()
+    rx = DAILY_TX[lang]
+    gj.append({"title": rx["rr_title"], "summary": rx["rr_intro"], "where": "", "icon": "💸", "url": f"/{lang}/tools/remit-rates/",
+               "k": "riyal rate today sar to inr pkr npr bdt rupee gold price sona sone ka bhav exchange rate remittance", "p": "riyal rate"})
     write(base / "guides.json", json.dumps(gj, ensure_ascii=False))
     search = (f'<form class="search{{cls}}" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t["search_placeholder"])}" '
               f'data-empty="{e(t["search_empty"])}" data-req="{e(t["req_btn"])}" data-reqdone="{e(t["req_done"])}" aria-label="{e(t["search_placeholder"])}">'
@@ -1153,6 +1156,7 @@ def build_light(lang):
 <div class="hero-art" aria-hidden="true">{HERO_ART}</div>
 </div><div class="crenel"></div></div></div>
 <div class="wrap">
+{home_rates(lang, e)}
 <div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
 {cat_sections(guides, t, lang, tiles=True, first=first)}
 {ref_sec}
@@ -1170,6 +1174,7 @@ def build_light(lang):
     pages.append("guides/")
     guide_pages(guides, by, t, lang, base, pages)
     build_letter_tool(t, lang, base, pages, layout, e, write, has_page)
+    build_daily_tools(t, lang, base, pages, layout, e, write)
     return t, pages
 
 

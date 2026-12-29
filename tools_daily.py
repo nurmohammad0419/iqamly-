@@ -148,6 +148,13 @@ CITIES = [("Riyadh", "Saudi Arabia"), ("Jeddah", "Saudi Arabia"), ("Makkah", "Sa
           ("Dammam", "Saudi Arabia"), ("Khamis Mushait", "Saudi Arabia")]
 
 
+# light languages (hi, ur): only the rate page and the home box, their own country first
+TX['hi'] = {'rr_title': 'आज का रियाल रेट और सोने का भाव (सऊदी अरब)', 'rr_seo': 'आज का रियाल रेट: 1 सऊदी रियाल कितने रुपये, सोने का भाव आज', 'rr_desc': 'आज 1 सऊदी रियाल के कितने भारतीय रुपये (SAR to INR) मिल रहे हैं: बाज़ार रेट और Western Union, Barq, urpay, Al Rajhi जैसे ऐप के रेट। साथ में सऊदी में आज सोने का भाव, 24K, 22K, 21K, 18K, प्रति ग्राम।', 'rr_intro': 'अपना देश चुनें। ऊपर आज का बाज़ार रेट है, नीचे सऊदी ऐप के रेट हैं जो Iqamly ने हर ऐप में देखकर लिखे हैं।', 'rr_tabs': {'INR': '🇮🇳 भारत', 'NPR': '🇳🇵 नेपाल', 'PKR': '🇵🇰 पाकिस्तान', 'BDT': '🇧🇩 बांग्लादेश'}, 'rr_market': 'आज का बाज़ार रेट', 'rr_market_help': 'इस रेट पर बैंक आपस में लेनदेन करते हैं। ऐप का रेट आमतौर पर थोड़ा कम होता है।', 'rr_apps': 'ऐप के रेट', 'rr_app': 'ऐप', 'rr_rate': '1 SAR =', 'rr_fee': 'फ़ीस', 'rr_get': 'मिलेंगे', 'rr_best': 'सबसे ज़्यादा', 'rr_amount': 'कितने रियाल भेजने हैं (SAR)', 'rr_checked': 'देखा गया', 'rr_none': 'इस देश के लिए आज अभी ऐप के रेट नहीं हैं। बाज़ार रेट देखें, और भेजने से पहले अपने ऐप में देख लें।', 'rr_offline': 'ताज़ा रेट नहीं आ पाया; पिछली बार का रेट दिख रहा है।', 'rr_updated': 'अपडेट', 'rr_free': 'मुफ़्त', 'rr_note': 'ऐप के रेट दिन में कई बार बदलते हैं। ये सिर्फ़ अंदाज़े के लिए हैं, साथ में देखने का समय लिखा है। भेजने से पहले ऐप जो रेट और फ़ीस दिखाए, वही आख़िरी है। Iqamly किसी ऐप का हिस्सा नहीं है।', 'rr_gold': 'सऊदी अरब में आज सोने का भाव, प्रति ग्राम', 'rr_gold_k': 'कैरेट', 'rr_gold_help': 'विश्व बाज़ार के भाव से हिसाब किया गया, बाज़ार खुला हो तो लगभग हर 10 मिनट में नया होता है (शनिवार-रविवार बाज़ार बंद)। दुकान में मेकिंग चार्ज और वैट जुड़ता है, इसलिए गहने इससे महँगे पड़ते हैं।', 'rr_gh': 'दिन भर में सोने का भाव कितना बदला', 'rr_gh_time': 'समय', 'rr_gh_chg': 'बदलाव', 'rr_gh_sum': '24K, दिन की शुरुआत से', 'rr_gh_help': 'सुबह 8 बजे से रात 10 बजे तक हर घंटे का भाव, प्रति ग्राम रियाल में। बदलाव 24K का है, पिछले भाव के मुक़ाबले। शनिवार-रविवार को आख़िरी खुले दिन का भाव रहता है।', 'rr_gold_off': 'सोने का भाव अभी नहीं आ पाया, थोड़ी देर बाद देखें।', 'rr_home': 'आज का रियाल रेट और सोने का भाव', 'rr_home_more': 'सभी ऐप के रेट और सोने का भाव देखें', 'rr_home_gold': 'सोना (प्रति ग्राम)', 'rr_about': 'इस पेज पर हर दिन दिखता है कि 1 सऊदी रियाल कितने भारतीय रुपये (SAR to INR), नेपाली रुपये (NPR), पाकिस्तानी रुपये (PKR) और बांग्लादेशी टका (BDT) के बराबर है। बाज़ार रेट और सोने का भाव अपने आप अपडेट होते हैं। ऐप के रेट हम ऐप खोलकर देखते हैं और लिखते हैं।', 'rr_faq_t': 'आम सवाल', 'rr_faq': [['आज 1 सऊदी रियाल कितने भारतीय रुपये का है?', 'ऊपर भारत चुनें, आज का बाज़ार रेट दिख जाएगा। ऐप आमतौर पर इससे थोड़ा कम देते हैं, इसलिए नीचे ऐप के रेट भी देखें।'], ['सऊदी अरब में आज सोने का भाव क्या है?', 'सोने वाले हिस्से में 24, 22, 21 और 18 कैरेट का प्रति ग्राम भाव रियाल में है। यह विश्व बाज़ार के भाव से निकाला गया है। दुकान में मेकिंग चार्ज और वैट अलग से जुड़ता है।'], ['पैसे भेजने के लिए किस ऐप में सबसे ज़्यादा मिलता है?', 'जिस ऐप पर “सबसे ज़्यादा” लिखा है, देखने के समय उसका रेट सबसे ऊपर था। फ़ीस हर ऐप की अलग है, इसलिए भेजने से पहले रेट और फ़ीस दोनों देखें।']], 'rr_send': 'सऊदी से भारत पैसे भेजने की गाइड'}
+TX['ur'] = {'rr_title': 'آج کا ریال ریٹ اور سونے کی قیمت (سعودی عرب)', 'rr_seo': 'آج کا ریال ریٹ: 1 سعودی ریال کتنے پاکستانی روپے، سونے کی قیمت آج', 'rr_desc': 'آج 1 سعودی ریال کے کتنے پاکستانی روپے (SAR to PKR) مل رہے ہیں: مارکیٹ ریٹ اور Western Union، Barq، urpay، Al Rajhi جیسی ایپس کے ریٹ۔ ساتھ میں سعودی عرب میں آج سونے کی قیمت، 24K، 22K، 21K، 18K، فی گرام۔', 'rr_intro': 'اپنا ملک چنیں۔ اوپر آج کا مارکیٹ ریٹ ہے، نیچے سعودی ایپس کے ریٹ ہیں جو Iqamly نے ہر ایپ میں دیکھ کر لکھے ہیں۔', 'rr_tabs': {'PKR': '🇵🇰 پاکستان', 'INR': '🇮🇳 بھارت', 'NPR': '🇳🇵 نیپال', 'BDT': '🇧🇩 بنگلہ دیش'}, 'rr_market': 'آج کا مارکیٹ ریٹ', 'rr_market_help': 'اس ریٹ پر بینک آپس میں لین دین کرتے ہیں۔ ایپ کا ریٹ عام طور پر تھوڑا کم ہوتا ہے۔', 'rr_apps': 'ایپس کے ریٹ', 'rr_app': 'ایپ', 'rr_rate': 'ایک ریال', 'rr_fee': 'فیس', 'rr_get': 'ملیں گے', 'rr_best': 'سب سے زیادہ', 'rr_amount': 'کتنے ریال بھیجنے ہیں (SAR)', 'rr_checked': 'دیکھا گیا', 'rr_none': 'اس ملک کے لیے آج ابھی ایپس کے ریٹ نہیں ہیں۔ مارکیٹ ریٹ دیکھیں، اور بھیجنے سے پہلے اپنی ایپ میں دیکھ لیں۔', 'rr_offline': 'تازہ ریٹ نہیں آ سکا؛ پچھلی بار کا ریٹ دکھایا جا رہا ہے۔', 'rr_updated': 'اپڈیٹ', 'rr_free': 'مفت', 'rr_note': 'ایپس کے ریٹ دن میں کئی بار بدلتے ہیں۔ یہ صرف اندازے کے لیے ہیں، ساتھ میں دیکھنے کا وقت لکھا ہے۔ بھیجنے سے پہلے ایپ جو ریٹ اور فیس دکھائے، وہی حتمی ہے۔ Iqamly کسی ایپ کا حصہ نہیں ہے۔', 'rr_gold': 'سعودی عرب میں آج سونے کی قیمت، فی گرام', 'rr_gold_k': 'قیراط', 'rr_gold_help': 'عالمی مارکیٹ کی قیمت سے حساب کیا گیا، مارکیٹ کھلی ہو تو تقریباً ہر 10 منٹ میں نئی ہوتی ہے (ہفتہ اور اتوار مارکیٹ بند)۔ دکان میں میکنگ چارج اور ویٹ شامل ہوتا ہے، اس لیے زیور اس سے مہنگا پڑتا ہے۔', 'rr_gh': 'دن بھر میں سونے کی قیمت کتنی بدلی', 'rr_gh_time': 'وقت', 'rr_gh_chg': 'تبدیلی', 'rr_gh_sum': '24K، دن کے آغاز سے', 'rr_gh_help': 'صبح 8 بجے سے رات 10 بجے تک ہر گھنٹے کی قیمت، فی گرام ریال میں۔ تبدیلی 24K کی ہے، پچھلی قیمت کے مقابلے میں۔ ہفتہ اور اتوار کو آخری کھلے دن کی قیمت رہتی ہے۔', 'rr_gold_off': 'سونے کی قیمت ابھی نہیں آ سکی، تھوڑی دیر بعد دیکھیں۔', 'rr_home': 'آج کا ریال ریٹ اور سونے کی قیمت', 'rr_home_more': 'تمام ایپس کے ریٹ اور سونے کی قیمت دیکھیں', 'rr_home_gold': 'سونا (فی گرام)', 'rr_about': 'اس صفحے پر ہر روز نظر آتا ہے کہ 1 سعودی ریال کتنے پاکستانی روپے (SAR to PKR)، بھارتی روپے (INR)، نیپالی روپے (NPR) اور بنگلہ دیشی ٹکا (BDT) کے برابر ہے۔ مارکیٹ ریٹ اور سونے کی قیمت خود بخود اپڈیٹ ہوتی ہے۔ ایپس کے ریٹ ہم ایپ کھول کر دیکھتے اور لکھتے ہیں۔', 'rr_faq_t': 'عام سوالات', 'rr_faq': [['آج 1 سعودی ریال کتنے پاکستانی روپے کا ہے؟', 'اوپر پاکستان چنیں، آج کا مارکیٹ ریٹ نظر آ جائے گا۔ ایپس عام طور پر اس سے تھوڑا کم دیتی ہیں، اس لیے نیچے ایپس کے ریٹ بھی دیکھیں۔'], ['سعودی عرب میں آج سونے کی قیمت کیا ہے؟', 'سونے والے حصے میں 24، 22، 21 اور 18 قیراط کی فی گرام قیمت ریال میں ہے۔ یہ عالمی مارکیٹ کی قیمت سے نکالی گئی ہے۔ دکان میں میکنگ چارج اور ویٹ الگ سے شامل ہوتا ہے۔'], ['پیسے بھیجنے کے لیے کس ایپ میں سب سے زیادہ ملتا ہے؟', 'جس ایپ پر “سب سے زیادہ” لکھا ہے، دیکھنے کے وقت اس کا ریٹ سب سے اوپر تھا۔ ہر ایپ کی فیس الگ ہے، اس لیے بھیجنے سے پہلے ریٹ اور فیس دونوں دیکھیں۔']], 'rr_send': 'سعودی عرب سے پاکستان پیسے بھیجنے کی گائیڈ'}
+SEND = {"hi": "send-money-india", "ur": "send-money-pakistan"}
+LOCALE = {"bn": "bn-BD", "en": "en-GB", "hi": "hi-IN", "ur": "ur-PK"}   # dates and times; numbers: NF
+
+
 def build_daily_tools(t, lang, base, pages, layout, e, write, asset_v=""):
     X = TX[lang]; J = lambda o: json.dumps(o, ensure_ascii=False)
 
@@ -159,12 +166,14 @@ def build_daily_tools(t, lang, base, pages, layout, e, write, asset_v=""):
     fmt_js = "var NF=new Intl.NumberFormat('" + ("bn-BD" if lang == "bn" else "en-US") + "',{maximumFractionDigits:2});"
 
     # 0) remittance rates, all four countries: market rate (free API) + app rates typed in daily (/api/rates)
-    on = ' class="on"'
-    tabs = "".join(f'<button type="button" data-c="{c}"{on if c == "BDT" else ""}>{e(n)}</button>' for c, n in X["rr_tabs"].items())
+    on = ' class="on"'; first = next(iter(X["rr_tabs"]))
+    tabs = "".join(f'<button type="button" data-c="{c}"{on if c == first else ""}>{e(n)}</button>' for c, n in X["rr_tabs"].items())
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in X["rr_faq"])
     faq_ld = [{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang,
                "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in X["rr_faq"]]}]
     rr_after = f'<p class="meta">{e(X["rr_about"])}</p><h2>{e(X["rr_faq_t"])}</h2><div class="rrfaq">{faq}</div>'
+    more = (f'<p><a href="/{lang}/tools/riyal-rate/">💱 {e(X["rr_calc"])} →</a><br><a href="/{lang}/guides/remittance-apps-comparison/">📊 {e(X["rr_cmp"])} →</a></p>' if "rr_calc" in X
+            else f'<p><a href="/{lang}/guides/{SEND[lang]}/">💱 {e(X["rr_send"])} →</a></p>')
     page("remit-rates", "💸", X["rr_title"], X["rr_desc"], f"""<p class="lead">{e(X['rr_intro'])}</p>
 <div class="phchips rrtabs" id="tabs">{tabs}</div>
 <div class="result rrmk" id="mk" style="display:block">…</div>
@@ -173,17 +182,17 @@ def build_daily_tools(t, lang, base, pages, layout, e, write, asset_v=""):
 <p class="meta">{e(X['rr_note'])}</p>
 <h2 id="gold">🥇 {e(X['rr_gold'])}</h2><div id="gd" class="rrgold">…</div><p class="meta">{e(X['rr_gold_help'])}</p>
 <div id="gh" hidden><h3>📈 {e(X['rr_gh'])}</h3><div id="ght"></div><p class="meta">{e(X['rr_gh_help'])}</p></div>
-<p><a href="/{lang}/tools/riyal-rate/">💱 {e(X['rr_calc'])} →</a><br><a href="/{lang}/guides/remittance-apps-comparison/">📊 {e(X['rr_cmp'])} →</a></p>""",
-         fmt_js + f"""var T={J({k: X[k] for k in X if k.startswith('rr_') and isinstance(X[k], str)})},$=function(i){{return document.getElementById(i)}},cur='BDT',MK=null,MKW='',AP=[],stale=false,bn={J(lang == 'bn')};
+{more}""",
+         fmt_js + f"""var T={J({k: X[k] for k in X if k.startswith('rr_') and isinstance(X[k], str)})},$=function(i){{return document.getElementById(i)}},cur={J(first)},MK=null,MKW='',AP=[],stale=false,LC={J(LOCALE[lang])};
 var SYM={{BDT:'৳',INR:'₹',PKR:'Rs',NPR:'Rs'}},K='iq-remit';
 function esc(s){{return String(s).replace(/[&<>"']/g,function(c){{return '&#'+c.charCodeAt(0)+';'}})}}
-function when(s){{var d=new Date(String(s).replace(' ','T')+'Z');if(isNaN(d))return '';return new Intl.DateTimeFormat(bn?'bn-BD':'en-GB',{{timeZone:'Asia/Riyadh',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}}).format(d);}}
+function when(s){{var d=new Date(String(s).replace(' ','T')+'Z');if(isNaN(d))return '';return new Intl.DateTimeFormat(LC,{{timeZone:'Asia/Riyadh',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}}).format(d);}}
 function draw(){{var a=+$('amt').value||0,s=SYM[cur];
- $('mk').innerHTML=MK&&MK[cur]?((stale?'⚠️ '+T.rr_offline+'<br>':'')+T.rr_market+'<div class="big">1 SAR = '+NF.format(MK[cur])+' '+s+'</div><div class="meta">'+T.rr_market_help+(MKW?' · '+T.rr_updated+': '+esc(MKW):'')+'</div>'):'⚠️ '+T.rr_offline;
+ $('mk').innerHTML=MK&&MK[cur]?((stale?'⚠️ '+T.rr_offline+'<br>':'')+T.rr_market+'<div class="big"><bdi dir="ltr">1 SAR = '+NF.format(MK[cur])+' '+s+'</bdi></div><div class="meta">'+T.rr_market_help+(MKW?' · '+T.rr_updated+': <bdi dir="ltr">'+esc(MKW)+'</bdi>':'')+'</div>'):'⚠️ '+T.rr_offline;
  var L=AP.filter(function(r){{return r.currency===cur}}).sort(function(x,y){{return y.rate-x.rate}});
  if(!L.length){{$('apps').innerHTML='<p class="meta">'+T.rr_none+'</p>';return;}}
  $('apps').innerHTML='<table class="rrt"><tr><th>'+T.rr_app+'</th><th>'+T.rr_rate+'</th><th>'+T.rr_fee+'</th><th>'+T.rr_get+'</th></tr>'+L.map(function(r,i){{
-  return '<tr'+(i===0?' class="rrbest"':'')+'><td><b>'+esc(r.provider)+'</b>'+(i===0?' <span class="rrbadge">'+T.rr_best+'</span>':'')+'<small>'+T.rr_checked+': '+when(r.checked_at)+'</small></td><td>'+NF.format(r.rate)+'</td><td>'+(r.fee==null?'–':(+r.fee===0?T.rr_free:NF.format(r.fee)+' SAR'))+'</td><td><b>'+NF.format(a*r.rate)+' '+s+'</b></td></tr>'}}).join('')+'</table>';}}
+  return '<tr'+(i===0?' class="rrbest"':'')+'><td><b>'+esc(r.provider)+'</b>'+(i===0?' <span class="rrbadge">'+T.rr_best+'</span>':'')+'<small>'+T.rr_checked+': '+when(r.checked_at)+'</small></td><td>'+NF.format(r.rate)+'</td><td>'+(r.fee==null?'–':(+r.fee===0?T.rr_free:'<bdi dir="ltr">'+NF.format(r.fee)+' SAR</bdi>'))+'</td><td><b><bdi dir="ltr">'+NF.format(a*r.rate)+' '+s+'</bdi></b></td></tr>'}}).join('')+'</table>';}}
 [].forEach.call(document.querySelectorAll('#tabs button'),function(b){{b.onclick=function(){{cur=b.dataset.c;[].forEach.call(document.querySelectorAll('#tabs button'),function(x){{x.classList.toggle('on',x===b)}});draw();}}}});
 $('amt').addEventListener('input',draw);
 var c=null;try{{c=JSON.parse(localStorage.getItem(K)||'null')}}catch(_){{}}if(c){{MK=c.m;MKW=c.w;AP=c.a||[];draw();}}
@@ -196,14 +205,15 @@ fetch('/api/rates').then(function(x){{return x.json()}}).then(function(d){{if(d&
 function gold(g,w){{if(!(g>0)){{$('gd').innerHTML='<p class="meta">⚠️ '+T.rr_gold_off+'</p>';return;}}
  $('gd').innerHTML='<table class="rrt"><tr><th>'+T.rr_gold_k+'</th><th>SAR / g</th></tr>'+[24,22,21,18].map(function(k){{return '<tr><td><b>'+NF.format(k)+'K</b></td><td><b>'+NF.format(Math.round(g*k/24*100)/100)+'</b></td></tr>'}}).join('')+'</table>'+(w?'<p class="meta">'+T.rr_updated+': '+esc(w)+'</p>':'');}}
 var GK='iq-gold2',gc=null;try{{gc=JSON.parse(localStorage.getItem(GK)||'null')}}catch(_){{}}if(gc)gold(gc.g,gc.w);
-{GOLD_JS}iqGold(bn,function(g,w,src){{if(!(g>0)){{if(!gc)gold(0);return;}}
+{GOLD_JS}iqGold(LC,function(g,w,src){{if(!(g>0)){{if(!gc)gold(0);return;}}
  gc={{g:g,w:w+(src?' · '+src:'')}};try{{localStorage.setItem(GK,JSON.stringify(gc))}}catch(_){{}}gold(gc.g,gc.w);hours();}});
 function chg(d){{var r=Math.round(d*100)/100;return r?'<b class="'+(r>0?'gup">▲ ':'gdn">▼ ')+NF.format(Math.abs(r))+'</b>':'<span class="meta">=</span>';}}
 function hours(){{fetch('/api/gold/day').then(function(x){{return x.json()}}).then(function(d){{if(!d||!d.ok||!d.rows.length)return;
- var R=d.rows,L=bn?'bn-BD':'en-GB',tm=function(r){{return new Intl.DateTimeFormat(L,{{timeZone:'UTC',hour:'numeric',minute:'2-digit',hour12:true}}).format(new Date(Date.UTC(2026,0,1,r.h,r.m)))}},
+ var R=d.rows,L=LC,tm=function(r){{return new Intl.DateTimeFormat(L,{{timeZone:'UTC',hour:'numeric',minute:'2-digit',hour12:true}}).format(new Date(Date.UTC(2026,0,1,r.h,r.m)))}},
  dy=new Intl.DateTimeFormat(L,{{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}}).format(new Date(d.day+'T12:00:00Z')),
  h=R.map(function(r,i){{var p=i?R[i-1].g24:d.before;return '<tr><td>'+tm(r)+'</td><td><b>'+NF.format(Math.round(r.g24*100)/100)+'</b></td><td>'+NF.format(Math.round(r.g24*22/24*100)/100)+'</td><td>'+(p?chg(r.g24-p):'–')+'</td></tr>'}}).reverse().join('');
  $('ght').innerHTML='<p class="meta">'+esc(dy)+(R.length>1?' · '+T.rr_gh_sum+': '+chg(R[R.length-1].g24-R[0].g24):'')+'</p><table class="rrt ghr"><tr><th>'+T.rr_gh_time+'</th><th>'+NF.format(24)+'K</th><th>'+NF.format(22)+'K</th><th>'+T.rr_gh_chg+'</th></tr>'+h+'</table>';$('gh').hidden=false;}}).catch(function(){{}});}}""", after=rr_after, jsonld=faq_ld, seo_title=X["rr_seo"])
+    if "rate_title" not in X: return   # a light language has only this one
 
     # 1) SAR → BDT
     page("riyal-rate", "💱", X["rate_title"], X["rate_desc"], f"""<p class="lead">{e(X['rate_intro'])}</p>
@@ -309,9 +319,9 @@ DAILY_TOOLS = [("remit-rates", "💸", "rr_title", "rr_desc"), ("riyal-rate", "�
 
 # iqGold(cb): the live gold price from our server (/api/gold, new every 10 minutes); when that fails, the once-a-day price.
 # cb(SAR per gram of 24K, time or date to show, source name). Asks again every 10 minutes while the page is on screen.
-GOLD_JS = """function iqGold(bn,cb){var at=0;
-function when(s){return new Intl.DateTimeFormat(bn?'bn-BD':'en-GB',{timeZone:'Asia/Riyadh',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(s))}
-function day(s){var d=new Date(s+'T12:00:00Z');return isNaN(d)?'':new Intl.DateTimeFormat(bn?'bn-BD':'en-GB',{timeZone:'UTC',day:'numeric',month:'short'}).format(d)}
+GOLD_JS = """function iqGold(LC,cb){var at=0;
+function when(s){return new Intl.DateTimeFormat(LC,{timeZone:'Asia/Riyadh',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(s))}
+function day(s){var d=new Date(s+'T12:00:00Z');return isNaN(d)?'':new Intl.DateTimeFormat(LC,{timeZone:'UTC',day:'numeric',month:'short'}).format(d)}
 function ask(){at=Date.now();fetch('/api/gold').then(function(x){return x.json()}).then(function(d){if(!d||!d.ok||!(d.g24>0))throw 0;cb(d.g24,when(d.at),d.source)})
 .catch(function(){fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json').then(function(x){return x.json()}).then(function(d){
 var x=d&&d.sar&&d.sar.xau;if(!(x>0))throw 0;cb(1/x/31.1034768,day(d.date||''),'')}).catch(function(){cb(0)})})}
@@ -323,7 +333,7 @@ ask();setInterval(due,6e4);document.addEventListener('visibilitychange',due)}
 def home_rates(lang, e):
     """Small live box for the home page: today's market rate for 4 countries + gold 22K/24K, linking to the full page."""
     X = TX[lang]
-    cells = "".join(f'<a class="hrc" href="/{lang}/tools/remit-rates/"><span>{e(n)}</span><b id="hr-{c}">…</b><small>1 SAR</small></a>'
+    cells = "".join(f'<a class="hrc" href="/{lang}/tools/remit-rates/"><span>{e(n)}</span><b id="hr-{c}" dir="ltr">…</b><small dir="ltr">1 SAR</small></a>'
                     for c, n in X["rr_tabs"].items())
     gold = "".join(f'<a class="hrc" href="/{lang}/tools/remit-rates/#gold"><span>🥇 {k}K {e(X["rr_home_gold"])}</span><b id="hr-g{k}">…</b><small id="hr-w{k}">SAR</small></a>' for k in (24, 22))
     nf = "bn-BD" if lang == "bn" else "en-US"
@@ -331,7 +341,7 @@ def home_rates(lang, e):
           "$=function(i){return document.getElementById(i)};"
           "function show(r){if(!r)return;['BDT','INR','PKR','NPR'].forEach(function(c){var v=r[c]||r[c.toLowerCase()];if(v>0)$('hr-'+c).textContent=NF.format(v)+' '+S[c];});"
           "}"
-          + GOLD_JS + "iqGold(" + ("true" if lang == "bn" else "false") + ",function(g,w){if(!(g>0))return;[24,22].forEach(function(k){$('hr-g'+k).textContent=NF.format(Math.round(g*k/24*100)/100);$('hr-w'+k).textContent='SAR · '+w})});"
+          + GOLD_JS + "iqGold(" + json.dumps(LOCALE[lang]) + ",function(g,w){if(!(g>0))return;[24,22].forEach(function(k){$('hr-g'+k).textContent=NF.format(Math.round(g*k/24*100)/100);$('hr-w'+k).textContent='SAR · '+w})});"
           "fetch('https://open.er-api.com/v6/latest/SAR').then(function(x){return x.json()}).then(function(d){if(!d||!d.rates)throw 0;show(d.rates)})"
           ".catch(function(){fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json').then(function(x){return x.json()}).then(function(d){show(d&&d.sar)}).catch(function(){})});})();")
     return (f'<section class="hrates"><h2><span class="cic">💸</span><a href="/{lang}/tools/remit-rates/">{e(X["rr_home"])}</a></h2>'

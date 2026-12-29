@@ -124,7 +124,8 @@ const $ = (s, el = document) => el.querySelector(s);
 const app = $("#app");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STATUS = { done: "✅ তৈরি", running: "⏳ তৈরি হচ্ছে", starting: "⏳ শুরু হচ্ছে", failed: "❌ সমস্যা", idle: "—" };
-const ICON = (j) => j.kind === "news" ? "📰" : j.kind === "rate" ? (j.week ? "📈" : "💱") : j.auto === "guide" ? "📘" : j.auto === "news" ? "🗞️" : "🎬";
+const rateKind = (j) => j.week ? "week" : j.hiur ? "hiur" : "day";
+const ICON = (j) => j.kind === "news" ? "📰" : j.kind === "rate" ? (j.week ? "📈" : j.hiur ? "🌏" : "💱") : j.auto === "guide" ? "📘" : j.auto === "news" ? "🗞️" : "🎬";
 let filter = "all";
 let timer = null;
 
@@ -199,7 +200,7 @@ async function section(sec) {
   if (sec === "newslist") acts = `<a class="btn" href="#/news">＋ নতুন খবর লিখুন</a>`;
   if (sec === "rates") {
     acts = `<a class="btn" href="/studio/rates">💸 অ্যাপের রেট বসান</a><button class="btn" id="ratevid"></button>`;
-    segs = [["day", "প্রতিদিনের"], ["week", "সাপ্তাহিক"]];
+    segs = [["day", "প্রতিদিনের"], ["week", "সাপ্তাহিক"], ["hiur", "হিন্দি-উর্দু"]];
   }
   if (sec === "shorts") {
     segs = [["guide", "📘 গাইড থেকে"], ["news", "🗞️ খবর থেকে"]];
@@ -212,16 +213,19 @@ async function section(sec) {
   app.innerHTML = `${acts ? `<div class="card"><div class="acts">${acts}</div></div>` : ""}
     <div class="card">${segs ? `<div class="seg" id="seg">${segs.map(([k, t]) => `<button data-g="${k}" class="${seg[sec] === k ? "on" : ""}">${t}</button>`).join("")}</div>` : ""}
       <div id="list"><div class="empty"><span class="spin"></span></div></div></div>`;
-  // one button for the open tab: today's riyal and gold videos, or the weekly one
-  const rateBtn = () => { if ($("#ratevid")) $("#ratevid").textContent = seg.rates === "week" ? "🎬 সাপ্তাহিক ভিডিও বানান" : "🎬 আজকের রিয়াল আর স্বর্ণের ভিডিও বানান"; };
+  // one button for the open tab: today's riyal and gold videos, the weekly one, or the Hindi-Urdu one
+  const RATE_BTN = { day: ["🎬 আজকের রিয়াল আর স্বর্ণের ভিডিও বানান", "আজকের রিয়াল রেট আর স্বর্ণের ভিডিও বানানো হবে (৫–১০ মিনিট)। বানাবেন?", "new"],
+    week: ["🎬 সাপ্তাহিক ভিডিও বানান", "গত ৭ দিনের রিয়াল আর স্বর্ণের সাপ্তাহিক ভিডিও বানানো হবে (৫–১০ মিনিট)। এই ৭ দিনে অন্তত ৩ দিন রেটের ভিডিও বানানো থাকতে হবে। বানাবেন?", "week"],
+    hiur: ["🎬 হিন্দি-উর্দু ভিডিও বানান", "ভারত, পাকিস্তান আর নেপালের আজকের রিয়াল রেটের হিন্দি-উর্দু ভিডিও বানানো হবে (৫–১০ মিনিট)। বানাবেন?", "hiur"] };
+  const rateBtn = () => { if ($("#ratevid")) $("#ratevid").textContent = RATE_BTN[seg.rates][0]; };
   rateBtn();
   if ($("#ratevid")) $("#ratevid").onclick = async (e) => {
-    const b = e.currentTarget, week = seg.rates === "week";
-    const going = (JOBS || []).find((j) => j.kind === "rate" && !!j.week === week && busyJob(j));
+    const b = e.currentTarget, kind = seg.rates, [, ask, route] = RATE_BTN[kind];
+    const going = (JOBS || []).find((j) => j.kind === "rate" && rateKind(j) === kind && busyJob(j));
     if (going) { toast("একটা এখন তৈরি হচ্ছে।"); location.hash = "#/job/" + going.n; return; }
-    if (!confirm(week ? "গত ৭ দিনের রিয়াল আর স্বর্ণের সাপ্তাহিক ভিডিও বানানো হবে (৫–১০ মিনিট)। এই ৭ দিনে অন্তত ৩ দিন রেটের ভিডিও বানানো থাকতে হবে। বানাবেন?" : "আজকের রিয়াল রেট আর স্বর্ণের ভিডিও বানানো হবে (৫–১০ মিনিট)। বানাবেন?")) return;
+    if (!confirm(ask)) return;
     b.disabled = true;
-    try { const d = await api(week ? "rates-video/week" : "rates-video/new", { method: "POST", body: "{}" }); JOBS = null; toast("বানানো শুরু হয়েছে — ৫–১০ মিনিট লাগবে।"); location.hash = "#/job/" + d.n; }
+    try { const d = await api("rates-video/" + route, { method: "POST", body: "{}" }); JOBS = null; toast("বানানো শুরু হয়েছে — ৫–১০ মিনিট লাগবে।"); location.hash = "#/job/" + d.n; }
     catch (err) { if (err.message !== "login") toast("শুরু করা যায়নি, আবার চেষ্টা করুন।"); b.disabled = false; }
   };
   if ($("#gsp")) {
@@ -245,7 +249,7 @@ async function section(sec) {
   if (location.hash !== "#/" + sec) return;
   const draw = () => {
     let list = jobs;
-    if (sec === "rates") list = jobs.filter((j) => (seg.rates === "week") === !!j.week);
+    if (sec === "rates") list = jobs.filter((j) => rateKind(j) === seg.rates);
     if (sec === "shorts") list = jobs.filter((j) => j.auto === seg.shorts);
     const busy = list.filter(busyJob), rest = list.filter((j) => !busyJob(j));
     const empty = { videos: "এখনো কোনো ভিডিও নেই।", newslist: "এখনো কোনো খবর নেই।",
@@ -495,17 +499,17 @@ function rateView(n, j, f, busy) {
     ${j.status === "failed" ? `<p>আজকের রেট পড়া যায়নি বা অন্য সমস্যা হয়েছে। একটু পরে “আবার বানান” চাপুন।</p>${j.failLink ? `<a class="small" href="${esc(j.failLink)}" target="_blank" rel="noopener">বিস্তারিত (GitHub)</a>` : ""}` : ""}
     ${j.noVoice ? `<p class="err">⚠️ এবার ভয়েস তৈরি হয়নি (ফ্রি ভয়েসের দিনের সীমা শেষ হতে পারে) — পরে “আবার বানান” চাপুন।</p>` : ""}
     ${busy && j.made ? `<p class="hint">নিচে আগের ভার্সন দেখাচ্ছে — নতুনটা তৈরি হলে বদলে যাবে।</p>` : ""}</div>`;
-  for (const [key, label] of [["week", "📈 সাপ্তাহিক রেটের ভিডিও"], ["remit", "💸 রিয়াল রেটের ভিডিও"], ["gold", "🪙 স্বর্ণের দামের ভিডিও"]]) {
+  for (const [key, label] of [["week", "📈 সাপ্তাহিক রেটের ভিডিও"], ["hiur", "🌏 হিন্দি-উর্দু রিয়াল রেটের ভিডিও"], ["remit", "💸 রিয়াল রেটের ভিডিও"], ["gold", "🪙 স্বর্ণের দামের ভিডিও"]]) {
     const v = f[`rate-${key}.mp4`]; if (!v) continue;
     const day = (j.made || "").slice(0, 10);
     h += `<div class="card"><h2>${label}</h2><video controls playsinline preload="metadata" src="${fileUrl(v)}"></video>
       <a class="btn" href="${fileUrl(v, `iqamly-${key}-${day}.mp4`)}">⬇ ভিডিও ডাউনলোড</a>
       ${f[`rate-${key}.jpg`] ? `<a class="btn light" href="${fileUrl(f[`rate-${key}.jpg`], `iqamly-${key}-${day}.jpg`)}">🖼️ কভার ছবি</a>` : ""}
       ${posts[key] ? `<div class="ytf"><b>পোস্টের লেখা</b><pre id="pt-${key}">${esc(posts[key].join("\n").trim())}</pre><button class="btn light ptcp" data-k="${key}">কপি</button></div>` : ""}${ytRate(key, (j.rateYt || {})[key])}</div>`;
-    if (!busy && (j.rateYt || {})[key]) h += postBox(n, key, label.replace(/ভিডিও$/, "ভিডিও"));
+    if (!busy && key !== "hiur" && (j.rateYt || {})[key]) h += postBox(n, key, label.replace(/ভিডিও$/, "ভিডিও"));
   }
   h += `<div class="card"><h2>আরও</h2><button class="btn light" id="again">↻ নতুন রেট দিয়ে আবার বানান</button>
-    <div class="hint">📤 পোস্ট ট্যাবে ✋ ম্যানুয়াল থাকলে ভিডিও নিজে থেকে কোথাও যায় না — উপরের “এখনই পোস্ট করুন” চাপলে যায়। ⚡ অটো থাকলে নতুন ভিডিও নিজে পোস্ট হয়।</div></div>
+    ${f["rate-hiur.mp4"] || j.hiur ? `<div class="hint">এই ভিডিও বাংলা পেজে বা চ্যানেলে যায় না। ডাউনলোড করে হিন্দি-উর্দু পেজে পোস্ট করুন।</div>` : `<div class="hint">📤 পোস্ট ট্যাবে ✋ ম্যানুয়াল থাকলে ভিডিও নিজে থেকে কোথাও যায় না — উপরের “এখনই পোস্ট করুন” চাপলে যায়। ⚡ অটো থাকলে নতুন ভিডিও নিজে পোস্ট হয়।</div>`}</div>
 `;
   app.innerHTML = h;
   bindPostBoxes();
@@ -542,7 +546,7 @@ async function jobView(n, ready) {
   const j = ready || (await api("job/" + n)).job;
   if (location.hash !== "#/job/" + n) return;   // left the page while it was loading
   clearInterval(timer);
-  j.week = /সাপ্তাহিক/.test(j.title || "");
+  j.week = /সাপ্তাহিক/.test(j.title || ""); j.hiur = /হিন্দি/.test(j.title || "");
   const sec = sectionOf(j); chrome(sec, SECTIONS[sec].icon + " " + SECTIONS[sec].name, "#/" + sec);
   const f = j.files; for (const k in f) f[k].t = k.split(".").pop();
   const busy = j.status === "running" || j.status === "starting";

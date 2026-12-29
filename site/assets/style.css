@@ -437,6 +437,7 @@ html:not([data-theme=light]) .dt-timer.low{background:#3a1515;color:#f87171}
 .rrt th{text-align:left;font-size:13px;color:var(--muted,#64748b);padding:8px 6px;border-bottom:1px solid var(--line2)}
 .rrt td{padding:10px 6px;border-bottom:1px solid var(--line2);vertical-align:top}
 .rrt td small{display:block;font-size:12px;color:var(--muted,#64748b);font-weight:400}
+[dir=rtl] .rrt th,[dir=rtl] .hrc b,[dir=rtl] .hrc small{text-align:right}
 .ghr td{padding:8px 6px;white-space:nowrap}
 .gup,.gdn{white-space:nowrap}.gup{color:#15803d}.gdn{color:#dc2626}
 :root[data-theme=dark] .gup{color:#4ade80}:root[data-theme=dark] .gdn{color:#f87171}
