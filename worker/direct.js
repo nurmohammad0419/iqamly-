@@ -61,6 +61,7 @@ async function jsonOf(r, what) {
 const form = (o) => new URLSearchParams(Object.entries(o).filter(([, v]) => v != null)).toString();
 const FORM = { "content-type": "application/x-www-form-urlencoded" };
 
+// cfg.tag (optional) keeps a second set of accounts apart from the first, e.g. "_hiur" (Iqamly Studio's Hindi-Urdu channel and Page).
 // Page names compared without case, spaces or signs ("Go Spot Guide" = "GoSpotGuide")
 const pageKey = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g, "");
 export const rightPage = (name, want) => !want || (pageKey(name) && (pageKey(name) === pageKey(want) || pageKey(name).includes(pageKey(want))));
@@ -78,11 +79,11 @@ export function status(env, state, cfg = {}) {
 
 // ---------- sign-in ----------
 export async function startUrl(env, cfg, provider) {
-  const state = await makeState(env, provider);
+  const state = await makeState(env, provider + (cfg.tag || ""));
   if (provider === "google") {
     if (!env.GOOGLE_CLIENT_ID) throw new Error("google-setup");
     return `${G_AUTH}?${form({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: cfg.callback("google"), response_type: "code", scope: G_SCOPES,
-      access_type: "offline", prompt: "consent", include_granted_scopes: "true", state })}`;
+      access_type: "offline", prompt: cfg.tag ? "select_account consent" : "consent", include_granted_scopes: "true", state })}`;
   }
   if (!env.META_APP_ID) throw new Error("meta-setup");
   return `https://www.facebook.com/${FBV}/dialog/oauth?${form({ client_id: env.META_APP_ID, redirect_uri: cfg.callback("facebook"), scope: FB_SCOPES, response_type: "code", auth_type: "rerequest", state })}`;
@@ -90,7 +91,7 @@ export async function startUrl(env, cfg, provider) {
 
 // returns { key: "youtube"|"facebook", value: what to keep in state.direct[key] }
 export async function finish(env, cfg, provider, url) {
-  if (!(await checkState(env, provider, url.searchParams.get("state")))) throw new Error("state");
+  if (!(await checkState(env, provider + (cfg.tag || ""), url.searchParams.get("state")))) throw new Error("state");
   const code = url.searchParams.get("code");
   if (!code) throw new Error(url.searchParams.get("error_description") || url.searchParams.get("error") || "no code");
   if (provider === "google") {
@@ -100,6 +101,8 @@ export async function finish(env, cfg, provider, url) {
     const ch = await jsonOf(await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", { headers: { authorization: `Bearer ${t.access_token}` } }), "YouTube");
     const c = (ch.items || [])[0];
     if (!c) throw new Error("this Google account has no YouTube channel");
+    // cfg.ytId: the only channel this set may post to · cfg.ytNot: a channel that belongs to the other set
+    if ((cfg.ytId && c.id !== cfg.ytId) || (cfg.ytNot && c.id === cfg.ytNot)) throw new Error(`ভুল চ্যানেল বাছা হয়েছে: ${c.snippet.title}। আবার সংযোগ চাপুন, Google-এর তালিকা থেকে ${cfg.ytName} বাছুন`);
     return { key: "youtube", value: { name: c.snippet.title, id: c.id, at: new Date().toISOString(), sealed: await seal(env.GOOGLE_CLIENT_SECRET, { refresh: t.refresh_token }) } };
   }
   const G = `https://graph.facebook.com/${FBV}`;
@@ -112,7 +115,7 @@ export async function finish(env, cfg, provider, url) {
   if (lack.length) throw new Error(`Facebook-এ সব অনুমতি দেওয়া হয়নি (${lack.join(", ")})। আবার “Facebook সংযোগ করুন” চেপে সবগুলো অনুমতি দিন`);
   // a page token made from a long-lived sign-in does not run out
   const pages = await jsonOf(await fetch(`${G}/me/accounts?${form({ fields: "id,name,access_token,tasks", limit: "100", access_token: long.access_token })}`), "Facebook");
-  const list = (pages.data || []).filter((p) => p.access_token);
+  const list = (pages.data || []).filter((p) => p.access_token && !(cfg.fbNot && pageKey(p.name).includes(pageKey(cfg.fbNot))));   // fbNot: the other set's Page
   // only this Studio's own Page: never "the only Page that was shared" (that sent a GoSpotGuide video to the Iqamly Page)
   const page = list.find((p) => pageKey(p.name) === pageKey(cfg.fbPage)) || list.find((p) => rightPage(p.name, cfg.fbPage));
   if (!page) throw new Error(list.length ? `${cfg.fbPage} Page পাওয়া যায়নি, শুধু এগুলো দেওয়া হয়েছে: ${list.map((p) => p.name).join(", ")}। আবার “Facebook সংযোগ করুন” চাপুন, Facebook-এ “Edit access / Edit settings” থেকে ${cfg.fbPage} Page-এ টিক দিন` : "Facebook কোনো Page দেয়নি: আবার সংযোগ করে Page-এ টিক দিন");

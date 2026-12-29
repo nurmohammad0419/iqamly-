@@ -267,7 +267,7 @@ async function newWeekVideo(env) {
 }
 
 // The Hindi-Urdu riyal rate (India, Pakistan, Nepal) and gold videos, Dec 29 2026; one job per date (rates.yml knows it by হিন্দি in the title).
-// They are only shown and downloaded here: videosOf() and FILE_KEYS leave them out, so they can never go to the Bangla page or channel.
+// They go only to the Hindi-Urdu channel and Page (HIUR_CFG), by hand; videosOf() leaves them out, so Auto never posts them.
 async function newHiurVideo(env) {
   const title = `রেট: হিন্দি-উর্দু — ${riyadhDay()}`;
   const all = await ghJson(env, "/issues?state=all&per_page=40&sort=created&direction=desc");
@@ -481,9 +481,19 @@ async function unpublish(env, n) {
 
 // ---------- 📤 posting to YouTube, Facebook and TikTok (poster.js) ----------
 // block: search suggestions with these words are for other countries' viewers, not Iqamly's (Bangladeshis in Saudi Arabia)
-const POST_CFG = { brand: "Iqamly", hl: "bn", gl: "SA", publicBase: `${SITE_URL}/api/studio`, fbPage: "Iqamly",
+const POST_CFG = { brand: "Iqamly", hl: "bn", gl: "SA", publicBase: `${SITE_URL}/api/studio`, fbPage: "Iqamly", fbNot: "hindi",
+  ytName: "Iqamly — Saudi e-services guide", ytNot: "UC6vnNB3BZNbHYXNl2QGK4Ig",
   callback: (provider) => `${SITE_URL}/api/studio/oauth/${provider}/callback`,
   block: ["india", "indian", "pakistan", "pakistani", "rupee", "rupees", "inr", "pkr", "nepal", "philippines", "ka", "kaise", "tarika"] };
+// The Hindi-Urdu channel and Page (opened Dec 29 2026) are a second, separate set: their own sign-ins and posted list
+// (posting-hiur.json), only for videos whose key starts with "hiur", only by hand (Auto never sees them), never through Uplika
+// (Uplika's accounts are the Bangla ones). The channel is checked by its id, the Page by its name, so neither set can post to the other.
+const HIUR_CFG = { ...POST_CFG, tag: "_hiur", hl: "hi", fbPage: "Iqamly Hindi Urdu", fbNot: "", ytName: "iqamly Hindi & Urdu", ytId: "UC6vnNB3BZNbHYXNl2QGK4Ig", ytNot: "",
+  block: ["bangladesh", "bangla", "taka", "bdt", "philippines", "peso"] };
+const isHiur = (key) => /^hiur/.test(String(key || ""));
+const setOf = (env, hiur) => hiur
+  ? { env: Object.create(env, { UPLIKA_KEY: { value: "" } }), cfg: HIUR_CFG, g: (path, opts) => gh(env, path.replace("/contents/posting.json", "/contents/posting-hiur.json"), opts) }
+  : { env, cfg: POST_CFG, g: ghp(env) };
 // what Auto may post, and whether it is on at first (edited recordings often get a voice or new captions afterwards)
 export const KINDS = { remit: true, gold: true, week: true, guide: true, newsShort: true, video: false };
 const ghp = (env) => (path, opts) => gh(env, path, opts);
@@ -515,15 +525,26 @@ export function videosOf(j) {
   return out;
 }
 
+// the Hindi-Urdu videos of a job: kept out of videosOf(), which is what Auto posts from
+function hiurOf(j) {
+  if (j.kind !== "rate") return [];
+  return [["hiur", "🌏 হিন্দি-উর্দু রিয়াল রেট"], ["hiurgold", "🌏 হিন্দি-উর্দু স্বর্ণের দাম"]].flatMap(([key, label]) => {
+    const v = fileOf((j.files || {})[`rate-${key}.mp4`], `rate-${key}.mp4`), m = (j.rateYt || {})[key];
+    return v && m ? [{ key, label, kind: key, asset: v, wide: false, meta: { title: m.title, description: m.description, tags: asList(m.tags) } }] : [];
+  });
+}
+
 async function postingGet(env) {
   const { state } = await poster.loadState(ghp(env));
   const ch = await poster.channels(env, state).catch((e) => ({ ok: false, error: e.message, list: [] }));
   const direct = poster.direct.status(env, state, POST_CFG);
   if (direct.facebook.connected && await poster.direct.fbLost(env, state)) direct.facebook.lost = true;   // the 📤 tab then asks to connect again
-  const recent = Object.entries(state.posted).sort((a, b) => String(b[1].at).localeCompare(String(a[1].at))).slice(0, 15).map(([k, r]) => ({ k, ...r }));
+  const H = setOf(env, true), hs = (await poster.loadState(H.g)).state, hiur = poster.direct.status(H.env, hs, H.cfg);
+  if (hiur.facebook.connected && await poster.direct.fbLost(env, hs)) hiur.facebook.lost = true;
+  const recent = Object.entries({ ...state.posted, ...hs.posted }).sort((a, b) => String(b[1].at).localeCompare(String(a[1].at))).slice(0, 15).map(([k, r]) => ({ k, ...r }));
   return json({ ok: true, mode: state.mode, channels: state.channels, tiktokPrivacy: state.tiktokPrivacy, wide: !!state.wide,
     kinds: { ...KINDS, ...state.kinds }, autoSince: state.autoSince, accounts: ch.list, keyMissing: !env.UPLIKA_KEY, channelError: ch.ok ? "" : ch.error, recent,
-    direct, callbacks: { google: POST_CFG.callback("google"), facebook: POST_CFG.callback("facebook") } });
+    direct, hiur, callbacks: { google: POST_CFG.callback("google"), facebook: POST_CFG.callback("facebook") } });
 }
 async function postingSave(env, body) {
   const g = ghp(env);
@@ -543,7 +564,7 @@ async function postingSave(env, body) {
   return json({ ok: false, error: "busy" }, 409);
 }
 async function pickVideo(env, n, key) {
-  const j = await job(env, n), v = videosOf(j).find((x) => x.key === key);
+  const j = await job(env, n), v = [...videosOf(j), ...hiurOf(j)].find((x) => x.key === key);
   if (!v) throw new Error("no video");
   return v;
 }
@@ -554,14 +575,15 @@ const editsOf = (b) => ({
 });
 async function postPreview(env, n, body) {
   const v = await pickVideo(env, n, String(body.key || ""));
-  const { state } = await poster.loadState(ghp(env));
-  const p = await poster.preview(env, POST_CFG, state, v, editsOf(body));
+  const s = setOf(env, isHiur(v.key)), { state } = await poster.loadState(s.g);
+  const p = await poster.preview(s.env, s.cfg, state, v, editsOf(body));
   return json({ ok: true, preview: { ...p, body: undefined }, posted: state.posted[`${n}:${v.key}`] || null });
 }
 async function postNow(env, n, body, ctx) {
   const v = await pickVideo(env, n, String(body.key || ""));
-  if (!body.progress) return json({ ok: true, posted: await poster.send(env, POST_CFG, ghp(env), `${n}:${v.key}`, v, editsOf(body), "manual") });
-  return progressStream(ctx, (say) => poster.send(env, POST_CFG, ghp(env), `${n}:${v.key}`, v, editsOf(body), "manual", say));
+  const s = setOf(env, isHiur(v.key));
+  if (!body.progress) return json({ ok: true, posted: await poster.send(s.env, s.cfg, s.g, `${n}:${v.key}`, v, editsOf(body), "manual") });
+  return progressStream(ctx, (say) => poster.send(s.env, s.cfg, s.g, `${n}:${v.key}`, v, editsOf(body), "manual", say));
 }
 // the 📤 tab's progress bars: one line of JSON per step while the video goes out. The upload runs on Cloudflare,
 // not on the phone, and keeps going (ctx.waitUntil) if the phone's connection drops.
@@ -579,14 +601,20 @@ function progressStream(ctx, run) {
 // the 📤 tab's "post from here" list: every finished video of the 8 newest jobs, newest first, and where each can go
 const FILE_KEYS = [[/^rate-remit\.mp4$/, "remit", "💸 রিয়াল রেট"], [/^rate-gold\.mp4$/, "gold", "🪙 স্বর্ণের দাম"], [/^rate-week\.mp4$/, "week", "📈 সাপ্তাহিক রেট"],
   [/^iqamly-vertical\.mp4$/, "short", "📱 Short"], [/^iqamly-wide\.mp4$/, "wide", "🖥️ YouTube ভিডিও", { tall: isTall, tallLabel: "📺 পুরো ভিডিও (খাড়া)" }]];
+const HIUR_KEYS = [[/^rate-hiur\.mp4$/, "hiur", "🌏 হিন্দি-উর্দু রিয়াল রেট"], [/^rate-hiurgold\.mp4$/, "hiurgold", "🌏 হিন্দি-উর্দু স্বর্ণের দাম"]];
 async function postingVideos(env) {
   const [rel, issues, { state }] = await Promise.all([ghJson(env, "/releases?per_page=40"), ghJson(env, "/issues?state=all&per_page=50&sort=created&direction=desc"), poster.loadState(ghp(env))]);
   const ch = await poster.channels(env, state).catch(() => ({ list: [] }));
-  return json({ ok: true, videos: poster.postable({ env, cfg: POST_CFG, state, ch, releases: rel, titles: new Map(issues.map((i) => [String(i.number), titleOf(i)])), fileKeys: FILE_KEYS }) });
+  const H = setOf(env, true), hs = (await poster.loadState(H.g)).state, titles = new Map(issues.map((i) => [String(i.number), titleOf(i)]));
+  const videos = [...poster.postable({ env, cfg: POST_CFG, state, ch, releases: rel, titles, fileKeys: FILE_KEYS }),
+    ...poster.postable({ env: H.env, cfg: H.cfg, state: hs, ch: { list: [] }, releases: rel.filter((r) => r.assets.some((a) => /^rate-hiur/.test(a.name))), titles, fileKeys: HIUR_KEYS, jobs: 3 })];
+  for (const v of videos) if (isHiur(v.key)) v.platforms.tiktok = { ok: false, why: "হিন্দি-উর্দু TikTok নেই" };
+  return json({ ok: true, videos: videos.sort((a, b) => String(b.made).localeCompare(String(a.made))) });
 }
 async function postCheck(env, n, body) {
   const v = body.retry ? await pickVideo(env, n, String(body.key || "")).catch(() => null) : null;
-  const rec = await poster.refresh(env, POST_CFG, ghp(env), `${n}:${String(body.key || "")}`, !!body.retry, v);
+  const s = setOf(env, isHiur(body.key));
+  const rec = await poster.refresh(s.env, s.cfg, s.g, `${n}:${String(body.key || "")}`, !!body.retry, v);
   return json({ ok: true, posted: rec });
 }
 // ⚡ Auto, every 5 minutes from the worker's timer
@@ -611,8 +639,16 @@ const SIGNIN_PAGE = (ok, text) => new Response(`<!doctype html><meta charset="ut
 <h2>${ok ? "✅" : "❌"} ${text.replace(/[<>&]/g, "")}</h2><p><a href="/studio#/posting" style="font-size:18px">Studio-তে ফিরুন</a></p></body>`,
   { status: ok ? 200 : 400, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 async function signInDone(env, provider, url) {
-  const what = provider === "google" ? "YouTube" : "Facebook";
-  try { return SIGNIN_PAGE(true, `${what} সংযোগ হয়েছে: ${await poster.connect(env, POST_CFG, ghp(env), provider, url)}`); }
+  const what = provider === "google" ? "YouTube" : "Facebook", hiur = /^\w+_hiur\./.test(url.searchParams.get("state") || ""), s = setOf(env, hiur);
+  try {
+    let text = `${what} সংযোগ হয়েছে: ${await poster.connect(s.env, s.cfg, s.g, provider, url)}`;
+    // one Meta app serves every Page: a Page left unticked at this sign-in loses its permission, so look at the other set's Page at once
+    if (provider === "facebook") {
+      const other = setOf(env, !hiur), st = (await poster.loadState(other.g)).state;
+      if (await poster.direct.fbLost(env, st).catch(() => false)) text += `। ⚠️ কিন্তু ${st.direct.facebook.name} Page-এর টিক উঠে গেছে, সেখানে এখন পোস্ট যাবে না। আবার সংযোগ করুন, এবার সব Page-এ টিক রাখুন`;
+    }
+    return SIGNIN_PAGE(true, text);
+  }
   catch (e) { return SIGNIN_PAGE(false, `${what} সংযোগ হয়নি (${String(e.message || e).slice(0, 140)})`); }
 }
 
@@ -665,13 +701,13 @@ export async function handleStudio(request, env, url, ctx) {
     if (route === "posting/videos" && request.method === "GET") return await postingVideos(env);
     if (route === "posting" && request.method === "POST") return await postingSave(env, await request.json());
     if ((m = route.match(/^oauth\/(google|facebook)\/start$/)) && request.method === "GET") {
-      try { return Response.redirect(await poster.direct.startUrl(env, POST_CFG, m[1]), 302); }
+      try { return Response.redirect(await poster.direct.startUrl(env, url.searchParams.get("set") === "hiur" ? HIUR_CFG : POST_CFG, m[1]), 302); }
       catch { return SIGNIN_PAGE(false, `${m[1] === "google" ? "Google" : "Meta"}-এর key এখনো Cloudflare-এ বসানো হয়নি`); }
     }
     if (route === "posting/disconnect" && request.method === "POST") {
-      const k = (await request.json()).key;
+      const { key: k, set } = await request.json();
       if (!["youtube", "facebook"].includes(k)) return json({ ok: false }, 400);
-      await poster.disconnect(ghp(env), k); return json({ ok: true });
+      await poster.disconnect(setOf(env, set === "hiur").g, k); return json({ ok: true });
     }
     if ((m = route.match(/^job\/(\d{1,6})\/post-preview$/)) && request.method === "POST") return await postPreview(env, m[1], await request.json());
     if ((m = route.match(/^job\/(\d{1,6})\/post$/)) && request.method === "POST") return await postNow(env, m[1], await request.json(), ctx);

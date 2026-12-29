@@ -180,7 +180,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
                     "potentialAction": {"@type": "SearchAction", "target": f"{DOMAIN}/{lang}/?q={{search_term_string}}",
                                         "query-input": "required name=search_term_string"}},
                    {"@context": "https://schema.org", "@type": "Organization", "name": "Iqamly", "url": DOMAIN,
-                    "logo": f"{DOMAIN}/assets/apple-touch-icon.png", "sameAs": ["https://www.youtube.com/@iqamly"] + [SITE[k] for k in ("facebook_page", "tiktok_page") if SITE.get(k)]}]
+                    "logo": f"{DOMAIN}/assets/apple-touch-icon.png", "sameAs": ["https://www.youtube.com/@iqamly", "https://www.youtube.com/@iqamlyhindiurdu"] + [SITE[k] for k in ("facebook_page", "tiktok_page") if SITE.get(k)]}]
     elif path.startswith("tools/") and path != "tools/":
         jsonld.append({"@context": "https://schema.org", "@type": "WebApplication", "name": title, "description": desc, "url": page_url,
                        "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": lang,
@@ -257,7 +257,7 @@ def layout(t, lang, title, body, path, active="", desc="", image="", jsonld=None
 <footer><div class="fcrenel"></div><div class="wrap fgrid">
 <div><a class="logo flogo" href="/{lang}/"><img src="/assets/logo.svg" alt="">{e(t['site_name'])}</a>
 <p class="ftag">{e(t['tagline'])}</p><p class="fdis">{e(t['footer_disclaimer'])}</p>{community(t, "footer")}</div>
-<div><b>{e(t['nav_guides'])}</b><a href="/{lang}/guides/">{e(t['all_guides'])}</a><a href="/{fl}/tools/">{e(t['nav_tools'])}</a><a href="/{fl}/news/">{e(t['nav_news'])}</a><a href="{YT_CHANNEL}" target="_blank" rel="noopener">▶ YouTube</a><a href="{PDF_URL}" target="_blank" rel="noopener">📄 {e(t['pdf_short'])}</a><a href="{TRAVEL_URL}" target="_blank" rel="noopener">🕌 {e(t['travel_short'])}</a></div>
+<div><b>{e(t['nav_guides'])}</b><a href="/{lang}/guides/">{e(t['all_guides'])}</a><a href="/{fl}/tools/">{e(t['nav_tools'])}</a><a href="/{fl}/news/">{e(t['nav_news'])}</a><a href="{t.get("yt_channel", YT_CHANNEL)}" target="_blank" rel="noopener">▶ YouTube</a><a href="{PDF_URL}" target="_blank" rel="noopener">📄 {e(t['pdf_short'])}</a><a href="{TRAVEL_URL}" target="_blank" rel="noopener">🕌 {e(t['travel_short'])}</a></div>
 <div><b>Iqamly</b><a href="/{fl}/about/">{e(t['footer_about'])}</a><a href="/{fl}/privacy/">{e(t['footer_privacy'])}</a>{switch_all}</div>
 </div><div class="wrap fbottom">© 2026 Iqamly · 🔒 {e(t['trust_password'])}</div></footer>
 <script src="/assets/app.js?v={ASSET_V}" defer></script>
@@ -335,6 +335,7 @@ def yt_id(v):
 
 
 YT_CHANNEL = "https://www.youtube.com/@iqamly?sub_confirmation=1"
+YT_HIUR = "https://www.youtube.com/@iqamlyhindiurdu?sub_confirmation=1"
 TRAVEL_URL = "https://gospotguide.com/"   # sister site: travel guide to historical and tourist spots
 PDF_URL = "https://dailypdflife.com/"      # sister site: free PDF, photo and document tools
 
@@ -356,7 +357,7 @@ def community(t, where="guide"):
 
 
 def yt_sub(t):
-    return (f'<a class="ytsub" href="{YT_CHANNEL}" target="_blank" rel="noopener"><span class="ytsub-ic" aria-hidden="true">▶</span>'
+    return (f'<a class="ytsub" href="{t.get("yt_channel", YT_CHANNEL)}" target="_blank" rel="noopener"><span class="ytsub-ic" aria-hidden="true">▶</span>'
             f'<span><b>{e(t["yt_sub_title"])}</b><small>{e(t["yt_sub_text"])}</small></span><span class="ytsub-btn">{e(t["yt_sub_btn"])}</span></a>')
 
 
@@ -1115,6 +1116,7 @@ def build_light(lang):
     t.update({k: v for k, v in NEW_TX["en"].items() if isinstance(v, str)})
     t.update(load(SRC / "i18n" / f"{lang}.json"))
     t.update(LT_TX[lang])
+    t["yt_channel"] = YT_HIUR   # hi and ur readers get the Hindi-Urdu channel
     guides = sorted((load(SRC / "guides" / lang / f"{s_}.json") for s_ in LIGHT[lang]), key=lambda g: g["order"])
     by = {g["slug"]: g for g in guides}
     base = OUT / lang

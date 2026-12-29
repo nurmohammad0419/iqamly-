@@ -506,10 +506,10 @@ function rateView(n, j, f, busy) {
       <a class="btn" href="${fileUrl(v, `iqamly-${key}-${day}.mp4`)}">⬇ ভিডিও ডাউনলোড</a>
       ${f[`rate-${key}.jpg`] ? `<a class="btn light" href="${fileUrl(f[`rate-${key}.jpg`], `iqamly-${key}-${day}.jpg`)}">🖼️ কভার ছবি</a>` : ""}
       ${posts[key] ? `<div class="ytf"><b>পোস্টের লেখা</b><pre id="pt-${key}">${esc(posts[key].join("\n").trim())}</pre><button class="btn light ptcp" data-k="${key}">কপি</button></div>` : ""}${ytRate(key, (j.rateYt || {})[key])}</div>`;
-    if (!busy && !key.startsWith("hiur") && (j.rateYt || {})[key]) h += postBox(n, key, label.replace(/ভিডিও$/, "ভিডিও"));
+    if (!busy && (j.rateYt || {})[key]) h += postBox(n, key, label.replace(/ভিডিও$/, "ভিডিও"));
   }
   h += `<div class="card"><h2>আরও</h2><button class="btn light" id="again">↻ নতুন রেট দিয়ে আবার বানান</button>
-    ${f["rate-hiur.mp4"] || j.hiur ? `<div class="hint">এই ভিডিও বাংলা পেজে বা চ্যানেলে যায় না। ডাউনলোড করে হিন্দি-উর্দু পেজে পোস্ট করুন।</div>` : `<div class="hint">📤 পোস্ট ট্যাবে ✋ ম্যানুয়াল থাকলে ভিডিও নিজে থেকে কোথাও যায় না — উপরের “এখনই পোস্ট করুন” চাপলে যায়। ⚡ অটো থাকলে নতুন ভিডিও নিজে পোস্ট হয়।</div>`}</div>
+    ${f["rate-hiur.mp4"] || j.hiur ? `<div class="hint">শুধু হিন্দি-উর্দু চ্যানেল আর পেজে যায়, বাংলায় না।</div>` : `<div class="hint">📤 পোস্ট ট্যাবে ✋ ম্যানুয়াল থাকলে ভিডিও নিজে থেকে কোথাও যায় না — উপরের “এখনই পোস্ট করুন” চাপলে যায়। ⚡ অটো থাকলে নতুন ভিডিও নিজে পোস্ট হয়।</div>`}</div>
 `;
   app.innerHTML = h;
   bindPostBoxes();
@@ -802,21 +802,22 @@ async function postingView() {
     return `<label class="chk"><input type="checkbox" data-c="${k}" ${d.channels[k] ? "checked" : ""} ${s || (a && a.active) ? "" : "disabled"}> ${PLAT[k]} <span class="cnt">${note}</span></label>`;
   }).join("");
   const SETUP = { youtube: ["Google", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "google"], facebook: ["Meta", "META_APP_ID", "META_APP_SECRET", "facebook"] };
-  const directCard = ["youtube", "facebook"].map((k) => {
-    const x = dir[k] || {}, [who, id, secret, prov] = SETUP[k];
+  const setCard = (dir, set) => ["youtube", "facebook"].map((k) => {
+    const q = set ? "?set=" + set : "", x = dir[k] || {}, [who, id, secret, prov] = SETUP[k];
     if (!x.ready) return `<p><b>${PLAT[k]}</b>: ${who}-এর key এখনো Cloudflare-এ বসানো হয়নি (${id}, ${secret})।<br><span class="cnt">ফেরার ঠিকানা (Redirect URI): ${esc((d.callbacks || {})[prov] || "")}</span></p>`;
-    if (x.wrong) return `<p><b>${PLAT[k]}</b>: ⚠️ ভুল Page সংযুক্ত: ${esc(x.name)}। এই Studio শুধু ${esc(x.want)} Page-এ পোস্ট করবে, তাই এখন Facebook-এ কিছু যাবে না।</p><button class="btn light pdis" data-k="${k}">এই সংযোগ বাদ দিন</button>`;
-    if (x.lost) return `<p><b>${PLAT[k]}</b>: ⚠️ ${esc(x.name)} Page-এর অনুমতি Facebook তুলে নিয়েছে, তাই এখন কিছু যাবে না। আবার সংযোগের সময় Iqamly আর GoSpotGuide দুটো Page-এই টিক রাখুন।</p><a class="btn" href="/api/studio/oauth/${prov}/start">${PLAT[k]} আবার সংযোগ করুন</a>`;
-    if (!x.connected) return `<p><b>${PLAT[k]}</b>: সংযোগ নেই।${k === "facebook" && x.want ? ` সংযোগের সময় Facebook-এ ${esc(x.want)} Page-এ টিক দিন।` : ""}</p><a class="btn" href="/api/studio/oauth/${prov}/start">${PLAT[k]} সংযোগ করুন</a>`;
-    return `<p><b>${PLAT[k]}</b>: ✅ ${esc(x.name)} <span class="cnt">· ${ago(x.at)}</span></p><button class="btn light pdis" data-k="${k}">সংযোগ বাদ দিন</button>`;
+    if (x.wrong) return `<p><b>${PLAT[k]}</b>: ⚠️ ভুল Page সংযুক্ত: ${esc(x.name)}। এখানে শুধু ${esc(x.want)} Page-এ পোস্ট করবে, তাই এখন Facebook-এ কিছু যাবে না।</p><button class="btn light pdis" data-k="${k}" data-set="${set}">এই সংযোগ বাদ দিন</button>`;
+    if (x.lost) return `<p><b>${PLAT[k]}</b>: ⚠️ ${esc(x.name)} Page-এর অনুমতি Facebook তুলে নিয়েছে, তাই এখন কিছু যাবে না। আবার সংযোগের সময় সব Page-এ টিক রাখুন (Iqamly, হিন্দি-উর্দু, GoSpotGuide)।</p><a class="btn" href="/api/studio/oauth/${prov}/start${q}">${PLAT[k]} আবার সংযোগ করুন</a>`;
+    if (!x.connected) return `<p><b>${PLAT[k]}</b>: সংযোগ নেই।${k === "facebook" && x.want ? ` সংযোগের সময় Facebook-এ সব Page-এ টিক রাখুন (Iqamly, হিন্দি-উর্দু, GoSpotGuide)।` : ""}</p><a class="btn" href="/api/studio/oauth/${prov}/start${q}">${PLAT[k]} সংযোগ করুন</a>`;
+    return `<p><b>${PLAT[k]}</b>: ✅ ${esc(x.name)} <span class="cnt">· ${ago(x.at)}</span></p><button class="btn light pdis" data-k="${k}" data-set="${set}">সংযোগ বাদ দিন</button>`;
   }).join("");
   const kinds = Object.keys(d.kinds).map((k) => `<label class="chk"><input type="checkbox" data-k="${k}" ${d.kinds[k] ? "checked" : ""}> ${esc(KIND_NAMES[k] || k)}</label>`).join("");
   app.innerHTML = `<div class="card" id="batch"></div><div class="card"><h2>নতুন ভিডিও কীভাবে পোস্ট হবে</h2>
       <div class="seg" id="pm"><button data-m="manual" class="${d.mode === "manual" ? "on" : ""}">✋ ম্যানুয়াল</button><button data-m="auto" class="${d.mode === "auto" ? "on" : ""}">⚡ অটো</button></div>
       <div class="hint" id="pmh"></div>
       ${d.keyMissing ? `<div class="hint">Uplika-র key বসানো নেই: TikTok যাবে না। YouTube আর Facebook নিচে সরাসরি সংযোগ করলে সেখানে যাবে।</div>` : d.channelError ? `<div class="warn">Uplika থেকে চ্যানেল পড়া যায়নি (${esc(d.channelError)})।</div>` : ""}</div>
-    <div class="card"><h2>সরাসরি সংযোগ (Uplika ছাড়া)</h2>${directCard}
+    <div class="card"><h2>🇧🇩 বাংলা: সরাসরি সংযোগ</h2>${setCard(dir, "")}
       <div class="hint">সরাসরি গেলে YouTube দিনে ১০০টা আর Facebook পেজ দিনে ৩০টা Reel নেয়। TikTok সবসময় Uplika দিয়ে যায়।</div></div>
+    <div class="card"><h2>🌏 হিন্দি-উর্দু: সরাসরি সংযোগ</h2>${setCard(d.hiur || {}, "hiur")}</div>
     <div class="card"><h2>চ্যানেল</h2>${accs}
       <label for="tp">TikTok-এ কে দেখবে</label><select id="tp" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);font:inherit">${TIKTOK_PRIV.map(([v, t]) => `<option value="${v}" ${d.tiktokPrivacy === v ? "selected" : ""}>${t}</option>`).join("")}</select>
       <div class="hint">লম্বা (১৬:৯) ভিডিও শুধু YouTube-এ যায়। Facebook-এ ৯০ সেকেন্ডের বেশি ভিডিও যায় না।</div></div>
@@ -829,7 +830,7 @@ async function postingView() {
   app.querySelectorAll(".pdis").forEach((b) => (b.onclick = async () => {
     if (!confirm(`${PLAT[b.dataset.k]}-এর সংযোগ বাদ দেবেন? তারপর সেখানে সরাসরি পোস্ট হবে না।`)) return;
     b.disabled = true;
-    try { await api("posting/disconnect", { method: "POST", body: JSON.stringify({ key: b.dataset.k }) }); postingView(); } catch { b.disabled = false; toast("হয়নি, আবার চেষ্টা করুন"); }
+    try { await api("posting/disconnect", { method: "POST", body: JSON.stringify({ key: b.dataset.k, set: b.dataset.set }) }); postingView(); } catch { b.disabled = false; toast("হয়নি, আবার চেষ্টা করুন"); }
   }));
   let mode = d.mode;
   const hint = () => ($("#pmh").innerHTML = mode === "auto"
