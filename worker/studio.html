@@ -177,7 +177,12 @@ const busyJob = (j) => j.status === "running" || j.status === "starting";
 let JOBS = null, JOBS_AT = 0, seg = { rates: "day", shorts: "guide" };
 async function loadJobs(force) {
   if (!force && JOBS && Date.now() - JOBS_AT < 30000) return JOBS;
-  JOBS = (await api("jobs")).jobs; JOBS_AT = Date.now();
+  const got = await api("jobs"); JOBS = got.jobs; JOBS_AT = Date.now();
+  // a newer Studio is out: load it now, but only from a list (never while something is being typed), and once per version
+  if (got.v && got.v !== "/*V*/" && /^#\/(videos|newslist|rates|shorts|tags)?$/.test(location.hash || "#/")) {
+    let tried = ""; try { tried = sessionStorage.getItem("st-v"); sessionStorage.setItem("st-v", got.v); } catch { tried = got.v; }
+    if (tried !== got.v) location.reload();
+  }
   // the orange number on a tab = jobs still being made there
   document.querySelectorAll("#nav a").forEach((a) => {
     const c = JOBS.filter((j) => sectionOf(j) === a.dataset.s && busyJob(j)).length, n = $(".n", a);

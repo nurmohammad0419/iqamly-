@@ -11,6 +11,8 @@
 import HIUR_GUIDES from "./guides-hiur.gen.json";   // the guides translated to Hindi (and Urdu), also written by build.py
 import GUIDES from "./guides.gen.json";   // Studio's guide Short list, written by build.py (same order as the bot picks)
 import PAGE from "./studio.html";
+// the page's version: a Studio left open on the phone sees a newer one in the job list's answer and loads itself again
+const PAGE_V = [...PAGE].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7).toString(36);
 import { TAGS, rateText, withTopic } from "./tags.js";
 import { latest } from "./rates.js";
 import * as poster from "./poster.js";
@@ -672,7 +674,7 @@ async function signInDone(env, provider, url) {
 export async function handleStudio(request, env, url, ctx) {
   const p = url.pathname;
   if (p === "/studio" || p === "/studio/") {
-    return new Response(PAGE.replace("[/*TAGS*/]", () => JSON.stringify(TAGS)), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+    return new Response(PAGE.replace("[/*TAGS*/]", () => JSON.stringify(TAGS)).replace("/*V*/", PAGE_V), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
   }
   if (p === "/studio.webmanifest") {
     return json({
@@ -697,7 +699,7 @@ export async function handleStudio(request, env, url, ctx) {
     if (route === "login" && request.method === "POST") return await login(request, env);
     if (!(await loggedIn(request, env))) return json({ ok: false, error: "login" }, 401);
     if (route === "logout") return json({ ok: true }, 200, { "set-cookie": "st=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict" });
-    if (route === "jobs" && request.method === "GET") return json({ ok: true, jobs: await jobs(env) });
+    if (route === "jobs" && request.method === "GET") return json({ ok: true, jobs: await jobs(env), v: PAGE_V });
     if (route === "new" && request.method === "POST") return await newJob(env, await request.json());
     if (route === "upload" && request.method === "POST") return await upload(request, env, url);
     if (route === "news/new" && request.method === "POST") return await newNews(env, await request.json());
