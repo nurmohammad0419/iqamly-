@@ -432,7 +432,7 @@ export function postable({ env, cfg = {}, state, ch, releases, titles, fileKeys,
       const a = r.assets.find((x) => re.test(x.name));
       if (!a) continue;
       const tall = !!(opt.tall && opt.tall(a.created_at)), label = tall ? opt.tallLabel || label0 : label0;
-      const wide = key === "wide" && !tall, long = key === "wide", platforms = {};
+      const wide = key === "wide" && !tall, long = key === "wide" || !!opt.long, platforms = {};
       for (const p of ["youtube", "facebook", "tiktok"]) {
         if (wide && p !== "youtube") { platforms[p] = { ok: false, why: "লম্বা ভিডিও নেয় না" }; continue; }
         if (long && p === "facebook") { platforms[p] = { ok: false, why: "Reel ৯০ সেকেন্ডের বেশি নেয় না" }; continue; }
