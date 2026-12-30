@@ -67,6 +67,7 @@ pre{white-space:pre-wrap;background:#f6faf9;border:1px solid var(--line);border-
 .empty{text-align:center;color:var(--mut);padding:30px 10px}
 a.small{color:var(--teal);font-size:14px}
 .err{color:var(--red);font-weight:600;margin-top:8px}
+.items{display:grid;gap:8px;margin:10px 0}.it{display:flex;align-items:center;gap:8px;padding:8px;border:1.5px solid var(--line);border-radius:12px}.it b{min-width:20px;text-align:center}.it img,.it video{width:44px;height:80px;object-fit:cover;border-radius:8px;background:#e6efec;flex:none}.it span{flex:1;font-size:14px;min-width:0}.it small{display:block;opacity:.65}.it em{color:#b42318;font-style:normal}.it button{width:40px;height:40px;border:0;border-radius:10px;background:#e4f1ee;color:var(--teal);font-size:18px;flex:none}.it button:disabled{opacity:.3}.it .rm{background:#fdeceb;color:#b42318}
 .clips{display:grid;gap:6px;margin-top:10px}.clip{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font-size:14px}.clip span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.clip button{border:0;background:#eee;border-radius:8px;padding:4px 10px;font-size:15px}
 .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .th{position:relative;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#f6faf9}
@@ -337,61 +338,59 @@ function newForm() {
   app.innerHTML = `<div class="card"><h2>নতুন ভিডিও</h2><form id="nf">
     <label for="ti">বাংলা শিরোনাম</label><input id="ti" type="text" maxlength="120" required placeholder="যেমন: নাজিজে মামলা চেক করার নিয়ম">
     <label>স্ক্রিনশট বা স্ক্রিন রেকর্ডিং</label>
-    <div class="tabs"><button type="button" class="on" data-t="shots">📸 স্ক্রিনশট</button><button type="button" data-t="file">🎥 ভিডিও</button><button type="button" data-t="link">Drive লিংক</button></div>
-    <div id="t-shots"><input id="sf" type="file" accept="image/*" multiple><div class="hint">প্রতিটা ধাপের একটা করে স্ক্রিনশট বাছুন। সবচেয়ে দ্রুত (৫–১০ মিনিট)। ক্রম ঠিক না থাকলে ↑ দিয়ে সাজান।</div>
-      <div id="thumbs" class="thumbs"></div><div class="bar"><i></i></div></div>
-    <div id="t-file" hidden><input id="vf" type="file" accept="video/*" multiple><div class="hint">স্ক্রিন রেকর্ডিং — একটা বা কয়েকটা ক্লিপ (১০টা পর্যন্ত, প্রতিটা ৯৫ MB পর্যন্ত)। কয়েকটা দিলে বট এই ক্রমে জোড়া লাগাবে; ক্রম ঠিক না থাকলে ↑ দিয়ে সাজান। (৩০–৬০ মিনিট লাগে)</div>
-      <div id="clips" class="clips"></div><div class="bar"><i></i></div></div>
+    <div class="tabs"><button type="button" class="on" data-t="pick">📸 স্ক্রিনশট ও 🎥 ভিডিও</button><button type="button" data-t="link">Drive লিংক</button></div>
+    <div id="t-pick"><input id="pf" type="file" accept="image/*,video/*" multiple hidden>
+      <div id="items" class="items"></div><button type="button" class="btn light" id="padd">＋ স্ক্রিনশট বা ভিডিও যোগ করুন</button><div class="bar"><i></i></div></div>
     <div id="t-link" hidden><input id="vl" type="url" placeholder="https://drive.google.com/…"><div class="hint">Drive-এ Share → “Anyone with the link” করে লিংক কপি করুন।</div></div>
-    <div class="hint">শুধু পুরো ভিডিও হবে — খাড়া, পুরো ফোনের পর্দা। Short আর আলাদা করে বানানো হয় না।</div>
     <div id="cutbox" hidden><label for="cu">কোনো অংশ বাদ দেবেন? (ঐচ্ছিক)</label><input id="cu" type="text" placeholder="যেমন: 1:10-1:40, 2:05-2:20"></div>
     <label>কোন ভাষায়?</label>
     <div class="seg" id="lg"><button type="button" class="on" data-l="bn">🇧🇩 বাংলা</button><button type="button" data-l="hiur">🌏 হিন্দি-উর্দু</button><button type="button" data-l="both">দুটোই</button></div>
-    <button class="btn" id="go">▶ এডিট শুরু করুন</button><div class="err" id="ne"></div></form></div>
+    <button class="btn" id="go">▶ ভিডিও বানান</button><div class="err" id="ne"></div></form></div>
 `;
-  let mode = "shots", shots = [], clips = [], vmode = "wide", lang = "bn";
+  let mode = "pick", items = [], vmode = "wide", lang = "bn";
   $("#lg").querySelectorAll("[data-l]").forEach((b) => b.onclick = () => { lang = b.dataset.l; $("#lg").querySelectorAll("[data-l]").forEach((x) => x.classList.toggle("on", x === b)); });
   // source tabs only (the "which video" buttons in #md have their own handler above)
   app.querySelectorAll(".tabs button[data-t]").forEach((b) => b.onclick = () => {
     mode = b.dataset.t; app.querySelectorAll(".tabs button[data-t]").forEach((x) => x.classList.toggle("on", x === b));
-    for (const t of ["shots", "file", "link"]) $("#t-" + t).hidden = mode !== t;
-    $("#cutbox").hidden = mode === "shots";
+    for (const t of ["pick", "link"]) $("#t-" + t).hidden = mode !== t;
+    drawItems();
   });
-  const drawThumbs = () => {
-    $("#thumbs").innerHTML = shots.map((f, i) => `<div class="th"><b>${bn(i + 1)}</b><img src="${URL.createObjectURL(f)}" alt="">${i ? `<button type="button" data-up="${i}">↑</button>` : ""}<button type="button" data-rm="${i}">✕</button></div>`).join("");
-    $("#thumbs").querySelectorAll("[data-up]").forEach((b) => b.onclick = () => { const i = +b.dataset.up; [shots[i - 1], shots[i]] = [shots[i], shots[i - 1]]; drawThumbs(); });
-    $("#thumbs").querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => { shots.splice(+b.dataset.rm, 1); drawThumbs(); });
+  // one list for screenshots and recordings, in the order they come in the video; "go" only opens when something is picked
+  const mb = (b) => bn((b / 1048576).toFixed(1)), isVid = (f) => /^video\//.test(f.type) || /\.(mp4|mov|m4v|webm)$/i.test(f.name);
+  const drawItems = () => {
+    const box = $("#items"), n = items.length, v = items.filter((x) => x.vid).length;
+    box.innerHTML = items.map((x, i) => `<div class="it"><b>${bn(i + 1)}</b>${x.vid ? `<video src="${x.url}#t=0.1" muted playsinline preload="metadata"></video>` : `<img src="${x.url}" alt="">`}
+      <span>${x.vid ? "🎥 ভিডিও" : "📸 স্ক্রিনশট"}<small>${mb(x.f.size)} MB${x.f.size > 95 * 1048576 ? ` · <em>৯৫ MB-এর বেশি</em>` : ""}</small></span>
+      <button type="button" data-mv="${i}" data-d="-1" aria-label="উপরে" ${i ? "" : "disabled"}>↑</button><button type="button" data-mv="${i}" data-d="1" aria-label="নিচে" ${i < n - 1 ? "" : "disabled"}>↓</button><button type="button" class="rm" data-rmi="${i}" aria-label="বাদ দিন">✕</button></div>`).join("");
+    box.querySelectorAll("[data-mv]").forEach((b) => b.onclick = () => { const i = +b.dataset.mv, k = i + +b.dataset.d; [items[i], items[k]] = [items[k], items[i]]; drawItems(); });
+    box.querySelectorAll("[data-rmi]").forEach((b) => b.onclick = () => { URL.revokeObjectURL(items[+b.dataset.rmi].url); items.splice(+b.dataset.rmi, 1); drawItems(); });
+    $("#cutbox").hidden = !(mode === "link" || n && v === n);
+    $("#go").disabled = mode === "pick" && !(v || n >= 2);
+    $("#go").textContent = mode === "pick" && n ? `▶ ${bn(n)}টা দিয়ে ভিডিও বানান` : "▶ ভিডিও বানান";
   };
-  const mb = (b) => bn((b / 1048576).toFixed(1));
-  const drawClips = () => {
-    $("#clips").innerHTML = clips.map((f, i) => `<div class="clip"><b>${bn(i + 1)}</b><span>🎬 ${esc(f.name)} · ${mb(f.size)} MB</span>${i ? `<button type="button" data-cup="${i}">↑</button>` : ""}<button type="button" data-crm="${i}">✕</button></div>`).join("");
-    $("#clips").querySelectorAll("[data-cup]").forEach((b) => b.onclick = () => { const i = +b.dataset.cup; [clips[i - 1], clips[i]] = [clips[i], clips[i - 1]]; drawClips(); });
-    $("#clips").querySelectorAll("[data-crm]").forEach((b) => b.onclick = () => { clips.splice(+b.dataset.crm, 1); drawClips(); });
+  $("#padd").onclick = () => $("#pf").click();
+  $("#pf").onchange = () => {
+    const add = [...$("#pf").files].map((f) => ({ f, vid: isVid(f), url: URL.createObjectURL(f), ref: "" }));
+    if (items.length + add.length > 40) toast("একসাথে ৪০টা পর্যন্ত দেওয়া যায়।");
+    items = items.concat(add).slice(0, 40); $("#pf").value = ""; drawItems();
   };
-  $("#vf").onchange = () => { clips = clips.concat([...$("#vf").files]).slice(0, 10); $("#vf").value = ""; drawClips(); };
-  $("#sf").onchange = () => { shots = shots.concat([...$("#sf").files]).slice(0, 40); $("#sf").value = ""; drawThumbs(); };
+  drawItems();
   $("#nf").onsubmit = async (e) => {
     e.preventDefault(); $("#ne").textContent = ""; $("#go").disabled = true;
     try {
-      let video = $("#vl").value.trim(), images = [];
-      if (mode === "shots") {
-        if (shots.length < 2) throw new Error("অন্তত ২টা স্ক্রিনশট দিন");
-        const bar = $("#t-shots .bar");
-        for (let i = 0; i < shots.length; i++) {
-          $("#go").textContent = `ছবি পাঠানো হচ্ছে ${bn(i + 1)}/${bn(shots.length)}…`;
-          images.push(await sendFile(shots[i], "image", bar));
+      let video = $("#vl").value.trim(), images = [], T = "৩০–৬০";
+      if (mode === "pick") {
+        const v = items.filter((x) => x.vid).length;
+        if (items.some((x) => x.f.size > 95 * 1048576)) throw new Error("big");
+        const what = [items.length - v ? `${bn(items.length - v)}টা স্ক্রিনশট` : "", v ? `${bn(v)}টা ভিডিও` : ""].filter(Boolean).join(" আর ");
+        if (!confirm(`${what} এই ক্রমে একটা ভিডিও হবে। বানাবেন?`)) { drawItems(); return; }
+        $("#items").querySelectorAll("button").forEach((b) => (b.disabled = true)); $("#padd").disabled = true;
+        for (const [i, x] of items.entries()) {       // what already went up is not sent again after a lost connection
+          $("#go").textContent = `পাঠানো হচ্ছে ${bn(i + 1)}/${bn(items.length)}…`;
+          x.ref = x.ref || await sendFile(x.f, x.vid ? "video" : "image", $("#t-pick .bar"));
         }
-        video = "";
-      } else if (mode === "file") {
-        if (!clips.length) throw new Error("ভিডিও বাছুন");
-        const refs = [];
-        for (let i = 0; i < clips.length; i++) {
-          $("#go").textContent = clips.length > 1 ? `আপলোড হচ্ছে ${bn(i + 1)}/${bn(clips.length)}…` : "আপলোড হচ্ছে…";
-          refs.push(await sendFile(clips[i], "video", $("#t-file .bar")));
-        }
-        video = refs.join(" ");
+        if (v) video = items.map((x) => x.ref).join(" "); else { video = ""; images = items.map((x) => x.ref); T = "৫–১০"; }
       } else if (!/^https:\/\//.test(video)) throw new Error("ঠিক লিংক দিন");
-      const T = mode === "shots" ? "৫–১০" : "৩০–৬০";
       $("#go").textContent = "পাঠানো হচ্ছে…";
       const d = await api("new", { method: "POST", body: JSON.stringify({ title: $("#ti").value, video, images, cut: $("#cu").value, mode: vmode, lang }) });
       toast(`শুরু হয়েছে! ${T} মিনিট লাগবে।`);
@@ -399,7 +398,7 @@ function newForm() {
     } catch (err) {
       if (err.message === "login") return;
       $("#ne").textContent = err.message === "big" ? "ফাইল ৯৫ MB-এর বেশি — Drive লিংক দিন।" : (/[ঀ-৿]/.test(err.message) ? err.message : "পাঠানো যায়নি, আবার চেষ্টা করুন।");
-      $("#go").disabled = false; $("#go").textContent = "▶ এডিট শুরু করুন";
+      $("#padd").disabled = false; drawItems();
     }
   };
 }
