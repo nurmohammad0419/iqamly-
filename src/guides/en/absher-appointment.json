@@ -15,64 +15,66 @@
     "Absher login (see: How to log in to Absher)"
   ],
   "steps": [
-    "Log in to Absher — see [How to log in to Absher](/en/guides/login-absher/). In a browser use [absher.sa](https://www.absher.sa/wps/portal/individuals/).",
+    "Open the Absher app on your phone and log in — see [How to log in to Absher](/en/guides/login-absher/).",
     {
-      "text": "Open \"Appointments\".",
-      "art": {
-        "kind": "menu",
-        "app": "Absher",
-        "title": "My services",
-        "items": [
-          "Appointments",
-          "Traffic",
-          "Passports"
-        ],
-        "pick": 0
-      }
+      "text": "Tap \"Other\" at the bottom right.",
+      "img": "absher-appointment/home.webp"
     },
     {
-      "text": "Choose the office: Passports (Jawazat), Traffic (Muroor), Civil Affairs or Expatriate Affairs.",
-      "art": {
-        "kind": "menu",
-        "app": "Absher",
-        "title": "Appointments",
-        "items": [
-          "Passports (Jawazat)",
-          "Traffic (Muroor)",
-          "Civil Affairs",
-          "Expatriate Affairs"
-        ],
-        "pick": 0
-      }
+      "text": "Tap \"Manage Appointments\".",
+      "img": "absher-appointment/other.webp"
     },
-    "Choose \"Book an appointment\", then the service (for example resident services, fingerprint, driving license), your region and the branch.",
     {
-      "text": "Pick an open date and time and confirm. Save or print the appointment.",
-      "art": {
-        "kind": "result",
-        "app": "Absher",
-        "title": "Choose a time",
-        "rows": [
-          [
-            "Branch",
-            "Your city branch"
-          ],
-          [
-            "Date",
-            "dd/mm/yyyy"
-          ],
-          [
-            "Time",
-            "09:30"
-          ]
-        ],
-        "pick": -1,
-        "button": "Confirm"
-      }
+      "text": "Tap the green \"Book Appointment\" button at the bottom. If you have no bookings yet, the page says \"No Appointments\". That is normal.",
+      "img": "absher-appointment/book.webp"
     },
-    "From the same Appointments page you can view, change or cancel your booking."
+    {
+      "text": "Choose the office: \"Passports\" for Jawazat, or \"Civil Affairs\". The next page can take a few seconds to open.",
+      "img": "absher-appointment/office.webp"
+    },
+    {
+      "text": "Choose the service you need, for example \"Resident services\". Much of the list is in Arabic, so scroll down to see all of it.",
+      "img": "absher-appointment/service.webp"
+    },
+    {
+      "text": "In \"Number of Transactions\", choose how many (up to 5 in one appointment), tap \"Done\", then \"Continue\".",
+      "img": "absher-appointment/transactions.webp"
+    },
+    {
+      "text": "Tap \"Region\" and choose your region.",
+      "img": "absher-appointment/region.webp"
+    },
+    {
+      "text": "Tap \"City\" and choose your city.",
+      "img": "absher-appointment/city.webp"
+    },
+    {
+      "text": "Tap \"Branch\", choose the office near you, then tap \"Continue\".",
+      "img": "absher-appointment/branch.webp"
+    },
+    {
+      "text": "Choose an open date and time, then tap \"Continue\". If a day says \"No Appointments Available\", try another day.",
+      "img": "absher-appointment/time.webp"
+    },
+    {
+      "text": "On \"Review Details\", check the office, date, time and branch.",
+      "img": "absher-appointment/review.webp"
+    },
+    {
+      "text": "Read the list under \"Required Documents\", then tap \"Confirm Appointment\". You must bring these papers to the office.",
+      "img": "absher-appointment/confirm.webp"
+    },
+    "Your booking appears on the \"Manage Appointments\" page. Check the date and time there again before you go."
   ],
   "problems": [
+    {
+      "q": "Which papers do I need to bring?",
+      "a": "It depends on the service; the app shows the list before you confirm. For example, on 30 December 2026 \"Resident services\" asked for: the service form filled in (name in Arabic and English), the employer or an authorised representative present, the original passport and a copy, and proof that the online service was not accepted."
+    },
+    {
+      "q": "I do not see Traffic (Muroor) in the app",
+      "a": "On 30 December 2026 this page of the app listed only Passports and Civil Affairs. For Muroor, log in at [absher.sa](https://www.absher.sa/wps/portal/individuals/) in a browser and look for Traffic under Appointments."
+    },
     {
       "q": "No times are available",
       "a": "Try another branch in your region, or check again later. New times are added from time to time."

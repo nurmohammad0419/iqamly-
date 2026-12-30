@@ -15,64 +15,66 @@
     "Absher লগইন (দেখুন: Absher-এ লগইন করার গাইড)"
   ],
   "steps": [
-    "Absher-এ লগইন করুন — দেখুন [Absher-এ লগইন করার গাইড](/bn/guides/login-absher/)। ব্রাউজারে [absher.sa](https://www.absher.sa/wps/portal/individuals/) ব্যবহার করুন।",
+    "মোবাইলে Absher অ্যাপ খুলে লগইন করুন — দেখুন [Absher-এ লগইন করার গাইড](/bn/guides/login-absher/)।",
     {
-      "text": "\"Appointments\" খুলুন।",
-      "art": {
-        "kind": "menu",
-        "app": "Absher",
-        "title": "My services",
-        "items": [
-          "Appointments",
-          "Traffic",
-          "Passports"
-        ],
-        "pick": 0
-      }
+      "text": "নিচে ডান পাশে \"Other\" চাপুন।",
+      "img": "absher-appointment/home.webp"
     },
     {
-      "text": "অফিস বেছে নিন: Passports (জাওয়াজাত), Traffic (মুরুর), Civil Affairs বা Expatriate Affairs।",
-      "art": {
-        "kind": "menu",
-        "app": "Absher",
-        "title": "Appointments",
-        "items": [
-          "Passports (Jawazat)",
-          "Traffic (Muroor)",
-          "Civil Affairs",
-          "Expatriate Affairs"
-        ],
-        "pick": 0
-      }
+      "text": "\"Manage Appointments\" চাপুন।",
+      "img": "absher-appointment/other.webp"
     },
-    "\"Book an appointment\" চাপুন, তারপর সার্ভিস (যেমন resident services, ফিঙ্গারপ্রিন্ট, ড্রাইভিং লাইসেন্স), আপনার অঞ্চল আর ব্রাঞ্চ বেছে নিন।",
     {
-      "text": "খালি থাকা তারিখ আর সময় বেছে নিয়ে কনফার্ম করুন। অ্যাপয়েন্টমেন্ট সেভ বা প্রিন্ট করে রাখুন।",
-      "art": {
-        "kind": "result",
-        "app": "Absher",
-        "title": "Choose a time",
-        "rows": [
-          [
-            "Branch",
-            "Your city branch"
-          ],
-          [
-            "Date",
-            "dd/mm/yyyy"
-          ],
-          [
-            "Time",
-            "09:30"
-          ]
-        ],
-        "pick": -1,
-        "button": "Confirm"
-      }
+      "text": "নিচের সবুজ \"Book Appointment\" বাটনে চাপুন। আগে কোনো বুকিং না থাকলে \"No Appointments\" লেখা দেখাবে, এটা স্বাভাবিক।",
+      "img": "absher-appointment/book.webp"
     },
-    "একই Appointments পেজ থেকে বুকিং দেখা, বদলানো বা বাতিল করা যায়।"
+    {
+      "text": "অফিস বেছে নিন: জাওয়াজাতের জন্য \"Passports\", আহওয়াল মাদানির জন্য \"Civil Affairs\"। পাতা খুলতে কয়েক সেকেন্ড লাগতে পারে।",
+      "img": "absher-appointment/office.webp"
+    },
+    {
+      "text": "সার্ভিসের তালিকা থেকে আপনার কাজটা বেছে নিন, যেমন \"Resident services\"। তালিকার অনেক লেখা আরবিতে, তাই নিচে স্ক্রল করে দেখুন।",
+      "img": "absher-appointment/service.webp"
+    },
+    {
+      "text": "\"Number of Transactions\"-এ কয়টা কাজ করবেন সেটা দিন (একবারে সর্বোচ্চ ৫টা), \"Done\" চাপুন, তারপর \"Continue\" চাপুন।",
+      "img": "absher-appointment/transactions.webp"
+    },
+    {
+      "text": "\"Region\"-এ চাপ দিয়ে আপনার অঞ্চল বেছে নিন।",
+      "img": "absher-appointment/region.webp"
+    },
+    {
+      "text": "\"City\"-তে চাপ দিয়ে আপনার শহর বেছে নিন।",
+      "img": "absher-appointment/city.webp"
+    },
+    {
+      "text": "\"Branch\"-এ কাছের অফিস বেছে নিয়ে \"Continue\" চাপুন।",
+      "img": "absher-appointment/branch.webp"
+    },
+    {
+      "text": "খালি থাকা তারিখ আর সময় বেছে নিয়ে \"Continue\" চাপুন। কোনো দিনে \"No Appointments Available\" দেখালে অন্য দিন দেখুন।",
+      "img": "absher-appointment/time.webp"
+    },
+    {
+      "text": "\"Review Details\" পাতায় অফিস, তারিখ, সময় আর ব্রাঞ্চ মিলিয়ে নিন।",
+      "img": "absher-appointment/review.webp"
+    },
+    {
+      "text": "\"Required Documents\"-এ লেখা কাগজগুলো দেখে নিন, তারপর \"Confirm Appointment\" চাপুন। এগুলো অফিসে সাথে নিতে হবে।",
+      "img": "absher-appointment/confirm.webp"
+    },
+    "\"Manage Appointments\" পাতায় আপনার বুকিং দেখা যাবে। যাওয়ার আগে সেখানে তারিখ আর সময় আবার দেখে নিন।"
   ],
   "problems": [
+    {
+      "q": "কী কী কাগজ সাথে নিতে হবে?",
+      "a": "সার্ভিস অনুযায়ী কাগজ আলাদা হয়, Confirm করার আগে তালিকাটা দেখায়। যেমন ৩০ ডিসেম্বর ২০২৬-এ \"Resident services\"-এর জন্য লেখা ছিল: পূরণ করা সার্ভিস ফর্ম (নাম আরবি আর ইংরেজিতে), মালিক বা তার অনুমতি পাওয়া প্রতিনিধির উপস্থিতি, মূল পাসপোর্ট আর তার কপি, আর অনলাইনে কাজটা হয়নি তার প্রমাণ।"
+    },
+    {
+      "q": "অ্যাপে Traffic (মুরুর) দেখছি না",
+      "a": "৩০ ডিসেম্বর ২০২৬-এ অ্যাপের এই পাতায় শুধু Passports আর Civil Affairs ছিল। মুরুরের জন্য ব্রাউজারে [absher.sa](https://www.absher.sa/wps/portal/individuals/)-এ লগইন করে Appointments থেকে Traffic খুঁজুন।"
+    },
     {
       "q": "কোনো সময় খালি নেই",
       "a": "আপনার অঞ্চলের অন্য ব্রাঞ্চে চেষ্টা করুন, অথবা পরে আবার দেখুন। মাঝে মাঝে নতুন সময় যোগ হয়।"
