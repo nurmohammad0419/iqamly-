@@ -1,0 +1,102 @@
+{
+  "slug": "absher-appointment",
+  "order": 19,
+  "icon": "📅",
+  "title": "Absher میں اپائنٹمنٹ کیسے لیں (جوازات)",
+  "summary": "جو کام آن لائن مکمل نہیں ہوتا، اس کے لیے جوازات (پاسپورٹ دفتر) جانے سے پہلے Absher میں اپائنٹمنٹ لیں۔",
+  "where": "Absher",
+  "time": 5,
+  "fee": "مفت",
+  "channels": [
+    "web",
+    "app"
+  ],
+  "needs": [
+    "Absher لاگ اِن (دیکھیں: [Absher میں لاگ اِن کیسے کریں](/ur/guides/login-absher/))"
+  ],
+  "steps": [
+    {
+      "text": "موبائل پر Absher ایپ کھولیں اور \"Log In\" دبائیں۔ پاس ورڈ یاد نہ ہو تو \"Log In with Nafath\" سے بھی لاگ اِن کر سکتے ہیں — دیکھیں [Absher میں لاگ اِن کیسے کریں](/ur/guides/login-absher/)۔",
+      "img": "absher-common/start.webp"
+    },
+    {
+      "text": "یوزر نیم یا اقامہ نمبر اور پاس ورڈ لکھیں، پھر \"Log In\" دبائیں۔",
+      "img": "absher-common/password.webp"
+    },
+    {
+      "text": "SMS سے آنے والا 4 ہندسوں کا کوڈ صرف Absher ایپ میں لکھیں۔ یہ کوڈ کسی کو نہ بتائیں۔",
+      "img": "absher-common/sms-code.webp"
+    },
+    {
+      "text": "نیچے دائیں طرف \"Other\" دبائیں۔",
+      "img": "absher-appointment/home.webp"
+    },
+    {
+      "text": "\"Manage Appointments\" دبائیں۔",
+      "img": "absher-appointment/other.webp"
+    },
+    {
+      "text": "نیچے سبز \"Book Appointment\" بٹن دبائیں۔ پہلے سے کوئی بکنگ نہ ہو تو \"No Appointments\" لکھا نظر آتا ہے۔ یہ معمول کی بات ہے۔",
+      "img": "absher-appointment/book.webp"
+    },
+    {
+      "text": "دفتر چنیں: جوازات کے لیے \"Passports\"، یا \"Civil Affairs\"۔ اگلا صفحہ کھلنے میں چند سیکنڈ لگ سکتے ہیں۔",
+      "img": "absher-appointment/office.webp"
+    },
+    {
+      "text": "اپنا کام چنیں، جیسے \"Resident services\"۔ فہرست کا بڑا حصہ عربی میں ہے، اس لیے نیچے تک اسکرول کر کے دیکھیں۔",
+      "img": "absher-appointment/service.webp"
+    },
+    {
+      "text": "\"Number of Transactions\" میں تعداد چنیں (ایک اپائنٹمنٹ میں زیادہ سے زیادہ 5)، \"Done\" دبائیں، پھر \"Continue\" دبائیں۔",
+      "img": "absher-appointment/transactions.webp"
+    },
+    {
+      "text": "\"Region\" دبائیں اور اپنا علاقہ چنیں۔",
+      "img": "absher-appointment/region.webp"
+    },
+    {
+      "text": "\"City\" دبائیں اور اپنا شہر چنیں۔",
+      "img": "absher-appointment/city.webp"
+    },
+    {
+      "text": "\"Branch\" دبائیں، قریب کا دفتر چنیں، پھر \"Continue\" دبائیں۔",
+      "img": "absher-appointment/branch.webp"
+    },
+    {
+      "text": "خالی تاریخ اور وقت چنیں، پھر \"Continue\" دبائیں۔ کسی دن \"No Appointments Available\" لکھا ہو تو دوسرا دن دیکھیں۔",
+      "img": "absher-appointment/time.webp"
+    },
+    {
+      "text": "\"Review Details\" میں دفتر، تاریخ، وقت اور برانچ چیک کر لیں۔",
+      "img": "absher-appointment/review.webp"
+    },
+    {
+      "text": "\"Required Documents\" کی فہرست پڑھیں، پھر \"Confirm Appointment\" دبائیں۔ یہ کاغذات دفتر ساتھ لے جانے ہوں گے۔",
+      "img": "absher-appointment/confirm.webp"
+    },
+    "آپ کی بکنگ \"Manage Appointments\" صفحے پر نظر آئے گی۔ جانے سے پہلے تاریخ اور وقت وہاں دوبارہ دیکھ لیں۔"
+  ],
+  "problems": [
+    {
+      "q": "کون سے کاغذات ساتھ لے جانے ہیں؟",
+      "a": "یہ کام پر منحصر ہے؛ ایپ Confirm کرنے سے پہلے فہرست دکھاتی ہے۔ مثلاً 30 دسمبر 2026 کو \"Resident services\" کے لیے لکھا تھا: بھرا ہوا سروس فارم (نام عربی اور انگریزی میں)، مالک یا اس کے مجاز نمائندے کی موجودگی، اصل پاسپورٹ اور اس کی کاپی، اور اس بات کا ثبوت کہ آن لائن سروس منظور نہیں ہوئی۔"
+    },
+    {
+      "q": "ایپ میں Traffic (مرور) نظر نہیں آ رہا",
+      "a": "30 دسمبر 2026 کو ایپ کے اس صفحے پر صرف Passports اور Civil Affairs تھے۔ مرور کے لیے براؤزر میں [absher.sa](https://www.absher.sa/wps/portal/individuals/) پر لاگ اِن کریں اور Appointments میں Traffic دیکھیں۔"
+    },
+    {
+      "q": "کوئی وقت خالی نہیں ہے",
+      "a": "اپنے علاقے کی دوسری برانچ دیکھیں، یا بعد میں دوبارہ دیکھیں۔ نئے اوقات وقتاً فوقتاً شامل ہوتے رہتے ہیں۔"
+    },
+    {
+      "q": "کیا دفتر جانا ضروری ہے؟",
+      "a": "بہت سے کام اب Absher میں مکمل طور پر آن لائن ہو جاتے ہیں۔ اپائنٹمنٹ تبھی لیں جب آپ کا کام آن لائن مکمل نہ ہو سکے۔"
+    }
+  ],
+  "source": "https://my.gov.sa/en/services/538565",
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "video": "https://youtu.be/aEDijWSAuqU"
+}

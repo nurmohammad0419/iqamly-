@@ -1,0 +1,102 @@
+{
+  "slug": "absher-appointment",
+  "order": 19,
+  "icon": "📅",
+  "title": "Absher में अपॉइंटमेंट कैसे लें (जवाज़ात)",
+  "summary": "जो काम ऑनलाइन पूरा नहीं होता, उसके लिए जवाज़ात (पासपोर्ट दफ़्तर) जाने से पहले Absher में अपॉइंटमेंट लें।",
+  "where": "Absher",
+  "time": 5,
+  "fee": "मुफ़्त",
+  "channels": [
+    "web",
+    "app"
+  ],
+  "needs": [
+    "Absher लॉगिन (देखें: [Absher में लॉगिन कैसे करें](/hi/guides/login-absher/))"
+  ],
+  "steps": [
+    {
+      "text": "मोबाइल पर Absher ऐप खोलें और \"Log In\" दबाएँ। पासवर्ड याद न हो तो \"Log In with Nafath\" से भी लॉगिन कर सकते हैं — देखें [Absher में लॉगिन कैसे करें](/hi/guides/login-absher/)।",
+      "img": "absher-common/start.webp"
+    },
+    {
+      "text": "यूज़रनेम या इक़ामा नंबर और पासवर्ड लिखें, फिर \"Log In\" दबाएँ।",
+      "img": "absher-common/password.webp"
+    },
+    {
+      "text": "SMS से आया 4 अंकों का कोड सिर्फ़ Absher ऐप में लिखें। यह कोड किसी को न बताएँ।",
+      "img": "absher-common/sms-code.webp"
+    },
+    {
+      "text": "नीचे दाईं तरफ़ \"Other\" दबाएँ।",
+      "img": "absher-appointment/home.webp"
+    },
+    {
+      "text": "\"Manage Appointments\" दबाएँ।",
+      "img": "absher-appointment/other.webp"
+    },
+    {
+      "text": "नीचे हरा \"Book Appointment\" बटन दबाएँ। पहले से कोई बुकिंग न हो तो \"No Appointments\" लिखा दिखता है। यह सामान्य है।",
+      "img": "absher-appointment/book.webp"
+    },
+    {
+      "text": "दफ़्तर चुनें: जवाज़ात के लिए \"Passports\", या \"Civil Affairs\"। अगला पेज खुलने में कुछ सेकंड लग सकते हैं।",
+      "img": "absher-appointment/office.webp"
+    },
+    {
+      "text": "अपना काम चुनें, जैसे \"Resident services\"। सूची का बड़ा हिस्सा अरबी में है, इसलिए नीचे तक स्क्रॉल करके देखें।",
+      "img": "absher-appointment/service.webp"
+    },
+    {
+      "text": "\"Number of Transactions\" में संख्या चुनें (एक अपॉइंटमेंट में ज़्यादा से ज़्यादा 5), \"Done\" दबाएँ, फिर \"Continue\" दबाएँ।",
+      "img": "absher-appointment/transactions.webp"
+    },
+    {
+      "text": "\"Region\" दबाएँ और अपना इलाक़ा चुनें।",
+      "img": "absher-appointment/region.webp"
+    },
+    {
+      "text": "\"City\" दबाएँ और अपना शहर चुनें।",
+      "img": "absher-appointment/city.webp"
+    },
+    {
+      "text": "\"Branch\" दबाएँ, पास का दफ़्तर चुनें, फिर \"Continue\" दबाएँ।",
+      "img": "absher-appointment/branch.webp"
+    },
+    {
+      "text": "ख़ाली तारीख़ और समय चुनें, फिर \"Continue\" दबाएँ। किसी दिन \"No Appointments Available\" लिखा हो तो दूसरा दिन देखें।",
+      "img": "absher-appointment/time.webp"
+    },
+    {
+      "text": "\"Review Details\" में दफ़्तर, तारीख़, समय और ब्रांच जाँच लें।",
+      "img": "absher-appointment/review.webp"
+    },
+    {
+      "text": "\"Required Documents\" की सूची पढ़ें, फिर \"Confirm Appointment\" दबाएँ। ये काग़ज़ दफ़्तर साथ ले जाने होंगे।",
+      "img": "absher-appointment/confirm.webp"
+    },
+    "आपकी बुकिंग \"Manage Appointments\" पेज पर दिखेगी। जाने से पहले तारीख़ और समय वहाँ फिर देख लें।"
+  ],
+  "problems": [
+    {
+      "q": "कौन से काग़ज़ साथ ले जाने हैं?",
+      "a": "यह काम पर निर्भर है; ऐप Confirm करने से पहले सूची दिखाता है। जैसे 30 दिसंबर 2026 को \"Resident services\" के लिए लिखा था: भरा हुआ सर्विस फ़ॉर्म (नाम अरबी और अंग्रेज़ी में), मालिक या उनके अधिकृत प्रतिनिधि की मौजूदगी, असली पासपोर्ट और उसकी कॉपी, और इस बात का सबूत कि ऑनलाइन सर्विस मंज़ूर नहीं हुई।"
+    },
+    {
+      "q": "ऐप में Traffic (मुरूर) नहीं दिख रहा",
+      "a": "30 दिसंबर 2026 को ऐप के इस पेज पर सिर्फ़ Passports और Civil Affairs थे। मुरूर के लिए ब्राउज़र में [absher.sa](https://www.absher.sa/wps/portal/individuals/) पर लॉगिन करें और Appointments में Traffic देखें।"
+    },
+    {
+      "q": "कोई समय ख़ाली नहीं है",
+      "a": "अपने इलाक़े की दूसरी ब्रांच देखें, या बाद में फिर देखें। नए समय बीच-बीच में जुड़ते रहते हैं।"
+    },
+    {
+      "q": "क्या दफ़्तर जाना ज़रूरी है?",
+      "a": "बहुत से काम अब Absher में पूरी तरह ऑनलाइन हो जाते हैं। अपॉइंटमेंट तभी लें जब आपका काम ऑनलाइन पूरा न हो सके।"
+    }
+  ],
+  "source": "https://my.gov.sa/en/services/538565",
+  "verified": false,
+  "last_checked": "2026-12-17",
+  "video": "https://youtu.be/aEDijWSAuqU"
+}
