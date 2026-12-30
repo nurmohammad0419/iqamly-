@@ -552,7 +552,7 @@ function rateView(n, j, f, busy) {
 
 // While a job is being made: ask quietly in the background and draw the page again only when something really changed,
 // at the same scroll place, and never while a video is playing or something is being typed. One timer at a time.
-const jobSig = (j) => JSON.stringify([j.status, j.made, j.failLink, j.noVoice, j.unused, j.published, j.shorts, Object.keys(j.files || {}).length]);
+const jobSig = (j) => JSON.stringify([j.status, j.made, j.failLink, j.noVoice, j.unused, j.why, j.published, j.shorts, Object.keys(j.files || {}).length]);
 const inUse = () => /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "") || [...document.querySelectorAll("video")].some((v) => !v.paused && !v.ended);
 function watchJob(n, j, ms) {
   clearInterval(timer);
@@ -582,7 +582,7 @@ async function jobView(n, ready) {
   if (j.kind === "rate" || /^hiur/.test(j.auto)) return rateView(n, j, f, busy);
   let h = `<div class="card"><h2>${esc(j.title)}</h2><div class="status"><span class="chip ${j.status}">${STATUS[j.status]}</span>
     ${busy ? `<span class="spin"></span><span class="hint">স্ক্রিনশট হলে ৫–১০, ভিডিও হলে ৩০–৬০ মিনিট লাগে। পেজ খোলা না রাখলেও চলবে।</span>` : ""}</div>
-    ${j.status === "failed" ? `<p>ভিডিও লিংক খোলা যাচ্ছে কিনা দেখুন (Drive → Share → Anyone with the link), তারপর নিচের “আবার চালান” চাপুন।</p>${j.failLink ? `<a class="small" href="${esc(j.failLink)}" target="_blank" rel="noopener">বিস্তারিত (GitHub)</a>` : ""}` : ""}
+    ${j.status === "failed" ? `<p>${esc(j.why || "ভিডিও তৈরির সময় একটা ধাপ আটকে গেছে")}। নিচের “আবার চালান” চাপতে পারেন।</p>${j.failLink ? `<a class="small" href="${esc(j.failLink)}" target="_blank" rel="noopener">বিস্তারিত (GitHub)</a>` : ""}` : ""}
     ${busy && j.made ? `<p class="hint">নিচে আগের ভার্সন দেখাচ্ছে — নতুনটা তৈরি হলে বদলে যাবে।</p>` : ""}</div>`;
   if (f["iqamly-vertical.mp4"] || f["iqamly-wide.mp4"]) {
     const first = f["iqamly-wide.mp4"] ? "w" : "v", fv = f[first === "w" ? "iqamly-wide.mp4" : "iqamly-vertical.mp4"];

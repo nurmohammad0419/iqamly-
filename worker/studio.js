@@ -192,6 +192,7 @@ async function job(env, n) {
     noVoice: comments.some((c) => isBot(c) && Date.parse(c.created_at) >= Date.parse(relAt || 0) - 600000 && /ভয়েস তৈরি হয়নি/.test(c.body)),
     published: pubUrl,
     title: titleOf(issue) + (isFullHiur(issue) ? " (হিন্দি-উর্দু)" : ""),
+    why: (/❌ কারণ: ([^\n]+)/.exec(fail?.body || "") || [])[1] || "",
     unused: (/⚠️ ব্যবহার হয়নি: (.+)/.exec([...comments].reverse().find((c) => isBot(c) && c.body.startsWith("✅"))?.body || "") || [])[1] || "",
     status: status(issue, comments),
     made: relAt,
