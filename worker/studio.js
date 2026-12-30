@@ -280,8 +280,8 @@ async function newRateVideo(env) {
 const riyadhDay = () => { const t = new Date(Date.now() + 3 * 3600e3); return `${bnNum(t.getUTCDate())} ${BN_M[t.getUTCMonth()]} ${bnNum(t.getUTCFullYear())}`; };
 
 // The weekly rate video, from Studio's button; one job per date (rates.yml makes the weekly kind when the title says সাপ্তাহিক)
-async function newWeekVideo(env) {
-  const title = `রেট: সাপ্তাহিক — ${riyadhDay()}`;
+async function newWeekVideo(env, hiur) {
+  const title = `রেট: সাপ্তাহিক ${hiur ? "হিন্দি-উর্দু " : ""}— ${riyadhDay()}`;
   const all = await ghJson(env, "/issues?state=all&per_page=40&sort=created&direction=desc");
   const same = all.find((i) => !i.pull_request && i.title === title);
   if (same) {
@@ -294,13 +294,14 @@ async function newWeekVideo(env) {
 
 // The Hindi-Urdu riyal rate (India, Pakistan, Nepal) and gold videos, Dec 29 2026; one job per date (rates.yml knows it by হিন্দি in the title).
 // They go only to the Hindi-Urdu channel and Page (HIUR_CFG), by hand; videosOf() leaves them out, so Auto never posts them.
-// The one daily button: the Bangla job and the Hindi-Urdu job. When only one of them exists today, only the missing one is
+// The daily and the weekly button: the Bangla job and the Hindi-Urdu job. When only one of them exists today, only the missing one is
 // made (its voice requests are few a day); when both exist, both are made again. One failing leaves the other running.
-async function newRateBoth(env) {
+const newRateBoth = (env) => bothLanguages(env, `রেট: ${riyadhDay()}`, newRateVideo, `রেট: হিন্দি-উর্দু — ${riyadhDay()}`, newHiurVideo);
+const newWeekBoth = (env) => bothLanguages(env, `রেট: সাপ্তাহিক — ${riyadhDay()}`, newWeekVideo, `রেট: সাপ্তাহিক হিন্দি-উর্দু — ${riyadhDay()}`, (e) => newWeekVideo(e, true));
+async function bothLanguages(env, bnTitle, makeBn, hiTitle, makeHi) {
   const all = await ghJson(env, "/issues?state=all&per_page=40&sort=created&direction=desc");
-  const has = (title) => all.some((i) => !i.pull_request && i.title === title);
-  const bn = has(`রেট: ${riyadhDay()}`), hi = has(`রেট: হিন্দি-উর্দু — ${riyadhDay()}`);
-  const todo = [["বাংলা", newRateVideo, bn], ["হিন্দি-উর্দু", newHiurVideo, hi]].filter(([, , made]) => !made || bn === hi);
+  const has = (title) => all.some((i) => !i.pull_request && i.title === title), bn = has(bnTitle), hi = has(hiTitle);
+  const todo = [["বাংলা", makeBn, bn], ["হিন্দি-উর্দু", makeHi, hi]].filter(([, , made]) => !made || bn === hi);
   let n = 0, made = 0, failed = "";
   for (const [name, make] of todo) {
     try { const d = await (await make(env)).json(); n = n || d.n; made++; }
@@ -584,7 +585,7 @@ export function videosOf(j) {
 // the Hindi-Urdu videos of a job: kept out of videosOf(), which is what Auto posts from
 function hiurOf(j) {
   if (j.kind !== "rate" && !/^hiur/.test(j.auto)) return [];
-  return [["hiurfull", "🌏 হিন্দি-উর্দু পুরো ভিডিও"], ["hiurguide", "🌏 হিন্দি-উর্দু গাইড Short"], ["hiur", "🌏 হিন্দি-উর্দু রিয়াল রেট"], ["hiurgold", "🌏 হিন্দি-উর্দু স্বর্ণের দাম"]].flatMap(([key, label]) => {
+  return [["hiurfull", "🌏 হিন্দি-উর্দু পুরো ভিডিও"], ["hiurguide", "🌏 হিন্দি-উর্দু গাইড Short"], ["hiur", "🌏 হিন্দি-উর্দু রিয়াল রেট"], ["hiurgold", "🌏 হিন্দি-উর্দু স্বর্ণের দাম"], ["hiurweek", "🌏 হিন্দি-উর্দু সাপ্তাহিক রেট"]].flatMap(([key, label]) => {
     const v = fileOf((j.files || {})[`rate-${key}.mp4`], `rate-${key}.mp4`), m = (j.rateYt || {})[key];
     return v && m ? [{ key, label, kind: key, asset: v, wide: false, long: key === "hiurfull", meta: { title: m.title, description: m.description, tags: asList(m.tags) } }] : [];
   });
@@ -657,7 +658,7 @@ function progressStream(ctx, run) {
 // the 📤 tab's "post from here" list: every finished video of the 8 newest jobs, newest first, and where each can go
 const FILE_KEYS = [[/^rate-remit\.mp4$/, "remit", "💸 রিয়াল রেট"], [/^rate-gold\.mp4$/, "gold", "🪙 স্বর্ণের দাম"], [/^rate-week\.mp4$/, "week", "📈 সাপ্তাহিক রেট"],
   [/^iqamly-vertical\.mp4$/, "short", "📱 Short"], [/^iqamly-wide\.mp4$/, "wide", "🖥️ YouTube ভিডিও", { tall: isTall, tallLabel: "📺 পুরো ভিডিও (খাড়া)" }]];
-const HIUR_KEYS = [[/^rate-hiurfull\.mp4$/, "hiurfull", "🌏 হিন্দি-উর্দু পুরো ভিডিও", { long: true }], [/^rate-hiurguide\.mp4$/, "hiurguide", "🌏 হিন্দি-উর্দু গাইড Short"], [/^rate-hiur\.mp4$/, "hiur", "🌏 হিন্দি-উর্দু রিয়াল রেট"], [/^rate-hiurgold\.mp4$/, "hiurgold", "🌏 হিন্দি-উর্দু স্বর্ণের দাম"]];
+const HIUR_KEYS = [[/^rate-hiurfull\.mp4$/, "hiurfull", "🌏 হিন্দি-উর্দু পুরো ভিডিও", { long: true }], [/^rate-hiurguide\.mp4$/, "hiurguide", "🌏 হিন্দি-উর্দু গাইড Short"], [/^rate-hiur\.mp4$/, "hiur", "🌏 হিন্দি-উর্দু রিয়াল রেট"], [/^rate-hiurgold\.mp4$/, "hiurgold", "🌏 হিন্দি-উর্দু স্বর্ণের দাম"], [/^rate-hiurweek\.mp4$/, "hiurweek", "🌏 হিন্দি-উর্দু সাপ্তাহিক রেট"]];
 async function postingVideos(env) {
   const [rel, issues, { state }] = await Promise.all([ghJson(env, "/releases?per_page=40"), ghJson(env, "/issues?state=all&per_page=50&sort=created&direction=desc"), poster.loadState(ghp(env))]);
   const ch = await poster.channels(env, state).catch(() => ({ list: [] }));
@@ -742,7 +743,7 @@ export async function handleStudio(request, env, url, ctx) {
     if (route === "upload" && request.method === "POST") return await upload(request, env, url);
     if (route === "news/new" && request.method === "POST") return await newNews(env, await request.json());
     if (route === "rates-video/new" && request.method === "POST") return await newRateBoth(env);
-    if (route === "rates-video/week" && request.method === "POST") return await newWeekVideo(env);
+    if (route === "rates-video/week" && request.method === "POST") return await newWeekBoth(env);
     if (route === "guide-short/list" && request.method === "GET") return await guideList(env);
     if (route === "guide-hiur/new" && request.method === "POST") return await newGuideHiur(env, String((await request.json()).slug || ""));
     if (route === "guide-short/new" && request.method === "POST") return await newGuideShort(env, await request.json());

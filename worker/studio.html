@@ -125,7 +125,7 @@ const app = $("#app");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STATUS = { done: "✅ তৈরি", running: "⏳ তৈরি হচ্ছে", starting: "⏳ শুরু হচ্ছে", failed: "❌ সমস্যা", idle: "—" };
 const rateKind = (j) => j.week ? "week" : "day";   // "day": the Bangla and the Hindi-Urdu ones, made together
-const ICON = (j) => j.kind === "news" ? "📰" : j.kind === "rate" ? (j.week ? "📈" : j.hiur ? "🌏" : "💱") : j.auto === "guide" ? "📘" : /^hiur/.test(j.auto) ? "🌏" : j.auto === "news" ? "🗞️" : "🎬";
+const ICON = (j) => j.kind === "news" ? "📰" : j.kind === "rate" ? (j.hiur ? "🌏" : j.week ? "📈" : "💱") : j.auto === "guide" ? "📘" : /^hiur/.test(j.auto) ? "🌏" : j.auto === "news" ? "🗞️" : "🎬";
 let filter = "all";
 let timer = null;
 
@@ -222,9 +222,9 @@ async function section(sec) {
   app.innerHTML = `${acts ? `<div class="card"><div class="acts">${acts}</div></div>` : ""}
     <div class="card">${segs ? `<div class="seg" id="seg">${segs.map(([k, t]) => `<button data-g="${k}" class="${seg[sec] === k ? "on" : ""}">${t}</button>`).join("")}</div>` : ""}
       <div id="list"><div class="empty"><span class="spin"></span></div></div></div>`;
-  // one button for the open tab: today's riyal and gold videos (Bangla and Hindi-Urdu, two jobs), or the weekly one
+  // one button for the open tab: today's riyal and gold videos (Bangla and Hindi-Urdu, two jobs), or the weekly ones
   const RATE_BTN = { day: ["🎬 আজকের রিয়াল আর স্বর্ণের ভিডিও বানান", "আজকের রিয়াল রেট আর স্বর্ণের ভিডিও বানানো হবে, বাংলা আর হিন্দি-উর্দু আলাদা আলাদা (৫–১০ মিনিট)। বানাবেন?", "new"],
-    week: ["🎬 সাপ্তাহিক ভিডিও বানান", "গত ৭ দিনের রিয়াল আর স্বর্ণের সাপ্তাহিক ভিডিও বানানো হবে (৫–১০ মিনিট)। এই ৭ দিনে অন্তত ৩ দিন রেটের ভিডিও বানানো থাকতে হবে। বানাবেন?", "week"] };
+    week: ["🎬 সাপ্তাহিক ভিডিও বানান", "গত ৭ দিনের রিয়াল আর স্বর্ণের সাপ্তাহিক ভিডিও বানানো হবে, বাংলা আর হিন্দি-উর্দু আলাদা আলাদা (৫–১০ মিনিট)। এই ৭ দিনে অন্তত ৩ দিন রেটের ভিডিও বানানো থাকতে হবে। বানাবেন?", "week"] };
   const rateBtn = () => { if ($("#ratevid")) $("#ratevid").textContent = RATE_BTN[seg.rates][0]; };
   rateBtn();
   if ($("#ratevid")) $("#ratevid").onclick = async (e) => {
@@ -234,8 +234,8 @@ async function section(sec) {
     if (!confirm(ask)) return;
     b.disabled = true;
     try { const d = await api("rates-video/" + path, { method: "POST", body: "{}" }); JOBS = null;
-      toast(d.failed ? `${d.failed} ভিডিও শুরু হয়নি, একটু পরে আবার চাপুন।` : kind === "day" && d.made < 2 ? "বাকি ভাষারটা বানানো শুরু হয়েছে।" : "বানানো শুরু হয়েছে — ৫–১০ মিনিট লাগবে।");
-      if (kind === "day") route(); else location.hash = "#/job/" + d.n; }
+      toast(d.failed ? `${d.failed} ভিডিও শুরু হয়নি, একটু পরে আবার চাপুন।` : d.made < 2 ? "বাকি ভাষারটা বানানো শুরু হয়েছে।" : "বানানো শুরু হয়েছে — ৫–১০ মিনিট লাগবে।");
+      route(); }
     catch (err) { if (err.message !== "login") toast("শুরু করা যায়নি, আবার চেষ্টা করুন।"); b.disabled = false; }
   };
   if ($("#gsp")) {
@@ -527,7 +527,7 @@ function rateView(n, j, f, busy) {
     ${j.status === "failed" ? `<p>${/^hiur/.test(j.auto) ? "" : "আজকের রেট পড়া যায়নি বা "}অন্য সমস্যা হয়েছে। একটু পরে “আবার বানান” চাপুন।</p>${j.failLink ? `<a class="small" href="${esc(j.failLink)}" target="_blank" rel="noopener">বিস্তারিত (GitHub)</a>` : ""}` : ""}
     ${j.noVoice ? `<p class="err">⚠️ এবার ভয়েস তৈরি হয়নি (ফ্রি ভয়েসের দিনের সীমা শেষ হতে পারে) — পরে “আবার বানান” চাপুন।</p>` : ""}
     ${busy && j.made ? `<p class="hint">নিচে আগের ভার্সন দেখাচ্ছে — নতুনটা তৈরি হলে বদলে যাবে।</p>` : ""}</div>`;
-  for (const [key, label] of [["hiurfull", "🌏 হিন্দি-উর্দু পুরো ভিডিও"], ["week", "📈 সাপ্তাহিক রেটের ভিডিও"], ["hiur", "🌏 হিন্দি-উর্দু রিয়াল রেটের ভিডিও"], ["hiurgold", "🌏 হিন্দি-উর্দু স্বর্ণের দামের ভিডিও"], ["hiurguide", "🌏 হিন্দি-উর্দু গাইড Short"], ["remit", "💸 রিয়াল রেটের ভিডিও"], ["gold", "🪙 স্বর্ণের দামের ভিডিও"]]) {
+  for (const [key, label] of [["hiurfull", "🌏 হিন্দি-উর্দু পুরো ভিডিও"], ["week", "📈 সাপ্তাহিক রেটের ভিডিও"], ["hiur", "🌏 হিন্দি-উর্দু রিয়াল রেটের ভিডিও"], ["hiurgold", "🌏 হিন্দি-উর্দু স্বর্ণের দামের ভিডিও"], ["hiurweek", "🌏 হিন্দি-উর্দু সাপ্তাহিক ভিডিও"], ["hiurguide", "🌏 হিন্দি-উর্দু গাইড Short"], ["remit", "💸 রিয়াল রেটের ভিডিও"], ["gold", "🪙 স্বর্ণের দামের ভিডিও"]]) {
     const v = f[`rate-${key}.mp4`]; if (!v) continue;
     const day = (j.made || "").slice(0, 10);
     h += `<div class="card"><h2>${label}</h2><video controls playsinline preload="metadata" src="${fileUrl(v)}"></video>
@@ -537,7 +537,7 @@ function rateView(n, j, f, busy) {
     if (!busy && (j.rateYt || {})[key]) h += postBox(n, key, label.replace(/ভিডিও$/, "ভিডিও"));
   }
   h += `<div class="card"><h2>আরও</h2><button class="btn light" id="again">↻ ${/^hiur/.test(j.auto) ? "" : "নতুন রেট দিয়ে "}আবার বানান</button>
-    ${f["rate-hiur.mp4"] || j.hiur || /^hiur/.test(j.auto) ? `<div class="hint">শুধু হিন্দি-উর্দু চ্যানেল আর পেজে যায়, বাংলায় না।</div>` : `<div class="hint">📤 পোস্ট ট্যাবে ✋ ম্যানুয়াল থাকলে ভিডিও নিজে থেকে কোথাও যায় না — উপরের “এখনই পোস্ট করুন” চাপলে যায়। ⚡ অটো থাকলে নতুন ভিডিও নিজে পোস্ট হয়।</div>`}</div>
+    ${j.hiur || /^hiur/.test(j.auto) ? `<div class="hint">শুধু হিন্দি-উর্দু চ্যানেল আর পেজে যায়, বাংলায় না।</div>` : `<div class="hint">📤 পোস্ট ট্যাবে ✋ ম্যানুয়াল থাকলে ভিডিও নিজে থেকে কোথাও যায় না — উপরের “এখনই পোস্ট করুন” চাপলে যায়। ⚡ অটো থাকলে নতুন ভিডিও নিজে পোস্ট হয়।</div>`}</div>
 `;
   app.innerHTML = h;
   bindPostBoxes();
