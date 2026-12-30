@@ -97,7 +97,10 @@ async function ghJson(env, path, opts) {
   return r.json();
 }
 // the title the user typed (the issue body has "title: …"); the issue title is the fallback
-const titleOf = (i) => ((i.body || "").match(/^[ \t]*(?:title|টাইটেল|শিরোনাম)[ \t]*[:：][ \t]*(\S.*)$/im) || [])[1]?.trim()
+// a guide Short's guide, and its name (a new job's own title was only "গাইড Short (তৈরি হচ্ছে)" until Dec 30 2026)
+const guideOf = (i) => ((i.body || "").match(/^guide-short: ([a-z0-9-]+)/m) || [])[1] || "";
+const guideName = (slug) => (GUIDES.find((g) => g.slug === slug) || {}).title || "";
+const titleOf = (i) => (/গাইড Short \(তৈরি হচ্ছে\)/.test(i.title || "") && guideName(guideOf(i)) && `${guideName(guideOf(i))} (গাইড Short)`) || ((i.body || "").match(/^[ \t]*(?:title|টাইটেল|শিরোনাম)[ \t]*[:：][ \t]*(\S.*)$/im) || [])[1]?.trim()
   || i.title.replace(/^(ভিডিও|খবর|রেট):\s*/, "") || `ভিডিও #${i.number}`;
 const isNews = (i) => /^খবর:/.test(i.title || "");
 const isRate = (i) => /^রেট:/.test(i.title || "");   // rate videos (riyal rate + gold, or weekly), made by the bot's rates.yml
@@ -183,6 +186,7 @@ async function job(env, n) {
     n,
     kind: news ? "news" : isRate(issue) ? "rate" : "video",
     auto: autoOf(issue),
+    canHiur: !!guideOf(issue) && HIUR_GUIDES.some((g) => g.slug === guideOf(issue)),
     news: post,
     post: postText.slice(0, 4000),
     noVoice: comments.some((c) => isBot(c) && Date.parse(c.created_at) >= Date.parse(relAt || 0) - 600000 && /ভয়েস তৈরি হয়নি/.test(c.body)),
@@ -243,6 +247,7 @@ async function hiurJobOf(env, n) {
 }
 async function newFullHiur(env, n) {
   const src = await ghJson(env, `/issues/${n}`);
+  if (guideOf(src)) return await newGuideHiur(env, guideOf(src));   // a guide Short: the Hindi-Urdu Short of the same guide
   if (isNews(src) || isRate(src) || autoOf(src)) return json({ ok: false, error: "এটা থেকে হিন্দি-উর্দু হয় না" }, 400);
   const old = await hiurJobOf(env, n);
   if (old) {
@@ -355,7 +360,7 @@ async function newGuideShort(env, body) {
   const { all } = await guideShortsDone(env);
   const busy = all.find((i) => i.state === "open" && /guide-short:/.test(i.body || "") && Date.now() - Date.parse(i.created_at) < 20 * 60000 && !(i.comments > 1));
   if (busy) return json({ ok: false, error: "একটা গাইড Short এখন তৈরি হচ্ছে, শেষ হলে আবার চাপুন।", n: busy.number }, 409);
-  const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title: "ভিডিও: গাইড Short (তৈরি হচ্ছে)", body: `guide-short: ${slug}\nmode: short\n\nIqamly Studio থেকে চাওয়া` }) });
+  const i = await ghJson(env, "/issues", { method: "POST", body: JSON.stringify({ title: `ভিডিও: ${guideName(slug) ? `${guideName(slug)} (গাইড Short)` : "গাইড Short (তৈরি হচ্ছে)"}`, body: `guide-short: ${slug}\nmode: short\n\nIqamly Studio থেকে চাওয়া` }) });
   const both = body.hiur && slug !== "auto" ? await newGuideHiur(env, slug).then((r) => r.ok).catch(() => false) : null;   // null: not asked
   return json({ ok: true, n: i.number, hiur: both });
 }
