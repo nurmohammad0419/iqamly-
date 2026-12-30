@@ -15,6 +15,7 @@ import PAGE from "./studio.html";
 const PAGE_V = [...PAGE].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7).toString(36);
 import { TAGS, rateText, withTopic } from "./tags.js";
 import { latest } from "./rates.js";
+import * as queue from "./queue.js";
 import * as poster from "./poster.js";
 
 const REPO_DEFAULT = "nurmohammad0419/iqamly-video-bot";
@@ -161,7 +162,8 @@ async function job(env, n) {
   const news = isNews(issue);
   const rel = releases
     .filter((r) => r.tag_name.startsWith(`${news ? "news" : "video"}-${n}-`))
-    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0];
+    .sort((a, b) => Date.parse(b.published_at || b.created_at) - Date.parse(a.published_at || a.created_at))[0];   // created_at is the bot commit's date, the same for every video since
+  const relAt = rel ? rel.published_at || rel.created_at : null;
   const files = {};
   let captions = "", script = "", yt = null, post = null, postText = "";
   if (rel) {
@@ -183,11 +185,11 @@ async function job(env, n) {
     auto: autoOf(issue),
     news: post,
     post: postText.slice(0, 4000),
-    noVoice: comments.some((c) => isBot(c) && Date.parse(c.created_at) >= Date.parse(rel ? rel.created_at : 0) - 600000 && /ভয়েস তৈরি হয়নি/.test(c.body)),
+    noVoice: comments.some((c) => isBot(c) && Date.parse(c.created_at) >= Date.parse(relAt || 0) - 600000 && /ভয়েস তৈরি হয়নি/.test(c.body)),
     published: pubUrl,
     title: titleOf(issue) + (isFullHiur(issue) ? " (হিন্দি-উর্দু)" : ""),
     status: status(issue, comments),
-    made: rel ? rel.created_at : null,
+    made: relAt,
     files,
     captions: captions.split("\n").filter((l) => /^\s*\d+\s*\|/.test(l)).join("\n"),
     script: script.split("\n").slice(2).join("\n").trim(),
@@ -636,7 +638,31 @@ async function postPreview(env, n, body) {
   const p = await poster.preview(s.env, s.cfg, state, v, editsOf(body));
   return json({ ok: true, preview: { ...p, body: undefined }, posted: state.posted[`${n}:${v.key}`] || null });
 }
+const FAIL_NAMES = { youtube: "YouTube", facebook: "Facebook", tiktok: "TikTok" };
+const failText = (rec) => (rec.targets || []).filter((t) => t.s === "failed").map((t) => `${FAIL_NAMES[t.p] || t.p}: ${t.err || "যায়নি"}`).join(" · ");
+// one video of the 📤 list, already claimed from the queue: sends it and writes down how it went
+async function postQueued(env, it, say) {
+  try {
+    const v = await pickVideo(env, it.job, it.key), s = setOf(env, isHiur(v.key));
+    const rec = await poster.send(s.env, s.cfg, s.g, `${it.job}:${v.key}`, v, { channels: it.channels }, "manual", say);
+    await queue.finish(env, it.id, failText(rec));
+    return rec;
+  } catch (e) { await queue.finish(env, it.id, String(e.message || e)).catch(() => {}); throw e; }
+}
+// the 5-minute timer: one waiting video a run (a post takes ~35 of the 50 requests a free Worker run may make)
+export async function postWaiting(env) {
+  if (!env.DB) return "";
+  const it = await queue.next(env);
+  if (!it) return "";
+  await postQueued(env, it, () => {});
+  return `${it.job}:${it.key}`;
+}
 async function postNow(env, n, body, ctx) {
+  if (body.q) {
+    const it = await queue.claim(env, Number(body.q));
+    if (!it) return json({ ok: false, error: "taken" }, 409);
+    return progressStream(ctx, (say) => postQueued(env, it, say));
+  }
   const v = await pickVideo(env, n, String(body.key || ""));
   const s = setOf(env, isHiur(v.key));
   if (!body.progress) return json({ ok: true, posted: await poster.send(s.env, s.cfg, s.g, `${n}:${v.key}`, v, editsOf(body), "manual") });
@@ -666,7 +692,8 @@ async function postingVideos(env) {
   const videos = [...poster.postable({ env, cfg: POST_CFG, state, ch, releases: rel.filter((r) => !r.assets.some((a) => /^rate-hiur/.test(a.name))), titles, fileKeys: FILE_KEYS }),
     ...poster.postable({ env: H.env, cfg: H.cfg, state: hs, ch: { list: [] }, releases: rel.filter((r) => r.assets.some((a) => /^rate-hiur/.test(a.name))), titles, fileKeys: HIUR_KEYS, jobs: 5 })];
   for (const v of videos) if (isHiur(v.key)) v.platforms.tiktok = { ok: false, why: "হিন্দি-উর্দু TikTok নেই" };
-  return json({ ok: true, videos: videos.sort((a, b) => String(b.made).localeCompare(String(a.made))) });
+  const waiting = env.DB ? await queue.list(env).catch(() => []) : [];
+  return json({ ok: true, videos: videos.sort((a, b) => String(b.made).localeCompare(String(a.made))), waiting });
 }
 async function postCheck(env, n, body) {
   const v = body.retry ? await pickVideo(env, n, String(body.key || "")).catch(() => null) : null;
@@ -757,6 +784,8 @@ export async function handleStudio(request, env, url, ctx) {
     if ((m = route.match(/^file\/(\d{1,12})$/)) && request.method === "GET") return await file(request, env, m[1], url);
     if (route === "posting" && request.method === "GET") return await postingGet(env);
     if (route === "posting/videos" && request.method === "GET") return await postingVideos(env);
+    if (route === "posting/queue" && request.method === "POST") return json({ ok: true, ids: await queue.add(env, (await request.json()).items || []) });
+    if (route === "posting/queue/cancel" && request.method === "POST") { await queue.cancel(env); return json({ ok: true }); }
     if (route === "posting" && request.method === "POST") return await postingSave(env, await request.json());
     if ((m = route.match(/^oauth\/(google|facebook)\/start$/)) && request.method === "GET") {
       try { return Response.redirect(await poster.direct.startUrl(env, url.searchParams.get("set") === "hiur" ? HIUR_CFG : POST_CFG, m[1]), 302); }

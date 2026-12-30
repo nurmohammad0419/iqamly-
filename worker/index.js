@@ -12,7 +12,7 @@
 // Everything else is the normal website (site/).
 // No names, iqama numbers, phone numbers or IP addresses are stored.
 
-import { handleStudio, autoPost } from "./studio.js";
+import { handleStudio, autoPost, postWaiting } from "./studio.js";
 import { handleRates } from "./rates.js";
 import { handleGold, goldDay, saveHour } from "./gold.js";
 
@@ -164,6 +164,7 @@ export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(saveHour(env).then((r) => console.log("gold hour:", r)).catch((e) => console.log("gold hour:", e.message)));   // the site's hourly gold price
     if (!env.GITHUB_TOKEN) return;
-    ctx.waitUntil(autoPost(env).then((r) => console.log("autoPost:", r)).catch((e) => console.log("autoPost:", e.message)));
+    // first what Nur ticked in the 📤 tab and his phone did not finish; ⚡ Auto only when nothing of that waits
+    ctx.waitUntil(postWaiting(env).then((r) => r ? "queue " + r : autoPost(env)).then((r) => console.log("post:", r)).catch((e) => console.log("post:", e.message)));
   },
 };

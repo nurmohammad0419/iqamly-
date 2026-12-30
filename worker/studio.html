@@ -758,6 +758,7 @@ function pickRow(v) {
     <label class="ptop"><input type="checkbox" class="psel"> <span><b>${esc(v.label)}</b> · ${esc(v.title)}<br><small class="cnt">#${bn(v.n)} · ${ago(v.made)}${done ? " · ✅ আগে পোস্ট হয়েছে" : ""}</small></span></label>
     <div class="pplat">${chips}</div><div class="pprog"></div></div>`;
 }
+const channelsOf = (row) => Object.fromEntries(["youtube", "facebook", "tiktok"].map((k) => [k, !!row.querySelector(`.pplat input[data-p="${k}"]:checked`)]));
 function progLines(box, plats) {
   box.innerHTML = plats.map((p) => `<div class="pl" data-p="${p}"><div class="plh"><span>${PLAT[p]}</span><span class="pls">অপেক্ষায়…</span></div><div class="pbar"><i></i></div></div>`).join("");
 }
@@ -768,14 +769,14 @@ function setLine(box, p, pct, text, cls) {
   if (text != null) el.querySelector(".pls").innerHTML = text;
   if (cls) el.className = "pl " + cls;
 }
-async function postOne(row) {
+async function postOne(row, q) {
   const n = row.dataset.n, key = row.dataset.key;
   const plats = [...row.querySelectorAll(".pplat input:checked")].map((c) => c.dataset.p);
   const box = row.querySelector(".pprog");
   progLines(box, plats);
-  const channels = Object.fromEntries(["youtube", "facebook", "tiktok"].map((k) => [k, plats.includes(k)]));
+  const channels = channelsOf(row);
   let posted = null;
-  await apiStream(`job/${n}/post`, { key, channels, progress: true }, (m) => {
+  await apiStream(`job/${n}/post`, q ? { q } : { key, channels, progress: true }, (m) => {
     if (m.t === "start") setLine(box, m.p, 2, "শুরু হচ্ছে…");
     else if (m.t === "progress") setLine(box, m.p, PCT(m.sent, m.total), `${bn(PCT(m.sent, m.total))}% · ${MB(m.sent)}/${MB(m.total)} MB`);
     else if (m.t === "step") setLine(box, m.p, null, esc(m.text));
@@ -794,13 +795,23 @@ async function batchCard(el) {
   el.innerHTML = `<h2>এখান থেকে পোস্ট করুন</h2><div class="empty"><span class="spin"></span></div>`;
   let d;
   try { d = await api("posting/videos"); } catch (e) { el.innerHTML = `<h2>এখান থেকে পোস্ট করুন</h2><div class="err">ভিডিওর তালিকা আসেনি (${esc(e.message)})</div>`; return; }
+  // what the server still has to send, or could not send
+  const W_TX = { waiting: "⏳ অপেক্ষায়", sending: "⏳ পাঠানো হচ্ছে", unknown: "⚠️ ফল জানা যায়নি, চ্যানেলে দেখে নিন", old: "— সময় পার, পাঠানো হয়নি", failed: "❌ যায়নি" };
+  const wait = d.waiting || [], nameOf = (w) => { const v = d.videos.find((x) => x.n === w.n && x.key === w.key); return v ? `${v.label} · ${v.title}` : `#${bn(w.n)}`; };
+  const waitBox = wait.length ? `<div class="ytf"><b>আগের পোস্ট</b>${wait.map((w) => `<div class="small">${W_TX[w.state] || ""} · ${esc(nameOf(w))}${w.err ? `<br><span class="err">${esc(w.err)}</span>` : ""}</div>`).join("")}
+    ${wait.some((w) => w.state === "waiting") ? `<button class="btn light" id="bcancel">অপেক্ষায় থাকাগুলো বাতিল করুন</button>` : ""}</div>` : "";
   if (!d.videos.length) { el.innerHTML = `<h2>এখান থেকে পোস্ট করুন</h2><div class="empty">পোস্ট করার মতো নতুন ভিডিও নেই।</div>`; return; }
   el.innerHTML = `<h2>এখান থেকে পোস্ট করুন</h2>
     <div class="hint">যে ভিডিও পোস্ট করবেন টিক দিন, নিচে কোন প্ল্যাটফর্মে যাবে বেছে নিন। টাইটেল, বিবরণ আর সার্চ দেখে বাছাই করা ট্যাগ বট থেকে যাবে।</div>
-    ${d.videos.map(pickRow).join("")}
+    ${waitBox}${d.videos.map(pickRow).join("")}
     <button class="btn" id="bgo" disabled>ভিডিও বাছুন</button>
-    <div class="hint">ভিডিও আপনার ফোন থেকে যায় না, আমাদের সার্ভার থেকে সরাসরি যায়। নেট কেটে গেলেও আপলোড চলতে থাকে, পরে এই পেজ খুললে ফলাফল দেখবেন।</div>`;
+    <div class="hint">ভিডিও আপনার ফোন থেকে যায় না, আমাদের সার্ভার থেকে সরাসরি যায়। নেট কেটে গেলে বা Studio বন্ধ করলেও বাকিগুলো সার্ভার নিজে পাঠায় (৫ মিনিট পরপর একটা)।</div>`;
   const go = $("#bgo", el);
+  if ($("#bcancel", el)) $("#bcancel", el).onclick = async (e) => {
+    if (!confirm("অপেক্ষায় থাকা ভিডিওগুলো আর পোস্ট হবে না। বাতিল করবেন?")) return;
+    e.target.disabled = true;
+    try { await api("posting/queue/cancel", { method: "POST", body: "{}" }); batchCard(el); } catch { toast("বাতিল হয়নি, আবার চেষ্টা করুন।"); e.target.disabled = false; }
+  };
   const picked = () => [...el.querySelectorAll(".pick")].filter((r) => r.querySelector(".psel").checked);
   const refresh = () => {
     const rows = picked(), ok = rows.length && rows.every((r) => r.querySelector(".pplat input:checked"));
@@ -813,11 +824,22 @@ async function batchCard(el) {
     const list = rows.map((r) => `• ${r.querySelector(".ptop b").textContent} → ${[...r.querySelectorAll(".pplat input:checked")].map((c) => PLAT[c.dataset.p]).join(", ")}`).join("\n");
     if (!confirm(`এগুলো এখনই সবার জন্য পোস্ট হবে:\n${list}\n\nপাঠাবেন?`)) return;
     go.disabled = true; el.querySelectorAll("input").forEach((c) => (c.disabled = true));
+    // the whole list goes to the server first, so it is finished there even if the phone sleeps
+    let ids;
+    try { ids = (await api("posting/queue", { method: "POST", body: JSON.stringify({ items: rows.map((r) => ({ n: r.dataset.n, key: r.dataset.key, channels: channelsOf(r) })) }) })).ids; }
+    catch (e) { if (e.message !== "login") { toast("শুরু করা যায়নি, আবার চেষ্টা করুন।"); batchCard(el); } return; }
     let okN = 0;
     for (const [i, r] of rows.entries()) {
       go.innerHTML = `<span class="spin"></span> ${bn(i + 1)}/${bn(rows.length)} পাঠানো হচ্ছে…`;
-      try { const p = await postOne(r); if (p && (p.targets || []).some((t) => t.s === "published")) okN++; }
-      catch (e) { if (e.message === "login") return; r.querySelector(".pprog").insertAdjacentHTML("beforeend", `<div class="err">থেমে গেছে: ${esc(e.message)}। পেজ আবার খুলে দেখুন, সার্ভারে হয়তো শেষ হয়েছে।</div>`); }
+      try { const p = await postOne(r, ids[i]); if (p && (p.targets || []).some((t) => t.s === "published")) okN++; }
+      catch (e) {
+        if (e.message === "login") return;
+        if (e.message === "taken") { r.querySelector(".pprog").innerHTML = `<div class="hint">সার্ভার নিজে পাঠাচ্ছে বা পাঠিয়ে দিয়েছে।</div>`; continue; }
+        if (/^ইন্টারনেট|Load failed|Failed to fetch/.test(e.message)) {
+          go.textContent = "↻ অবস্থা দেখুন"; go.disabled = false; go.onclick = async () => { await batchCard(el); el.scrollIntoView(); };
+          toast("নেট কেটে গেছে। বাকিগুলো সার্ভার নিজে পাঠাবে।"); return;
+        }
+        r.querySelector(".pprog").insertAdjacentHTML("beforeend", `<div class="err">থেমে গেছে: ${esc(e.message)}। পেজ আবার খুলে দেখুন, সার্ভারে হয়তো শেষ হয়েছে।</div>`); }
     }
     go.textContent = `শেষ: ${bn(okN)}/${bn(rows.length)}টা ভিডিও পোস্ট হয়েছে`;
     toast("পোস্ট শেষ");
