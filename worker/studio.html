@@ -124,7 +124,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const app = $("#app");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STATUS = { done: "✅ তৈরি", running: "⏳ তৈরি হচ্ছে", starting: "⏳ শুরু হচ্ছে", failed: "❌ সমস্যা", idle: "—" };
-const rateKind = (j) => j.week ? "week" : j.hiur ? "hiur" : "day";
+const rateKind = (j) => j.week ? "week" : "day";   // "day": the Bangla and the Hindi-Urdu ones, made together
 const ICON = (j) => j.kind === "news" ? "📰" : j.kind === "rate" ? (j.week ? "📈" : j.hiur ? "🌏" : "💱") : j.auto === "guide" ? "📘" : /^hiur/.test(j.auto) ? "🌏" : j.auto === "news" ? "🗞️" : "🎬";
 let filter = "all";
 let timer = null;
@@ -205,7 +205,7 @@ async function section(sec) {
   if (sec === "newslist") acts = `<a class="btn" href="#/news">＋ নতুন খবর লিখুন</a>`;
   if (sec === "rates") {
     acts = `<a class="btn" href="/studio/rates">💸 অ্যাপের রেট বসান</a><button class="btn" id="ratevid"></button>`;
-    segs = [["day", "প্রতিদিনের"], ["week", "সাপ্তাহিক"], ["hiur", "হিন্দি-উর্দু"]];
+    segs = [["day", "প্রতিদিনের"], ["week", "সাপ্তাহিক"]];
   }
   if (sec === "shorts") {
     segs = [["guide", "📘 গাইড"], ["hiur", "🌏 হিন্দি-উর্দু"], ["news", "🗞️ খবর"]];
@@ -222,19 +222,20 @@ async function section(sec) {
   app.innerHTML = `${acts ? `<div class="card"><div class="acts">${acts}</div></div>` : ""}
     <div class="card">${segs ? `<div class="seg" id="seg">${segs.map(([k, t]) => `<button data-g="${k}" class="${seg[sec] === k ? "on" : ""}">${t}</button>`).join("")}</div>` : ""}
       <div id="list"><div class="empty"><span class="spin"></span></div></div></div>`;
-  // one button for the open tab: today's riyal and gold videos, the weekly one, or the Hindi-Urdu one
-  const RATE_BTN = { day: ["🎬 আজকের রিয়াল আর স্বর্ণের ভিডিও বানান", "আজকের রিয়াল রেট আর স্বর্ণের ভিডিও বানানো হবে (৫–১০ মিনিট)। বানাবেন?", "new"],
-    week: ["🎬 সাপ্তাহিক ভিডিও বানান", "গত ৭ দিনের রিয়াল আর স্বর্ণের সাপ্তাহিক ভিডিও বানানো হবে (৫–১০ মিনিট)। এই ৭ দিনে অন্তত ৩ দিন রেটের ভিডিও বানানো থাকতে হবে। বানাবেন?", "week"],
-    hiur: ["🎬 হিন্দি-উর্দু ভিডিও বানান", "আজকের রিয়াল রেট (ভারত, পাকিস্তান, নেপাল) আর স্বর্ণের হিন্দি-উর্দু ভিডিও বানানো হবে (৫–১০ মিনিট)। বানাবেন?", "hiur"] };
+  // one button for the open tab: today's riyal and gold videos (Bangla and Hindi-Urdu, two jobs), or the weekly one
+  const RATE_BTN = { day: ["🎬 আজকের রিয়াল আর স্বর্ণের ভিডিও বানান", "আজকের রিয়াল রেট আর স্বর্ণের ভিডিও বানানো হবে, বাংলা আর হিন্দি-উর্দু আলাদা আলাদা (৫–১০ মিনিট)। বানাবেন?", "new"],
+    week: ["🎬 সাপ্তাহিক ভিডিও বানান", "গত ৭ দিনের রিয়াল আর স্বর্ণের সাপ্তাহিক ভিডিও বানানো হবে (৫–১০ মিনিট)। এই ৭ দিনে অন্তত ৩ দিন রেটের ভিডিও বানানো থাকতে হবে। বানাবেন?", "week"] };
   const rateBtn = () => { if ($("#ratevid")) $("#ratevid").textContent = RATE_BTN[seg.rates][0]; };
   rateBtn();
   if ($("#ratevid")) $("#ratevid").onclick = async (e) => {
-    const b = e.currentTarget, kind = seg.rates, [, ask, route] = RATE_BTN[kind];
+    const b = e.currentTarget, kind = seg.rates, [, ask, path] = RATE_BTN[kind];
     const going = (JOBS || []).find((j) => j.kind === "rate" && rateKind(j) === kind && busyJob(j));
     if (going) { toast("একটা এখন তৈরি হচ্ছে।"); location.hash = "#/job/" + going.n; return; }
     if (!confirm(ask)) return;
     b.disabled = true;
-    try { const d = await api("rates-video/" + route, { method: "POST", body: "{}" }); JOBS = null; toast("বানানো শুরু হয়েছে — ৫–১০ মিনিট লাগবে।"); location.hash = "#/job/" + d.n; }
+    try { const d = await api("rates-video/" + path, { method: "POST", body: "{}" }); JOBS = null;
+      toast(d.failed ? `${d.failed} ভিডিও শুরু হয়নি, একটু পরে আবার চাপুন।` : kind === "day" && d.made < 2 ? "বাকি ভাষারটা বানানো শুরু হয়েছে।" : "বানানো শুরু হয়েছে — ৫–১০ মিনিট লাগবে।");
+      if (kind === "day") route(); else location.hash = "#/job/" + d.n; }
     catch (err) { if (err.message !== "login") toast("শুরু করা যায়নি, আবার চেষ্টা করুন।"); b.disabled = false; }
   };
   if ($("#gsp")) {

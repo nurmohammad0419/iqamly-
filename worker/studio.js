@@ -294,6 +294,21 @@ async function newWeekVideo(env) {
 
 // The Hindi-Urdu riyal rate (India, Pakistan, Nepal) and gold videos, Dec 29 2026; one job per date (rates.yml knows it by হিন্দি in the title).
 // They go only to the Hindi-Urdu channel and Page (HIUR_CFG), by hand; videosOf() leaves them out, so Auto never posts them.
+// The one daily button: the Bangla job and the Hindi-Urdu job. When only one of them exists today, only the missing one is
+// made (its voice requests are few a day); when both exist, both are made again. One failing leaves the other running.
+async function newRateBoth(env) {
+  const all = await ghJson(env, "/issues?state=all&per_page=40&sort=created&direction=desc");
+  const has = (title) => all.some((i) => !i.pull_request && i.title === title);
+  const bn = has(`রেট: ${riyadhDay()}`), hi = has(`রেট: হিন্দি-উর্দু — ${riyadhDay()}`);
+  const todo = [["বাংলা", newRateVideo, bn], ["হিন্দি-উর্দু", newHiurVideo, hi]].filter(([, , made]) => !made || bn === hi);
+  let n = 0, made = 0, failed = "";
+  for (const [name, make] of todo) {
+    try { const d = await (await make(env)).json(); n = n || d.n; made++; }
+    catch (e) { console.log("rate video", name, String(e)); failed = name; }
+  }
+  if (!made) throw new Error("rate videos not started");
+  return json({ ok: true, n, made, failed });
+}
 async function newHiurVideo(env) {
   const title = `রেট: হিন্দি-উর্দু — ${riyadhDay()}`;
   const all = await ghJson(env, "/issues?state=all&per_page=40&sort=created&direction=desc");
@@ -726,9 +741,8 @@ export async function handleStudio(request, env, url, ctx) {
     if (route === "new" && request.method === "POST") return await newJob(env, await request.json());
     if (route === "upload" && request.method === "POST") return await upload(request, env, url);
     if (route === "news/new" && request.method === "POST") return await newNews(env, await request.json());
-    if (route === "rates-video/new" && request.method === "POST") return await newRateVideo(env);
+    if (route === "rates-video/new" && request.method === "POST") return await newRateBoth(env);
     if (route === "rates-video/week" && request.method === "POST") return await newWeekVideo(env);
-    if (route === "rates-video/hiur" && request.method === "POST") return await newHiurVideo(env);
     if (route === "guide-short/list" && request.method === "GET") return await guideList(env);
     if (route === "guide-hiur/new" && request.method === "POST") return await newGuideHiur(env, String((await request.json()).slug || ""));
     if (route === "guide-short/new" && request.method === "POST") return await newGuideShort(env, await request.json());
