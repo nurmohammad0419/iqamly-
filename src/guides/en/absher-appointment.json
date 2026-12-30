@@ -15,7 +15,18 @@
     "Absher login (see: How to log in to Absher)"
   ],
   "steps": [
-    "Open the Absher app on your phone and log in — see [How to log in to Absher](/en/guides/login-absher/).",
+    {
+      "text": "Open the Absher app on your phone and tap \"Log In\". If you do not remember your password, you can use \"Log In with Nafath\" — see [How to log in to Absher](/en/guides/login-absher/).",
+      "img": "absher-common/start.webp"
+    },
+    {
+      "text": "Enter your username or iqama number and your password, then tap \"Log In\".",
+      "img": "absher-common/password.webp"
+    },
+    {
+      "text": "Type the 4-digit code that comes by SMS, only in the Absher app. Never tell this code to anyone.",
+      "img": "absher-common/sms-code.webp"
+    },
     {
       "text": "Tap \"Other\" at the bottom right.",
       "img": "absher-appointment/home.webp"

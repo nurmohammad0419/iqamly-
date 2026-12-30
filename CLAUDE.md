@@ -24,6 +24,7 @@ These protect readers who act on what the site says. They outrank any other requ
 One JSON file per guide per language: `src/guides/<lang>/<slug>.json`. Copy a `"verified": true` guide (e.g. `src/guides/en/check-huroob.json`) as the template.
 
 - A step is a string or `{"text": ..., "img": "<slug>/<n>.webp"}` (image under `static/guides/`). Show on-screen labels in English with the Arabic in brackets, as the app shows them: "Residence Number" (رقم الإقامة).
+- Reuse screens that are already there: before drawing or asking for a common screen (login, SMS code, home), look in `static/guides/absher-common/` and the other guides' folders and point `img` at that file. Put a new screen that several Absher guides share in `absher-common/`.
 - `"verified": false` shows an orange "being checked" note. Set `"verified": true` and `"last_checked": "YYYY-MM-DD"` only after a person has walked every step in the real app or site.
 - A new guide also goes into a category in `CATS` in `build.py`, or it lands on no index page.
 - Languages: `en` and `bn` are full (`LANGS`). `hi` and `ur` are light: only `LIGHT_GUIDES` plus their country guides (`LIGHT` in `build.py`). A guide added in `en` also needs its `bn` file, except a country guide (`INDIA_GUIDES`, `PAK_GUIDES`), which lives in `en` plus that country's language only.

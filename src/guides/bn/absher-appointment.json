@@ -15,7 +15,18 @@
     "Absher লগইন (দেখুন: Absher-এ লগইন করার গাইড)"
   ],
   "steps": [
-    "মোবাইলে Absher অ্যাপ খুলে লগইন করুন — দেখুন [Absher-এ লগইন করার গাইড](/bn/guides/login-absher/)।",
+    {
+      "text": "মোবাইলে Absher অ্যাপ খুলে \"Log In\" চাপুন। পাসওয়ার্ড মনে না থাকলে \"Log In with Nafath\" দিয়েও ঢোকা যায় — দেখুন [Absher-এ লগইন করার গাইড](/bn/guides/login-absher/)।",
+      "img": "absher-common/start.webp"
+    },
+    {
+      "text": "ইউজার নেম বা ইকামা নম্বর আর পাসওয়ার্ড লিখে \"Log In\" চাপুন।",
+      "img": "absher-common/password.webp"
+    },
+    {
+      "text": "মোবাইলে SMS-এ আসা ৪ সংখ্যার কোড শুধু Absher অ্যাপেই লিখুন। এই কোড কাউকে বলবেন না।",
+      "img": "absher-common/sms-code.webp"
+    },
     {
       "text": "নিচে ডান পাশে \"Other\" চাপুন।",
       "img": "absher-appointment/home.webp"
