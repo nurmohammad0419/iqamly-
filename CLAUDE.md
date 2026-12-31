@@ -11,6 +11,18 @@ These protect readers who act on what the site says. They outrank any other requ
 - Iqamly is independent: present it as a helper, never as a government service. Step pictures are drawings (`gen_art.py`) or the owner's own screenshots, without government logos or anyone's personal data.
 - A fee, rate, or rule is dated: it carries the date it was checked, and the page says where to confirm it.
 
+## Ask the owner first
+
+Get the owner's clear yes before you do any of these. Say exactly what will change or be deleted, then wait for the answer.
+
+- Delete anything: a guide, tool, news item, photo, text, page or file.
+- Merge two guides or pages into one.
+- Make a big change to the site: design, menu, home page, a new feature, settings, or many pages at once.
+
+If the owner asks for something to be deleted, that is the permission for that thing only. Ask again before deleting anything extra along with it.
+
+No need to ask, once all checks pass: adding a guide, photo or information the owner sent, and correcting a wrong fact or spelling.
+
 ## Workflow
 
 `src/` (content) → `python3 build.py` → `site/` (the built site, committed). Push to `main` deploys to Cloudflare (`.github/workflows/deploy.yml` rebuilds first).
