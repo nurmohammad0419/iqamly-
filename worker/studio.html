@@ -671,6 +671,8 @@ const TSTATE = { published: "✅ পোস্ট হয়েছে", publishing
 const VIA = (t) => (t.via === "direct" ? " <span class=\"cnt\">(সরাসরি)</span>" : t.via === "uplika" ? " <span class=\"cnt\">(Uplika)</span>" : "");
 function postedLines(rec) {
   if (!rec) return "";
+  if (rec.status === "sending" && !(rec.targets || []).length && Date.now() - Date.parse(rec.at) > 30 * 60e3)   // broken off on the way: it never came back to say how it went
+    return `<div class="warn">❌ পাঠানো মাঝপথে থেমে গেছে (${ago(rec.at)})। নিচে “আবার পোস্ট করুন” চাপুন। YouTube Studio-তে অর্ধেক যাওয়া ভিডিওটা “Pending” দেখালে সেটা মুছে দিন।</div>`;
   if (rec.status === "sending" && !(rec.targets || []).length) return `<div class="ok">⏳ পাঠানো চলছে · ${ago(rec.at)}। কয়েক মিনিট পরে আবার দেখুন।</div>`;
   if (!rec.targets || !rec.targets.length) return `<div class="warn">❌ ${rec.by === "auto" ? "অটো পোস্ট" : "পোস্ট"} হয়নি${rec.error ? ` (${esc(rec.error)})` : ""}। নিচে আবার পোস্ট করতে পারেন।</div>`;
   return `<div class="ok">${rec.by === "auto" ? "⚡ অটো" : "✋ আপনি"} পোস্ট করেছেন · ${ago(rec.at)}<br>` + rec.targets.map((t) =>

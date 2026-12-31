@@ -123,30 +123,26 @@ export async function finish(env, cfg, provider, url) {
 }
 
 // ---------- the bot's file, read from the private bot repo ----------
-async function asset(gh, id, range) {
-  const r = await gh(`/releases/assets/${id}`, { headers: { accept: "application/octet-stream" }, redirect: "manual" });
-  const loc = r.headers.get("location");
-  if (!loc) throw new Error(`GitHub file ${r.status}`);
-  const s = await fetch(loc, { headers: range ? { range } : {} });
-  if (!s.ok) throw new Error(`GitHub file ${s.status}`);
+// keep: remembers the file's address between the parts of one upload (fewer requests; asked again if it stops working)
+async function asset(gh, id, range, keep = {}) {
+  if (!keep.loc) {
+    const r = await gh(`/releases/assets/${id}`, { headers: { accept: "application/octet-stream" }, redirect: "manual" });
+    keep.loc = r.headers.get("location");
+    if (!keep.loc) throw new Error(`GitHub file ${r.status}`);
+  }
+  const s = await fetch(keep.loc, { headers: range ? { range } : {} });
+  if (!s.ok) { keep.loc = ""; throw new Error(`GitHub file ${s.status}`); }
   return s;
 }
 // a body of exactly `size` bytes, streamed from GitHub without holding the video in memory
-// on(sent, total) hears how much has gone, about 40 times per file. range: only that part of the file (size = its length)
-async function body(gh, id, size, on, range) {
-  const s = await asset(gh, id, range);
+// range: only that part of the file (size = its length). The bytes must never pass through our own code (a TransformStream
+// with a transform function, a reader): that costs CPU time for every MB, and Cloudflare stopped a 121 MB video halfway
+// for it ("Worker exceeded CPU time limit", Dec 31 2026). So progress is told between the parts, not inside them.
+async function body(gh, id, size, range, keep) {
+  const s = await asset(gh, id, range, keep);
   if (range && s.status !== 206) throw new Error(`GitHub part ${s.status}`);
   const { readable, writable } = new FixedLengthStream(size);
-  let src = s.body;
-  if (on) {
-    let sent = 0, last = 0;
-    src = src.pipeThrough(new TransformStream({ transform(c, ctl) {
-      sent += c.byteLength;
-      if (sent - last >= size / 40 || sent >= size) { last = sent; try { on(sent, size); } catch {} }
-      ctl.enqueue(c);
-    } }));
-  }
-  src.pipeTo(writable).catch(() => {});
+  s.body.pipeTo(writable).catch(() => {});
   return readable;
 }
 // the video's length in seconds, from the mp4 header (first 256 KB, or the last 1 MB when the header is at the end)
@@ -177,18 +173,22 @@ async function googleToken(env, d) {
   if (r.status === 400 || r.status === 401) throw new Error("YouTube: sign in again (📤 tab)");
   return (await jsonOf(r, "Google")).access_token;
 }
-// Cloudflare lets a Worker send at most 100 MB in one request (more gives 413), so the video goes in parts of 32 MB.
+// Cloudflare lets a Worker send at most 100 MB in one request (more gives 413), so the video goes in parts
+// of 16 MB (bigger for very long videos, so that it stays about 10 parts: the free plan allows 50 requests per run).
 // YouTube answers 308 after each part, with how much it has, and the finished video after the last one.
-const PART = 32 * 1024 * 1024;       // must be a multiple of 256 KB
+const MB16 = 16 * 1024 * 1024;       // must be a multiple of 256 KB
+const partSize = (size) => Math.min(96 * 1024 * 1024, MB16 * Math.max(1, Math.ceil(size / (10 * MB16))));
 async function sendParts(gh, loc, at, { id, size }, on) {
-  const auth = { authorization: `Bearer ${at}` };
+  const auth = { authorization: `Bearer ${at}` }, part = partSize(size), keep = {};
+  const say = (n) => { if (on) try { on(n, size); } catch {} };
   let from = 0, bad = 0;
+  say(0);
   for (;;) {
     let r = null;
     try {
-      const to = Math.min(size, from + PART), n = to - from, base = from;
+      const to = Math.min(size, from + part), n = to - from;
       r = await fetch(loc, { method: "PUT", redirect: "manual", headers: { ...auth, "content-type": "video/mp4", "content-length": String(n), "content-range": `bytes ${from}-${to - 1}/${size}` },
-        body: await body(gh, id, n, on && ((sent) => on(base + sent, size)), `bytes=${from}-${to - 1}`) });
+        body: await body(gh, id, n, `bytes=${from}-${to - 1}`, keep) });
     } catch (e) { if (++bad > 4) throw e; }
     if (r && r.status !== 308 && r.status < 500) return r;       // finished, or refused
     if (!r || r.status >= 500) {                                 // broken off: ask how much arrived, go on from there
@@ -201,7 +201,7 @@ async function sendParts(gh, loc, at, { id, size }, on) {
     const got = (r.headers.get("range") || "").match(/-(\d+)$/);
     const next = got ? Number(got[1]) + 1 : 0;
     if (next <= from && ++bad > 4) throw new Error("YouTube upload stopped");
-    from = next;
+    from = next; say(from);
   }
 }
 // meta = { title, description, tags[] }, video = { asset:{id,size}, wide, thumb? }
@@ -246,9 +246,10 @@ export async function facebook(env, gh, state, video, meta, on, want) {
   const G = `https://graph.facebook.com/${FBV}`, page = state.direct.facebook.id, token = d.token;
   const start = await jsonOf(await fetch(`${G}/${page}/video_reels`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ upload_phase: "start", access_token: token }) }), "Facebook");
   if (!start.video_id) throw new Error("Facebook gave no video id");
+  if (on) on(0, video.asset.size);
   const up = await fetch(start.upload_url || `https://rupload.facebook.com/video-upload/${FBV}/${start.video_id}`, {
     method: "POST", headers: { authorization: `OAuth ${token}`, offset: "0", file_size: String(video.asset.size), "content-type": "application/octet-stream", "content-length": String(video.asset.size) },
-    body: await body(gh, video.asset.id, video.asset.size, on) });
+    body: await body(gh, video.asset.id, video.asset.size) });
   await jsonOf(up, "Facebook upload");
   await jsonOf(await fetch(`${G}/${page}/video_reels`, { method: "POST", headers: FORM,
     body: form({ access_token: token, video_id: start.video_id, upload_phase: "finish", video_state: "PUBLISHED", description: meta.description, title: meta.title }) }), "Facebook publish");
