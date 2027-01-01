@@ -301,6 +301,17 @@ CATS = [
     ("pk", "🇵🇰", PAK_GUIDES),
     ("life", "🏠", ["family-visit-visa", "extend-family-visit-visa", "open-bank-wallet-account", "nusuk-umrah-permit", "hajj-for-residents", "ejar-rent-contract", "sehhaty-appointment", "report-scam-kollona-amn", "pay-electricity-bill", "pay-mobile-internet-bill", "shopping-deals-saudi", "emergency-numbers-hospital", "health-insurance-coverage-complaint", "public-transport-saudi", "rules-to-avoid-fines", "permanent-family-visa", "expat-death-repatriation"]),
 ]
+# "Find my guide" (help page): situations mapped to guides in order
+HELP = [("help_new", "👋", ["new-in-saudi-first-90-days", "get-sim-card", "setup-nafath", "open-absher-account", "login-absher", "tawakkalna-app", "national-address", "check-health-insurance", "ejar-rent-contract"]),
+        ("help_gohome", "✈️", ["check-iqama-expiry", "check-court-case", "check-huroob", "bangladesh-special-exit", "check-final-exit"]),
+        ("help_huroob", "⚠️", ["check-huroob", "check-court-case", "labor-complaint", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive", "bangladesh-nid-from-abroad"]),
+        ("help_salary", "💰", ["qiwa-contract", "check-gosi", "qiwa-employment-certificate", "labor-complaint", "musaned-domestic-worker", "report-scam-kollona-amn"]),
+        ("help_jobchange", "🔁", ["qiwa-contract", "check-huroob", "check-company-nitaqat", "qiwa-accept-transfer", "qiwa-employment-certificate"]),
+        ("help_vacation", "🧳", ["check-passport", "check-court-case", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "request-own-exit-reentry-visa", "check-exit-reentry-visa"]),
+        ("help_passport", "🛂", ["check-passport", "bangladesh-epassport-apply", "bangladesh-embassy-appointment", "update-passport-info"]),
+        ("help_car", "🚗", ["get-driving-license", "book-driving-school-appointment", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "renew-driving-license", "book-fahas", "renew-istimara", "najm-accident-report", "vehicle-ownership"]),
+        ("help_lost", "🔎", ["report-lost-iqama", "report-lost-passport", "absher-appointment", "bangladesh-embassy-appointment"]),
+        ("help_family", "👨‍👩‍👧", ["family-visit-visa", "nusuk-umrah-permit"])]
 HOME_SITS = [("help_salary", "💰"), ("help_huroob", "⚠️"), ("help_gohome", "✈️"), ("help_jobchange", "🔁"), ("help_vacation", "🧳"), ("help_lost", "🔎")]
 POPULAR = ["check-huroob", "check-iqama-expiry", "check-traffic-violations", "bangladesh-epassport-apply", "check-exit-reentry-visa", "check-sims-on-iqama"]
 # short names for the "most needed" buttons, so they are not cut off on a phone
@@ -524,7 +535,80 @@ def ref_row(slug, icon, title, summary, lang, cls=""):
             f'<span class="gt">{e(title)}</span></a>')
 
 
-def cat_sections(guides, t, lang, limit=None, tiles=False, first=(), refs_chip=""):
+# ---- home page (2027 redesign): short hero, emergency card, 4 big problems, quick checks ----
+HOME_TOP = ["help_gohome", "help_huroob", "help_salary", "help_vacation"]   # most-viewed situations (visitor data, Dec 2026)
+HOME_REST = ["help_jobchange", "help_lost", "help_new", "help_passport", "help_car", "help_family"]
+HOME_CHECKS = [("check-huroob", "q_huroob", "alert"), ("check-iqama-expiry", "q_iqama", "id"),
+               ("check-traffic-violations", "q_traffic", "car"), ("check-exit-reentry-visa", "q_exit", "cal")]
+HOME_TOOLS2 = ["hisab", "visa-iqama-cost", "end-of-service", "cv-maker"]
+ICONS = {
+    "plane": "M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z", "alert": "M12 3l10 18H2L12 3zM12 10v4M12 17.5v.5",
+    "wallet": "M3 7h18v12H3zM3 7l3-4h12l3 4M16 13h2", "bag": "M4 8h16v12H4zM9 8V5h6v3M4 13h16",
+    "swap": "M4 7h13l-3-3M20 17H7l3 3", "lost": "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5M8.5 11h5",
+    "person": "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 20a8 8 0 0 1 16 0", "passport": "M6 3h12v18H6zM12 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM9 17h6",
+    "car": "M5 16h14M6 16l1.5-6h9L18 16M5 16v3M19 16v3",
+    "family": "M8 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM16 7a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM3 21v-6a5 5 0 0 1 10 0M11 21v-6a5 5 0 0 1 10 0",
+    "id": "M3 6h18v12H3zM7 10h4M7 14h6M15 10h3v4h-3z", "cal": "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",
+    "phone": "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A17 17 0 0 1 4 5a1 1 0 0 1 1-1z",
+    "check": "M5 12l4.5 4.5L19 7", "lock": "M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3",
+    "shield": "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5",
+    "chev": "M9 6l6 6-6 6", "down": "M6 9l6 6 6-6"}
+SIT_ICON = {"help_gohome": "plane", "help_huroob": "alert", "help_salary": "wallet", "help_vacation": "bag", "help_jobchange": "swap",
+            "help_lost": "lost", "help_new": "person", "help_passport": "passport", "help_car": "car", "help_family": "family"}
+
+
+def svg(name, size=24, cls=""):
+    c = f' class="{cls}"' if cls else ""
+    return (f'<svg{c} width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{ICONS[name]}"/></svg>')
+
+
+def em_card(t, lang):
+    """Emergency numbers, small: one line with a 911 call button on a phone; the other numbers open on tap."""
+    n = lambda num, lab: f'<a href="tel:{num}"><b dir="ltr">{num}</b><span>{e(lab)}</span></a>'
+    return (f'<aside class="emcard" aria-label="{e(t["em_btn"])}">'
+            f'<div class="emhead"><span class="emi">{svg("phone", 20)}</span><span class="emt"><b>{e(t["em_q"])}</b><small>{e(t["em_free"])}</small></span></div>'
+            f'<a class="em911" href="tel:911"><b dir="ltr">911</b> {e(t["em_call911"])}</a>'
+            f'<button class="emtog" type="button" aria-expanded="false" aria-controls="emx" aria-label="{e(t["em_others"])}">'
+            f'<span class="emtl">{e(("، " if t.get("dir") == "rtl" else ", ").join([t["em_amb"], t["em_fire"], t["em_police"]]))}</span>{svg("down", 18)}</button>'
+            f'<div class="emx" id="emx">{n("997", t["em_amb"])}{n("998", t["em_fire"])}{n("999", t["em_police"])}</div>'
+            f'<a class="emlink" href="/{lang}/guides/emergency-what-to-do/">{e(t["em_more"])} →</a></aside>'
+            '<script>(function(){var a=document.querySelector(".emcard"),b=a&&a.querySelector(".emtog");'
+            'if(b)b.addEventListener("click",function(){var o=a.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")})})();</script>')
+
+
+def hero2(t, lang, search_html):
+    """Short hero: greeting, headline, one line, big search and three small trust chips; the emergency card beside it."""
+    chips = (f'<ul class="hchips"><li>{svg("check", 15)}{e(t["stat_free"])}</li><li>{svg("lock", 15)}{e(t["trust_pw_short"])}</li>'
+             f'<li>{svg("shield", 15)}{e(t["trust_src_short"])}</li></ul>')
+    return (f'<div class="wrap hero2"><div class="herocard"><p class="hello">{e(t["hero_hello"])}</p>'
+            f'<h1>{e(t["hero_a"])} <mark>{e(t["hero_b"])}</mark></h1><p class="sub">{e(t["hero_short"])}</p>'
+            f'{search_html}{chips}</div>{em_card(t, lang)}</div>')
+
+
+def home_problems(t, lang):
+    """'What is your problem?': the 4 most-used situations big, the other 6 under 'See more'."""
+    cnt = {k: len(sl) for k, ic, sl in HELP}
+    big = "".join(
+        f'<a class="pcard{" amb" if i % 2 else ""}" href="/{lang}/help/#{k}"><span class="pi">{svg(SIT_ICON[k])}</span>'
+        f'<span class="pt"><b>{e(t[k])}</b><small>{e(t["sitsub_" + k[5:]])}</small>'
+        f'<em>{dg(cnt.get(k, 0), lang)}{e(t["sit_guides"])}</em></span>{svg("chev", 18, "chev")}</a>'
+        for i, k in enumerate(HOME_TOP))
+    rest = "".join(f'<a href="/{lang}/help/#{k}">{svg(SIT_ICON[k], 20)}<span>{e(t[k])}</span></a>' for k in HOME_REST)
+    return (f'<section class="probs"><h2>{e(t["sit_title"])}</h2><p class="psub">{e(t["sit_sub"])}</p>'
+            f'<div class="pgrid">{big}</div>'
+            f'<details class="pmore"><summary><span class="pm1">{e(t["sit_more_btn"])} ({dg(len(HOME_REST), lang)})</span>'
+            f'<span class="pm2">{e(t["sit_less_btn"])}</span>{svg("down", 16)}</summary>'
+            f'<div class="prest">{rest}</div><a class="pall" href="/{lang}/help/">{e(t["sit_all"])} →</a></details></section>')
+
+
+def home_checks(t, lang, by):
+    tiles = "".join(f'<a href="/{lang}/guides/{sl}/" title="{e(by[sl]["title"])}">{svg(ic, 22)}<span>{e(t[k])}</span></a>'
+                    for sl, k, ic in HOME_CHECKS if sl in by)
+    return f'<section class="qchecks"><h2>{e(t["quick_title"])}</h2><div class="qgrid">{tiles}</div></section>'
+
+
+def cat_sections(guides, t, lang, limit=None, tiles=False, first=(), refs_chip="", tiles_only=False):
     """Guides grouped by topic. tiles=True (home): a grid of topics on top; else sticky chips to jump."""
     by = {g["slug"]: g for g in guides}
     cats = sorted(CATS, key=lambda c: 0 if c[0] in first else 1)
@@ -545,6 +629,10 @@ def cat_sections(guides, t, lang, limit=None, tiles=False, first=(), refs_chip="
     rest = [g for g in guides if g["slug"] not in used]
     if rest:
         secs.append(f'<section class="cat"><h2>{e(t["guides_title"])}</h2><div class="glist">{"".join(card(x, lang, t) for x in rest)}</div></section>')
+    if tiles_only:   # home: only the topic tiles, no guide lists
+        return (f'<section class="topicsec"><div class="h2row"><h2>{e(t["topics_title"])}</h2>'
+                f'<a class="h2link" href="/{lang}/guides/">{e(t["see_all"])} ({dg(len(guides), lang)}) →</a></div>'
+                f'<div class="topics">{"".join(tl)}</div></section>')
     if tiles:
         top = (f'<section class="topicsec"><h2><span class="cic">📚</span>{e(t["topics_title"])}<small>{dg(len(guides), lang)}</small></h2>'
                f'<div class="topics">{"".join(tl)}</div></section>')
@@ -756,30 +844,16 @@ def build_lang(lang):
 
     # home
     by = {g["slug"]: g for g in guides}
-    pop = "".join(f'<a href="/{lang}/guides/{x}/" title="{e(by[x]["title"])}">{by[x]["icon"]} {e(POP_SHORT.get(lang, {}).get(x) or by[x]["title"])}</a>' for x in POPULAR if x in by)
-    sits = "".join(f'<a href="/{lang}/help/#{k}">{ic} {e(t[k])}</a>' for k, ic in HOME_SITS)
-    body = f"""{em_strip(t, lang)}
-<div class="hero"><div class="wrap hero-in">
-<div class="hero-text">
-<p class="hello">{e(t['hero_hello'])}</p>
-<h1>{e(t['hero_a'])} <mark>{e(t['hero_b'])}</mark></h1>
-<p class="sub">{e(t['hero_text'])}</p>
-<form class="search" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t['search_placeholder'])}" data-empty="{e(t['search_empty'])}" data-req="{e(t['req_btn'])}" data-reqdone="{e(t['req_done'])}" aria-label="{e(t['search_placeholder'])}"><button type="submit" id="searchbtn">{e(t['search_btn'])}</button><ul id="results" class="results"></ul></form>
-<ul class="stats"><li><b>{dg(len(guides), lang)}</b> {e(t['stat_guides'])}</li><li>🌐 {e(t['stat_langs'])}</li><li>✓ {e(t['stat_free'])}</li></ul>
-<p class="poptitle">{e(t['sit_title'])}</p><div class="sits">{sits}<a class="sitmore" href="/{lang}/help/">{e(t['sit_more'])} →</a></div>
-<a class="helpcta hisabcta" href="/hisab/#{lang}">💰 {e(t['hisab_cta'])}</a>
-<p class="poptitle">{e(t['popular_now'])}</p><div class="pop popgrid">{pop}</div>
-</div>
-<div class="hero-art" aria-hidden="true">{HERO_ART}</div>
-</div><div class="crenel"></div></div></div>
-<div class="wrap">
-{home_rates(lang, e)}
-<div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
-{cat_sections(guides, t, lang, limit=4, tiles=True)}
-{ref_home}
-<section><h2><span class="cic">🧮</span>{e(t['tools_title'])}</h2><div class="grid">{tool_cards(t, lang, HOME_TOOLS)}</div><a class="seeall" href="/{lang}/tools/">{e(t['all_tools'])} →</a></section>
+    search_html = (f'<form class="search" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t["search_placeholder"])}" '
+                   f'data-empty="{e(t["search_empty"])}" data-req="{e(t["req_btn"])}" data-reqdone="{e(t["req_done"])}" aria-label="{e(t["search_placeholder"])}">'
+                   f'<button type="submit" id="searchbtn">{e(t["search_btn"])}</button><ul id="results" class="results"></ul></form>')
+    body = f"""{hero2(t, lang, search_html)}
+<div class="wrap home2">
+{home_problems(t, lang)}
+<div class="hrow">{home_checks(t, lang, by)}{home_rates(lang, e, compact=True)}</div>
+<div class="hrow">{cat_sections(guides, t, lang, tiles_only=True)}
+<section class="htools"><div class="h2row"><h2>{e(t['pop_tools'])}</h2><a class="h2link" href="/{lang}/tools/">{e(t['all_tools'])} →</a></div><div class="grid">{tool_cards(t, lang, HOME_TOOLS2)}</div></section></div>
 <section class="pwa" hidden><div><h2><span class="cic">📲</span>{e(t['pwa_title'])}</h2><p>{e(t['pwa_text'])}</p><p class="pwa-ios" hidden>{e(t['pwa_ios'])}</p></div><button class="btn btn-main pwa-btn" type="button" data-done="{e(t['pwa_done'])}" hidden>{e(t['pwa_btn'])}</button></section>
-<section><h2><span class="cic">🌐</span>{e(t['languages_title'])}</h2><p>{e(t['languages_text'])}</p>{lang_chips(lang)}</section>
 </div>"""
     write(base / "index.html", layout(t, lang, t["site_name"], body, ""))
     pages.append("")
@@ -920,16 +994,6 @@ document.getElementById('h2g').addEventListener('submit',function(ev){{
     pages.append("tools/hijri-date/")
 
     # "Find my guide" — situations mapped to guides in order
-    HELP = [("help_new", "👋", ["new-in-saudi-first-90-days", "get-sim-card", "setup-nafath", "open-absher-account", "login-absher", "tawakkalna-app", "national-address", "check-health-insurance", "ejar-rent-contract"]),
-            ("help_gohome", "✈️", ["check-iqama-expiry", "check-court-case", "check-huroob", "bangladesh-special-exit", "check-final-exit"]),
-            ("help_huroob", "⚠️", ["check-huroob", "check-court-case", "labor-complaint", "bangladesh-special-exit", "bmet-card-check", "remittance-incentive", "bangladesh-nid-from-abroad"]),
-            ("help_salary", "💰", ["qiwa-contract", "check-gosi", "qiwa-employment-certificate", "labor-complaint", "musaned-domestic-worker", "report-scam-kollona-amn"]),
-            ("help_jobchange", "🔁", ["qiwa-contract", "check-huroob", "check-company-nitaqat", "qiwa-accept-transfer", "qiwa-employment-certificate"]),
-            ("help_vacation", "🧳", ["check-passport", "check-court-case", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "request-own-exit-reentry-visa", "check-exit-reentry-visa"]),
-            ("help_passport", "🛂", ["check-passport", "bangladesh-epassport-apply", "bangladesh-embassy-appointment", "update-passport-info"]),
-            ("help_car", "🚗", ["get-driving-license", "book-driving-school-appointment", "check-traffic-violations", "check-vehicle-insurance", "pay-traffic-fines", "renew-driving-license", "book-fahas", "renew-istimara", "najm-accident-report", "vehicle-ownership"]),
-            ("help_lost", "🔎", ["report-lost-iqama", "report-lost-passport", "absher-appointment", "bangladesh-embassy-appointment"]),
-            ("help_family", "👨‍👩‍👧", ["family-visit-visa", "nusuk-umrah-permit"])]
     items = ""
     for key, ic, slugs in HELP:
         lis = "".join(f'<li><a href="/{lang}/guides/{x}/">{by[x]["icon"]} {e(by[x]["title"])}</a></li>' for x in slugs if x in by)
@@ -1147,20 +1211,9 @@ def build_light(lang):
     ref_chip = f'<a href="#refs">🚨 {e(t["ref_title"])}</a>' if refs else ""
     more = (f'<section class="lightmore"><h2><span class="cic">🌐</span>{e(t["light_more_title"])}</h2><p>{e(t["light_more_text"])}</p>'
             f'<p><a class="btn btn-main" href="/en/guides/">{e(t["light_more_btn"])} →</a></p></section>').replace("{n}", str(len(guides)))
-    body = f"""{em_strip(t, lang)}
-<div class="hero"><div class="wrap hero-in">
-<div class="hero-text">
-<p class="hello">{e(t['hero_hello'])}</p>
-<h1>{e(t['hero_a'])} <mark>{e(t['hero_b'])}</mark></h1>
-<p class="sub">{e(t['hero_text'])}</p>
-{search.replace("{cls}", "")}
-<ul class="stats"><li><b>{len(guides)}</b> {e(t['stat_guides'])}</li><li>✓ {e(t['stat_free'])}</li></ul>
-</div>
-<div class="hero-art" aria-hidden="true">{HERO_ART}</div>
-</div><div class="crenel"></div></div></div>
-<div class="wrap">
-{home_rates(lang, e)}
-<div class="trust"><div><b>✓</b>{e(t['trust_free'])}</div><div><b>🔒</b>{e(t['trust_password'])}</div><div><b>ℹ️</b>{e(t['trust_official'])}</div></div>
+    body = f"""{hero2(t, lang, search.replace("{cls}", ""))}
+<div class="wrap home2">
+{home_rates(lang, e, compact=True)}
 {cat_sections(guides, t, lang, tiles=True, first=first)}
 {ref_sec}
 <section class="cat"><h2><span class="cic">🧰</span>{e(t['lt_home_h'])}</h2><div class="grid">{letter_card(t, lang, e)}</div></section>

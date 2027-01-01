@@ -330,20 +330,25 @@ ask();setInterval(due,6e4);document.addEventListener('visibilitychange',due)}
 """
 
 
-def home_rates(lang, e):
-    """Small live box for the home page: today's market rate for 4 countries + gold 22K/24K, linking to the full page."""
+HOME_CUR = {"bn": ["BDT"], "hi": ["INR"], "ur": ["PKR"]}   # compact home box: the reader's own country (English shows all)
+
+
+def home_rates(lang, e, compact=False):
+    """Small live box for the home page: today's market rate for 4 countries + gold 22K/24K, linking to the full page.
+    compact=True (new home page): only the reader's own country on bn/hi/ur pages."""
     X = TX[lang]
+    only = HOME_CUR.get(lang) if compact else None
     cells = "".join(f'<a class="hrc" href="/{lang}/tools/remit-rates/"><span>{e(n)}</span><b id="hr-{c}" dir="ltr">…</b><small dir="ltr">1 SAR</small></a>'
-                    for c, n in X["rr_tabs"].items())
+                    for c, n in X["rr_tabs"].items() if not only or c in only)
     gold = "".join(f'<a class="hrc" href="/{lang}/tools/remit-rates/#gold"><span>🥇 {k}K {e(X["rr_home_gold"])}</span><b id="hr-g{k}">…</b><small id="hr-w{k}">SAR</small></a>' for k in (24, 22))
     nf = "bn-BD" if lang == "bn" else "en-US"
     js = ("(function(){var NF=new Intl.NumberFormat('" + nf + "',{maximumFractionDigits:2}),S={BDT:'৳',INR:'₹',PKR:'Rs',NPR:'Rs'},"
           "$=function(i){return document.getElementById(i)};"
-          "function show(r){if(!r)return;['BDT','INR','PKR','NPR'].forEach(function(c){var v=r[c]||r[c.toLowerCase()];if(v>0)$('hr-'+c).textContent=NF.format(v)+' '+S[c];});"
+          "function show(r){if(!r)return;['BDT','INR','PKR','NPR'].forEach(function(c){var v=r[c]||r[c.toLowerCase()],el=$('hr-'+c);if(v>0&&el)el.textContent=NF.format(v)+' '+S[c];});"
           "}"
           + GOLD_JS + "iqGold(" + json.dumps(LOCALE[lang]) + ",function(g,w){if(!(g>0))return;[24,22].forEach(function(k){$('hr-g'+k).textContent=NF.format(Math.round(g*k/24*100)/100);$('hr-w'+k).textContent='SAR · '+w})});"
           "fetch('https://open.er-api.com/v6/latest/SAR').then(function(x){return x.json()}).then(function(d){if(!d||!d.rates)throw 0;show(d.rates)})"
           ".catch(function(){fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json').then(function(x){return x.json()}).then(function(d){show(d&&d.sar)}).catch(function(){})});})();")
-    return (f'<section class="hrates"><h2><span class="cic">💸</span><a href="/{lang}/tools/remit-rates/">{e(X["rr_home"])}</a></h2>'
+    return (f'<section class="hrates{" compact" if compact else ""}"><h2><span class="cic">💸</span><a href="/{lang}/tools/remit-rates/">{e(X["rr_home"])}</a></h2>'
             f'<div class="hrgrid">{cells}{gold}</div><p><a class="btn btn-main" href="/{lang}/tools/remit-rates/">{e(X["rr_home_more"])} →</a></p></section>'
             f'<script>{js}</script>')
