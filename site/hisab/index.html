@@ -164,6 +164,8 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width
 .sw{width:56px;height:32px;border-radius:16px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none;transition:background .2s}.sw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgb(0 0 0 / .25);transition:transform .2s}
 .sw[aria-checked=true]{background:var(--in)}.sw[aria-checked=true] i{transform:translateX(24px)}
 .cyc{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--edge);background:var(--field);color:var(--ink);border-radius:999px;padding:8px 16px;font:600 15px inherit;cursor:pointer;min-height:44px;flex:none}.cyc svg{width:20px;height:20px}
+.lrow{flex-wrap:wrap}.srow.lrow .sl{flex:1 0 auto}.langb{margin:0;margin-inline-start:auto;padding:0 14px 0 16px;position:relative}.langb select{-webkit-appearance:none;appearance:none;background:none!important;border:0!important;box-shadow:none;color:inherit;font:600 16px inherit;min-height:44px;width:auto;padding:0 22px 0 0;cursor:pointer}[dir=rtl] .langb select{padding:0 0 0 22px}
+.langb::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);margin-inline-start:-20px;pointer-events:none}
 .sbtn{padding:8px 14px;min-height:40px;font-size:14px;flex:none}
 @media(max-width:600px){.srow.col .tt{margin-left:0}}
 .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
@@ -449,7 +451,7 @@ html[lang=ur] body{font-family:"Noto Naskh Arabic","Segoe UI","Noto Nastaliq Urd
       <button class="back" data-back>‹ <span data-en="More">আরও</span></button>
     <div class="card sgroup" style="margin-top:6px">
       <div class="srow"><span class="ic" data-ico="loan" style="--c:var(--pri)"></span><div class="sl"><b data-en="Your profile">আপনার প্রোফাইল</b><small id="modecur"></small></div><button class="btn ghost sbtn" id="modechg" data-en="Change">বদলান</button></div>
-      <div class="srow"><span class="ic" data-ico="globe" style="--c:var(--in)"></span><div class="sl"><b data-en="Language">ভাষা</b><small>Language</small></div><div class="tt pick" id="langpick" style="width:236px;grid-template-columns:1fr 1fr"><button type="button" data-v="bn" lang="bn">বাংলা</button><button type="button" data-v="en" lang="en">English</button><button type="button" data-v="hi" lang="hi">हिन्दी</button><button type="button" data-v="ur" lang="ur">اردو</button></div></div>
+      <div class="srow lrow"><span class="ic" data-ico="globe" style="--c:var(--in)"></span><div class="sl"><b data-en="Language">ভাষা</b><small>Language</small></div><label class="cyc langb"><select id="langpick" aria-label="Language · ভাষা"><option value="bn" lang="bn">বাংলা</option><option value="en" lang="en">English</option><option value="hi" lang="hi">हिन्दी</option><option value="ur" lang="ur">اردو</option></select></label></div>
       <div class="srow"><span class="ic" data-ico="sun" id="thico" style="--c:var(--sv)"></span><div class="sl"><b data-en="Day / night">দিন / রাত</b><small id="thtxt"></small></div><button class="cyc" id="thbtn" aria-label="Theme"></button></div>
       <div class="srow"><span class="ic" data-ico="bell" style="--c:var(--ex)"></span><div class="sl"><b data-en="Daily reminder">প্রতিদিনের রিমাইন্ডার</b><small data-en="8, 9 and 10 pm if nothing is written; next morning at 8">কিছু না লিখলে রাত ৮, ৯, ১০টায়; ভুলে গেলে সকাল ৮টায়</small></div><button class="sw" id="remsw" role="switch" aria-checked="true" aria-label="Reminder"><i></i></button></div>
       <div class="srow col"><span class="ic" data-ico="text" style="--c:var(--pri)"></span><div class="sl"><b data-en="Text size">লেখার আকার</b><small data-en="Make the writing bigger if it’s hard to read">পড়তে কষ্ট হলে লেখা বড় করুন</small></div><div class="tt pick zoomrow" id="zoom"><button type="button" data-v="0.9" data-en="Small">ছোট</button><button type="button" data-v="1" data-en="Normal">স্বাভাবিক</button><button type="button" data-v="1.15" data-en="Large">বড়</button><button type="button" data-v="1.3" data-en="Larger">আরও বড়</button></div></div>
@@ -1380,7 +1382,7 @@ $('welcome').addEventListener('click',e=>{const b=e.target.closest('[data-wstep]
 let zm=1;try{zm=+localStorage.getItem('hisab-zoom')||1}catch(_){}
 const applyZoom=()=>{document.documentElement.style.zoom=zm===1?'':String(zm);pick('zoom',String(zm));requestAnimationFrame(draw)};
 $('zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;zm=+b.dataset.v;try{localStorage.setItem('hisab-zoom',String(zm))}catch(_){}applyZoom()});
-$('langpick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.v)});
+$('langpick').addEventListener('change',e=>setLang(e.target.value));
 /* ===== more menu ===== */
 let mpOpen=null;
 function planBars(){if(tab!=='plan')return;const b=mpOpen==='budget';$('pbar').hidden=!b;$('wal').hidden=!b||homeOnly()}
@@ -1873,7 +1875,7 @@ let pinOffAsk=0;
 $('pinsw').addEventListener('click',()=>{if(!pinSaved()){pinSetup();return}if(Date.now()-pinOffAsk>4000){pinOffAsk=Date.now();toast(T('পিন লক বন্ধ করতে আবার চাপুন','Tap again to turn off the PIN lock'));return}
  try{localStorage.removeItem(PINK)}catch(_){}pinOffAsk=0;syncSw();toast(T('পিন লক বন্ধ হয়েছে','PIN lock is off'))});
 applyTheme();
-const _r0=render;render=function(){_r0();showWelcome();pick('langpick',L);pick('remon',remOn()?'1':'0');renderDaily();renderQuick();$('alertsX').innerHTML=xAlerts();renderMore()};
+const _r0=render;render=function(){_r0();showWelcome();$('langpick').value=L;pick('remon',remOn()?'1':'0');renderDaily();renderQuick();$('alertsX').innerHTML=xAlerts();renderMore()};
 const _r1=render;render=function(){applyMode();_r1();renderAtt();renderModeCard();applyTheme();syncSw();planBars();$('alertsS').innerHTML=sAlerts()};
 applyLang();applyZoom();status('local');render();
 
