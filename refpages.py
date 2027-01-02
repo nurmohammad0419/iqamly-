@@ -84,7 +84,7 @@ P["helplines-directory"] = {
                                    ("8001000126", "দূতাবাস — পাসপোর্ট বিষয়ক (টোল-ফ্রি)"), ("8001000124", "দূতাবাস — ডিপ্লোম্যাটিক উইং (টোল-ফ্রি)"),
                                    ("+966570212180", "মৃত্যু-সংক্রান্ত জরুরি হটলাইন"), ("+966126878465", "বাংলাদেশ কনস্যুলেট জেনারেল, জেদ্দা"), ("8002440051", "জেদ্দা কনস্যুলেট হটলাইন (টোল-ফ্রি)")])],
         "note": "অন্য ব্যাংক বা ওয়ালেটের (SNB, urpay ইত্যাদি) নম্বর তাদের অফিসিয়াল অ্যাপ বা ওয়েবসাইটে দেখুন। নম্বর বদলাতে পারে — ভুল পেলে আমাদের জানান। দূতাবাস: রবি–বৃহস্পতি, সকাল ৮টা–বিকাল ৪টা।",
-        "links": [("guide:emergency-what-to-do", "🚨 বিপদে পড়লে কী করবেন"), ("url:https://dailypdflife.com/emergency-numbers", "📍 কাছের হাসপাতাল ও লোকেশন পাঠান (DailyPdfLife)"), ("guide:report-lost-iqama", "🪪 ইকামা হারালে কী করবেন")]},
+        "links": [("guide:emergency-what-to-do", "🚨 বিপদে পড়লে কী করবেন"), ("tool:emergency-numbers", "📍 কাছের হাসপাতাল ও লোকেশন পাঠান"), ("guide:report-lost-iqama", "🪪 ইকামা হারালে কী করবেন")]},
  "en": {"title": "Emergency numbers & embassy directory: Saudi helplines, banks and Bangladesh missions",
         "summary": "One tap to call: police, ambulance, fire, traffic, Najm, banks, and the Bangladesh Embassy Riyadh and Consulate Jeddah.",
         "intro": "Tap a number to call. Save the important ones in your phone now — you will not have time to search in an emergency.",
@@ -97,7 +97,7 @@ P["helplines-directory"] = {
                                    ("8001000126", "Embassy — passport services (toll-free)"), ("8001000124", "Embassy — diplomatic wing (toll-free)"),
                                    ("+966570212180", "Death-related emergency hotline"), ("+966126878465", "Consulate General of Bangladesh, Jeddah"), ("8002440051", "Jeddah consulate hotline (toll-free)")])],
         "note": "For other banks and wallets (SNB, urpay…) use the number in their official app or website. Numbers can change — tell us if one is wrong. Embassy hours: Sunday–Thursday, 8 am–4 pm.",
-        "links": [("guide:emergency-what-to-do", "🚨 What to do in an emergency"), ("url:https://dailypdflife.com/emergency-numbers", "📍 Nearest hospital & share location (DailyPdfLife)"), ("guide:report-lost-iqama", "🪪 What to do if you lose your iqama")]},
+        "links": [("guide:emergency-what-to-do", "🚨 What to do in an emergency"), ("tool:emergency-numbers", "📍 Nearest hospital & share location"), ("guide:report-lost-iqama", "🪪 What to do if you lose your iqama")]},
 }
 
 P["airport-travel-checklist"] = {
@@ -480,7 +480,7 @@ P["emergency-what-to-do"] = {
         "summary": "দুর্ঘটনা, হঠাৎ অসুস্থতা, আগুন, কাগজ হারানো বা কারো মৃত্যু — কোন নম্বরে ফোন দেবেন আর ধাপে ধাপে কী করবেন।",
         "intro": "বিপদের সময় মাথা ঠান্ডা রাখুন। আগে নিজে নিরাপদ হোন, তারপর ফোন দিন। রিয়াদ, মক্কা, মদিনা ও পূর্বাঞ্চলে সব জরুরি সেবার একটাই নম্বর: 911। অন্য অঞ্চলে পুলিশ 999, অ্যাম্বুলেন্স 997, আগুন 998। এই নম্বরগুলো ফ্রি — ব্যালেন্স না থাকলেও কল যায়।",
         "groups": [
-          ("📍 প্রথমেই: আপনি কোথায় আছেন জানান", ["DailyPdfLife-এর Emergency numbers পাতা খুললে দেশ আর শহর অনুযায়ী জরুরি নম্বর, কাছের হাসপাতাল, থানা, ফার্মেসি আর দূতাবাস ম্যাপে দেখায় — এক চাপে ফোন দেওয়া যায়",
+          ("📍 প্রথমেই: আপনি কোথায় আছেন জানান", ["আমাদের \"জরুরি নম্বর ও কাছের হাসপাতাল\" পাতা খুললে দেশ আর শহর অনুযায়ী জরুরি নম্বর, কাছের হাসপাতাল, থানা, ফার্মেসি আর দূতাবাস ম্যাপে দেখায় — এক চাপে ফোন দেওয়া যায়",
                                         "একই পাতা থেকে নিজের লোকেশন WhatsApp-এ পরিবার বা বন্ধুকে পাঠাতে পারবেন", "ফোনে বলুন: কী হয়েছে, কোথায় (শহর, রাস্তা, কাছের মসজিদ/দোকান), কতজন আহত",
                                         "আরবি না পারলে ধীরে ইংরেজিতে বলুন, বা আশেপাশের কাউকে ফোন ধরিয়ে দিন", "ফোন রাখবেন না যতক্ষণ না তারা বলে"]),
           ("🚗 গাড়ি দুর্ঘটনা", ["কেউ আহত হলে: 911 / 997 (অ্যাম্বুলেন্স) আর 993 (ট্রাফিক পুলিশ)", "কেউ আহত না হলে: গাড়ির ছবি তুলে গাড়ি রাস্তার পাশে সরান, তারপর নাজম 920000560-এ ফোন দিন বা নাজম অ্যাপে রিপোর্ট করুন",
@@ -496,16 +496,16 @@ P["emergency-what-to-do"] = {
                                                         "নির্যাতন বা মানবপাচারের শিকার হলে দেরি না করে 911 / 999 আর দূতাবাসে জানান"]),
           ("🕊️ কেউ মারা গেলে", ["প্রথমে 911 / 997 ও পুলিশকে জানান", "বাংলাদেশ দূতাবাসের মৃত্যু-সংক্রান্ত জরুরি হটলাইন: +966570212180",
                                  "মরদেহ দেশে পাঠানো বা দাফনের কাগজ, আর ক্ষতিপূরণের জন্য কোম্পানি ও দূতাবাসের সাথে যোগাযোগ রাখুন"]),
-          ("✅ এখনই করে রাখুন", ["জরুরি নম্বরগুলো ফোনে সেভ করুন", "DailyPdfLife-এর Emergency numbers পাতা ফোনের হোম স্ক্রিনে যোগ করুন — নেট ছাড়াও খোলে",
+          ("✅ এখনই করে রাখুন", ["জরুরি নম্বরগুলো ফোনে সেভ করুন", "আমাদের \"জরুরি নম্বর ও কাছের হাসপাতাল\" পাতা ফোনের হোম স্ক্রিনে যোগ করুন — নেট ছাড়াও খোলে",
                                  "পরিবারের একজনের নম্বর ফোনের লক স্ক্রিনে Emergency contact হিসেবে রাখুন", "রক্তের গ্রুপ আর কোনো ওষুধ/অ্যালার্জি থাকলে ফোনের Medical ID-তে লিখে রাখুন"])],
         "note": "জীবনের ঝুঁকি থাকলে আগে 911 বা 997-এ ফোন দিন, তারপর গাইড পড়ুন। নম্বর বদলাতে পারে — ভুল পেলে আমাদের জানান।",
-        "links": [("url:https://dailypdflife.com/emergency-numbers", "🚨 জরুরি নম্বর, কাছের হাসপাতাল ও লোকেশন পাঠান (DailyPdfLife)"), ("guide:helplines-directory", "☎️ সব জরুরি নম্বর ও দূতাবাস"),
+        "links": [("tool:emergency-numbers", "🚨 জরুরি নম্বর, কাছের হাসপাতাল ও লোকেশন পাঠান"), ("guide:helplines-directory", "☎️ সব জরুরি নম্বর ও দূতাবাস"),
                   ("guide:report-lost-iqama", "🪪 ইকামা হারালে কী করবেন")]},
  "en": {"title": "What to do in an emergency in Saudi Arabia: accident, illness, fire, lost iqama",
         "summary": "Accident, sudden illness, fire, lost documents or a death — which number to call and what to do, step by step.",
         "intro": "Stay calm. Get yourself safe first, then call. In Riyadh, Makkah, Madinah and the Eastern Province every emergency service is on one number: 911. Elsewhere: police 999, ambulance 997, fire 998. These calls are free — they work even with no balance.",
         "groups": [
-          ("📍 First: tell them where you are", ["DailyPdfLife's Emergency numbers page shows emergency numbers by country and city, and the nearest hospital, police station, pharmacy and embassy on a map — tap to call",
+          ("📍 First: tell them where you are", ["Our \"Emergency numbers & nearest hospital\" page shows emergency numbers by country and city, and the nearest hospital, police station, pharmacy and embassy on a map — tap to call",
                                                 "From the same page you can send your location to family or friends on WhatsApp", "On the phone say: what happened, where (city, street, nearby mosque/shop), how many are hurt",
                                                 "If you don't speak Arabic, speak slowly in English or hand the phone to someone nearby", "Don't hang up until they tell you to"]),
           ("🚗 Car accident", ["If anyone is hurt: 911 / 997 (ambulance) and 993 (traffic police)", "If nobody is hurt: photograph the cars, move them to the side, then call Najm 920000560 or report in the Najm app",
@@ -521,10 +521,10 @@ P["emergency-what-to-do"] = {
                                                     "If you face abuse or trafficking, tell 911 / 999 and the embassy without delay"]),
           ("🕊️ If someone dies", ["First tell 911 / 997 and the police", "Bangladesh Embassy death-related emergency hotline: +966570212180",
                                   "Stay in touch with the company and embassy for repatriation or burial papers and compensation"]),
-          ("✅ Do this now", ["Save the emergency numbers in your phone", "Add DailyPdfLife's Emergency numbers page to your home screen — it opens offline too",
+          ("✅ Do this now", ["Save the emergency numbers in your phone", "Add our \"Emergency numbers & nearest hospital\" page to your home screen — it opens offline too",
                               "Set a family member as Emergency contact on your phone's lock screen", "Add your blood group and any medicines/allergies to your phone's Medical ID"])],
         "note": "If a life is at risk, call 911 or 997 first and read the guide later. Numbers can change — tell us if one is wrong.",
-        "links": [("url:https://dailypdflife.com/emergency-numbers", "🚨 Emergency numbers, nearest hospital & share location (DailyPdfLife)"), ("guide:helplines-directory", "☎️ All emergency numbers & embassy"),
+        "links": [("tool:emergency-numbers", "🚨 Emergency numbers, nearest hospital & share location"), ("guide:helplines-directory", "☎️ All emergency numbers & embassy"),
                   ("guide:report-lost-iqama", "🪪 What to do if you lose your iqama")]},
 }
 
@@ -639,7 +639,7 @@ EM = {
         "summary": "हादसा, अचानक बीमारी, आग, काग़ज़ खोना या किसी की मौत — किस नंबर पर फ़ोन करें और क़दम-दर-क़दम क्या करें।",
         "intro": "मुसीबत में घबराएँ नहीं। पहले ख़ुद सुरक्षित हों, फिर फ़ोन करें। रियाद, मक्का, मदीना और पूर्वी प्रांत में सभी इमरजेंसी सेवाओं का एक ही नंबर है: 911। दूसरे इलाक़ों में पुलिस 999, एम्बुलेंस 997, आग 998। ये कॉल मुफ़्त हैं — बैलेंस न हो तब भी लगती हैं।",
         "groups": [
-          ("📍 सबसे पहले: बताएँ आप कहाँ हैं", ["DailyPdfLife का Emergency numbers पेज देश और शहर के हिसाब से इमरजेंसी नंबर, और पास का अस्पताल, थाना, फ़ार्मेसी और दूतावास मैप पर दिखाता है — एक टैप में फ़ोन",
+          ("📍 सबसे पहले: बताएँ आप कहाँ हैं", ["हमारा \"इमरजेंसी नंबर और पास का अस्पताल\" पेज देश और शहर के हिसाब से इमरजेंसी नंबर, और पास का अस्पताल, थाना, फ़ार्मेसी और दूतावास मैप पर दिखाता है — एक टैप में फ़ोन",
                                               "उसी पेज से अपनी लोकेशन WhatsApp पर परिवार या दोस्त को भेज सकते हैं", "फ़ोन पर बताएँ: क्या हुआ, कहाँ (शहर, सड़क, पास की मस्जिद/दुकान), कितने लोग घायल हैं",
                                               "अरबी न आए तो धीरे-धीरे अंग्रेज़ी में बोलें, या पास के किसी व्यक्ति को फ़ोन दें", "जब तक वे न कहें, फ़ोन न काटें"]),
           ("🚗 गाड़ी का हादसा", ["कोई घायल हो तो: 911 / 997 (एम्बुलेंस) और 993 (ट्रैफ़िक पुलिस)", "कोई घायल न हो तो: गाड़ियों की फ़ोटो लें, उन्हें सड़क के किनारे करें, फिर नज्म 920000560 पर फ़ोन करें या नज्म ऐप में रिपोर्ट करें",
@@ -656,15 +656,15 @@ EM = {
                                                               "ज़ुल्म या मानव तस्करी का शिकार हों तो देर किए बिना 911 / 999 और अपने दूतावास को बताएँ"]),
           ("🕊️ किसी की मौत हो जाए", ["पहले 911 / 997 और पुलिस को बताएँ", "तुरंत अपने देश के दूतावास को बताएँ",
                                      "शव देश भेजने या दफ़न के काग़ज़ और मुआवज़े के लिए कंपनी और दूतावास से संपर्क में रहें"]),
-          ("✅ अभी कर लें", ["इमरजेंसी नंबर फ़ोन में सेव करें", "DailyPdfLife का Emergency numbers पेज फ़ोन की होम स्क्रीन पर जोड़ें — बिना इंटरनेट भी खुलता है",
+          ("✅ अभी कर लें", ["इमरजेंसी नंबर फ़ोन में सेव करें", "हमारा \"इमरजेंसी नंबर और पास का अस्पताल\" पेज फ़ोन की होम स्क्रीन पर जोड़ें — बिना इंटरनेट भी खुलता है",
                              "परिवार के किसी सदस्य को फ़ोन की लॉक स्क्रीन पर Emergency contact बनाएँ", "ब्लड ग्रुप और कोई दवा/एलर्जी हो तो फ़ोन के Medical ID में लिखें"])],
         "note": "जान का ख़तरा हो तो पहले 911 या 997 पर फ़ोन करें, गाइड बाद में पढ़ें। नंबर बदल सकते हैं — ग़लत मिले तो हमें बताएँ।",
-        "links": [("url:https://dailypdflife.com/emergency-numbers", "🚨 इमरजेंसी नंबर, पास का अस्पताल और लोकेशन भेजें (DailyPdfLife)"), ("guide:helplines-directory", "☎️ सभी इमरजेंसी नंबर")]},
+        "links": [("tool:emergency-numbers", "🚨 इमरजेंसी नंबर, पास का अस्पताल और लोकेशन भेजें"), ("guide:helplines-directory", "☎️ सभी इमरजेंसी नंबर")]},
  "ur": {"title": "سعودی عرب میں مصیبت میں کیا کریں: حادثہ، بیماری، آگ، اقامہ گم ہونا — ایمرجنسی گائیڈ",
         "summary": "حادثہ، اچانک بیماری، آگ، کاغذات گم ہونا یا کسی کی موت — کس نمبر پر فون کریں اور قدم بہ قدم کیا کریں۔",
         "intro": "مصیبت میں گھبرائیں نہیں۔ پہلے خود محفوظ ہوں، پھر فون کریں۔ ریاض، مکہ، مدینہ اور مشرقی صوبے میں تمام ایمرجنسی سروسز کا ایک ہی نمبر ہے: 911۔ دوسرے علاقوں میں پولیس 999، ایمبولینس 997، آگ 998۔ یہ کالیں مفت ہیں — بیلنس نہ ہو تب بھی لگتی ہیں۔",
         "groups": [
-          ("📍 سب سے پہلے: بتائیں آپ کہاں ہیں", ["DailyPdfLife کا Emergency numbers صفحہ ملک اور شہر کے حساب سے ایمرجنسی نمبر، اور قریبی ہسپتال، تھانہ، فارمیسی اور سفارت خانہ نقشے پر دکھاتا ہے — ایک ٹیپ میں فون",
+          ("📍 سب سے پہلے: بتائیں آپ کہاں ہیں", ["ہمارا \"ایمرجنسی نمبر اور قریبی ہسپتال\" صفحہ ملک اور شہر کے حساب سے ایمرجنسی نمبر، اور قریبی ہسپتال، تھانہ، فارمیسی اور سفارت خانہ نقشے پر دکھاتا ہے — ایک ٹیپ میں فون",
                                                 "اسی صفحے سے اپنی لوکیشن WhatsApp پر گھر والوں یا دوست کو بھیج سکتے ہیں", "فون پر بتائیں: کیا ہوا، کہاں (شہر، سڑک، قریبی مسجد/دکان)، کتنے لوگ زخمی ہیں",
                                                 "عربی نہ آئے تو آہستہ انگریزی میں بولیں، یا قریب کسی کو فون دے دیں", "جب تک وہ نہ کہیں، فون نہ کاٹیں"]),
           ("🚗 گاڑی کا حادثہ", ["کوئی زخمی ہو تو: 911 / 997 (ایمبولینس) اور 993 (ٹریفک پولیس)", "کوئی زخمی نہ ہو تو: گاڑیوں کی تصویر لیں، انہیں سڑک کے کنارے کریں، پھر نجم 920000560 پر فون کریں یا نجم ایپ میں رپورٹ کریں",
@@ -681,10 +681,10 @@ EM = {
                                                              "ظلم یا انسانی اسمگلنگ کا شکار ہوں تو دیر کیے بغیر 911 / 999 اور اپنے سفارت خانے کو بتائیں"]),
           ("🕊️ کسی کی موت ہو جائے", ["پہلے 911 / 997 اور پولیس کو بتائیں", "فوراً اپنے ملک کے سفارت خانے کو بتائیں",
                                      "میت وطن بھیجنے یا تدفین کے کاغذات اور معاوضے کے لیے کمپنی اور سفارت خانے سے رابطے میں رہیں"]),
-          ("✅ ابھی کر لیں", ["ایمرجنسی نمبر فون میں محفوظ کریں", "DailyPdfLife کا Emergency numbers صفحہ فون کی ہوم اسکرین پر شامل کریں — بغیر انٹرنیٹ بھی کھلتا ہے",
+          ("✅ ابھی کر لیں", ["ایمرجنسی نمبر فون میں محفوظ کریں", "ہمارا \"ایمرجنسی نمبر اور قریبی ہسپتال\" صفحہ فون کی ہوم اسکرین پر شامل کریں — بغیر انٹرنیٹ بھی کھلتا ہے",
                               "گھر کے کسی فرد کو فون کی لاک اسکرین پر Emergency contact بنائیں", "بلڈ گروپ اور کوئی دوا/الرجی ہو تو فون کے Medical ID میں لکھیں"])],
         "note": "جان کا خطرہ ہو تو پہلے 911 یا 997 پر فون کریں، گائیڈ بعد میں پڑھیں۔ نمبر بدل سکتے ہیں — غلط ملے تو ہمیں بتائیں۔",
-        "links": [("url:https://dailypdflife.com/emergency-numbers", "🚨 ایمرجنسی نمبر، قریبی ہسپتال اور لوکیشن بھیجیں (DailyPdfLife)"), ("guide:helplines-directory", "☎️ تمام ایمرجنسی نمبر")]},
+        "links": [("tool:emergency-numbers", "🚨 ایمرجنسی نمبر، قریبی ہسپتال اور لوکیشن بھیجیں"), ("guide:helplines-directory", "☎️ تمام ایمرجنسی نمبر")]},
 }
 HL = {
  "hi": {"title": "इमरजेंसी नंबर: सऊदी हेल्पलाइन, गाड़ी, सरकारी सेवाएँ और बैंक",
@@ -696,7 +696,7 @@ HL = {
           ("🚗 गाड़ी और सरकारी सेवाएँ", [("920000560", "नज्म — छोटे हादसे (कोई घायल नहीं, बीमे के लिए)"), ("992", "जवाज़ात (पासपोर्ट विभाग)"), ("940", "बलदी / नगरपालिका"), ("933", "सऊदी बिजली — इमरजेंसी"), ("19911", "मानव संसाधन मंत्रालय (HRSD) — श्रम शिकायत")]),
           ("🏦 बैंक और वॉलेट", [("920003344", "Al Rajhi Bank"), ("8001180008", "STC Bank (पहले STC Pay)")])],
         "note": "अपने देश के दूतावास का नंबर दूतावास की आधिकारिक वेबसाइट पर देखें और फ़ोन में सेव करें। दूसरे बैंक या वॉलेट का नंबर उनके आधिकारिक ऐप या वेबसाइट पर देखें। नंबर बदल सकते हैं — ग़लत मिले तो हमें बताएँ।",
-        "links": [("guide:emergency-what-to-do", "🚨 मुसीबत में क्या करें"), ("url:https://dailypdflife.com/emergency-numbers", "📍 पास का अस्पताल और लोकेशन भेजें (DailyPdfLife)")]},
+        "links": [("guide:emergency-what-to-do", "🚨 मुसीबत में क्या करें"), ("tool:emergency-numbers", "📍 पास का अस्पताल और लोकेशन भेजें")]},
  "ur": {"title": "ایمرجنسی نمبر: سعودی ہیلپ لائنز، گاڑی، سرکاری خدمات اور بینک",
         "summary": "ایک ٹیپ میں فون: پولیس، ایمبولینس، آگ، ٹریفک، نجم، سرکاری خدمات اور بینک۔",
         "intro": "نمبر پر ٹیپ کرتے ہی فون لگے گا۔ ضروری نمبر ابھی فون میں محفوظ کر لیں — مصیبت میں ڈھونڈنے کا وقت نہیں ہوگا۔",
@@ -706,7 +706,7 @@ HL = {
           ("🚗 گاڑی اور سرکاری خدمات", [("920000560", "نجم — چھوٹے حادثے (کوئی زخمی نہیں، انشورنس کے لیے)"), ("992", "جوازات (پاسپورٹ محکمہ)"), ("940", "بلدی / بلدیہ"), ("933", "سعودی بجلی — ایمرجنسی"), ("19911", "وزارت انسانی وسائل (HRSD) — مزدوری کی شکایت")]),
           ("🏦 بینک اور والیٹ", [("920003344", "Al Rajhi Bank"), ("8001180008", "STC Bank (پہلے STC Pay)")])],
         "note": "اپنے ملک کے سفارت خانے کا نمبر سفارت خانے کی سرکاری ویب سائٹ پر دیکھیں اور فون میں محفوظ کریں۔ دوسرے بینک یا والیٹ کا نمبر ان کی سرکاری ایپ یا ویب سائٹ پر دیکھیں۔ نمبر بدل سکتے ہیں — غلط ملے تو ہمیں بتائیں۔",
-        "links": [("guide:emergency-what-to-do", "🚨 مصیبت میں کیا کریں"), ("url:https://dailypdflife.com/emergency-numbers", "📍 قریبی ہسپتال اور لوکیشن بھیجیں (DailyPdfLife)")]},
+        "links": [("guide:emergency-what-to-do", "🚨 مصیبت میں کیا کریں"), ("tool:emergency-numbers", "📍 قریبی ہسپتال اور لوکیشن بھیجیں")]},
 }
 P['emergency-what-to-do'].update(EM)
 P['helplines-directory'].update(HL)

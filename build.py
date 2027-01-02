@@ -47,7 +47,7 @@ def has_page(l, path):
         m_ = re.fullmatch(r"guides/([\w-]+)/", path)   # a guide only some full languages have (India / Pakistan guides: English only)
         return not (m_ and (SRC / "guides" / "en" / f"{m_[1]}.json").exists() and not (SRC / "guides" / l / f"{m_[1]}.json").exists())
     if l not in LIGHT: return False
-    return path in ("", "guides/", "tools/letter-maker/", "tools/remit-rates/") or any(path == f"guides/{s_}/" for s_ in tuple(LIGHT[l]) + tuple(LIGHT_REF))
+    return path in ("", "guides/", "tools/letter-maker/", "tools/remit-rates/", "tools/emergency-numbers/") or any(path == f"guides/{s_}/" for s_ in tuple(LIGHT[l]) + tuple(LIGHT_REF))
 
 
 def full_lang(lang):
@@ -153,7 +153,7 @@ def og_card(lang, slug, title, icon):
 # Set ADSENSE = "" to take every ad off the site. Where the ads go is chosen in AdSense (Auto ads).
 ADSENSE = "ca-pub-3528972294042151"
 # No ads where a reader is in trouble, handles a password or OTP, types personal details, or could take a fake agent's ad for our advice
-NO_ADS = {"404", "about/", "privacy/", "help/", "tools/letter-maker/", "tools/reminders/"} | {f"guides/{x}/" for x in (
+NO_ADS = {"404", "about/", "privacy/", "help/", "tools/letter-maker/", "tools/reminders/", "tools/emergency-numbers/"} | {f"guides/{x}/" for x in (
     "emergency-what-to-do", "helplines-directory", "emergency-numbers-hospital", "expat-death-repatriation", "check-huroob", "check-court-case",
     "labor-complaint", "employer-kept-passport", "report-scam-kollona-amn", "health-insurance-coverage-complaint", "bangladesh-special-exit",
     "open-absher-account", "login-absher", "reset-absher-password", "change-absher-mobile-number", "setup-nafath", "visa-check-fake-visa")}
@@ -572,6 +572,7 @@ def em_card(t, lang):
             f'<button class="emtog" type="button" aria-expanded="false" aria-controls="emx" aria-label="{e(t["em_others"])}">'
             f'<span class="emtl">{e(("، " if t.get("dir") == "rtl" else ", ").join([t["em_amb"], t["em_fire"], t["em_police"]]))}</span>{svg("down", 18)}</button>'
             f'<div class="emx" id="emx">{n("997", t["em_amb"])}{n("998", t["em_fire"])}{n("999", t["em_police"])}</div>'
+            f'<a class="emlink" href="/{lang}/tools/emergency-numbers/">📍 {e(EM_TX[lang]["emn_title"])} →</a>'
             f'<a class="emlink" href="/{lang}/guides/emergency-what-to-do/">{e(t["em_more"])} →</a></aside>'
             '<script>(function(){var a=document.querySelector(".emcard"),b=a&&a.querySelector(".emtog");'
             'if(b)b.addEventListener("click",function(){var o=a.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false")})})();</script>')
@@ -653,9 +654,11 @@ from tools_daily import build_daily_tools, DAILY_TOOLS, TX as DAILY_TX, home_rat
 from refpages import build_refpages, P as REFP, LIGHT_REF
 from tools_new import build_new_tools, NEW_TOOLS, TX as NEW_TX
 from tools_letter import build_letter_tool, letter_card, TX as LT_TX
+from tools_emergency import build_emergency, TX as EM_TX
 TOOLS = [("driving-test", "🚦", "tool_dt_title", "tool_dt_desc"),
          ("health-test", "🧑‍🍳", "tool_ht_title", "tool_ht_desc"),
          ("svp-test", "🔧", "tool_sv_title", "tool_sv_desc"),
+         ("emergency-numbers", "🆘", "emn_title", "emn_desc"),
          *DAILY_TOOLS,
          *NEW_TOOLS,
          ("letter-maker", "✉️", "lt_card", "lt_card_desc"),
@@ -669,7 +672,7 @@ TOOL_GROUPS = [("tg_money", "💸", ["hisab", "remit-rates", "zakat"]),
                ("tg_iqama", "🪪", ["visa-iqama-cost", "dependent-fee", "reminders", "hijri-date"]),
                ("tg_pay", "💼", ["end-of-service", "overtime", "leave-salary"]),
                ("tg_test", "📝", ["driving-test", "health-test", "svp-test"]),
-               ("tg_daily", "🧰", ["letter-maker", "cv-maker", "prayer-times", "arabic-phrases", "pdf", "travel"])]
+               ("tg_daily", "🧰", ["emergency-numbers", "letter-maker", "cv-maker", "prayer-times", "arabic-phrases", "pdf", "travel"])]
 HOME_TOOLS = ["hisab", "visa-iqama-cost", "end-of-service", "remit-rates", "driving-test", "cv-maker"]
 HIDDEN_TOOLS = {"riyal-rate"}  # its calculator is offered from the remit-rates card and page
 
@@ -805,6 +808,7 @@ def build_lang(lang):
     t.update({k: v for k, v in DAILY_TX[lang].items() if isinstance(v, str)})
     t.update({k: v for k, v in NEW_TX[lang].items() if isinstance(v, str)})
     t.update(LT_TX[lang])
+    t.update(EM_TX[lang])
     guides = sorted((load(p) for p in (SRC / "guides" / lang).glob("*.json")), key=lambda g: g["order"])
     base = OUT / lang
     pages = []
@@ -824,7 +828,7 @@ def build_lang(lang):
     # tools are searchable too, and every entry carries English keywords (slug + English title) so "iqama" finds Bangla pages
     gj += [{"title": t[tk], "summary": t[dk], "where": "", "icon": ic, "url": f"/{lang}/tools/{sl}/"} for sl, ic, tk, dk in TOOLS]
     gj.append({"title": t["hisab_title"], "summary": t["hisab_desc"], "where": "", "icon": "💰", "url": f"/hisab/#{lang}", "k": "hisab money account"})
-    en_t = load(SRC / "i18n" / "en.json"); en_t.update({k: v for k, v in DAILY_TX["en"].items() if isinstance(v, str)}); en_t.update({k: v for k, v in NEW_TX["en"].items() if isinstance(v, str)}); en_t.update(LT_TX["en"])
+    en_t = load(SRC / "i18n" / "en.json"); en_t.update({k: v for k, v in DAILY_TX["en"].items() if isinstance(v, str)}); en_t.update({k: v for k, v in NEW_TX["en"].items() if isinstance(v, str)}); en_t.update(LT_TX["en"]); en_t.update(EM_TX["en"])
     en_title = {f"/guides/{g['slug']}/": g["title"] for g in (load(p) for p in (SRC / "guides" / "en").glob("*.json"))}
     en_title.update({f"/guides/{s_}/": REFP[s_]["en"].get("title", "") for s_ in REFP if "en" in REFP[s_]})
     en_title.update({f"/tools/{sl}/": en_t.get(tk, "") for sl, ic, tk, dk in TOOLS})
@@ -1102,6 +1106,7 @@ document.getElementById('remclear').addEventListener('click',function(){{data={{
     build_daily_tools(t, lang, base, pages, layout, e, write, asset_v=ASSET_V)
     build_new_tools(t, lang, base, pages, layout, e, write)
     build_letter_tool(t, lang, base, pages, layout, e, write, has_page)
+    build_emergency(t, lang, base, pages, layout, e, write)
 
     # news
     BN_D = str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯")
@@ -1181,6 +1186,7 @@ def build_light(lang):
     t.update({k: v for k, v in NEW_TX["en"].items() if isinstance(v, str)})
     t.update(load(SRC / "i18n" / f"{lang}.json"))
     t.update(LT_TX[lang])
+    t.update(EM_TX[lang])
     t["yt_channel"], t["fb_page"] = YT_HIUR, SITE.get("facebook_page_hiur", "")   # hi and ur readers get the Hindi-Urdu channel and Page
     guides = sorted((load(SRC / "guides" / lang / f"{s_}.json") for s_ in LIGHT[lang]), key=lambda g: g["order"])
     by = {g["slug"]: g for g in guides}
@@ -1200,6 +1206,8 @@ def build_light(lang):
     rx = DAILY_TX[lang]
     gj.append({"title": rx["rr_title"], "summary": rx["rr_intro"], "where": "", "icon": "💸", "url": f"/{lang}/tools/remit-rates/",
                "k": "riyal rate today sar to inr pkr npr bdt rupee gold price sona sone ka bhav exchange rate remittance", "p": "riyal rate"})
+    gj.append({"title": t["emn_title"], "summary": t["emn_desc"], "where": "", "icon": "🆘", "url": f"/{lang}/tools/emergency-numbers/",
+               "k": "emergency numbers nearest hospital police ambulance fire location whatsapp"})
     write(base / "guides.json", json.dumps(gj, ensure_ascii=False))
     search = (f'<form class="search{{cls}}" role="search" onsubmit="return false"><input id="search" type="search" autocomplete="off" placeholder="{e(t["search_placeholder"])}" '
               f'data-empty="{e(t["search_empty"])}" data-req="{e(t["req_btn"])}" data-reqdone="{e(t["req_done"])}" aria-label="{e(t["search_placeholder"])}">'
@@ -1231,6 +1239,7 @@ def build_light(lang):
     guide_pages(guides, by, t, lang, base, pages)
     build_letter_tool(t, lang, base, pages, layout, e, write, has_page)
     build_daily_tools(t, lang, base, pages, layout, e, write)
+    build_emergency(t, lang, base, pages, layout, e, write)
     return t, pages
 
 
@@ -1263,7 +1272,7 @@ def main():
                       f'<a class="btn" href="/{l}/guides/">{e(x["nav_guides"])}</a></p></div>' for l, x in (("bn", tb), ("en", t)))
     write(OUT / "404.html", layout(t, "en", t["notfound_title"], f'<div class="wrap"><div class="page">{nf_body}</div></div>', "404"))
     TOOL_SRC = {"driving-test": ["static/assets/dtest-q.js", "static/assets/dtest.js"], "health-test": ["static/assets/htest-q.js"],
-                "svp-test": ["static/assets/svp-q.js"], **{d[0]: ["tools_daily.py"] for d in DAILY_TOOLS}, **{d[0]: ["tools_new.py"] for d in NEW_TOOLS}, "letter-maker": ["tools_letter.py"]}
+                "svp-test": ["static/assets/svp-q.js"], **{d[0]: ["tools_daily.py"] for d in DAILY_TOOLS}, **{d[0]: ["tools_new.py"] for d in NEW_TOOLS}, "letter-maker": ["tools_letter.py"], "emergency-numbers": ["tools_emergency.py"]}
     for u in urls:
         if LASTMOD.get(u): continue
         m_ = re.match(rf"{re.escape(DOMAIN)}/(\w+)/(.*)$", u); lg, pth = m_.group(1), m_.group(2)
