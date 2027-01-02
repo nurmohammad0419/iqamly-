@@ -330,6 +330,7 @@ html[lang=ur] body{font-family:"Noto Naskh Arabic","Segoe UI","Noto Nastaliq Urd
       <button class="mt" data-mp="goals"><span class="ic" data-ico="sv" style="--c:var(--sv)"></span><span><b data-en="Dream goals">স্বপ্নের লক্ষ্য</b><small data-en="House, Hajj, wedding savings">বাড়ি, হজ্ব, বিয়ের সঞ্চয়</small></span></button>
       <button class="mt" data-mp="schemes"><span class="ic" data-ico="loan" style="--c:var(--sv)"></span><span><b data-en="Somiti &amp; insurance">সমিতি ও ইনস্যুরেন্স</b><small data-en="Monthly instalments, what you paid when">মাসিক কিস্তি, কোন মাসে কত দিলেন</small></span></button>
       <button class="mt" data-mp="remit"><span class="ic" data-ico="tr" style="--c:var(--ink)"></span><span><b data-en="Money sent home">দেশে পাঠানোর হিসাব</b><small data-en="Rates, who got how much">রেট, কে কত পেল</small></span></button>
+      <button class="mt" data-mp="xrep"><span class="ic" data-ico="ex" style="--c:var(--ex)"></span><span><b data-en="Spending report">খরচের রিপোর্ট</b><small data-en="Week, month, year — how much and on what">সপ্তাহ, মাস, বছর — কত আর কোন খাতে</small></span></button>
       <button class="mt" data-mp="report"><span class="ic" data-ico="list" style="--c:var(--in)"></span><span><b data-en="Monthly report">মাসিক রিপোর্ট</b><small data-en="Summary to share on WhatsApp">WhatsApp-এ পাঠানোর মতো সারাংশ</small></span></button>
       <button class="mt" data-mp="zakat"><span class="ic" data-ico="sal" style="--c:var(--sv)"></span><span><b data-en="Zakat">যাকাত হিসাব</b><small data-en="How much zakat is due">কত যাকাত দিতে হবে</small></span></button>
       <button class="mt" data-mp="exp"><span class="ic" data-ico="doc" style="--c:var(--ex)"></span><span><b data-en="Document expiry">কাগজপত্রের মেয়াদ</b><small data-en="Iqama, passport, licence">ইকামা, পাসপোর্ট, লাইসেন্স</small></span></button>
@@ -370,6 +371,14 @@ html[lang=ur] body{font-family:"Noto Naskh Arabic","Segoe UI","Noto Nastaliq Urd
       <h3 style="margin:22px 0 6px" data-en="Who received how much">কে কত পেয়েছে</h3><div id="rwho"></div>
       <h3 style="margin:22px 0 6px" data-en="Average rate by service">কোন মাধ্যমে গড়ে কেমন রেট</h3><div id="rprov"></div>
       <p class="chkh" style="margin-left:0" data-en="Fill in “Sent through” and “Sent to” when you record a transfer home to see this.">দেশে পাঠানো যোগ করার সময় “কোন মাধ্যমে” আর “কাকে” লিখলে এখানে দেখাবে।</p>
+    </div>
+    <div class="mp" data-p="xrep" hidden>
+      <button class="back" data-back>‹ <span data-en="More">আরও</span></button>
+      <h2 data-en="Spending report">খরচের রিপোর্ট</h2>
+      <div class="tt pick" id="xrv" style="margin-bottom:12px"><button type="button" data-v="week" data-en="Weekly">সাপ্তাহিক</button><button type="button" data-v="month" data-en="Monthly">মাসিক</button><button type="button" data-v="year" data-en="Yearly">বাৎসরিক</button></div>
+      <div class="nav" style="margin-bottom:14px;justify-content:space-between"><button class="ib" id="xrprev" aria-label="আগের" data-en-al="Previous">‹</button><b id="xrl"></b><button class="ib" id="xrnext" aria-label="পরের" data-en-al="Next">›</button></div>
+      <div id="xr"></div>
+      <div class="tools" id="xrtools"><button class="btn" id="xrcopy" data-en="Copy (to send on WhatsApp)">কপি করুন (WhatsApp-এ পাঠাতে)</button><button class="btn ghost" id="xrdl" data-en="Download">ডাউনলোড</button></div>
     </div>
     <div class="mp" data-p="report" hidden>
       <button class="back" data-back>‹ <span data-en="More">আরও</span></button>
@@ -1376,9 +1385,9 @@ $('langpick').addEventListener('click',e=>{const b=e.target.closest('button');if
 let mpOpen=null;
 function planBars(){if(tab!=='plan')return;const b=mpOpen==='budget';$('pbar').hidden=!b;$('wal').hidden=!b||homeOnly()}
 function showMp(k){mpOpen=k;setTimeout(planBars);$('mmenu').hidden=!!k;document.querySelectorAll('#t-plan .mp').forEach(p=>p.hidden=p.dataset.p!==k);try{window.scrollTo(0,0)}catch(_){}renderMore()}
-$('mmenu').addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(b)showMp(b.dataset.mp)});
+$('mmenu').addEventListener('click',e=>{const b=e.target.closest('[data-mp]');if(!b)return;if(b.dataset.mp==='xrep')xrA=null;showMp(b.dataset.mp)});
 document.querySelectorAll('#t-plan [data-back]').forEach(b=>b.addEventListener('click',()=>showMp(null)));
-function renderMore(){if(tab!=='plan')return;if(mpOpen==='worth')renderWorth();if(mpOpen==='goals')renderGoals();if(mpOpen==='schemes')renderSchemes();if(mpOpen==='remit')renderRemit();if(mpOpen==='report')renderReport();if(mpOpen==='zakat')renderZakat();if(mpOpen==='exp')renderExp();if(mpOpen==='set')renderPinSet()}
+function renderMore(){if(tab!=='plan')return;if(mpOpen==='worth')renderWorth();if(mpOpen==='goals')renderGoals();if(mpOpen==='schemes')renderSchemes();if(mpOpen==='remit')renderRemit();if(mpOpen==='report')renderReport();if(mpOpen==='xrep')renderXr();if(mpOpen==='zakat')renderZakat();if(mpOpen==='exp')renderExp();if(mpOpen==='set')renderPinSet()}
 const sheetOpen=id=>$(id).classList.add('open'),sheetClose=id=>$(id).classList.remove('open');
 ['aov','gov','xov'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))sheetClose(id)}));
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>sheetClose(b.dataset.close)));
@@ -1472,6 +1481,40 @@ function renderRemit(){const all_=all().filter(t=>t.t==='tr'&&t.a>0).sort((a,b)=
  $('rprov').innerHTML=P1.length?P1.map(([k,v,rt],i)=>`<div class="row"><span>${esc(k)}${i===0&&P1.length>1?` <span class="chip done">${esc(T('সবচেয়ে ভালো রেট','best rate'))}</span>`:''}</span><span class="amt">${esc(NF.format(Math.round(rt*100)/100))}</span><span class="note">${esc(NF.format(v.n)+T(' বার পাঠিয়েছেন',' transfers'))}</span></div>`).join(''):''}
 $('ry').addEventListener('change',renderRemit);
 new ResizeObserver(()=>{if(mpOpen==='remit')renderRemit()}).observe($('rchart'));
+
+/* ===== spending report: week, month or year; total, every category with its entries, and how it was spread ===== */
+Object.assign(HLD.hi,{"Spending report":"ख़र्च की रिपोर्ट","Week, month, year — how much and on what":"हफ़्ता, महीना, साल — कितना और किस पर","Last week":"पिछला हफ़्ता","This week":"यह हफ़्ता","Last month":"पिछला महीना","This month":"यह महीना","Last year":"पिछला साल","This year":"यह साल","Total spent":"कुल ख़र्च","Average per day: ":"रोज़ का औसत: ","Spending by category":"किस पर कितना ख़र्च","Day by day":"दिन के हिसाब से","By part of the month":"महीने के हिस्सों में","Month by month":"महीने के हिसाब से","Sent home (not counted as spending): ":"घर भेजे (ख़र्च में नहीं गिने): ","Spending report — ":"ख़र्च की रिपोर्ट — "," entries":" एंट्री"});
+Object.assign(HLD.ur,{"Spending report":"خرچ کی رپورٹ","Week, month, year — how much and on what":"ہفتہ، مہینہ، سال — کتنا اور کس پر","Last week":"پچھلا ہفتہ","This week":"یہ ہفتہ","Last month":"پچھلا مہینہ","This month":"یہ مہینہ","Last year":"پچھلا سال","This year":"یہ سال","Total spent":"کل خرچ","Average per day: ":"روزانہ اوسط: ","Spending by category":"کس پر کتنا خرچ","Day by day":"دن کے حساب سے","By part of the month":"مہینے کے حصوں میں","Month by month":"مہینے کے حساب سے","Sent home (not counted as spending): ":"گھر بھیجے (خرچ میں شامل نہیں): ","Spending report — ":"خرچ کی رپورٹ — "," entries":" اندراج"});
+let xrV='week',xrA=null,xrText='';
+const xrHas=(v,a)=>{const[s,e]=range(v,a),S=ymd(s),E=ymd(e);return['a','h'].some(w=>wTx(w).some(t=>t.t==='ex'&&t.d>=S&&t.d<E))};
+/* opens on the last finished week, month or year; on the running one when nothing was written before it */
+const xrStart=()=>{const t=today0(),l=shift(t,-1,xrV);return xrHas(xrV,l)||!xrHas(xrV,t)?l:t};
+function xrParts(s,e){const o=[];if(xrV==='week')for(let d=s;d<e;d=addD(d,1))o.push([d,addD(d,1),d.toLocaleDateString(LOC(),{weekday:'short',day:'numeric'})]);
+ else if(xrV==='month')for(let d=s;d<e;d=addD(d,7)){const z=addD(d,7)<e?addD(d,7):e;o.push([d,z,NF.format(d.getDate())+'–'+NF.format(addD(z,-1).getDate())+' '+d.toLocaleDateString(LOC(),{month:'short'})])}
+ else for(let m=0;m<12;m++)o.push([new Date(s.getFullYear(),m,1),new Date(s.getFullYear(),m+1,1),new Date(s.getFullYear(),m,1).toLocaleDateString(LOC(),{month:'long'})]);
+ return o}
+function renderXr(){if(!xrA)xrA=xrStart();pick('xrv',xrV);
+ const[s,e]=range(xrV,xrA),t0=today0(),now=s<=t0&&t0<e,last=ymd(range(xrV,shift(t0,-1,xrV))[0])===ymd(s),o={day:'numeric',month:'short'};
+ const when=xrV==='week'?s.toLocaleDateString(LOC(),o)+' – '+addD(e,-1).toLocaleDateString(LOC(),{...o,year:'numeric'}):xrV==='month'?s.toLocaleDateString(LOC(),{month:'long',year:'numeric'}):NF.format(s.getFullYear()).replace(/[,٬]/g,'');
+ const tag={week:[T('গত সপ্তাহ','Last week'),T('এই সপ্তাহ','This week')],month:[T('গত মাস','Last month'),T('এই মাস','This month')],year:[T('গত বছর','Last year'),T('এই বছর','This year')]}[xrV][now?1:0];
+ const title=(now||last?tag+' · ':'')+when;$('xrl').textContent=title;$('xrnext').disabled=now;$('xrnext').style.opacity=now?.35:1;
+ const days=Math.max(1,Math.round(((now?addD(t0,1):e)-s)/864e5)),lines=[T('খরচের রিপোর্ট — ','Spending report — ')+title,''];
+ const within=(w,a,b)=>{const A=ymd(a),B=ymd(b);return wTx(w).filter(t=>t.d>=A&&t.d<B)},[ps,pe]=range(xrV,shift(xrA,-1,xrV));let html='';
+ ['a','h'].forEach(w=>{const list=within(w,s,e),X=list.filter(t=>t.t==='ex'),S=sums(list);if(!X.length&&!S.tr)return;
+  const P=sums(within(w,ps,pe)),c=now?'':chg(S.ex,P.ex),by={};X.forEach(t=>(by[t.c]=by[t.c]||[]).push(t));
+  const cat=Object.entries(by).map(([k,l])=>[k,l.reduce((x,t)=>x+t.a,0),l.sort(byDate)]).sort((a,b)=>b[1]-a[1]),pc=v=>NF.format(Math.round(v/S.ex*100))+'%';
+  const parts=xrParts(s,e).map(([a,b,l])=>[l,sums(X.filter(t=>t.d>=ymd(a)&&t.d<ymd(b))).ex,a]).filter(x=>x[2]<=t0),mx=Math.max(1,...parts.map(x=>x[1]));
+  html+=`<div class="card" style="margin-bottom:14px"><h3 style="margin:0 0 4px">${esc(walName(w))}</h3><div class="lbl">${esc(T('মোট খরচ','Total spent'))}</div><div class="big ex" style="font-size:clamp(30px,9vw,44px)">${fmt(S.ex,w)}</div>
+   <p class="sub">${esc([c,S.ex?T('দৈনিক গড়: ','Average per day: ')+fmt(S.ex/days,w):''].filter(Boolean).join(' · '))}</p>${S.tr?`<p class="sub">${esc(T('দেশে পাঠানো (খরচে ধরা হয়নি): ','Sent home (not counted as spending): ')+fmt(S.tr,w))}</p>`:''}
+   ${cat.length?`<h3 style="margin:16px 0 4px;font-size:17px">${esc(T('কোন খাতে কত খরচ','Spending by category'))}</h3>${cat.map(([k,v,l])=>`<details class="kg" data-k="xr-${w}-${esc(k)}"><summary><span class="nm">${esc(cn(k))}<small>${pc(v)} · ${NF.format(l.length)}${esc(T('টি',' entries'))}</small><span class="meter" style="display:block;margin-top:5px"><span style="width:${Math.max(2,v/cat[0][1]*100)}%;background:var(--ex)"></span></span></span><span class="am">${fmt(v,w)}</span><span class="ar">›</span></summary>${l.map(t=>`<div class="row" style="padding-left:12px"><span>${esc(parse(t.d).toLocaleDateString(LOC(),o)+(t.n?' · '+t.n:''))}</span><span class="amt">${fmt(t.a,w)}</span></div>`).join('')}</details>`).join('')}
+   <h3 style="margin:18px 0 4px;font-size:17px">${esc(xrV==='week'?T('কোন দিন কত','Day by day'):xrV==='month'?T('মাসের কোন ভাগে কত','By part of the month'):T('কোন মাসে কত','Month by month'))}</h3>${parts.map(([l,v])=>`<div class="row"><span>${esc(l)}</span><span class="amt">${fmt(v,w)}</span><div class="meter"><span style="width:${v/mx*100}%;background:var(--pri)"></span></div></div>`).join('')}`:''}</div>`;
+  lines.push('■ '+walName(w),T('মোট খরচ','Total spent')+': '+fmt(S.ex,w)+(c?' ('+c+')':''));cat.forEach(([k,v])=>lines.push('• '+cn(k)+': '+fmt(v,w)+' ('+pc(v)+')'));if(S.tr)lines.push(T('দেশে পাঠানো (খরচে ধরা হয়নি): ','Sent home (not counted as spending): ')+fmt(S.tr,w));lines.push('')});
+ $('xr').innerHTML=html||'<p class="empty">'+esc(T('এই সময়ে কোনো খরচ নেই','No expenses in this period'))+'</p>';$('xrtools').hidden=!html;xrText=lines.join('\n').trim()}
+$('xrv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;xrV=b.dataset.v;xrA=null;renderXr()});
+$('xrprev').addEventListener('click',()=>{xrA=shift(xrA,-1,xrV);renderXr()});
+$('xrnext').addEventListener('click',()=>{if(range(xrV,xrA)[1]<=today0()){xrA=shift(xrA,1,xrV);renderXr()}});
+$('xrcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(xrText);toast(T('কপি হয়েছে — WhatsApp-এ পেস্ট করে পাঠান','Copied — paste it into WhatsApp'))}catch(e){toast(T('কপি করা গেল না','Could not copy'))}});
+$('xrdl').addEventListener('click',()=>saveFile('hisab-spending-'+xrV+'-'+ymd(range(xrV,xrA)[0])+'.txt',xrText,T('রিপোর্ট সেভ হয়েছে','Report saved')));
 
 /* ===== 6. monthly report ===== */
 let repM=new Date(new Date().getFullYear(),new Date().getMonth(),1);
